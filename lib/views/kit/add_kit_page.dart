@@ -1,0 +1,239 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:get/get.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+
+import '../../widgets/input_field.dart';
+
+class AddKitPage extends StatefulWidget {
+  const AddKitPage({Key? key}) : super(key: key);
+
+  @override
+  State<AddKitPage> createState() => _AddKitPageState();
+}
+
+class _AddKitPageState extends State<AddKitPage> {
+  bool _isLoading = false;
+  bool _isScanning = false;
+  bool _isScannerLoading = false;
+
+  final TextEditingController _kitCodeController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            padding: EdgeInsets.only(left: MyTheme.marginRegular),
+            icon: Image.asset(
+              "assets/icons/ic_back_arrow.png",
+              height: 40,
+              width: 40,
+              color: MyTheme.white,
+            ),
+            onPressed: () => Navigator.of(context).pop(),
+          )),
+      body: _isScanning
+          ? MobileScanner(
+              allowDuplicates: false,
+              onDetect: (barcode, args) {
+                setState(() {
+                  _isScanning = false;
+                });
+                if (barcode.rawValue == null) {
+                  _showSnackBar(
+                      title: "Error", message: "Failed to scan Barcode");
+                } else {
+                  final String code = barcode.rawValue!;
+                  print("QR Code Result: $code");
+                  if (code.length > 9 && code.length < 20) {
+                    setState(() {
+                      _isScannerLoading = true;
+                      _addKit(code.trim());
+                    });
+                  } else {
+                    _showSnackBar(title: "Error", message: "Invalid kit code");
+                  }
+                }
+              })
+          : Container(
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage("assets/images/background_auth_screen.png"),
+                  fit: BoxFit.cover,
+                ),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 25),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    height: MyTheme.marginExtraLarge,
+                  ),
+                  Image.asset(
+                    "assets/images/ic_genofax_horizontal.png",
+                    width: 290,
+                    height: 80,
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginSmall,
+                  ),
+                  Text(
+                    "",
+                    style: TextStyle(
+                      fontSize: MyTheme.textSizeLarge,
+                      color: MyTheme.white,
+                    ),
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginSmall,
+                  ),
+                  InputFieldLight(
+                    hint: 'Enter Kit Code',
+                    isPassword: false,
+                    textEditingController: _kitCodeController,
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginSmall,
+                  ),
+                  MaterialButton(
+                    onPressed: () {
+                      if (!_isLoading) {
+                        var kitCode = _kitCodeController.text.toString();
+                        if (kitCode == "") {
+                          _showSnackBar(
+                              title: "Kit code required",
+                              message: "Please enter your kit code");
+                        } else {
+                          setState(() {
+                            _isLoading = true;
+                            _addKit(kitCode);
+                          });
+                        }
+                      }
+                    },
+                    color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    minWidth: double.infinity,
+                    height: 45,
+                    child: _isLoading
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              backgroundColor: Colors.white,
+                              strokeWidth: 3,
+                              color: Colors.black,
+                            ),
+                          )
+                        : Text(
+                            "Add Kit".toUpperCase(),
+                            style: TextStyle(
+                                color: MyTheme.white,
+                                fontSize: MyTheme.textSizeSmall),
+                          ),
+                  ),
+                  SizedBox(height: MyTheme.marginSmall),
+                  MaterialButton(
+                      onPressed: () {
+                        if (!_isScannerLoading) {
+                          setState(() {
+                            _isScanning = true;
+                          });
+                        }
+                      },
+                      color: MyTheme.colorBackground,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      minWidth: double.infinity,
+                      height: 45,
+                      child: _isScannerLoading
+                          ? SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                backgroundColor: MyTheme.colorPrimary,
+                                strokeWidth: 3,
+                                color: Colors.black,
+                              ),
+                            )
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const Icon(Icons.qr_code_scanner),
+                                SizedBox(
+                                  width: MyTheme.marginSmall,
+                                ),
+                                Text(
+                                  "Scan Kit Code".toUpperCase(),
+                                  style: TextStyle(
+                                      color: MyTheme.colorTextDark,
+                                      fontSize: MyTheme.textSizeSmall),
+                                ),
+                              ],
+                            )),
+                  SizedBox(
+                    height: MyTheme.marginLarge,
+                  )
+                ],
+              ),
+            ),
+    );
+  }
+
+  Future<void> _addKit(kitCode) async {
+    var response = await KitRepository().addKit(kitCode: kitCode);
+    if (response.statusCode == 200) {
+      _showSnackBar(
+        title: "Success",
+        message: "Kit added successfully",
+        isSuccess: true,
+      );
+      Navigator.pop(context);
+    } else {
+      setState(() {
+        _isLoading = false;
+        _isScannerLoading = false;
+      });
+      var responseBody = jsonDecode(response.body);
+      var message = "";
+      if (responseBody['message'] != null) {
+        message = responseBody['message'].toString();
+      } else {
+        message = responseBody['data'].toString();
+      }
+      _showSnackBar(title: "Error", message: message);
+    }
+  }
+
+  void _showSnackBar(
+      {required String title,
+      required String message,
+      bool isSuccess = false}) {
+    Get.snackbar(
+      title,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.white,
+      colorText: isSuccess ? Colors.green : Colors.red,
+      icon: isSuccess
+          ? const Icon(
+              Icons.check_box_outlined,
+              color: Colors.green,
+            )
+          : const Icon(
+              Icons.warning_amber,
+              color: Colors.red,
+            ),
+    );
+  }
+}

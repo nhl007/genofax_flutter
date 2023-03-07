@@ -1,0 +1,51 @@
+import 'package:genofax_flutter/model/kit_info.dart';
+import 'package:genofax_flutter/model/report_item.dart';
+import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:get/get.dart';
+
+import '../model/homepage_response.dart';
+import '../model/nutrition_page_response.dart';
+
+class KitController extends GetxController {
+  var kitList = <KitInfo>[].obs;
+  var latestReport = <ReportItem>[].obs;
+  var dashboardCards = <CardItem>[].obs;
+  var microbiomeReport = <ReportItem>[].obs;
+  var nutritionReport = <FoodAndNutrition>[].obs;
+
+  var supplementList = <Supplement>[].obs;
+  var bacteriaList = <ProbioticBacterium>[].obs;
+  var foodList = <Food>[].obs;
+  var gutHealthText = "".obs;
+
+  void fetchKitList() async {
+    var userProfileResponse = await KitRepository().getKitList();
+    kitList.value = userProfileResponse.data;
+  }
+
+  void fetchLatestReport() async {
+    var latestReportResponse = await KitRepository().getLatestReport();
+    latestReport.value = latestReportResponse.healthScores;
+    microbiomeReport.value = latestReportResponse.functionalScores;
+    nutritionReport.value = latestReportResponse.foodAndNutrition;
+  }
+
+  void fetchNutritionPageInfo() async {
+    var nutritionInfoResponse = await KitRepository().getNutritionPageInfo();
+    supplementList.value = nutritionInfoResponse.supplements;
+    bacteriaList.value = nutritionInfoResponse.probioticBacteria;
+    foodList.value = nutritionInfoResponse.foods;
+  }
+
+  void fetchBacteriaList() async {
+    var bacteriaListResponse = await KitRepository().getBacteriaListResponse();
+    bacteriaList.value = bacteriaListResponse.bacteriaList;
+  }
+
+  void fetchDashboardReport() async {
+    var dashboardResponse = await KitRepository().getHomePageInfoResponse();
+    dashboardCards.value = dashboardResponse.cards;
+    gutHealthText.value =
+        dashboardResponse.additionalReport.scoreSummaryText ?? "";
+  }
+}

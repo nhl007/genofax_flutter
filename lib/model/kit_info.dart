@@ -1,0 +1,136 @@
+import 'dart:convert';
+
+KitListResponse kitListResponseFromJson(String str) =>
+    KitListResponse.fromJson(json.decode(str));
+
+String kitListResponseToJson(KitListResponse data) =>
+    json.encode(data.toJson());
+
+class KitListResponse {
+  KitListResponse({
+    required this.success,
+    required this.data,
+  });
+
+  bool success;
+  List<KitInfo> data;
+
+  factory KitListResponse.fromJson(Map<String, dynamic> json) =>
+      KitListResponse(
+        success: json["success"],
+        data: List<KitInfo>.from(json["data"].map((x) => KitInfo.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "data": List<dynamic>.from(data.map((x) => x.toJson())),
+      };
+}
+
+class KitInfo {
+  KitInfo({
+    required this.id,
+    required this.code,
+    required this.email,
+    required this.productType,
+    required this.orderPlacedAt,
+    required this.kitSentAt,
+    required this.kitReceivedAt,
+    required this.sampleReceivedAt,
+    required this.labProcessedAt,
+    required this.resultSentAt,
+    required this.resultAnalysedAt,
+    required this.resultPublishedAt,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  int id;
+  String code;
+  String? email;
+  ProductType productType;
+  DateTime? orderPlacedAt;
+  DateTime? kitSentAt;
+  DateTime? kitReceivedAt;
+  DateTime? sampleReceivedAt;
+  DateTime? labProcessedAt;
+  DateTime? resultSentAt;
+  DateTime? resultAnalysedAt;
+  DateTime? resultPublishedAt;
+  DateTime createdAt;
+  DateTime updatedAt;
+
+  factory KitInfo.fromJson(Map<String, dynamic> json) => KitInfo(
+        id: json["id"],
+        code: json["code"],
+        email: json["email"],
+        productType: ProductType.fromJson(json["product_type"]),
+        orderPlacedAt: json["order_placed_at"] == null
+            ? null
+            : DateTime.parse(json["order_placed_at"]),
+        kitSentAt: json["kit_sent_at"] == null
+            ? null
+            : DateTime.parse(json["kit_sent_at"]),
+        kitReceivedAt: json["kit_received_at"] == null
+            ? null
+            : DateTime.parse(json["kit_received_at"]),
+        sampleReceivedAt: json["sample_received_at"] == null
+            ? null
+            : DateTime.parse(json["sample_received_at"]),
+        labProcessedAt: json["lab_processed_at"] == null
+            ? null
+            : DateTime.parse(json["lab_processed_at"]),
+        resultSentAt: json["result_sent_at"] == null
+            ? null
+            : DateTime.parse(json["result_sent_at"]),
+        resultAnalysedAt: json["result_analysed_at"] == null
+            ? null
+            : DateTime.parse(json["result_analysed_at"]),
+        resultPublishedAt: json["result_published_at"] == null
+            ? null
+            : DateTime.parse(json["result_published_at"]),
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "code": code,
+        "email": email,
+        "product_type": productType.toJson(),
+        "order_placed_at": orderPlacedAt?.toIso8601String(),
+        "kit_sent_at": kitSentAt?.toIso8601String(),
+        "kit_received_at": kitReceivedAt?.toIso8601String(),
+        "sample_received_at": sampleReceivedAt?.toIso8601String(),
+        "lab_processed_at": labProcessedAt?.toIso8601String(),
+        "result_sent_at": resultSentAt?.toIso8601String(),
+        "result_analysed_at": resultAnalysedAt?.toIso8601String(),
+        "result_published_at": resultPublishedAt?.toIso8601String(),
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
+      };
+}
+
+class ProductType {
+  ProductType({
+    required this.id,
+    required this.name,
+    required this.sampleSource,
+  });
+
+  int id;
+  String name;
+  String sampleSource;
+
+  factory ProductType.fromJson(Map<String, dynamic> json) => ProductType(
+        id: json["id"],
+        name: json["name"],
+        sampleSource: json["sample_source"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "sample_source": sampleSource,
+      };
+}

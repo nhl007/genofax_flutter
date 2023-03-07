@@ -1,0 +1,292 @@
+import 'package:flutter/material.dart';
+import 'package:genofax_flutter/controller/questionnaire_controller.dart';
+import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:genofax_flutter/views/questions/questionnaire_page.dart';
+import 'package:get/get.dart';
+
+import '../../my_theme.dart';
+import '../../widgets/question_category_item_widget.dart';
+
+class QuestionCategoryPage extends StatefulWidget {
+  const QuestionCategoryPage({Key? key}) : super(key: key);
+
+  @override
+  State<QuestionCategoryPage> createState() => _QuestionCategoryPageState();
+}
+
+class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
+  var questionnaireController = Get.put(QuestionnaireController());
+  var kitId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    questionnaireController.fetchQuestionModuleList();
+    _loadKitList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: MyTheme.colorBackground,
+      body: CustomScrollView(
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          SliverList(
+            delegate: SliverChildListDelegate(
+              [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Stack(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 30),
+                          child: Card(
+                            child: Container(
+                              width: double.infinity,
+                              padding: EdgeInsets.only(
+                                  left: MyTheme.marginRegular,
+                                  right: MyTheme.marginRegular,
+                                  top: 10,
+                                  bottom: 60),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const SizedBox(
+                                    height: 60,
+                                  ),
+                                  Text(
+                                    "QUESTIONNAIRES",
+                                    style: textStyleSmall,
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginExtraSmall,
+                                  ),
+                                  Text(
+                                    "My Questionnaires",
+                                    style: textStyleSubHeadingLarge,
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginSmall,
+                                  ),
+                                  Image.asset(
+                                    "assets/icons/ic_line_decor.png",
+                                    width: 100,
+                                    height: 6,
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginExtraSmall,
+                                  ),
+                                  Text(
+                                    "Take a moment to answer these questionnaires so we can tailor your results to you.",
+                                    style: textStyleNormal,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 15,
+                          bottom: 15,
+                          child: GestureDetector(
+                              onTap: () {
+                                Navigator.pop(context);
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                    color: MyTheme.colorAccent,
+                                    shape: BoxShape.circle),
+                                child: Padding(
+                                  padding:
+                                      EdgeInsets.all(MyTheme.marginExtraSmall),
+                                  child: const Icon(
+                                    Icons.arrow_back,
+                                    size: 25,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              )),
+                        ),
+                        Positioned(
+                          right: 10,
+                          bottom: 0,
+                          child: Row(
+                            children: [
+                              Card(
+                                color: MyTheme.colorPrimary,
+                                child: Padding(
+                                  padding: EdgeInsets.all(MyTheme.marginSmall),
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        "Questionnaires",
+                                        style: textStyleNormal.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      Divider(
+                                        thickness: 1,
+                                        color: MyTheme.colorViewBackground,
+                                      ),
+                                      Text(
+                                        "50",
+                                        style: textStyleNormal.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Card(
+                                color: MyTheme.colorAccent,
+                                child: Padding(
+                                  padding: EdgeInsets.all(MyTheme.marginSmall),
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        "Questionnaires",
+                                        style: textStyleNormal.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      const Divider(
+                                        thickness: 1,
+                                        color: Colors.white,
+                                      ),
+                                      Text(
+                                        "50",
+                                        style: textStyleNormal.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginExtraLarge,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: MyTheme.marginRegular,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Image.asset("assets/icons/ic_tips.png"),
+                          SizedBox(
+                            height: MyTheme.marginExtraSmall,
+                          ),
+                          Text(
+                            "Quick Tip",
+                            style: textStyleSubHeading.copyWith(
+                              color: MyTheme.colorTextDark,
+                            ),
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginSmall,
+                          ),
+                          Text(
+                            "It's best to complete your questionnaires as soon as possible. Incomplete questions will delay your results.",
+                            style: textStyleNormal,
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginRegular,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 8,
+                                width: 8,
+                                decoration: BoxDecoration(
+                                  color: MyTheme.colorAccent,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              SizedBox(
+                                width: MyTheme.marginSmall,
+                              ),
+                              Text(
+                                "November 05, 2022",
+                                style: textStyleSmall,
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginExtraSmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: GetX<QuestionnaireController>(
+              builder: (controller) {
+                return questionnaireController.questionModuleList.isNotEmpty
+                    ? ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
+                        itemCount:
+                            questionnaireController.questionModuleList.length,
+                        itemBuilder: (context, index) {
+                          return QuestionCategoryItemWidget(
+                            questionModuleItem: questionnaireController
+                                .questionModuleList[index],
+                            onClicked: () {
+                              if (kitId != 0) {
+                                Get.to(
+                                  () => QuestionnairePage(
+                                    moduleId: questionnaireController
+                                        .questionModuleList[index].id,
+                                    moduleName: questionnaireController
+                                        .questionModuleList[index].name,
+                                    kitId: kitId,
+                                  ),
+                                );
+                              }
+                            },
+                          );
+                        },
+                      )
+                    : SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.4,
+                        width: MediaQuery.of(context).size.width,
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            backgroundColor: MyTheme.colorPrimary,
+                            strokeWidth: 5,
+                            color: MyTheme.colorItemBackground,
+                          ),
+                        ),
+                      );
+              },
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  void _loadKitList() async {
+    var kitList = await KitRepository().getKitList();
+    kitId = kitList.data[kitList.data.length - 1].id;
+    print(kitId);
+  }
+}
