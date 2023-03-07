@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/faq_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:get/get.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -99,7 +98,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                           RenderContext context,
                           Map<String, String> attributes,
                           dom.Element? element) {
-                        if(url != null){
+                        if (url != null) {
                           _launchUrl(Uri.parse(url));
                         }
                       },
