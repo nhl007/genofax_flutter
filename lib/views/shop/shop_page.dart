@@ -26,67 +26,82 @@ class _ShopPageState extends State<ShopPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: MyTheme.colorBackground,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 180,
-            color: MyTheme.colorSecondary,
-            child: Padding(
-              padding: EdgeInsets.only(left: MyTheme.marginMedium),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Text(
-                      "\n\nDiscover in seconds \nhow genes affect your health\n",
-                      style: TextStyle(
-                        fontSize: MyTheme.textSizeExtraLarge,
-                        color: MyTheme.white,
+      body: CustomScrollView(
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          SliverList(
+            delegate: SliverChildListDelegate(
+              [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      height: 180,
+                      color: MyTheme.colorSecondary,
+                      child: Padding(
+                        padding: EdgeInsets.only(left: MyTheme.marginMedium),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "\n\nDiscover in seconds \nhow genes affect your health\n",
+                                style: TextStyle(
+                                  fontSize: MyTheme.textSizeExtraLarge,
+                                  color: MyTheme.white,
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: MyTheme.marginSmall,
+                            ),
+                            Image.asset(
+                              "assets/images/image_shop_header.png",
+                              height: 120,
+                              width: 150,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  SizedBox(
-                    width: MyTheme.marginSmall,
-                  ),
-                  Image.asset(
-                    "assets/images/image_shop_header.png",
-                    height: 120,
-                    width: 150,
-                  ),
-                ],
-              ),
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: MyTheme.marginMedium),
+                      child: Text(
+                        "Shop Wellness Tests",
+                        style: TextStyle(
+                          fontSize: MyTheme.textSizeSubHeadingLarge,
+                          color: MyTheme.colorTextHeading,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 2,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(left: MyTheme.marginMedium),
+                      child: Container(
+                        height: 2,
+                        width: 80,
+                        color: MyTheme.colorSecondary,
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-          SizedBox(
-            height: MyTheme.marginMedium,
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
-            child: Text(
-              "Shop Wellness Tests",
-              style: TextStyle(
-                fontSize: MyTheme.textSizeSubHeadingLarge,
-                color: MyTheme.colorTextHeading,
-              ),
-            ),
-          ),
-          const SizedBox(
-            height: 2,
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: MyTheme.marginMedium),
-            child: Container(
-              height: 2,
-              width: 80,
-              color: MyTheme.colorSecondary,
-            ),
-          ),
-          SizedBox(
-            height: MyTheme.marginMedium,
-          ),
-          Expanded(
-            child: GetX<ShopController>(
+          SliverList(
+              delegate: SliverChildListDelegate([
+            GetX<ShopController>(
               builder: (controller) {
                 if (shopController.productList.isEmpty) {
                   return Center(
@@ -96,6 +111,8 @@ class _ShopPageState extends State<ShopPage> {
                   );
                 } else {
                   return ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.zero,
                     itemCount: shopController.productList.length,
                     itemBuilder: (context, index) {
@@ -114,8 +131,8 @@ class _ShopPageState extends State<ShopPage> {
                   );
                 }
               },
-            ),
-          )
+            )
+          ]))
         ],
       ),
     );

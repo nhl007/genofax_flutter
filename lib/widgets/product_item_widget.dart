@@ -13,24 +13,27 @@ class ProductItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onClicked,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: MyTheme.marginExtraSmall,
-        ),
-        child: Card(
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: MyTheme.marginSmall,
+        vertical: MyTheme.marginExtraSmall,
+      ),
+      child: Card(
+        elevation: 5,
+        child: InkWell(
+          onTap: onClicked,
+          splashColor: const Color(0xFFEFFFFB),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginRegular,
+              horizontal: MyTheme.marginMedium,
               vertical: MyTheme.marginMedium,
             ),
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  height: 300,
-                  width: double.infinity,
+                  height: 120,
+                  width: 130,
                   decoration: BoxDecoration(
                       border: Border.all(
                         width: 1,
@@ -45,86 +48,53 @@ class ProductItemWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(4)),
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  width: MyTheme.marginMedium,
                 ),
-                SizedBox(
-                  child: Text(
-                    maxLines: 2,
-                    product.node.title,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: MyTheme.textSizeExtraLarge,
-                      color: MyTheme.colorTextDark,
-                      height: 1.5,
-                    ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        child: Text(
+                          maxLines: 2,
+                          product.node.title,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: MyTheme.textSizeLarge,
+                            color: MyTheme.colorTextDark,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginExtraSmall,
+                      ),
+                      Text(
+                        product.node.tags[0] ?? "",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: MyTheme.colorSecondary,
+                          fontSize: MyTheme.textSizeExtraSmall,
+                          height: 1.5,
+                        ),
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginSmall,
+                      ),
+                      Text(
+                        product.node.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: MyTheme.colorTextLight,
+                          fontSize: MyTheme.textSizeSmall,
+                          height: 1.2,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                SizedBox(
-                  height: MyTheme.marginExtraSmall,
-                ),
-                Text(
-                  product.node.tags[0] ?? "",
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: MyTheme.colorSecondary,
-                    fontSize: MyTheme.textSizeRegular,
-                    height: 1.5,
-                  ),
-                ),
-                SizedBox(
-                  height: MyTheme.marginSmall,
-                ),
-                Text(
-                  product.node.description,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: MyTheme.colorTextLight,
-                    fontSize: MyTheme.textSizeRegular,
-                    height: 1.5,
-                  ),
-                ),
-                SizedBox(
-                  height: MyTheme.marginExtraSmall,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: Text(
-                    "See more",
-                    style: textStyleNormal.copyWith(
-                      color: MyTheme.colorAccent,
-                    ),
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-                SizedBox(
-                  height: MyTheme.marginMedium,
-                ),
-                MaterialButton(
-                  minWidth: double.infinity,
-                  height: 45,
-                  onPressed: null,
-                  textColor: MyTheme.colorSecondary,
-                  shape: RoundedRectangleBorder(
-                    side: BorderSide(
-                      color: MyTheme.colorSecondary,
-                      width: 1,
-                      style: BorderStyle.solid,
-                    ),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    product.node.sellingPlanGroups.edges.isEmpty
-                        ? "Order Test"
-                        : "Order Subscription",
-                    style: TextStyle(
-                      fontSize: MyTheme.textSizeRegular,
-                      color: MyTheme.colorSecondary,
-                      height: 1.5,
-                    ),
-                  ),
-                )
               ],
             ),
           ),

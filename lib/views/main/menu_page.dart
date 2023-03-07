@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit_page.dart';
@@ -26,6 +27,7 @@ class MenuPage extends StatefulWidget {
 
 class _MenuPageState extends State<MenuPage> {
   var authController = Get.put(AuthController());
+  var navigationController = Get.put(NavigationController());
 
   bool _switchValue = false;
 
@@ -310,7 +312,7 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Get.to(() => const PublicShopPage());
+                          navigationController.selectedNavigation.value = 3;
                         },
                         child: Text(
                           "Shop Tests, Plans & Supplements",
