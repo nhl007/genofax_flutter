@@ -235,7 +235,12 @@ class _HomePageState extends State<HomePage> {
                             return Card(
                               elevation: 3,
                               child: Padding(
-                                padding: const EdgeInsets.all(12),
+                                padding: const EdgeInsets.only(
+                                  left: 12,
+                                  right: 12,
+                                  top: 12,
+                                  bottom: 4,
+                                ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -261,10 +266,12 @@ class _HomePageState extends State<HomePage> {
                                     ),
                                     Expanded(
                                       child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
                                         children: [
                                           const Spacer(),
                                           Image.asset(
-                                            "assets/icons/ic_broccoli.png",
+                                            "assets/icons/ic_probiotics.png",
                                             height: 60,
                                             width: 60,
                                           ),
