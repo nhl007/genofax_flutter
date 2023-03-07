@@ -91,26 +91,14 @@ class RegisterPage2 extends StatelessWidget {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginLarge,
+              height: MyTheme.marginExtraLarge,
             ),
             SizedBox(
               height: MyTheme.marginExtraLarge,
             ),
-            Text(
-              "If you are registering a kit for a family member,",
-              style: TextStyle(
-                  color: MyTheme.white, fontSize: MyTheme.textSizeRegular),
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
             ),
-            GestureDetector(
-              onTap: () {},
-              child: Text(
-                "click here for more information.",
-                style: TextStyle(
-                    color: MyTheme.white,
-                    fontSize: MyTheme.textSizeRegular,
-                    decoration: TextDecoration.underline),
-              ),
-            )
           ],
         ),
       ),
