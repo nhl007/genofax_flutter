@@ -37,47 +37,47 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
           ),
           child: Column(
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Image.asset(
-                    "assets/icons/ic_faq.png",
-                    height: 26,
-                    width: 26,
-                  ),
-                  SizedBox(
-                    width: MyTheme.marginExtraSmall,
-                  ),
-                  Expanded(
-                    child: Html(
-                      data: widget.faqItem.title,
-                      style: {
-                        "body": htmlTextStyle.copyWith(
-                          color: MyTheme.colorTextDark,
-                          fontSize: FontSize(MyTheme.textSizeLarge),
-                          lineHeight: const LineHeight(1.3),
-                        ),
-                      },
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    widget.isExpanded = !widget.isExpanded;
+                  });
+                },
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Image.asset(
+                      "assets/icons/ic_faq.png",
+                      height: 26,
+                      width: 26,
                     ),
-                  ),
-                  SizedBox(
-                    width: MyTheme.marginExtraSmall,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        widget.isExpanded = !widget.isExpanded;
-                      });
-                    },
-                    child: Image.asset(
+                    SizedBox(
+                      width: MyTheme.marginExtraSmall,
+                    ),
+                    Expanded(
+                      child: Html(
+                        data: widget.faqItem.title,
+                        style: {
+                          "body": htmlTextStyle.copyWith(
+                            color: MyTheme.colorTextDark,
+                            fontSize: FontSize(MyTheme.textSizeLarge),
+                            lineHeight: const LineHeight(1.3),
+                          ),
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      width: MyTheme.marginExtraSmall,
+                    ),
+                    Image.asset(
                       widget.isExpanded
                           ? "assets/icons/ic_faq_collapse.png"
                           : "assets/icons/ic_faq_expand.png",
                       height: 24,
                       width: 24,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               SizedBox(
                 height: widget.isExpanded ? null : 0.0,
