@@ -1,6 +1,7 @@
 import 'package:http/http.dart' as http;
 
 import '../model/faq_item.dart';
+import '../model/version_info.dart';
 import '../utils/constants.dart';
 import '../utils/variables.dart';
 
@@ -14,5 +15,11 @@ class FaqRepository {
     Uri url = Uri.parse("${Constants.BASE_URL}/faqs?type=$type");
     final response = await http.get(url, headers: authHeaders);
     return faqListResponseFromJson(response.body);
+  }
+
+  Future<VersionInfoResponse> getVersionInfo() async {
+    Uri url = Uri.parse("${Constants.BASE_URL}/app/version/genofax/ios");
+    final response = await http.get(url);
+    return versionInfoResponseFromJson(response.body);
   }
 }
