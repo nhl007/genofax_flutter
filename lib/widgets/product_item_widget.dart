@@ -70,7 +70,9 @@ class ProductItemWidget extends StatelessWidget {
                         height: MyTheme.marginExtraSmall,
                       ),
                       Text(
-                        product.node.tags[0] ?? "",
+                        product.node.tags.isNotEmpty
+                            ? product.node.tags[0]
+                            : "",
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

@@ -81,7 +81,7 @@ class RegisterPage1 extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () {
-                Get.to(const PublicShopPage());
+                Get.to(() => const PublicShopPage());
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

@@ -114,16 +114,17 @@ class _ShopPageState extends State<ShopPage> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.zero,
-                    itemCount: shopController.productList.length,
+                    itemCount: 4,
                     itemBuilder: (context, index) {
                       //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
                       return ProductItemWidget(
                         product: shopController.productList[index],
                         onClicked: () {
                           Get.to(
-                            ProductDetailsPage(
-                                productHandle: shopController
-                                    .productList[index].node.handle),
+                            () => ProductDetailsPage(
+                              productHandle:
+                                  shopController.productList[index].node.handle,
+                            ),
                           );
                         },
                       );

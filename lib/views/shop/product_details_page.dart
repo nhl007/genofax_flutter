@@ -298,7 +298,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     _isSubscription =
         productDetailsResponse.product.sellingPlanGroups.edges.isNotEmpty;
     _productTitle = productDetailsResponse.product.title;
-    _productTag = productDetailsResponse.product.tags[0];
+    _productTag = productDetailsResponse.product.tags.isNotEmpty
+        ? productDetailsResponse.product.tags[0]
+        : "";
     _productPrice =
         "\$${productDetailsResponse.product.priceRange.minVariantPrice.amount}";
     _productDescription = productDetailsResponse.product.descriptionHtml;
@@ -328,6 +330,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     setState(() {
       _isLoading = false;
     });
-    Get.to(ProductPurchasePage(purchaseUrl: _purchaseUrl));
+    Get.to(() => ProductPurchasePage(purchaseUrl: _purchaseUrl));
   }
 }
