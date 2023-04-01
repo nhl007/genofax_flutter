@@ -148,10 +148,13 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                   SizedBox(
                     height: MyTheme.marginExtraLarge,
                   ),
-                  Text(
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Est ullamcorper maecenas sollicitudin ut nec porta proin. Sapien vehicula at ut accumsan euismod malesuada. Nulla semper aliquam id magnis. Potenti iaculis sit vehicula dolor velit bibendum diam malesuada integer.",
-                    style: textStyleNormal,
-                    textAlign: TextAlign.justify,
+                  Visibility(
+                    visible: false,
+                    child: Text(
+                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Est ullamcorper maecenas sollicitudin ut nec porta proin. Sapien vehicula at ut accumsan euismod malesuada. Nulla semper aliquam id magnis. Potenti iaculis sit vehicula dolor velit bibendum diam malesuada integer.",
+                      style: textStyleNormal,
+                      textAlign: TextAlign.justify,
+                    ),
                   )
                 ],
               ),

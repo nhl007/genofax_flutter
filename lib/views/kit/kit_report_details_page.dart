@@ -331,7 +331,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           Padding(
                             padding: EdgeInsets.only(left: MyTheme.marginSmall),
                             child: Text(
-                              "Nearly ${widget.reportItem.lowPopText!}% of our customers belong to this range including both Healthy and Un-Healthy individuals",
+                              "Nearly ${widget.reportItem.lowPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
                               style: textStyleNormal,
                             ),
                           ),
@@ -362,7 +362,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           Padding(
                             padding: EdgeInsets.only(left: MyTheme.marginSmall),
                             child: Text(
-                              "Nearly ${widget.reportItem.avgPopText!}% of our customers belong to this range including both Healthy and Un-Healthy individuals",
+                              "Nearly ${widget.reportItem.avgPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
                               style: textStyleNormal,
                             ),
                           ),
@@ -393,7 +393,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           Padding(
                             padding: EdgeInsets.only(left: MyTheme.marginSmall),
                             child: Text(
-                              "Nearly ${widget.reportItem.highPopText!}% of our customers belong to this range including both Healthy and Un-Healthy individuals",
+                              "Nearly ${widget.reportItem.highPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
                               style: textStyleNormal,
                             ),
                           ),

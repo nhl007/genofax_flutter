@@ -301,15 +301,6 @@ class _MenuPageState extends State<MenuPage> {
                       SizedBox(
                         height: MyTheme.marginExtraSmall,
                       ),
-                      Text(
-                        "Testing Tips",
-                        style: textStyleLarge.copyWith(
-                          color: MyTheme.colorSecondary,
-                        ),
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
                       GestureDetector(
                         onTap: () {
                           navigationController.selectedNavigation.value = 3;
@@ -421,7 +412,7 @@ class _MenuPageState extends State<MenuPage> {
                       GestureDetector(
                         onTap: () {
                           _launchUrl(Uri.parse(
-                              "https://staging.genofax.com/terms-of-use"));
+                              "https://genofax.com/terms-and-conditions"));
                         },
                         child: Text(
                           "Terms of Service",
@@ -436,37 +427,10 @@ class _MenuPageState extends State<MenuPage> {
                       GestureDetector(
                         onTap: () {
                           _launchUrl(Uri.parse(
-                              "https://staging.genofax.com/privacy-policy"));
+                              "https://genofax.com/privacy-policy"));
                         },
                         child: Text(
                           "Privacy Policy",
-                          style: textStyleLarge.copyWith(
-                            color: MyTheme.colorSecondary,
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          _launchUrl(Uri.parse(
-                              "https://staging.genofax.com/payment-terms"));
-                        },
-                        child: Text(
-                          "Payment Policy",
-                          style: textStyleLarge.copyWith(
-                            color: MyTheme.colorSecondary,
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
-                      GestureDetector(
-                        onTap: () {},
-                        child: Text(
-                          "Copyright Acknowledgments",
                           style: textStyleLarge.copyWith(
                             color: MyTheme.colorSecondary,
                           ),
