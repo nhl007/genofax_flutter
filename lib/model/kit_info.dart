@@ -31,7 +31,8 @@ class KitInfo {
   KitInfo({
     required this.id,
     required this.code,
-    required this.email,
+    required this.status,
+    required this.progress,
     required this.productType,
     required this.orderPlacedAt,
     required this.kitSentAt,
@@ -47,7 +48,8 @@ class KitInfo {
 
   int id;
   String code;
-  String? email;
+  String? status;
+  String progress;
   ProductType productType;
   DateTime? orderPlacedAt;
   DateTime? kitSentAt;
@@ -63,7 +65,8 @@ class KitInfo {
   factory KitInfo.fromJson(Map<String, dynamic> json) => KitInfo(
         id: json["id"],
         code: json["code"],
-        email: json["email"],
+        status: json["status"],
+        progress: json["progress"],
         productType: ProductType.fromJson(json["product_type"]),
         orderPlacedAt: json["order_placed_at"] == null
             ? null
@@ -96,7 +99,8 @@ class KitInfo {
   Map<String, dynamic> toJson() => {
         "id": id,
         "code": code,
-        "email": email,
+        "status": status,
+        "progress": progress,
         "product_type": productType.toJson(),
         "order_placed_at": orderPlacedAt?.toIso8601String(),
         "kit_sent_at": kitSentAt?.toIso8601String(),

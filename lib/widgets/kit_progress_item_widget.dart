@@ -95,7 +95,7 @@ class KitProgressItemWidget extends StatelessWidget {
                         style: textStyleNormal,
                       ),
                       Text(
-                        "Recommendations Complete",
+                        kitInfo.progress,
                         style: textStyleLarge,
                       ),
                       SizedBox(
