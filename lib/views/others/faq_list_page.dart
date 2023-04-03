@@ -101,9 +101,13 @@ class _FaqListPageState extends State<FaqListPage> {
                           );
                         },
                       )
-                    : Center(
-                        child: CircularProgressIndicator(
-                          color: MyTheme.colorPrimary,
+                    : SizedBox(
+                        width: context.width,
+                        height: context.height * 0.7,
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: MyTheme.colorPrimary,
+                          ),
                         ),
                       );
               },

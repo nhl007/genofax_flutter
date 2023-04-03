@@ -101,39 +101,43 @@ class _ShopPageState extends State<ShopPage> {
           ),
           SliverList(
               delegate: SliverChildListDelegate([
-            GetX<ShopController>(
-              builder: (controller) {
-                if (shopController.productList.isEmpty) {
-                  return Center(
-                    child: CircularProgressIndicator(
-                      color: MyTheme.colorPrimary,
-                    ),
-                  );
-                } else {
-                  return ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    padding: EdgeInsets.zero,
-                    itemCount: 4,
-                    itemBuilder: (context, index) {
-                      //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
-                      return ProductItemWidget(
-                        product: shopController.productList[index],
-                        onClicked: () {
-                          Get.to(
-                            () => ProductDetailsPage(
-                              productHandle:
-                                  shopController.productList[index].node.handle,
-                            ),
+                GetX<ShopController>(
+                  builder: (controller) {
+                    if (shopController.productList.isEmpty) {
+                      return SizedBox(
+                        height: context.height * 0.6,
+                        width: context.width,
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: MyTheme.colorPrimary,
+                          ),
+                        ),
+                      );
+                    } else {
+                      return ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
+                        itemCount: 4,
+                        itemBuilder: (context, index) {
+                          //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
+                          return ProductItemWidget(
+                            product: shopController.productList[index],
+                            onClicked: () {
+                              Get.to(
+                                () => ProductDetailsPage(
+                                  productHandle: shopController
+                                      .productList[index].node.handle,
+                                ),
+                              );
+                            },
                           );
                         },
                       );
-                    },
-                  );
-                }
-              },
-            )
-          ]))
+                    }
+                  },
+                )
+              ]))
         ],
       ),
     );
