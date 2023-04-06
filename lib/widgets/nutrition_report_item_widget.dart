@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../model/report_item.dart';
@@ -43,11 +44,16 @@ class NutritionReportItemWidget extends StatelessWidget {
             SizedBox(
               height: MyTheme.marginSmall,
             ),
-            Text(
-              maxLines: 4,
-              overflow: TextOverflow.ellipsis,
-              reportItem.description,
-              style: textStyleNormal,
+            Html(
+              data: reportItem.description,
+              style: {
+                "body": htmlTextStyle.copyWith(
+                  maxLines: 4,
+                  fontSize: FontSize(
+                    MyTheme.textSizeRegular,
+                  ),
+                ),
+              },
             ),
             SizedBox(
               height: MyTheme.marginRegular,
