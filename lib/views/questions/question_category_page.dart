@@ -21,7 +21,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
   @override
   void initState() {
     super.initState();
-    questionnaireController.fetchQuestionModuleList();
+    questionnaireController.fetchQuestionModuleList(kitId: 1);
     _loadKitList();
   }
 
@@ -132,12 +132,18 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                         thickness: 1,
                                         color: MyTheme.colorViewBackground,
                                       ),
-                                      Text(
-                                        "50",
-                                        style: textStyleNormal.copyWith(
-                                          color: Colors.white,
-                                        ),
-                                      )
+                                      GetX<QuestionnaireController>(
+                                        builder: (controller) {
+                                          return Text(
+                                            questionnaireController
+                                                .questionCount.value
+                                                .toString(),
+                                            style: textStyleNormal.copyWith(
+                                              color: Colors.white,
+                                            ),
+                                          );
+                                        },
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -149,7 +155,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                   child: Column(
                                     children: [
                                       Text(
-                                        "Questionnaires",
+                                        "Answered",
                                         style: textStyleNormal.copyWith(
                                           color: Colors.white,
                                         ),
@@ -158,11 +164,17 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                         thickness: 1,
                                         color: Colors.white,
                                       ),
-                                      Text(
-                                        "50",
-                                        style: textStyleNormal.copyWith(
-                                          color: Colors.white,
-                                        ),
+                                      GetX<QuestionnaireController>(
+                                        builder: (controller) {
+                                          return Text(
+                                            questionnaireController
+                                                .answerCount.value
+                                                .toString(),
+                                            style: textStyleNormal.copyWith(
+                                              color: Colors.white,
+                                            ),
+                                          );
+                                        },
                                       )
                                     ],
                                   ),
@@ -203,7 +215,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           SizedBox(
                             height: MyTheme.marginRegular,
                           ),
-                          Row(
+                          /*Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -226,7 +238,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           ),
                           SizedBox(
                             height: MyTheme.marginExtraSmall,
-                          ),
+                          ),*/
                         ],
                       ),
                     ),

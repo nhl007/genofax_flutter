@@ -6,11 +6,19 @@ import 'package:get/get.dart';
 class QuestionnaireController extends GetxController {
   var questionModuleList = <QuestionModuleItem>[].obs;
   var questionnaireList = <QuestionItem>[].obs;
+  var questionCount = 0.obs;
+  var answerCount = 0.obs;
 
-  void fetchQuestionModuleList() async {
+  void fetchQuestionModuleList({required int kitId}) async {
     var questionModuleListResponse =
-        await QuestionnaireRepository().getQuestionModuleList();
+        await QuestionnaireRepository().getQuestionModuleList(kitId);
     questionModuleList.value = questionModuleListResponse.data;
+    for (var element in questionModuleList.value) {
+      questionCount.value += element.questionsCount;
+      if (element.is_answered) {
+        answerCount.value += element.questionsCount;
+      }
+    }
   }
 
   void fetchQuestionnaireList({required int moduleId}) async {
