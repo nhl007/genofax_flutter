@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/controller/questionnaire_controller.dart';
+import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/views/questions/questionnaire_page.dart';
 import 'package:get/get.dart';
@@ -16,13 +18,15 @@ class QuestionCategoryPage extends StatefulWidget {
 
 class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
   var questionnaireController = Get.put(QuestionnaireController());
-  var kitId = 0;
+  var kitController = Get.put(KitController());
+
+  var selectedKitId = 0;
+  KitInfo? selectedKit;
 
   @override
   void initState() {
     super.initState();
-    questionnaireController.fetchQuestionModuleList(kitId: 1);
-    _loadKitList();
+    kitController.fetchKitList();
   }
 
   @override
@@ -239,6 +243,63 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           SizedBox(
                             height: MyTheme.marginExtraSmall,
                           ),*/
+
+                          Text(
+                            "Choose a Kit",
+                            style: textStyleLarge,
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginSmall,
+                          ),
+                          GetX<KitController>(
+                            builder: (controller) {
+                              return Container(
+                                width: MediaQuery.of(context).size.width,
+                                decoration: BoxDecoration(
+                                  color: MyTheme.colorViewBackground,
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.circular(8.0),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginSmall),
+                                  child: DropdownButton(
+                                    value: selectedKit,
+                                    underline: const SizedBox(),
+                                    isExpanded: true,
+                                    hint: Text(
+                                      "Select a kit",
+                                      style: textStyleNormal,
+                                    ),
+                                    items: kitController.kitList.map((kitItem) {
+                                      return DropdownMenuItem(
+                                        value: kitItem,
+                                        child: Text(
+                                          kitItem.code,
+                                          style: textStyleNormal,
+                                        ),
+                                      );
+                                    }).toList(),
+                                    onChanged: (kitItem) {
+                                      if (selectedKit?.id != kitItem?.id) {
+                                        setState(() {
+                                          selectedKit = kitItem!;
+                                          selectedKitId = kitItem.id;
+                                          questionnaireController
+                                              .fetchQuestionModuleList(
+                                                  kitId: selectedKitId);
+                                        });
+                                      }
+                                    },
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginMedium,
+                          ),
                         ],
                       ),
                     ),
@@ -262,14 +323,14 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                             questionModuleItem: questionnaireController
                                 .questionModuleList[index],
                             onClicked: () {
-                              if (kitId != 0) {
+                              if (selectedKitId != 0) {
                                 Get.to(
                                   () => QuestionnairePage(
                                     moduleId: questionnaireController
                                         .questionModuleList[index].id,
                                     moduleName: questionnaireController
                                         .questionModuleList[index].name,
-                                    kitId: kitId,
+                                    kitId: selectedKitId,
                                   ),
                                 );
                               }
@@ -298,7 +359,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
 
   void _loadKitList() async {
     var kitList = await KitRepository().getKitList();
-    kitId = kitList.data[kitList.data.length - 1].id;
-    print(kitId);
+    selectedKitId = kitList.data[kitList.data.length - 1].id;
+    print(selectedKitId);
   }
 }
