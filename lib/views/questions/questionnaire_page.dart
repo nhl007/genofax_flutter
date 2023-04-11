@@ -37,7 +37,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       TextEditingController();
   final TextEditingController lastNameEditingController =
       TextEditingController();
-  DateTime _selectedDate = DateTime.now();
+  DateTime? _selectedDate;
   var currentQuestionPos = 0;
   var totalQuestions = 0;
   var isQuestionsEnd = false;
@@ -643,7 +643,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
-  _showDatePickerLayout() {
+  _showDatePickerLayout(QuestionItem questionItem) {
+    print(_selectedDate);
+    if (questionItem.answer != null) {
+      answer = answer.isEmpty ? questionItem.answer!.answer : answer;
+      _selectedDate =
+          _selectedDate == null ? DateTime.parse(answer) : DateTime.now();
+    }
+
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
@@ -668,9 +675,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _getDateFromUser() async {
     DateTime? pickedDate = await showDatePicker(
       context: context,
-      initialDate: _selectedDate,
+      initialDate: _selectedDate!,
       firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
+      lastDate: DateTime(2100),
     );
 
     if (pickedDate != null) {
@@ -678,7 +685,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         _selectedDate = pickedDate;
         setState(() {
           answer =
-              "${_selectedDate.year}/${_selectedDate.month}/${_selectedDate.day}";
+              "${_selectedDate!.year}-${_selectedDate!.month}-${_selectedDate!.day}";
         });
       });
     }
@@ -745,7 +752,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     } else if (questionItem.type == "duration") {
       return _getToggleLayout(["DAY", "MONTH", "YEAR"]);
     } else if (questionItem.type == "date") {
-      return _showDatePickerLayout();
+      return _showDatePickerLayout(questionItem);
     } else if (questionItem.type == "multiple") {
       return _getMultipleSelectableList(questionItem);
     } else if (questionItem.type == "country") {
