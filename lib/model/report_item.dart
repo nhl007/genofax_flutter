@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:ffi';
 
 ReportListResponse reportListResponseFromJson(String str) =>
     ReportListResponse.fromJson(json.decode(str));
