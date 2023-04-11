@@ -6,6 +6,7 @@ import 'package:genofax_flutter/model/answer_item.dart';
 import 'package:genofax_flutter/model/question_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
+import 'package:genofax_flutter/utils/constants.dart';
 import 'package:get/get.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 
@@ -42,6 +43,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   var isQuestionsEnd = false;
   int? selectedOptionPos;
   Option? selectedItem;
+  String? countrySelectedItem;
   QuestionItem? currentQuestion;
   var optionList = <Option>[];
   var optionMap = HashMap<int, bool>();
@@ -216,132 +218,120 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       SizedBox(
                                         height: MyTheme.marginRegular,
                                       ),
-                                      SizedBox(
-                                        width: 140,
-                                        child: OutlinedButton(
-                                          onPressed: () {
-                                            setState(() {
-                                              isQuestionsEnd =
-                                                  currentQuestionPos ==
-                                                      totalQuestions - 2;
-                                              if (currentQuestionPos <
-                                                  totalQuestions - 1) {
-                                                if (answer.isEmpty) {
-                                                  answer =
-                                                      answerEditingController
-                                                          .text
-                                                          .toString();
-                                                }
-                                                if (answer.isEmpty &&
-                                                    currentQuestion?.type ==
-                                                        "name") {
-                                                  var firstName =
-                                                      firstNameEditingController
-                                                          .text
-                                                          .toString()
-                                                          .trim();
-                                                  var middleName =
-                                                      middleNameEditingController
-                                                          .text
-                                                          .toString()
-                                                          .trim();
-                                                  var lastName =
-                                                      lastNameEditingController
-                                                          .text
-                                                          .toString()
-                                                          .trim();
-
-                                                  if (firstName.isEmpty) {
-                                                    _showSnackBar(
-                                                        title:
-                                                            "First name required",
-                                                        message:
-                                                            "Please enter first name");
-                                                  } else if (lastName.isEmpty) {
-                                                    _showSnackBar(
-                                                        title:
-                                                            "Last name required",
-                                                        message:
-                                                            "Please enter last name");
-                                                  } else {
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          OutlinedButton.icon(
+                                            onPressed: () {
+                                              setState(() {
+                                                isQuestionsEnd =
+                                                    currentQuestionPos ==
+                                                        totalQuestions - 2;
+                                                if (currentQuestionPos <
+                                                    totalQuestions - 1) {
+                                                  if (answer.isEmpty) {
                                                     answer =
-                                                        "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                        answerEditingController
+                                                            .text
+                                                            .toString();
+                                                  }
+                                                  if (answer.isEmpty &&
+                                                      currentQuestion?.type ==
+                                                          "name") {
+                                                    var firstName =
+                                                        firstNameEditingController
+                                                            .text
+                                                            .toString()
+                                                            .trim();
+                                                    var middleName =
+                                                        middleNameEditingController
+                                                            .text
+                                                            .toString()
+                                                            .trim();
+                                                    var lastName =
+                                                        lastNameEditingController
+                                                            .text
+                                                            .toString()
+                                                            .trim();
+
+                                                    if (firstName.isEmpty) {
+                                                      _showSnackBar(
+                                                          title:
+                                                              "First name required",
+                                                          message:
+                                                              "Please enter first name");
+                                                    } else if (lastName
+                                                        .isEmpty) {
+                                                      _showSnackBar(
+                                                          title:
+                                                              "Last name required",
+                                                          message:
+                                                              "Please enter last name");
+                                                    } else {
+                                                      answer =
+                                                          "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                      _collectAndSaveAnswer(
+                                                          false);
+                                                      _verifyNextQuestion(
+                                                          selectedOptionPos);
+                                                      selectedOptionPos = null;
+                                                      selectedItem = null;
+                                                      countrySelectedItem =
+                                                          null;
+                                                    }
+                                                  } else if (answer.isEmpty &&
+                                                      answerItemList.isEmpty) {
+                                                    _showSnackBar(
+                                                        title:
+                                                            "Answer Required",
+                                                        message:
+                                                            "Please type / or select your answer");
+                                                  } else {
                                                     _collectAndSaveAnswer(
                                                         false);
                                                     _verifyNextQuestion(
                                                         selectedOptionPos);
                                                     selectedOptionPos = null;
                                                     selectedItem = null;
+                                                    countrySelectedItem = null;
                                                   }
-                                                } else if (answer.isEmpty &&
-                                                    answerItemList.isEmpty) {
-                                                  _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message:
-                                                          "Please type / or select your answer");
                                                 } else {
-                                                  _collectAndSaveAnswer(false);
-                                                  _verifyNextQuestion(
-                                                      selectedOptionPos);
-                                                  selectedOptionPos = null;
-                                                  selectedItem = null;
+                                                  if (answer.isEmpty) {
+                                                    answer =
+                                                        answerEditingController
+                                                            .text
+                                                            .toString();
+                                                  }
+                                                  if (answer.isEmpty &&
+                                                      answerItemList.isEmpty) {
+                                                    isQuestionsEnd = true;
+                                                    _showSnackBar(
+                                                        title:
+                                                            "Answer Required",
+                                                        message:
+                                                            "Please type / or select your answer");
+                                                  } else {
+                                                    _collectAndSaveAnswer(true);
+                                                  }
                                                 }
-                                              } else {
-                                                if (answer.isEmpty) {
-                                                  answer =
-                                                      answerEditingController
-                                                          .text
-                                                          .toString();
-                                                }
-                                                if (answer.isEmpty &&
-                                                    answerItemList.isEmpty) {
-                                                  isQuestionsEnd = true;
-                                                  _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message:
-                                                          "Please type / or select your answer");
-                                                } else {
-                                                  _collectAndSaveAnswer(true);
-                                                }
-                                              }
-                                            });
-                                          },
-                                          child: Padding(
-                                            padding: EdgeInsets.all(
-                                              MyTheme.marginSmall,
+                                              });
+                                            },
+                                            icon: Text(
+                                              isQuestionsEnd
+                                                  ? "Submit"
+                                                  : "Next",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  color: MyTheme.colorPrimary),
                                             ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              mainAxisSize: MainAxisSize.max,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                Expanded(
-                                                  child: Text(
-                                                    isQuestionsEnd
-                                                        ? "Submit"
-                                                        : "Next",
-                                                    style:
-                                                        textStyleLarge.copyWith(
-                                                            color: MyTheme
-                                                                .colorSecondary,
-                                                            height: 1),
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  width:
-                                                      MyTheme.marginExtraSmall,
-                                                ),
-                                                Icon(
-                                                  Icons.arrow_forward_ios,
-                                                  size: 18,
-                                                  color: MyTheme.colorSecondary,
-                                                )
-                                              ],
+                                            label: Icon(
+                                              Icons.arrow_forward_ios,
+                                              color: MyTheme.colorPrimary,
+                                              size: 16,
                                             ),
                                           ),
-                                        ),
+                                        ],
                                       ),
                                     ],
                                   ),
@@ -489,7 +479,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           underline: const SizedBox(),
           isExpanded: true,
           hint: Text(
-            "Select and Option",
+            "Select an Option",
             style: textStyleNormal,
           ),
           items: questionItem.options.map((optionItem) {
@@ -506,6 +496,48 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               selectedItem = optionItem!;
               selectedOptionPos = optionList.indexOf(optionItem);
               answer = selectedItem!.title!;
+            });
+          },
+        ),
+      ),
+    );
+  }
+
+  _getCountryDropDown() {
+    countrySelectedItem.isBlank ?? Constants.countryList[0];
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      decoration: BoxDecoration(
+        color: MyTheme.colorViewBackground,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(8.0),
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: MyTheme.marginMedium,
+        ),
+        child: DropdownButton(
+          value: countrySelectedItem,
+          underline: const SizedBox(),
+          isExpanded: true,
+          hint: Text(
+            "Select an Option",
+            style: textStyleNormal,
+          ),
+          items: Constants.countryList.map((optionItem) {
+            return DropdownMenuItem(
+              value: optionItem,
+              child: Text(
+                optionItem,
+                style: textStyleNormal,
+              ),
+            );
+          }).toList(),
+          onChanged: (optionItem) {
+            setState(() {
+              countrySelectedItem = optionItem;
+              answer = optionItem.toString();
             });
           },
         ),
@@ -655,6 +687,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       return _showDatePickerLayout();
     } else if (questionItem.type == "multiple") {
       return _getMultipleSelectableList(questionItem);
+    } else if (questionItem.type == "country") {
+      return _getCountryDropDown();
     } else {
       return _getInputField(questionItem);
     }
