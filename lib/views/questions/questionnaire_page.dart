@@ -556,8 +556,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
-  _getCountryDropDown() {
-    countrySelectedItem.isBlank ?? Constants.countryList[0];
+  _getCountryDropDown(QuestionItem questionItem) {
+    if (questionItem.answer != null) {
+      answer = answer.isEmpty ? questionItem.answer!.answer : answer;
+      countrySelectedItem = questionItem.answer!.answer;
+    } else {
+      countrySelectedItem.isBlank ?? Constants.countryList[0];
+    }
+
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
@@ -644,7 +650,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _showDatePickerLayout(QuestionItem questionItem) {
-    print(_selectedDate);
     if (questionItem.answer != null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
       _selectedDate =
@@ -756,7 +761,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     } else if (questionItem.type == "multiple") {
       return _getMultipleSelectableList(questionItem);
     } else if (questionItem.type == "country") {
-      return _getCountryDropDown();
+      return _getCountryDropDown(questionItem);
     } else {
       return _getInputField(questionItem);
     }
