@@ -237,7 +237,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   answer = "";
                                                   answerType = "";
                                                   answerItemList.clear();
-                                                  answerEditingController.clear();
+                                                  answerEditingController
+                                                      .clear();
                                                 });
                                               },
                                               icon: Text(
@@ -391,6 +392,19 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getNameInputField(QuestionItem questionItem) {
+    if (questionItem.answer != null) {
+      var answerMap = HashMap<String, String>();
+      var nameList = questionItem.answer!.answer.toString().split(";");
+      for (var element in nameList) {
+        answerMap[element.split("->")[0]] =
+            element.split("->").length < 2 ? "" : element.split("->")[1];
+      }
+
+      firstNameEditingController.text = answerMap["Firstname"] ?? "";
+      middleNameEditingController.text = answerMap["Middlename"] ?? "";
+      lastNameEditingController.text = answerMap["Lastname"] ?? "";
+    }
+
     return Column(
       children: [
         Container(
@@ -407,7 +421,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               keyboardType: TextInputType.text,
               obscureText: false,
               maxLines: 1,
-              style: textStyleNormal,
+              style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: firstNameEditingController,
               decoration: const InputDecoration.collapsed(
                 hintText: "First name",
@@ -432,7 +446,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               keyboardType: TextInputType.text,
               obscureText: false,
               maxLines: 1,
-              style: textStyleNormal,
+              style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: middleNameEditingController,
               decoration: const InputDecoration.collapsed(
                 hintText: "Middle name",
@@ -457,7 +471,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               keyboardType: TextInputType.text,
               obscureText: false,
               maxLines: 1,
-              style: textStyleNormal,
+              style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: lastNameEditingController,
               decoration: const InputDecoration.collapsed(
                 hintText: "Last name",
