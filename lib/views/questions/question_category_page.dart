@@ -18,15 +18,16 @@ class QuestionCategoryPage extends StatefulWidget {
 
 class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
   var questionnaireController = Get.put(QuestionnaireController());
-  var kitController = Get.put(KitController());
 
+  var kitList = <KitInfo>[];
   var selectedKitId = 0;
   KitInfo? selectedKit;
+  var dropDownHint = "";
 
   @override
   void initState() {
     super.initState();
-    kitController.fetchKitList();
+    _loadKitList();
   }
 
   @override
@@ -243,60 +244,63 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           SizedBox(
                             height: MyTheme.marginExtraSmall,
                           ),*/
-
-                          Text(
-                            "Choose a Kit",
-                            style: textStyleLarge,
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginSmall,
-                          ),
-                          GetX<KitController>(
-                            builder: (controller) {
-                              return Container(
-                                width: MediaQuery.of(context).size.width,
-                                decoration: BoxDecoration(
-                                  color: MyTheme.colorViewBackground,
-                                  borderRadius: const BorderRadius.all(
-                                    Radius.circular(8.0),
-                                  ),
-                                ),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: MyTheme.marginSmall),
-                                  child: DropdownButton(
-                                    value: selectedKit,
-                                    underline: const SizedBox(),
-                                    isExpanded: true,
-                                    hint: Text(
-                                      "Select a kit",
-                                      style: textStyleNormal,
+                          kitList.isNotEmpty
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Choose a Kit",
+                                      style: textStyleLarge,
                                     ),
-                                    items: kitController.kitList.map((kitItem) {
-                                      return DropdownMenuItem(
-                                        value: kitItem,
-                                        child: Text(
-                                          kitItem.code,
-                                          style: textStyleNormal,
+                                    SizedBox(
+                                      height: MyTheme.marginSmall,
+                                    ),
+                                    Container(
+                                      width: MediaQuery.of(context).size.width,
+                                      decoration: BoxDecoration(
+                                        color: MyTheme.colorViewBackground,
+                                        borderRadius: const BorderRadius.all(
+                                          Radius.circular(8.0),
                                         ),
-                                      );
-                                    }).toList(),
-                                    onChanged: (kitItem) {
-                                      if (selectedKit?.id != kitItem?.id) {
-                                        setState(() {
-                                          selectedKit = kitItem!;
-                                          selectedKitId = kitItem.id;
-                                          questionnaireController
-                                              .fetchQuestionModuleList(
-                                                  kitId: selectedKitId);
-                                        });
-                                      }
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
+                                      ),
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: MyTheme.marginSmall),
+                                        child: DropdownButton(
+                                          value: selectedKit,
+                                          underline: const SizedBox(),
+                                          isExpanded: true,
+                                          hint: Text(
+                                            dropDownHint,
+                                            style: textStyleNormal,
+                                          ),
+                                          items: kitList.map((kitItem) {
+                                            return DropdownMenuItem(
+                                              value: kitItem,
+                                              child: Text(
+                                                kitItem.code,
+                                                style: textStyleNormal,
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: (kitItem) {
+                                            if (selectedKit?.id !=
+                                                kitItem?.id) {
+                                              setState(() {
+                                                selectedKit = kitItem!;
+                                                selectedKitId = kitItem.id;
+                                                questionnaireController
+                                                    .fetchQuestionModuleList(
+                                                        kitId: selectedKitId);
+                                              });
+                                            }
+                                          },
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                )
+                              : Container(),
                           SizedBox(
                             height: MyTheme.marginMedium,
                           ),
@@ -358,8 +362,14 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
   }
 
   void _loadKitList() async {
-    var kitList = await KitRepository().getKitList();
-    selectedKitId = kitList.data[kitList.data.length - 1].id;
-    print(selectedKitId);
+    var kitListResponse = await KitRepository().getKitList();
+    setState(() {
+      kitList = kitListResponse.data;
+      if (dropDownHint.isEmpty && kitList.isNotEmpty) {
+        dropDownHint = kitList[0].code;
+        selectedKitId = kitList[0].id;
+        questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
+      }
+    });
   }
 }
