@@ -30,12 +30,19 @@ class QuestionnairePage extends StatefulWidget {
 class _QuestionnairePageState extends State<QuestionnairePage> {
   var questionnaireController = Get.put(QuestionnaireController());
   final TextEditingController answerEditingController = TextEditingController();
+  final TextEditingController firstNameEditingController =
+      TextEditingController();
+  final TextEditingController middleNameEditingController =
+      TextEditingController();
+  final TextEditingController lastNameEditingController =
+      TextEditingController();
   DateTime _selectedDate = DateTime.now();
   var currentQuestionPos = 0;
   var totalQuestions = 0;
   var isQuestionsEnd = false;
   int? selectedOptionPos;
   Option? selectedItem;
+  QuestionItem? currentQuestion;
   var optionList = <Option>[];
   var optionMap = HashMap<int, bool>();
 
@@ -226,6 +233,47 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                           .toString();
                                                 }
                                                 if (answer.isEmpty &&
+                                                    currentQuestion?.type ==
+                                                        "name") {
+                                                  var firstName =
+                                                      firstNameEditingController
+                                                          .text
+                                                          .toString()
+                                                          .trim();
+                                                  var middleName =
+                                                      middleNameEditingController
+                                                          .text
+                                                          .toString()
+                                                          .trim();
+                                                  var lastName =
+                                                      lastNameEditingController
+                                                          .text
+                                                          .toString()
+                                                          .trim();
+
+                                                  if (firstName.isEmpty) {
+                                                    _showSnackBar(
+                                                        title:
+                                                            "First name required",
+                                                        message:
+                                                            "Please enter first name");
+                                                  } else if (lastName.isEmpty) {
+                                                    _showSnackBar(
+                                                        title:
+                                                            "Last name required",
+                                                        message:
+                                                            "Please enter last name");
+                                                  } else {
+                                                    answer =
+                                                        "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                    _collectAndSaveAnswer(
+                                                        false);
+                                                    _verifyNextQuestion(
+                                                        selectedOptionPos);
+                                                    selectedOptionPos = null;
+                                                    selectedItem = null;
+                                                  }
+                                                } else if (answer.isEmpty &&
                                                     answerItemList.isEmpty) {
                                                   _showSnackBar(
                                                       title: "Answer Required",
@@ -314,6 +362,85 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ],
         ),
       ),
+    );
+  }
+
+  _getNameInputField(QuestionItem questionItem) {
+    return Column(
+      children: [
+        Container(
+          width: MediaQuery.of(context).size.width,
+          decoration: BoxDecoration(
+            color: MyTheme.colorViewBackground,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(8.0),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(MyTheme.marginSmall),
+            child: TextField(
+              keyboardType: TextInputType.text,
+              obscureText: false,
+              maxLines: 1,
+              style: textStyleNormal,
+              controller: firstNameEditingController,
+              decoration: const InputDecoration.collapsed(
+                hintText: "First name",
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          height: MyTheme.marginExtraSmall,
+        ),
+        Container(
+          width: MediaQuery.of(context).size.width,
+          decoration: BoxDecoration(
+            color: MyTheme.colorViewBackground,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(8.0),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(MyTheme.marginSmall),
+            child: TextField(
+              keyboardType: TextInputType.text,
+              obscureText: false,
+              maxLines: 1,
+              style: textStyleNormal,
+              controller: middleNameEditingController,
+              decoration: const InputDecoration.collapsed(
+                hintText: "Middle name",
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          height: MyTheme.marginExtraSmall,
+        ),
+        Container(
+          width: MediaQuery.of(context).size.width,
+          decoration: BoxDecoration(
+            color: MyTheme.colorViewBackground,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(8.0),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(MyTheme.marginSmall),
+            child: TextField(
+              keyboardType: TextInputType.text,
+              obscureText: false,
+              maxLines: 1,
+              style: textStyleNormal,
+              controller: lastNameEditingController,
+              decoration: const InputDecoration.collapsed(
+                hintText: "Last name",
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -510,8 +637,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _showOptionsOrInput(QuestionItem questionItem) {
+    currentQuestion = questionItem;
     currentQuestionId = questionItem.id;
-    if (questionItem.type == "text") {
+    if (questionItem.type == "name") {
+      return _getNameInputField(questionItem);
+    } else if (questionItem.type == "text") {
       return _getInputField(questionItem);
     } else if (questionItem.type == "select") {
       return _getDropDown(questionItem);
