@@ -222,6 +222,41 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.end,
                                         children: [
+                                          Visibility(
+                                            visible:
+                                                currentQuestion?.isOptional ??
+                                                    false,
+                                            child: OutlinedButton.icon(
+                                              onPressed: () {
+                                                setState(() {
+                                                  _verifyNextQuestion(
+                                                      selectedOptionPos);
+                                                  selectedOptionPos = null;
+                                                  selectedItem = null;
+                                                  countrySelectedItem = null;
+                                                  answer = "";
+                                                  answerType = "";
+                                                  answerItemList.clear();
+                                                  answerEditingController.clear();
+                                                });
+                                              },
+                                              icon: Text(
+                                                "Skip",
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                    color:
+                                                        MyTheme.colorPrimary),
+                                              ),
+                                              label: Icon(
+                                                Icons.fast_forward_rounded,
+                                                color: MyTheme.colorPrimary,
+                                                size: 16,
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: MyTheme.marginSmall,
+                                          ),
                                           OutlinedButton.icon(
                                             onPressed: () {
                                               setState(() {

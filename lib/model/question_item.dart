@@ -37,6 +37,8 @@ class QuestionItem {
     required this.id,
     required this.moduleId,
     required this.title,
+    required this.isOptional,
+    required this.hasCopyright,
     required this.type,
     this.createdAt,
     this.updatedAt,
@@ -45,6 +47,8 @@ class QuestionItem {
 
   int id;
   int moduleId;
+  bool isOptional;
+  bool hasCopyright;
   String title;
   String type;
   DateTime? createdAt;
@@ -55,6 +59,8 @@ class QuestionItem {
         id: json["id"],
         moduleId: json["module_id"],
         title: json["title"],
+        isOptional: json["is_optional"],
+        hasCopyright: json["has_copyright"],
         type: json["type"],
         createdAt: json["created_at"] == null
             ? null
@@ -70,9 +76,11 @@ class QuestionItem {
         "id": id,
         "module_id": moduleId,
         "title": title,
+        "is_optional": isOptional,
+        "has_copyright": hasCopyright,
         "type": type,
-        "created_at": createdAt == null ? null : createdAt?.toIso8601String(),
-        "updated_at": updatedAt == null ? null : updatedAt?.toIso8601String(),
+        "created_at": createdAt ?? createdAt?.toIso8601String(),
+        "updated_at": updatedAt ?? updatedAt?.toIso8601String(),
         "options": List<dynamic>.from(options.map((x) => x.toJson())),
       };
 }
