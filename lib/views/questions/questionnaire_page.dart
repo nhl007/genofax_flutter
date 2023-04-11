@@ -46,7 +46,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   String? countrySelectedItem;
   QuestionItem? currentQuestion;
   var optionList = <Option>[];
-  var optionMap = HashMap<int, bool>();
+  var optionMap = HashMap<String, bool>();
 
   //for answers
   var currentQuestionId = 0;
@@ -484,6 +484,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getInputField(QuestionItem questionItem) {
+    if (questionItem.answer != null) {
+      answerEditingController.text = questionItem.answer!.answer;
+    }
+
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
@@ -681,6 +685,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getMultipleSelectableList(QuestionItem questionItem) {
+    if (questionItem.answer != null) {
+      var answerList = questionItem.answer!.answer.toString().split(";");
+      for (var element in answerList) {
+        optionMap[element.split("->")[0]] = true;
+        answerItemList.add(element);
+      }
+    }
+
     return Expanded(
       child: Scrollbar(
         scrollbarOrientation: ScrollbarOrientation.right,
@@ -693,10 +705,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 .map(
                   (option) => CheckboxListTile(
                     controlAffinity: ListTileControlAffinity.leading,
-                    value: optionMap[option.id!] ?? false,
+                    value: optionMap[option.title!] ?? false,
                     onChanged: (bool? value) {
                       setState(() {
-                        optionMap[option.id!] = value!;
+                        optionMap[option.title!] = value!;
                         if (value) {
                           answerItemList.add(option.title!);
                         } else {
