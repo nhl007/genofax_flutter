@@ -793,6 +793,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         thumbVisibility: true,
         child: ListView(
           padding: EdgeInsets.zero,
+          shrinkWrap: true,
           children: [
             ...questionItem.options
                 .map(
