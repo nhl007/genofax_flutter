@@ -59,7 +59,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   @override
   void initState() {
     super.initState();
-    questionnaireController.fetchQuestionnaireList(moduleId: widget.moduleId);
+    questionnaireController.fetchQuestionnaireList(
+      moduleId: widget.moduleId,
+      kitId: widget.kitId,
+    );
   }
 
   @override

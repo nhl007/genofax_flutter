@@ -27,10 +27,11 @@ class QuestionnaireController extends GetxController {
     }
   }
 
-  void fetchQuestionnaireList({required int moduleId}) async {
+  void fetchQuestionnaireList(
+      {required int moduleId, required int kitId}) async {
     questionnaireList.value = [];
     var questionnaireListResponse = await QuestionnaireRepository()
-        .getQuestionnaireList(moduleId: moduleId);
+        .getQuestionnaireList(moduleId: moduleId, kitId: kitId);
     questionnaireList.value = questionnaireListResponse.data;
   }
 }

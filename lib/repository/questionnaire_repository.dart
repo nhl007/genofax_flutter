@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/question_item.dart';
 import 'package:genofax_flutter/model/question_module_item.dart';
 import 'package:http/http.dart' as http;
@@ -20,13 +21,13 @@ class QuestionnaireRepository {
   }
 
   Future<QuestionListResponse> getQuestionnaireList(
-      {required int moduleId}) async {
+      {required int moduleId, required int kitId}) async {
     var authHeaders = {
       "Accept": "*/*",
       "Content-Type": "application/json",
       "Authorization": "Bearer ${Variables.authToken}"
     };
-    Uri url = Uri.parse("${Constants.BASE_URL}/questions/$moduleId");
+    Uri url = Uri.parse("${Constants.BASE_URL}/questions/$moduleId/$kitId");
     final response = await http.get(url, headers: authHeaders);
     return questionListResponseFromJson(response.body);
   }
