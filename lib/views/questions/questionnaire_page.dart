@@ -557,7 +557,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getCountryDropDown(QuestionItem questionItem) {
-    if (questionItem.answer != null) {
+    if (questionItem.answer != null && countrySelectedItem == null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
       countrySelectedItem = questionItem.answer!.answer;
     } else {
@@ -697,7 +697,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getMultipleSelectableList(QuestionItem questionItem) {
-    if (questionItem.answer != null) {
+    if (questionItem.answer != null && optionMap.isEmpty) {
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
         optionMap[element.split("->")[0]] = true;
@@ -709,7 +709,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       child: Scrollbar(
         scrollbarOrientation: ScrollbarOrientation.right,
         trackVisibility: true,
-        isAlwaysShown: true,
+        thumbVisibility: true,
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
