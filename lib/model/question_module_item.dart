@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:genofax_flutter/model/question_item.dart';
+
 QuestionModuleResponse questionModuleResponseFromJson(String str) =>
     QuestionModuleResponse.fromJson(json.decode(str));
 
@@ -13,18 +15,38 @@ class QuestionModuleResponse {
   });
 
   bool success;
-  List<QuestionModuleItem> data;
+  QuestionModuleData data;
 
   factory QuestionModuleResponse.fromJson(Map<String, dynamic> json) =>
       QuestionModuleResponse(
         success: json["success"],
-        data: List<QuestionModuleItem>.from(
-            json["data"].map((x) => QuestionModuleItem.fromJson(x))),
+        data: QuestionModuleData.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
-        "data": List<dynamic>.from(data.map((x) => x.toJson())),
+        "data": data.toJson(),
+      };
+}
+
+class QuestionModuleData {
+  QuestionModuleData({required this.modules, required this.followupModules});
+
+  List<QuestionModuleItem> modules;
+  List<QuestionModuleItem> followupModules;
+
+  factory QuestionModuleData.fromJson(Map<String, dynamic> json) =>
+      QuestionModuleData(
+        modules: List<QuestionModuleItem>.from(
+            json["modules"].map((x) => QuestionModuleItem.fromJson(x))),
+        followupModules: List<QuestionModuleItem>.from(
+            json["followupModules"].map((x) => QuestionModuleItem.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "modules": List<dynamic>.from(modules.map((x) => x.toJson())),
+        "followupModules":
+            List<dynamic>.from(followupModules.map((x) => x.toJson())),
       };
 }
 
@@ -51,11 +73,11 @@ class QuestionModuleItem {
 
   factory QuestionModuleItem.fromJson(Map<String, dynamic> json) =>
       QuestionModuleItem(
-        id: json["id"],
-        name: json["name"],
-        details: json["details"],
-        followup: json["followup"],
-        is_answered: json["is_answered"],
+        id: json["id"] ?? 0,
+        name: json["name"] ?? "",
+        details: json["details"] ?? "",
+        followup: json["followup"] ?? false,
+        is_answered: json["is_answered"] ?? false,
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),
