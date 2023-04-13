@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'dart:convert';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/answer_item.dart';
 import 'package:genofax_flutter/model/question_item.dart';
@@ -559,6 +560,83 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
+  _getDropDownWithImage(QuestionItem questionItem) {
+    selectedItem.isBlank ?? questionItem.options[0];
+    optionList = questionItem.options;
+    return Column(
+      children: [
+        SizedBox(
+          height: MediaQuery.of(context).size.height * 0.30,
+          child: CachedNetworkImage(
+            imageUrl: questionItem.document?.source_path ?? "",
+            imageBuilder: (context, imageProvider) => Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.rectangle,
+                image: DecorationImage(
+                  image: imageProvider,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+            placeholder: (context, url) =>
+                Image.asset("assets/images/image_placeholder.png"),
+            errorWidget: (context, url, error) =>
+                Image.asset("assets/images/image_placeholder.png"),
+          ),
+        ),
+        SizedBox(
+          height: MyTheme.marginSmall,
+        ),
+        Text(
+          questionItem.document?.note ?? "",
+          style: textStyleSmall,
+        ),
+        SizedBox(
+          height: MyTheme.marginSmall,
+        ),
+        Container(
+          width: MediaQuery.of(context).size.width,
+          decoration: BoxDecoration(
+            color: MyTheme.colorViewBackground,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(8.0),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: MyTheme.marginMedium,
+            ),
+            child: DropdownButton(
+              value: selectedItem,
+              underline: const SizedBox(),
+              isExpanded: true,
+              hint: Text(
+                "Select an Option",
+                style: textStyleNormal,
+              ),
+              items: questionItem.options.map((optionItem) {
+                return DropdownMenuItem(
+                  value: optionItem,
+                  child: Text(
+                    optionItem.title!,
+                    style: textStyleNormal,
+                  ),
+                );
+              }).toList(),
+              onChanged: (optionItem) {
+                setState(() {
+                  selectedItem = optionItem!;
+                  selectedOptionPos = optionList.indexOf(optionItem);
+                  answer = selectedItem!.title!;
+                });
+              },
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   _getCountryDropDown(QuestionItem questionItem) {
     if (questionItem.answer != null && countrySelectedItem == null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
@@ -715,12 +793,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         thumbVisibility: true,
         child: ListView(
           padding: EdgeInsets.zero,
+          shrinkWrap: true,
           children: [
             ...questionItem.options
                 .map(
                   (option) => CheckboxListTile(
                     controlAffinity: ListTileControlAffinity.leading,
                     value: optionMap[option.title!] ?? false,
+                    activeColor: MyTheme.colorPrimary,
+                    dense: true,
                     onChanged: (bool? value) {
                       setState(() {
                         optionMap[option.title!] = value!;
@@ -765,6 +846,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       return _getMultipleSelectableList(questionItem);
     } else if (questionItem.type == "country") {
       return _getCountryDropDown(questionItem);
+    } else if (questionItem.type == "image") {
+      return _getDropDownWithImage(questionItem);
     } else {
       return _getInputField(questionItem);
     }

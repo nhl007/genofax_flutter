@@ -15,7 +15,7 @@ class QuestionnaireRepository {
       "Content-Type": "application/json",
       "Authorization": "Bearer ${Variables.authToken}"
     };
-    Uri url = Uri.parse("${Constants.BASE_URL}/modules/new/$kitId");
+    Uri url = Uri.parse("${Constants.BASE_URL}/modules/$kitId");
     final response = await http.get(url, headers: authHeaders);
     return questionModuleResponseFromJson(response.body);
   }

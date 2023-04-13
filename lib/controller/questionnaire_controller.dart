@@ -10,11 +10,10 @@ class QuestionnaireController extends GetxController {
   var answerCount = 0.obs;
 
   void fetchQuestionModuleList({required int kitId}) async {
-    print(kitId);
     questionModuleList.value = [];
     var questionModuleListResponse =
         await QuestionnaireRepository().getQuestionModuleList(kitId);
-    questionModuleList.value = questionModuleListResponse.data;
+    questionModuleList.value = questionModuleListResponse.data.modules;
 
     questionCount.value = 0;
     answerCount.value = 0;
