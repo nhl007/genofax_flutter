@@ -81,383 +81,382 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             fit: BoxFit.cover,
           ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: MediaQuery.of(context).size.width,
-              height: 0,
-            ),
-            Card(
-              elevation: 3,
-              color: Colors.white,
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: MyTheme.marginRegular,
-                  right: MyTheme.marginRegular,
-                  top: 70,
-                  bottom: MyTheme.marginMedium,
+        child: SizedBox(
+          height: double.infinity,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  height: 0,
                 ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Image.asset(
-                      "assets/icons/ic_tips.png",
-                      height: 40,
-                      width: 40,
+                Card(
+                  elevation: 3,
+                  color: Colors.white,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: MyTheme.marginRegular,
+                      right: MyTheme.marginRegular,
+                      top: 70,
+                      bottom: MyTheme.marginMedium,
                     ),
-                    SizedBox(
-                      width: MyTheme.marginSmall,
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Questionnaire".toUpperCase(),
-                            style: textStyleSmall.copyWith(
-                              color: MyTheme.colorTextLight,
-                            ),
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginExtraSmall,
-                          ),
-                          Text(
-                            widget.moduleName.toUpperCase(),
-                            style: textStyleExtraLarge.copyWith(
-                              color: MyTheme.colorTextDark,
-                            ),
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginSmall,
-                          ),
-                          Container(
-                            color: MyTheme.colorSecondary,
-                            width: 80,
-                            height: 1,
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginExtraSmall,
-                          ),
-                          Container(
-                            color: MyTheme.colorSecondary,
-                            width: 50,
-                            height: 1,
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            Expanded(
-              child: Center(
-                child: Padding(
-                  padding: EdgeInsets.all(MyTheme.marginSmall),
-                  child: SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    child: GetX<QuestionnaireController>(
-                      builder: (controller) {
-                        var questionList =
-                            questionnaireController.questionnaireList;
-                        totalQuestions = questionList.length;
-                        if (totalQuestions == 0) {
-                          return SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.8,
-                            width: MediaQuery.of(context).size.width,
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                backgroundColor: MyTheme.colorPrimary,
-                                strokeWidth: 5,
-                                color: MyTheme.colorItemBackground,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Image.asset(
+                          "assets/icons/ic_tips.png",
+                          height: 40,
+                          width: 40,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Questionnaire".toUpperCase(),
+                              style: textStyleSmall.copyWith(
+                                color: MyTheme.colorTextLight,
                               ),
                             ),
-                          );
-                        } else {
-                          return Card(
-                            elevation: 3,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8.0),
+                            SizedBox(
+                              height: MyTheme.marginExtraSmall,
                             ),
-                            child: Padding(
-                              padding: EdgeInsets.all(MyTheme.marginRegular),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          questionList.isNotEmpty
-                                              ? questionList[currentQuestionPos]
-                                                  .title
-                                              : "",
+                            Text(
+                              widget.moduleName.toUpperCase(),
+                              style: textStyleExtraLarge.copyWith(
+                                color: MyTheme.colorTextDark,
+                              ),
+                            ),
+                            SizedBox(
+                              height: MyTheme.marginSmall,
+                            ),
+                            Container(
+                              color: MyTheme.colorSecondary,
+                              width: 80,
+                              height: 1,
+                            ),
+                            SizedBox(
+                              height: MyTheme.marginExtraSmall,
+                            ),
+                            Container(
+                              color: MyTheme.colorSecondary,
+                              width: 50,
+                              height: 1,
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(MyTheme.marginSmall),
+                    child: SizedBox(
+                      width: MediaQuery.of(context).size.width,
+                      child: GetX<QuestionnaireController>(
+                        builder: (controller) {
+                          var questionList =
+                              questionnaireController.questionnaireList;
+                          totalQuestions = questionList.length;
+                          if (totalQuestions == 0) {
+                            return SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.8,
+                              width: MediaQuery.of(context).size.width,
+                              child: Center(
+                                child: CircularProgressIndicator(
+                                  backgroundColor: MyTheme.colorPrimary,
+                                  strokeWidth: 5,
+                                  color: MyTheme.colorItemBackground,
+                                ),
+                              ),
+                            );
+                          } else {
+                            return Card(
+                              elevation: 3,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(MyTheme.marginRegular),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            questionList.isNotEmpty
+                                                ? questionList[currentQuestionPos]
+                                                    .title
+                                                : "",
+                                            style: textStyleTitle.copyWith(
+                                              color: MyTheme.colorTextDark,
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          width: MyTheme.marginExtraSmall,
+                                        ),
+                                        Text(
+                                          "${currentQuestionPos + 1}/$totalQuestions",
                                           style: textStyleTitle.copyWith(
-                                            color: MyTheme.colorTextDark,
+                                            color: MyTheme.colorLightGray,
                                           ),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: MyTheme.marginExtraSmall,
-                                      ),
-                                      Text(
-                                        "${currentQuestionPos + 1}/$totalQuestions",
-                                        style: textStyleTitle.copyWith(
-                                          color: MyTheme.colorLightGray,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginRegular,
-                                  ),
-                                  _showOptionsOrInput(
-                                    questionList[currentQuestionPos],
-                                  ),
-                                  Visibility(
-                                    visible: isOtherChecked,
-                                    child: SizedBox(
-                                      height: MyTheme.marginExtraSmall,
+                                        )
+                                      ],
                                     ),
-                                  ),
-                                  Visibility(
-                                    visible: isOtherChecked,
-                                    child: Padding(
-                                      padding: EdgeInsets.only(
-                                        left: MyTheme.marginRegular,
+                                    SizedBox(
+                                      height: MyTheme.marginRegular,
+                                    ),
+                                    _showOptionsOrInput(
+                                      questionList[currentQuestionPos],
+                                    ),
+                                    Visibility(
+                                      visible: isOtherChecked,
+                                      child: SizedBox(
+                                        height: MyTheme.marginExtraSmall,
                                       ),
-                                      child: Container(
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                        decoration: BoxDecoration(
-                                          color: MyTheme.colorViewBackground,
-                                          borderRadius: const BorderRadius.all(
-                                            Radius.circular(8.0),
-                                          ),
+                                    ),
+                                    Visibility(
+                                      visible: isOtherChecked,
+                                      child: Padding(
+                                        padding: EdgeInsets.only(
+                                          left: MyTheme.marginRegular,
                                         ),
-                                        child: Padding(
-                                          padding: EdgeInsets.all(
-                                              MyTheme.marginSmall),
-                                          child: TextField(
-                                            keyboardType: TextInputType.text,
-                                            obscureText: false,
-                                            maxLines: 1,
-                                            style: textStyleNormal.copyWith(
-                                                color: MyTheme.colorTextDark),
-                                            controller:
-                                                otherTextEditingController,
-                                            decoration:
-                                                const InputDecoration.collapsed(
-                                              hintText: "Specify Other",
+                                        child: Container(
+                                          width:
+                                              MediaQuery.of(context).size.width,
+                                          decoration: BoxDecoration(
+                                            color: MyTheme.colorViewBackground,
+                                            borderRadius: const BorderRadius.all(
+                                              Radius.circular(8.0),
+                                            ),
+                                          ),
+                                          child: Padding(
+                                            padding: EdgeInsets.all(
+                                                MyTheme.marginSmall),
+                                            child: TextField(
+                                              keyboardType: TextInputType.text,
+                                              obscureText: false,
+                                              maxLines: 1,
+                                              style: textStyleNormal.copyWith(
+                                                  color: MyTheme.colorTextDark),
+                                              controller:
+                                                  otherTextEditingController,
+                                              decoration:
+                                                  const InputDecoration.collapsed(
+                                                hintText: "Specify Other",
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginRegular,
-                                  ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Visibility(
-                                        visible: currentQuestion?.isOptional ??
-                                            false,
-                                        child: OutlinedButton.icon(
-                                          onPressed: () {
-                                            setState(() {
-                                              _verifyNextQuestion(
-                                                  selectedOptionPos);
-                                              selectedOptionPos = null;
-                                              selectedItem = null;
-                                              countrySelectedItem = null;
-                                              answer = "";
-                                              answerType = "";
-                                              answerItemList.clear();
-                                              answerEditingController.clear();
-                                            });
-                                          },
-                                          icon: Text(
-                                            "Skip",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color: MyTheme.colorPrimary),
-                                          ),
-                                          label: Icon(
-                                            Icons.fast_forward_rounded,
-                                            color: MyTheme.colorPrimary,
-                                            size: 16,
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: MyTheme.marginSmall,
-                                      ),
-                                      OutlinedButton.icon(
-                                        onPressed: () {
-                                          setState(() {
-                                            otherValue =
-                                                otherTextEditingController.text
-                                                    .toString();
-                                            isQuestionsEnd =
-                                                currentQuestionPos ==
-                                                    totalQuestions - 2;
-                                            if (currentQuestionPos <
-                                                totalQuestions - 1) {
-                                              if (answer.isEmpty) {
-                                                answer = answerEditingController
-                                                    .text
-                                                    .toString();
-                                              }
-                                              if (answer.isEmpty &&
-                                                  currentQuestion?.type ==
-                                                      "name") {
-                                                var firstName =
-                                                    firstNameEditingController
-                                                        .text
-                                                        .toString()
-                                                        .trim();
-                                                var middleName =
-                                                    middleNameEditingController
-                                                        .text
-                                                        .toString()
-                                                        .trim();
-                                                var lastName =
-                                                    lastNameEditingController
-                                                        .text
-                                                        .toString()
-                                                        .trim();
-
-                                                if (firstName.isEmpty) {
-                                                  _showSnackBar(
-                                                      title:
-                                                          "First name required",
-                                                      message:
-                                                          "Please enter first name");
-                                                } else if (lastName.isEmpty) {
-                                                  _showSnackBar(
-                                                      title:
-                                                          "Last name required",
-                                                      message:
-                                                          "Please enter last name");
-                                                } else {
-                                                  answer =
-                                                      "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
-                                                  _collectAndSaveAnswer(false);
-                                                  _verifyNextQuestion(
-                                                      selectedOptionPos);
-                                                  selectedOptionPos = null;
-                                                  selectedItem = null;
-                                                  countrySelectedItem = null;
-                                                }
-                                              } else if (currentQuestion
-                                                          ?.type ==
-                                                      "length" ||
-                                                  currentQuestion?.type ==
-                                                      "mass" ||
-                                                  currentQuestion?.type ==
-                                                      "duration") {
-                                                answer = answerEditingController
-                                                    .text
-                                                    .toString();
-                                                if (answer.isEmpty) {
-                                                  _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message:
-                                                          "Please type / or select your answer");
-                                                } else {
-                                                  answer =
-                                                      "$answer${answerType.toLowerCase()}";
-                                                  _collectAndSaveAnswer(false);
-                                                  _verifyNextQuestion(
-                                                      selectedOptionPos);
-                                                  selectedOptionPos = null;
-                                                  selectedItem = null;
-                                                  countrySelectedItem = null;
-                                                }
-                                              } else if (currentQuestion
-                                                          ?.type ==
-                                                      "multiple" &&
-                                                  isOtherChecked &&
-                                                  otherValue.isEmpty) {
-                                                _showSnackBar(
-                                                    title: "Answer Required",
-                                                    message:
-                                                        "Please specify other");
-                                              } else if (answer.isEmpty &&
-                                                  answerItemList.isEmpty) {
-                                                _showSnackBar(
-                                                    title: "Answer Required",
-                                                    message:
-                                                        "Please type / or select your answer");
-                                              } else {
-                                                _collectAndSaveAnswer(false);
+                                    SizedBox(
+                                      height: MyTheme.marginRegular,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        Visibility(
+                                          visible: currentQuestion?.isOptional ??
+                                              false,
+                                          child: OutlinedButton.icon(
+                                            onPressed: () {
+                                              setState(() {
                                                 _verifyNextQuestion(
                                                     selectedOptionPos);
                                                 selectedOptionPos = null;
                                                 selectedItem = null;
                                                 countrySelectedItem = null;
-                                              }
-                                            } else {
-                                              if (answer.isEmpty) {
-                                                answer = answerEditingController
-                                                    .text
-                                                    .toString();
-                                              }
-                                              if (answer.isEmpty &&
-                                                  answerItemList.isEmpty) {
-                                                isQuestionsEnd = true;
-                                                _showSnackBar(
-                                                    title: "Answer Required",
-                                                    message:
-                                                        "Please type / or select your answer");
+                                                answer = "";
+                                                answerType = "";
+                                                answerItemList.clear();
+                                                answerEditingController.clear();
+                                              });
+                                            },
+                                            icon: Text(
+                                              "Skip",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  color: MyTheme.colorPrimary),
+                                            ),
+                                            label: Icon(
+                                              Icons.fast_forward_rounded,
+                                              color: MyTheme.colorPrimary,
+                                              size: 16,
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          width: MyTheme.marginSmall,
+                                        ),
+                                        OutlinedButton.icon(
+                                          onPressed: () {
+                                            setState(() {
+                                              otherValue =
+                                                  otherTextEditingController.text
+                                                      .toString();
+                                              isQuestionsEnd =
+                                                  currentQuestionPos ==
+                                                      totalQuestions - 2;
+                                              if (currentQuestionPos <
+                                                  totalQuestions - 1) {
+                                                if (answer.isEmpty) {
+                                                  answer = answerEditingController
+                                                      .text
+                                                      .toString();
+                                                }
+                                                if (answer.isEmpty &&
+                                                    currentQuestion?.type ==
+                                                        "name") {
+                                                  var firstName =
+                                                      firstNameEditingController
+                                                          .text
+                                                          .toString()
+                                                          .trim();
+                                                  var middleName =
+                                                      middleNameEditingController
+                                                          .text
+                                                          .toString()
+                                                          .trim();
+                                                  var lastName =
+                                                      lastNameEditingController
+                                                          .text
+                                                          .toString()
+                                                          .trim();
+
+                                                  if (firstName.isEmpty) {
+                                                    _showSnackBar(
+                                                        title:
+                                                            "First name required",
+                                                        message:
+                                                            "Please enter first name");
+                                                  } else if (lastName.isEmpty) {
+                                                    _showSnackBar(
+                                                        title:
+                                                            "Last name required",
+                                                        message:
+                                                            "Please enter last name");
+                                                  } else {
+                                                    answer =
+                                                        "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                    _collectAndSaveAnswer(false);
+                                                    _verifyNextQuestion(
+                                                        selectedOptionPos);
+                                                    selectedOptionPos = null;
+                                                    selectedItem = null;
+                                                    countrySelectedItem = null;
+                                                  }
+                                                } else if (currentQuestion
+                                                            ?.type ==
+                                                        "length" ||
+                                                    currentQuestion?.type ==
+                                                        "mass" ||
+                                                    currentQuestion?.type ==
+                                                        "duration") {
+                                                  answer = answerEditingController
+                                                      .text
+                                                      .toString();
+                                                  if (answer.isEmpty) {
+                                                    _showSnackBar(
+                                                        title: "Answer Required",
+                                                        message:
+                                                            "Please type / or select your answer");
+                                                  } else {
+                                                    answer =
+                                                        "$answer${answerType.toLowerCase()}";
+                                                    _collectAndSaveAnswer(false);
+                                                    _verifyNextQuestion(
+                                                        selectedOptionPos);
+                                                    selectedOptionPos = null;
+                                                    selectedItem = null;
+                                                    countrySelectedItem = null;
+                                                  }
+                                                } else if (currentQuestion
+                                                            ?.type ==
+                                                        "multiple" &&
+                                                    isOtherChecked &&
+                                                    otherValue.isEmpty) {
+                                                  _showSnackBar(
+                                                      title: "Answer Required",
+                                                      message:
+                                                          "Please specify other");
+                                                } else if (answer.isEmpty &&
+                                                    answerItemList.isEmpty) {
+                                                  _showSnackBar(
+                                                      title: "Answer Required",
+                                                      message:
+                                                          "Please type / or select your answer");
+                                                } else {
+                                                  _collectAndSaveAnswer(false);
+                                                  _verifyNextQuestion(
+                                                      selectedOptionPos);
+                                                  selectedOptionPos = null;
+                                                  selectedItem = null;
+                                                  countrySelectedItem = null;
+                                                }
                                               } else {
-                                                _collectAndSaveAnswer(true);
+                                                if (answer.isEmpty) {
+                                                  answer = answerEditingController
+                                                      .text
+                                                      .toString();
+                                                }
+                                                if (answer.isEmpty &&
+                                                    answerItemList.isEmpty) {
+                                                  isQuestionsEnd = true;
+                                                  _showSnackBar(
+                                                      title: "Answer Required",
+                                                      message:
+                                                          "Please type / or select your answer");
+                                                } else {
+                                                  _collectAndSaveAnswer(true);
+                                                }
                                               }
-                                            }
-                                          });
-                                        },
-                                        icon: Text(
-                                          isQuestionsEnd ? "Submit" : "Next",
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              color: MyTheme.colorPrimary),
+                                            });
+                                          },
+                                          icon: Text(
+                                            isQuestionsEnd ? "Submit" : "Next",
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                                color: MyTheme.colorPrimary),
+                                          ),
+                                          label: Icon(
+                                            Icons.arrow_forward_ios,
+                                            color: MyTheme.colorPrimary,
+                                            size: 16,
+                                          ),
                                         ),
-                                        label: Icon(
-                                          Icons.arrow_forward_ios,
-                                          color: MyTheme.colorPrimary,
-                                          size: 16,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          );
-                        }
-                      },
+                            );
+                          }
+                        },
+                      ),
                     ),
                   ),
                 ),
-              ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+              ],
             ),
-            SizedBox(
-              height: MyTheme.marginExtraLarge,
-            ),
-            SizedBox(
-              height: MyTheme.marginLarge,
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -662,7 +661,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Column(
       children: [
         SizedBox(
-          height: MediaQuery.of(context).size.height * 0.30,
+          height: MediaQuery.of(context).size.height * 0.45,
           child: CachedNetworkImage(
             imageUrl: questionItem.document?.source_path ?? "",
             imageBuilder: (context, imageProvider) => Container(
@@ -899,45 +898,39 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     }
 
-    return Expanded(
-      child: Scrollbar(
-        scrollbarOrientation: ScrollbarOrientation.right,
-        trackVisibility: true,
-        thumbVisibility: true,
-        child: ListView(
-          padding: EdgeInsets.zero,
-          shrinkWrap: true,
-          children: [
-            ...questionItem.options
-                .map(
-                  (option) => CheckboxListTile(
-                    controlAffinity: ListTileControlAffinity.leading,
-                    value: optionMap[option.title!] ?? false,
-                    activeColor: MyTheme.colorPrimary,
-                    dense: true,
-                    onChanged: (bool? value) {
-                      setState(() {
-                        optionMap[option.title!] = value!;
-                        if (option.title?.trim() == "Other") {
-                          isOtherChecked = value;
-                        }
-                        if (value) {
-                          answerItemList.add(option.title!);
-                        } else {
-                          answerItemList.remove(option.title!);
-                        }
-                      });
-                    },
-                    title: Text(
-                      option.title!,
-                      style: textStyleNormal,
-                    ),
-                  ),
-                )
-                .toList()
-          ],
-        ),
-      ),
+    return ListView(
+      padding: EdgeInsets.zero,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      children: [
+        ...questionItem.options
+            .map(
+              (option) => CheckboxListTile(
+                controlAffinity: ListTileControlAffinity.leading,
+                value: optionMap[option.title!] ?? false,
+                activeColor: MyTheme.colorPrimary,
+                dense: true,
+                onChanged: (bool? value) {
+                  setState(() {
+                    optionMap[option.title!] = value!;
+                    if (option.title?.trim() == "Other") {
+                      isOtherChecked = value;
+                    }
+                    if (value) {
+                      answerItemList.add(option.title!);
+                    } else {
+                      answerItemList.remove(option.title!);
+                    }
+                  });
+                },
+                title: Text(
+                  option.title!,
+                  style: textStyleNormal,
+                ),
+              ),
+            )
+            .toList()
+      ],
     );
   }
 
