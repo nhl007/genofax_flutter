@@ -198,7 +198,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         Expanded(
                                           child: Text(
                                             questionList.isNotEmpty
-                                                ? questionList[currentQuestionPos]
+                                                ? questionList[
+                                                        currentQuestionPos]
                                                     .title
                                                 : "",
                                             style: textStyleTitle.copyWith(
@@ -240,7 +241,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                               MediaQuery.of(context).size.width,
                                           decoration: BoxDecoration(
                                             color: MyTheme.colorViewBackground,
-                                            borderRadius: const BorderRadius.all(
+                                            borderRadius:
+                                                const BorderRadius.all(
                                               Radius.circular(8.0),
                                             ),
                                           ),
@@ -255,8 +257,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   color: MyTheme.colorTextDark),
                                               controller:
                                                   otherTextEditingController,
-                                              decoration:
-                                                  const InputDecoration.collapsed(
+                                              decoration: const InputDecoration
+                                                  .collapsed(
                                                 hintText: "Specify Other",
                                               ),
                                             ),
@@ -271,8 +273,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         Visibility(
-                                          visible: currentQuestion?.isOptional ??
-                                              false,
+                                          visible:
+                                              currentQuestion?.isOptional ??
+                                                  false,
                                           child: OutlinedButton.icon(
                                             onPressed: () {
                                               setState(() {
@@ -307,7 +310,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           onPressed: () {
                                             setState(() {
                                               otherValue =
-                                                  otherTextEditingController.text
+                                                  otherTextEditingController
+                                                      .text
                                                       .toString();
                                               isQuestionsEnd =
                                                   currentQuestionPos ==
@@ -315,9 +319,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                               if (currentQuestionPos <
                                                   totalQuestions - 1) {
                                                 if (answer.isEmpty) {
-                                                  answer = answerEditingController
-                                                      .text
-                                                      .toString();
+                                                  answer =
+                                                      answerEditingController
+                                                          .text
+                                                          .toString();
                                                 }
                                                 if (answer.isEmpty &&
                                                     currentQuestion?.type ==
@@ -353,7 +358,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   } else {
                                                     answer =
                                                         "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
-                                                    _collectAndSaveAnswer(false);
+                                                    _collectAndSaveAnswer(
+                                                        false);
                                                     _verifyNextQuestion(
                                                         selectedOptionPos);
                                                     selectedOptionPos = null;
@@ -367,18 +373,21 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                         "mass" ||
                                                     currentQuestion?.type ==
                                                         "duration") {
-                                                  answer = answerEditingController
-                                                      .text
-                                                      .toString();
+                                                  answer =
+                                                      answerEditingController
+                                                          .text
+                                                          .toString();
                                                   if (answer.isEmpty) {
                                                     _showSnackBar(
-                                                        title: "Answer Required",
+                                                        title:
+                                                            "Answer Required",
                                                         message:
                                                             "Please type / or select your answer");
                                                   } else {
                                                     answer =
                                                         "$answer${answerType.toLowerCase()}";
-                                                    _collectAndSaveAnswer(false);
+                                                    _collectAndSaveAnswer(
+                                                        false);
                                                     _verifyNextQuestion(
                                                         selectedOptionPos);
                                                     selectedOptionPos = null;
@@ -410,9 +419,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 }
                                               } else {
                                                 if (answer.isEmpty) {
-                                                  answer = answerEditingController
-                                                      .text
-                                                      .toString();
+                                                  answer =
+                                                      answerEditingController
+                                                          .text
+                                                          .toString();
                                                 }
                                                 if (answer.isEmpty &&
                                                     answerItemList.isEmpty) {
@@ -448,6 +458,68 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                           }
                         },
                       ),
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: questionnaireController.questionnaireList.isNotEmpty
+                      ? questionnaireController
+                              .questionnaireList[currentQuestionPos]
+                              .hasCopyright &&
+                          questionnaireController
+                                  .questionnaireList[currentQuestionPos].type ==
+                              "image"
+                      : false,
+                  child: SizedBox(
+                    height: MyTheme.marginRegular,
+                  ),
+                ),
+                Visibility(
+                  visible: questionnaireController.questionnaireList.isNotEmpty
+                      ? questionnaireController
+                              .questionnaireList[currentQuestionPos]
+                              .hasCopyright &&
+                          questionnaireController
+                                  .questionnaireList[currentQuestionPos].type ==
+                              "image"
+                      : false,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: MyTheme.marginRegular,
+                    ),
+                    child: Text(
+                      "Reprinted with permission from the Rome Foundation; all rights reserved.",
+                      style: textStyleSmall.copyWith(
+                        fontStyle: FontStyle.italic,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: questionnaireController.questionnaireList.isNotEmpty
+                      ? questionnaireController
+                          .questionnaireList[currentQuestionPos].hasCopyright
+                      : false,
+                  child: SizedBox(
+                    height: MyTheme.marginSmall,
+                  ),
+                ),
+                Visibility(
+                  visible: questionnaireController.questionnaireList.isNotEmpty
+                      ? questionnaireController
+                          .questionnaireList[currentQuestionPos].hasCopyright
+                      : false,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: MyTheme.marginRegular,
+                    ),
+                    child: Text(
+                      "Copyright (or ©) 2016 Rome Foundation, Inc. All Rights Reserved.",
+                      style: textStyleSmall.copyWith(
+                        fontStyle: FontStyle.italic,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
                   ),
                 ),
@@ -937,6 +1009,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _showOptionsOrInput(QuestionItem questionItem) {
     currentQuestion = questionItem;
     currentQuestionId = questionItem.id;
+
     if (isOtherChecked) {
       isOtherChecked = questionItem.type == "multiple";
     }
@@ -1005,7 +1078,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     answerEditingController.clear();
     otherTextEditingController.clear();
     optionMap.clear();
-
 
     if (isEnd) {
       questionnaireController.questionnaireList.value = [];
