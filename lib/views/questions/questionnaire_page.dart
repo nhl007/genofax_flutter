@@ -1010,6 +1010,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     answerType = "";
     answerItemList.clear();
     answerEditingController.clear();
+    otherTextEditingController.clear();
+    optionMap.clear();
+
 
     if (isEnd) {
       questionnaireController.questionnaireList.value = [];
