@@ -529,6 +529,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
       var answerPos = optionTextList.indexOf(answer);
       selectedItem = optionList[answerPos];
+      selectedOptionPos = optionList.indexOf(selectedItem!);
     } else {
       selectedItem.isBlank ?? questionItem.options[0];
     }
@@ -586,6 +587,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
       var answerPos = optionTextList.indexOf(answer);
       selectedItem = optionList[answerPos];
+      selectedOptionPos = optionList.indexOf(selectedItem!);
     } else {
       selectedItem.isBlank ?? questionItem.options[0];
     }
