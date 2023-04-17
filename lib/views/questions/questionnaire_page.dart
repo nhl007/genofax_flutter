@@ -47,6 +47,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   String? countrySelectedItem;
   QuestionItem? currentQuestion;
   var optionList = <Option>[];
+  var optionTextList = <String>[];
   var optionMap = HashMap<String, bool>();
 
   //for answers
@@ -517,8 +518,21 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getDropDown(QuestionItem questionItem) {
-    selectedItem.isBlank ?? questionItem.options[0];
     optionList = questionItem.options;
+    if (optionTextList.isEmpty) {
+      for (var element in optionList) {
+        optionTextList.add(element.title ?? "");
+      }
+    }
+
+    if (questionItem.answer != null && selectedItem == null) {
+      answer = answer.isEmpty ? questionItem.answer!.answer : answer;
+      var answerPos = optionTextList.indexOf(answer);
+      selectedItem = optionList[answerPos];
+    } else {
+      selectedItem.isBlank ?? questionItem.options[0];
+    }
+
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
@@ -532,9 +546,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           horizontal: MyTheme.marginMedium,
         ),
         child: DropdownButton(
-          value: selectedItem,
           underline: const SizedBox(),
           isExpanded: true,
+          value: selectedItem,
           hint: Text(
             "Select an Option",
             style: textStyleNormal,
@@ -833,6 +847,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     } else if (questionItem.type == "text") {
       return _getInputField(questionItem);
     } else if (questionItem.type == "select") {
+      optionTextList.clear();
       return _getDropDown(questionItem);
     } else if (questionItem.type == "mass") {
       return _getToggleLayout(["KG", "POUND"]);
