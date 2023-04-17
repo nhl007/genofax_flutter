@@ -575,8 +575,21 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getDropDownWithImage(QuestionItem questionItem) {
-    selectedItem.isBlank ?? questionItem.options[0];
     optionList = questionItem.options;
+    if (optionTextList.isEmpty) {
+      for (var element in optionList) {
+        optionTextList.add(element.title ?? "");
+      }
+    }
+
+    if (questionItem.answer != null && selectedItem == null) {
+      answer = answer.isEmpty ? questionItem.answer!.answer : answer;
+      var answerPos = optionTextList.indexOf(answer);
+      selectedItem = optionList[answerPos];
+    } else {
+      selectedItem.isBlank ?? questionItem.options[0];
+    }
+
     return Column(
       children: [
         SizedBox(
@@ -699,7 +712,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
-  _getToggleLayout(List<String> labels) {
+  _getToggleLayout(QuestionItem questionItem, List<String> labels) {
+    answerType = labels[0].toLowerCase();
+    if (questionItem.answer != null) {
+      answerEditingController.text = questionItem.answer!.answer;
+
+      answerEditingController.text =
+          questionItem.answer!.answer.replaceAll(RegExp("[^.0-9]"), "");
+
+      answerType =
+          questionItem.answer!.answer.replaceAll(RegExp("[^A-Za-z]"), "");
+    }
+
     return Column(
       children: [
         SizedBox(
@@ -707,12 +731,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
         ToggleSwitch(
           minWidth: MediaQuery.of(context).size.width * 0.25,
-          initialLabelIndex: 0,
+          initialLabelIndex: labels.indexOf(answerType.toUpperCase()),
           totalSwitches: labels.length,
           cornerRadius: 8,
           labels: labels,
           onToggle: (index) {
-            print('switched to: $index');
+            if (index != null) {
+              answerType = labels[index].toLowerCase();
+            }
           },
         ),
         SizedBox(
@@ -850,11 +876,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       optionTextList.clear();
       return _getDropDown(questionItem);
     } else if (questionItem.type == "mass") {
-      return _getToggleLayout(["KG", "POUND"]);
+      return _getToggleLayout(questionItem, ["KG", "POUND"]);
     } else if (questionItem.type == "length") {
-      return _getToggleLayout(["INCH", "CM"]);
+      return _getToggleLayout(questionItem, ["INCH", "CM"]);
     } else if (questionItem.type == "duration") {
-      return _getToggleLayout(["DAY", "MONTH", "YEAR"]);
+      return _getToggleLayout(questionItem, ["DAY", "MONTH", "YEAR"]);
     } else if (questionItem.type == "date") {
       return _showDatePickerLayout(questionItem);
     } else if (questionItem.type == "multiple") {
