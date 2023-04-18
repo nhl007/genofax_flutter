@@ -21,6 +21,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
 
   var kitList = <KitInfo>[];
   var selectedKitId = 0;
+  var selectedKitCode = "";
   KitInfo? selectedKit;
   var dropDownHint = "";
 
@@ -289,6 +290,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                               setState(() {
                                                 selectedKit = kitItem!;
                                                 selectedKitId = kitItem.id;
+                                                selectedKitCode = kitItem.code;
                                                 questionnaireController
                                                     .fetchQuestionModuleList(
                                                         kitId: selectedKitId);
@@ -327,7 +329,8 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                             questionModuleItem: questionnaireController
                                 .questionModuleList[index],
                             onClicked: () {
-                              if (selectedKitId != 0) {
+                              if (selectedKitId != 0 &&
+                                  selectedKitCode.isNotEmpty) {
                                 Get.to(
                                   () => QuestionnairePage(
                                     moduleId: questionnaireController
@@ -335,6 +338,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                     moduleName: questionnaireController
                                         .questionModuleList[index].name,
                                     kitId: selectedKitId,
+                                    kitCode: selectedKitCode,
                                   ),
                                 );
                               }
@@ -368,6 +372,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
       if (dropDownHint.isEmpty && kitList.isNotEmpty) {
         dropDownHint = kitList[0].code;
         selectedKitId = kitList[0].id;
+        selectedKitCode = kitList[0].code;
         questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
       }
     });

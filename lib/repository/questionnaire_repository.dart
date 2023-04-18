@@ -33,13 +33,14 @@ class QuestionnaireRepository {
   }
 
   Future<http.Response> submitAnswers(
-      {required int kitId, required String answers}) async {
+      {required String answers}) async {
     var authHeaders = {
-      "Accept": "*/*",
+      "Accept": "application/json",
       "Authorization": "Bearer ${Variables.authToken}",
       "Content-Type": "application/json"
     };
-    Uri url = Uri.parse("${Constants.BASE_URL}/answers/store/$kitId");
+    print(answers);
+    Uri url = Uri.parse("${Constants.BASE_URL}/answers/store");
     final response = await http.post(url, headers: authHeaders, body: answers);
     return response;
   }

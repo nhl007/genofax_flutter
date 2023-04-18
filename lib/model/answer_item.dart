@@ -8,18 +8,26 @@ String answerListResponseToJson(AnswerListResponse data) =>
 
 class AnswerListResponse {
   AnswerListResponse({
+    required this.module,
+    required this.kit_code,
     required this.answers,
   });
 
+  int module;
+  String kit_code;
   List<AnswerItem> answers;
 
   factory AnswerListResponse.fromJson(Map<String, dynamic> json) =>
       AnswerListResponse(
-        answers:
-            List<AnswerItem>.from(json["answers"].map((x) => AnswerItem.fromJson(x))),
+        module: json["module"],
+        kit_code: json["kit_code"],
+        answers: List<AnswerItem>.from(
+            json["answers"].map((x) => AnswerItem.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
+        "module": module,
+        "kit_code": kit_code,
         "answers": List<dynamic>.from(answers.map((x) => x.toJson())),
       };
 }

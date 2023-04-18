@@ -17,13 +17,15 @@ class QuestionnairePage extends StatefulWidget {
   int moduleId;
   String moduleName;
   int kitId;
+  String kitCode;
 
-  QuestionnairePage(
-      {Key? key,
-      required this.moduleId,
-      required this.moduleName,
-      required this.kitId})
-      : super(key: key);
+  QuestionnairePage({
+    Key? key,
+    required this.moduleId,
+    required this.moduleName,
+    required this.kitId,
+    required this.kitCode,
+  }) : super(key: key);
 
   @override
   State<QuestionnairePage> createState() => _QuestionnairePageState();
@@ -706,7 +708,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               selectedItem = optionItem!;
               selectedOptionPos = optionList.indexOf(optionItem);
               answer = selectedItem!.title!;
-              isQuestionsEnd = !_hasNextQuestion(optionList.indexOf(selectedItem!));
+              isQuestionsEnd =
+                  !_hasNextQuestion(optionList.indexOf(selectedItem!));
             });
           },
         ),
@@ -990,7 +993,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       isOtherChecked = value;
                     }
                     if (value) {
-                      answerItemList.add(option.title!);
+                      if (option.title?.trim() != "Other") {
+                        answerItemList.add(option.title!);
+                      }
                     } else {
                       answerItemList.remove(option.title!);
                     }
@@ -1107,11 +1112,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _submitAnswers() async {
-    var answerResponse = AnswerListResponse(answers: answerList);
+    var answerResponse = AnswerListResponse(
+        module: widget.moduleId, kit_code: widget.kitCode, answers: answerList);
     var answersJson = jsonEncode(answerResponse.toJson());
-    print(answersJson);
-    var response = await QuestionnaireRepository()
-        .submitAnswers(kitId: widget.kitId, answers: answersJson);
+    var response =
+        await QuestionnaireRepository().submitAnswers(answers: answersJson);
     if (response.statusCode == 200) {
       _showSnackBar(
           title: "Success",
