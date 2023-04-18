@@ -1091,7 +1091,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         answerItemList.add("Other->$otherValue");
       }
       for (String answerItem in answerItemList) {
-        answer += "$answerItem,";
+        answer += "$answerItem;";
       }
       if (answer.isNotEmpty) {
         answer = answer.substring(0, answer.length - 1);
