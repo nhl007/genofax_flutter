@@ -706,6 +706,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               selectedItem = optionItem!;
               selectedOptionPos = optionList.indexOf(optionItem);
               answer = selectedItem!.title!;
+              isQuestionsEnd = !_hasNextQuestion(optionList.indexOf(selectedItem!));
             });
           },
         ),
@@ -1056,6 +1057,26 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     } else {
       currentQuestionPos++;
+    }
+  }
+
+  _hasNextQuestion(int? position) {
+    var hasNext = false;
+    if (position != null) {
+      var optionItem = optionList[position];
+      if (optionItem.nextQuestionId != null) {
+        for (var element in questionnaireController.questionnaireList) {
+          if (element.id == optionItem.nextQuestionId) {
+            hasNext = true;
+            break;
+          }
+        }
+        return hasNext;
+      } else {
+        return false;
+      }
+    } else {
+      return false;
     }
   }
 
