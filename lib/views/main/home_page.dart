@@ -201,8 +201,9 @@ class _HomePageState extends State<HomePage> {
                                                       GaugeSizeUnit.factor,
                                                   needleLength: 0.99,
                                                   value: kitController
-                                                          .dashboardCards
-                                                          .isNotEmpty
+                                                              .dashboardCards
+                                                              .length >
+                                                          1
                                                       ? kitController
                                                           .dashboardCards[0]
                                                           .position!
@@ -245,9 +246,10 @@ class _HomePageState extends State<HomePage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      kitController.dashboardCards.isNotEmpty
+                                      kitController.dashboardCards.length > 3
                                           ? kitController
-                                              .dashboardCards[3].name!
+                                                  .dashboardCards[3].name! ??
+                                              ""
                                           : "",
                                       style: TextStyle(
                                         color: MyTheme.colorTextHeading,
@@ -258,7 +260,7 @@ class _HomePageState extends State<HomePage> {
                                       height: MyTheme.marginExtraSmall,
                                     ),
                                     Text(
-                                      kitController.dashboardCards.isNotEmpty
+                                      kitController.dashboardCards.length > 3
                                           ? kitController
                                               .dashboardCards[3].group!
                                           : "",
@@ -310,7 +312,7 @@ class _HomePageState extends State<HomePage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      kitController.dashboardCards.isNotEmpty
+                                      kitController.dashboardCards.length > 1
                                           ? kitController
                                               .dashboardCards[1].name!
                                           : "",
@@ -323,7 +325,7 @@ class _HomePageState extends State<HomePage> {
                                       height: MyTheme.marginExtraSmall,
                                     ),
                                     Text(
-                                      kitController.dashboardCards.isNotEmpty
+                                      kitController.dashboardCards.length > 1
                                           ? kitController
                                               .dashboardCards[1].group!
                                           : "",
@@ -368,8 +370,9 @@ class _HomePageState extends State<HomePage> {
                                                       GaugeSizeUnit.factor,
                                                   needleLength: 0.99,
                                                   value: kitController
-                                                          .dashboardCards
-                                                          .isNotEmpty
+                                                              .dashboardCards
+                                                              .length >
+                                                          2
                                                       ? kitController
                                                           .dashboardCards[1]
                                                           .position!
@@ -407,7 +410,7 @@ class _HomePageState extends State<HomePage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      kitController.dashboardCards.isNotEmpty
+                                      kitController.dashboardCards.length > 2
                                           ? kitController
                                               .dashboardCards[2].name!
                                           : "",
@@ -420,7 +423,7 @@ class _HomePageState extends State<HomePage> {
                                       height: MyTheme.marginExtraSmall,
                                     ),
                                     Text(
-                                      kitController.dashboardCards.isNotEmpty
+                                      kitController.dashboardCards.length > 2
                                           ? kitController
                                               .dashboardCards[2].group!
                                           : "",
@@ -465,8 +468,9 @@ class _HomePageState extends State<HomePage> {
                                                       GaugeSizeUnit.factor,
                                                   needleLength: 0.99,
                                                   value: kitController
-                                                          .dashboardCards
-                                                          .isNotEmpty
+                                                              .dashboardCards
+                                                              .length >
+                                                          3
                                                       ? kitController
                                                           .dashboardCards[2]
                                                           .position!
