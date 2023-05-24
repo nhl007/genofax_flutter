@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/controller/shop_controller.dart';
 import 'package:genofax_flutter/model/product_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/shop/product_details_page.dart';

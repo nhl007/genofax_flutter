@@ -798,7 +798,7 @@ class _HomePageState extends State<HomePage> {
         Supplement(
             id: 0,
             name: "Not Recommended",
-            cfu: "",
+            capsule_count: "",
             benefits: "",
             descriptions: ""),
       );

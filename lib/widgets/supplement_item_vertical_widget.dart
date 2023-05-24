@@ -23,7 +23,7 @@ class SupplementItemVerticalWidget extends StatelessWidget {
               ),
             ),
             Text(
-              supplement.cfu.isEmpty ? "" : "${supplement.cfu} CFU",
+              supplement.capsule_count,
               style: textStyleLarge.copyWith(
                 color: MyTheme.colorTextDark,
               ),
@@ -34,7 +34,7 @@ class SupplementItemVerticalWidget extends StatelessWidget {
           height: MyTheme.marginMedium,
         ),
         Visibility(
-          visible: supplement.cfu.isNotEmpty,
+          visible: supplement.capsule_count.isNotEmpty,
           child: Container(
             width: MediaQuery.of(context).size.width,
             height: 0.5,

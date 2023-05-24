@@ -260,7 +260,7 @@ class _NutritionPageState extends State<NutritionPage> {
         Supplement(
             id: 0,
             name: "Not Recommended",
-            cfu: "",
+            capsule_count: "",
             benefits: "",
             descriptions: ""),
       );
