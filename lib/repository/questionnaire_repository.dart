@@ -39,7 +39,6 @@ class QuestionnaireRepository {
       "Authorization": "Bearer ${Variables.authToken}",
       "Content-Type": "application/json"
     };
-    print(answers);
     Uri url = Uri.parse("${Constants.BASE_URL}/answers/store");
     final response = await http.post(url, headers: authHeaders, body: answers);
     return response;

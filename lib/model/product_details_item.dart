@@ -30,6 +30,7 @@ class ProductDetails {
     required this.descriptionHtml,
     required this.tags,
     required this.priceRange,
+    required this.compareAtPriceRange,
     required this.images,
     required this.variants,
     required this.sellingPlanGroups,
@@ -41,6 +42,7 @@ class ProductDetails {
   String descriptionHtml;
   List<String> tags;
   PriceRange priceRange;
+  CompareAtPriceRange compareAtPriceRange;
   Images images;
   Variants variants;
   SellingPlanGroups sellingPlanGroups;
@@ -52,6 +54,8 @@ class ProductDetails {
         descriptionHtml: json["descriptionHtml"],
         tags: List<String>.from(json["tags"].map((x) => x)),
         priceRange: PriceRange.fromJson(json["priceRange"]),
+        compareAtPriceRange:
+            CompareAtPriceRange.fromJson(json["compareAtPriceRange"]),
         images: Images.fromJson(json["images"]),
         variants: Variants.fromJson(json["variants"]),
         sellingPlanGroups:
@@ -141,20 +145,41 @@ class PriceRange {
       };
 }
 
+class CompareAtPriceRange {
+  CompareAtPriceRange({
+    required this.minVariantPrice,
+  });
+
+  MinVariantPrice minVariantPrice;
+
+  factory CompareAtPriceRange.fromJson(Map<String, dynamic> json) =>
+      CompareAtPriceRange(
+        minVariantPrice: MinVariantPrice.fromJson(json["minVariantPrice"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "minVariantPrice": minVariantPrice.toJson(),
+      };
+}
+
 class MinVariantPrice {
   MinVariantPrice({
     required this.amount,
+    required this.currencyCode,
   });
 
   String amount;
+  String currencyCode;
 
   factory MinVariantPrice.fromJson(Map<String, dynamic> json) =>
       MinVariantPrice(
         amount: json["amount"],
+        currencyCode: json["currencyCode"],
       );
 
   Map<String, dynamic> toJson() => {
         "amount": amount,
+        "currencyCode": currencyCode,
       };
 }
 
