@@ -1,4 +1,4 @@
-package com.genofax.app
+package com.genofax.ios.app
 
 import io.flutter.embedding.android.FlutterActivity
 
