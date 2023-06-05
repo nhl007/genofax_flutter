@@ -5,16 +5,18 @@ import 'package:genofax_flutter/my_theme.dart';
 
 class FoodItemWidget extends StatelessWidget {
   Food food;
+  Function onClicked;
 
-  FoodItemWidget({Key? key, required this.food}) : super(key: key);
+  FoodItemWidget({Key? key, required this.food, required this.onClicked})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.all(MyTheme.marginExtraSmall),
       child: InkWell(
-        onTap: () {
-          print(food.name);
+        onTap: (){
+          onClicked(food);
         },
         child: Ink(
           decoration: BoxDecoration(

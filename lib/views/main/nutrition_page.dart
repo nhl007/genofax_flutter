@@ -1,4 +1,6 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/kit/food_page.dart';
 import 'package:genofax_flutter/views/kit/probitic_bacteria_page.dart';
@@ -313,6 +315,9 @@ class _NutritionPageState extends State<NutritionPage> {
             itemBuilder: (context, index) {
               return FoodItemWidget(
                 food: _foodList[index],
+                onClicked: (Food food) {
+                  showFoodDetailsBottomSheet(food);
+                },
               );
             },
           ),
@@ -328,5 +333,87 @@ class _NutritionPageState extends State<NutritionPage> {
       _bacteriaList = nutritionInfoResponse.probioticBacteria;
       _foodList = nutritionInfoResponse.foods;
     });
+  }
+
+  void showFoodDetailsBottomSheet(Food food) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return Container(
+          decoration: BoxDecoration(
+            color: MyTheme.colorBackground,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(30.0),
+              topRight: Radius.circular(30.0),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(MyTheme.marginRegular),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Row(
+                  children: [
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: const Icon(
+                        Icons.close,
+                        size: 24,
+                      ),
+                    )
+                  ],
+                ),
+                SizedBox(
+                  width: 120,
+                  height: 120,
+                  child: CachedNetworkImage(
+                    imageUrl: food.imageUrl,
+                    imageBuilder: (context, imageProvider) => Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(
+                          image: imageProvider,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    placeholder: (context, url) =>
+                        Image.asset("assets/images/image_placeholder.png"),
+                    errorWidget: (context, url, error) =>
+                        Image.asset("assets/images/image_placeholder.png"),
+                  ),
+                ),
+                SizedBox(
+                  height: MyTheme.marginMedium,
+                ),
+                Text(
+                  food.name,
+                  style: textStyleExtraLarge.copyWith(
+                    color: MyTheme.colorTextDark,
+                  ),
+                ),
+                SizedBox(
+                  height: MyTheme.marginSmall,
+                ),
+                Html(
+                  data: food.description,
+                  style: {
+                    "body": htmlTextStyle,
+                  },
+                ),
+                SizedBox(
+                  height: MyTheme.marginSmall,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }
