@@ -35,7 +35,9 @@ class KitProgressItemWidget extends StatelessWidget {
                 width: MyTheme.marginSmall,
               ),
               Text(
-                DateFormat.yMMMMd().format(kitInfo.createdAt),
+                kitInfo.userRegisteredAt == null
+                    ? ""
+                    : DateFormat.yMMMMd().format(kitInfo.userRegisteredAt!),
                 style: textStyleSmall,
               ),
             ],
@@ -68,7 +70,9 @@ class KitProgressItemWidget extends StatelessWidget {
                             height: MyTheme.marginExtraSmall,
                           ),
                           Text(
-                            "Registration Date: ${DateFormat.yMd().format(kitInfo.createdAt)}",
+                            kitInfo.userRegisteredAt == null
+                                ? ""
+                                : "Registration Date: ${DateFormat.yMd().format(kitInfo.userRegisteredAt!)}",
                             style: textStyleNormal,
                           ),
                           Text(
@@ -105,7 +109,7 @@ class KitProgressItemWidget extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Image.asset(
-                            kitInfo.kitReceivedAt == null
+                            kitInfo.partnerReceivedAt == null
                                 ? "assets/icons/ic_kit_progress_incomplete.png"
                                 : "assets/icons/ic_kit_progress_completed.png",
                             height: 40,
@@ -122,10 +126,10 @@ class KitProgressItemWidget extends StatelessWidget {
                                 style: textStyleLarge,
                               ),
                               Text(
-                                kitInfo.kitReceivedAt == null
+                                kitInfo.partnerReceivedAt == null
                                     ? ""
                                     : DateFormat.yMMMd()
-                                        .format(kitInfo.kitReceivedAt!),
+                                        .format(kitInfo.partnerReceivedAt!),
                                 style: textStyleNormal,
                               ),
                             ],

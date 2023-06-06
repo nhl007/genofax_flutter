@@ -35,8 +35,9 @@ class KitInfo {
     required this.progress,
     required this.productType,
     required this.orderPlacedAt,
-    required this.kitSentAt,
-    required this.kitReceivedAt,
+    required this.sentToPartnerAt,
+    required this.partnerReceivedAt,
+    required this.userRegisteredAt,
     required this.sampleReceivedAt,
     required this.labProcessedAt,
     required this.resultSentAt,
@@ -52,8 +53,9 @@ class KitInfo {
   String progress;
   ProductType productType;
   DateTime? orderPlacedAt;
-  DateTime? kitSentAt;
-  DateTime? kitReceivedAt;
+  DateTime? sentToPartnerAt;
+  DateTime? partnerReceivedAt;
+  DateTime? userRegisteredAt;
   DateTime? sampleReceivedAt;
   DateTime? labProcessedAt;
   DateTime? resultSentAt;
@@ -71,12 +73,15 @@ class KitInfo {
         orderPlacedAt: json["order_placed_at"] == null
             ? null
             : DateTime.parse(json["order_placed_at"]),
-        kitSentAt: json["kit_sent_at"] == null
+        sentToPartnerAt: json["sent_partner_at"] == null
             ? null
-            : DateTime.parse(json["kit_sent_at"]),
-        kitReceivedAt: json["kit_received_at"] == null
+            : DateTime.parse(json["sent_partner_at"]),
+        partnerReceivedAt: json["partner_received_at"] == null
             ? null
-            : DateTime.parse(json["kit_received_at"]),
+            : DateTime.parse(json["partner_received_at"]),
+        userRegisteredAt: json["user_registered_at"] == null
+            ? null
+            : DateTime.parse(json["user_registered_at"]),
         sampleReceivedAt: json["sample_received_at"] == null
             ? null
             : DateTime.parse(json["sample_received_at"]),
@@ -103,8 +108,9 @@ class KitInfo {
         "progress": progress,
         "product_type": productType.toJson(),
         "order_placed_at": orderPlacedAt?.toIso8601String(),
-        "kit_sent_at": kitSentAt?.toIso8601String(),
-        "kit_received_at": kitReceivedAt?.toIso8601String(),
+        "sent_partner_at": sentToPartnerAt?.toIso8601String(),
+        "partner_received_at": partnerReceivedAt?.toIso8601String(),
+        "user_registered_at": userRegisteredAt?.toIso8601String(),
         "sample_received_at": sampleReceivedAt?.toIso8601String(),
         "lab_processed_at": labProcessedAt?.toIso8601String(),
         "result_sent_at": resultSentAt?.toIso8601String(),

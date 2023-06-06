@@ -794,7 +794,6 @@ class _HomePageState extends State<HomePage> {
           return FoodItemWidget(
             food: _foodList[index],
             onClicked: (Food food) {
-              print(food.description);
             },
           );
         },
