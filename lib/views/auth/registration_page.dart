@@ -23,10 +23,10 @@ class RegistrationPage extends StatefulWidget {
 class _RegistrationPageState extends State<RegistrationPage> {
   bool _isLoading = false;
 
-  TextEditingController _nameController = TextEditingController();
-  TextEditingController _emailController = TextEditingController();
-  TextEditingController _passwordController = TextEditingController();
-  TextEditingController _confrimPasswordController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +91,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
             InputFieldLight(
               hint: 'Password Confirmation',
               isPassword: true,
-              textEditingController: _confrimPasswordController,
+              textEditingController: _confirmPasswordController,
             ),
             SizedBox(
               height: MyTheme.marginMedium,
@@ -131,11 +131,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
   }
 
   void _registerUser() async {
-    print(widget.kitCode);
     var name = _nameController.text.toString();
     var email = _emailController.text.toString();
     var password = _passwordController.text.toString();
-    var confirmPassword = _confrimPasswordController.text.toString();
+    var confirmPassword = _confirmPasswordController.text.toString();
 
     if (name.isEmpty) {
       _showSnackBar(title: "Name required", message: "Enter your name");
@@ -188,7 +187,17 @@ class _RegistrationPageState extends State<RegistrationPage> {
         if (responseBody['message'] != null) {
           message = responseBody['message'].toString();
         } else {
-          message = responseBody['data'].toString();
+          Map errorMap = responseBody['data'];
+          errorMap.forEach((key, value) {
+            if (value is Iterable) {
+              for (var data in value) {
+                message += "$data\n";
+              }
+            } else {
+              message += "$value\n";
+            }
+          });
+          message = message.substring(0, message.length - 1);
         }
         _showSnackBar(title: "Error", message: message);
       }
@@ -211,7 +220,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
               color: Colors.green,
             )
           : const Icon(
-              Icons.warning_amber,
+              Icons.error_outline,
               color: Colors.red,
             ),
     );
