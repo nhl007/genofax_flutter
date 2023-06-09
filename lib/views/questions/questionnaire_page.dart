@@ -173,8 +173,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 color: MyTheme.colorAccent,
                                 shape: BoxShape.circle),
                             child: Padding(
-                              padding:
-                              EdgeInsets.all(MyTheme.marginExtraSmall),
+                              padding: EdgeInsets.all(MyTheme.marginExtraSmall),
                               child: const Icon(
                                 Icons.arrow_back,
                                 size: 25,
@@ -975,8 +974,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _showDatePickerLayout(QuestionItem questionItem) {
     if (questionItem.answer != null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
-      _selectedDate =
-          _selectedDate == null ? DateFormat("yyyy-MM-dd").parse(answer) : DateTime.now();
+      _selectedDate = _selectedDate == null
+          ? DateFormat("yyyy-MM-dd").parse(answer)
+          : DateTime.now();
+    } else {
+      _selectedDate = DateTime.now();
     }
 
     return Container(
