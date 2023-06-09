@@ -1047,19 +1047,36 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 activeColor: MyTheme.colorPrimary,
                 dense: true,
                 onChanged: (bool? value) {
-                  setState(() {
-                    optionMap[option.title!] = value!;
-                    if (option.title?.trim() == "Other") {
-                      isOtherChecked = value;
-                    }
-                    if (value) {
-                      if (option.title?.trim() != "Other") {
-                        answerItemList.add(option.title!);
+                  if(questionItem.maxSelect != null){
+                    setState(() {
+                      if (option.title?.trim() == "Other") {
+                        isOtherChecked = value!;
                       }
-                    } else {
-                      answerItemList.remove(option.title!);
-                    }
-                  });
+                      if (value! && questionItem.maxSelect! > answerItemList.length) {
+                        optionMap[option.title!] = true;
+                        if (option.title?.trim() != "Other") {
+                          answerItemList.add(option.title!);
+                        }
+                      } else {
+                        optionMap[option.title!] = false;
+                        answerItemList.remove(option.title!);
+                      }
+                    });
+                  } else {
+                    setState(() {
+                      optionMap[option.title!] = value!;
+                      if (option.title?.trim() == "Other") {
+                        isOtherChecked = value;
+                      }
+                      if (value) {
+                        if (option.title?.trim() != "Other") {
+                          answerItemList.add(option.title!);
+                        }
+                      } else {
+                        answerItemList.remove(option.title!);
+                      }
+                    });
+                  }
                 },
                 title: Text(
                   option.title!,

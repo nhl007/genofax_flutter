@@ -40,6 +40,7 @@ class QuestionItem {
     required this.isOptional,
     required this.hasCopyright,
     required this.type,
+    required this.maxSelect,
     this.createdAt,
     this.updatedAt,
     required this.options,
@@ -53,6 +54,7 @@ class QuestionItem {
   bool hasCopyright;
   String title;
   String type;
+  int? maxSelect;
   DateTime? createdAt;
   DateTime? updatedAt;
   List<Option> options;
@@ -66,6 +68,7 @@ class QuestionItem {
         isOptional: json["is_optional"],
         hasCopyright: json["has_copyright"],
         type: json["type"],
+        maxSelect: json["max_select"],
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),
@@ -87,6 +90,7 @@ class QuestionItem {
         "is_optional": isOptional,
         "has_copyright": hasCopyright,
         "type": type,
+        "max_select": maxSelect,
         "created_at": createdAt ?? createdAt?.toIso8601String(),
         "updated_at": updatedAt ?? updatedAt?.toIso8601String(),
         "options": List<dynamic>.from(options.map((x) => x.toJson())),
