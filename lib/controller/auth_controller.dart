@@ -1,4 +1,5 @@
 import 'package:genofax_flutter/repository/auth_repository.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:get/state_manager.dart';
 
 import '../model/user.dart';
@@ -12,8 +13,15 @@ class AuthController extends GetxController {
   String get userEmail =>
       userInfo.value.email == null ? "" : userInfo.value.email!;
 
+  bool get hasReport =>
+      userInfo.value.hasReport == null ? false : userInfo.value.hasReport!;
+
+  bool get isUserInfoLoaded => userInfo.value.email == null ? false : true;
+
   void fetchUserProfile() async {
     var userProfileResponse = await AuthRepository().getUserProfileRes();
     userInfo.value = userProfileResponse.user!;
+    Variables.hasReport =
+        userInfo.value.hasReport == null ? false : userInfo.value.hasReport!;
   }
 }

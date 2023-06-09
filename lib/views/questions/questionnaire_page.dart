@@ -9,6 +9,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 
 import '../../controller/questionnaire_controller.dart';
@@ -918,7 +919,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
       _selectedDate =
-          _selectedDate == null ? DateTime.parse(answer) : DateTime.now();
+          _selectedDate == null ? DateFormat("yyyy-MM-dd").parse(answer) : DateTime.now();
     }
 
     return Container(
