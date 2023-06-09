@@ -95,67 +95,95 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   width: MediaQuery.of(context).size.width,
                   height: 0,
                 ),
-                Card(
-                  elevation: 3,
-                  color: Colors.white,
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      left: MyTheme.marginRegular,
-                      right: MyTheme.marginRegular,
-                      top: 70,
-                      bottom: MyTheme.marginMedium,
+                Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 30),
+                      child: Card(
+                        color: Colors.white,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            left: MyTheme.marginRegular,
+                            right: MyTheme.marginRegular,
+                            top: 70,
+                            bottom: MyTheme.marginMedium,
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Image.asset(
+                                "assets/icons/ic_tips.png",
+                                height: 40,
+                                width: 40,
+                              ),
+                              SizedBox(
+                                width: MyTheme.marginSmall,
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Questionnaire".toUpperCase(),
+                                    style: textStyleSmall.copyWith(
+                                      color: MyTheme.colorTextLight,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginExtraSmall,
+                                  ),
+                                  Text(
+                                    widget.moduleName.toUpperCase(),
+                                    style: textStyleExtraLarge.copyWith(
+                                      color: MyTheme.colorTextDark,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginSmall,
+                                  ),
+                                  Container(
+                                    color: MyTheme.colorSecondary,
+                                    width: 80,
+                                    height: 1,
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginExtraSmall,
+                                  ),
+                                  Container(
+                                    color: MyTheme.colorSecondary,
+                                    width: 50,
+                                    height: 1,
+                                  ),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Image.asset(
-                          "assets/icons/ic_tips.png",
-                          height: 40,
-                          width: 40,
-                        ),
-                        SizedBox(
-                          width: MyTheme.marginSmall,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Questionnaire".toUpperCase(),
-                              style: textStyleSmall.copyWith(
-                                color: MyTheme.colorTextLight,
+                    Positioned(
+                      left: 15,
+                      bottom: 15,
+                      child: GestureDetector(
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                                color: MyTheme.colorAccent,
+                                shape: BoxShape.circle),
+                            child: Padding(
+                              padding:
+                              EdgeInsets.all(MyTheme.marginExtraSmall),
+                              child: const Icon(
+                                Icons.arrow_back,
+                                size: 25,
+                                color: Colors.white,
                               ),
                             ),
-                            SizedBox(
-                              height: MyTheme.marginExtraSmall,
-                            ),
-                            Text(
-                              widget.moduleName.toUpperCase(),
-                              style: textStyleExtraLarge.copyWith(
-                                color: MyTheme.colorTextDark,
-                              ),
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginSmall,
-                            ),
-                            Container(
-                              color: MyTheme.colorSecondary,
-                              width: 80,
-                              height: 1,
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginExtraSmall,
-                            ),
-                            Container(
-                              color: MyTheme.colorSecondary,
-                              width: 50,
-                              height: 1,
-                            ),
-                          ],
-                        )
-                      ],
+                          )),
                     ),
-                  ),
+                  ],
                 ),
                 SizedBox(
                   height: MyTheme.marginRegular,
