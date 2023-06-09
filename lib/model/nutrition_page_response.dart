@@ -194,21 +194,21 @@ class Supplement {
   Supplement({
     required this.id,
     required this.name,
-    required this.cfu,
+    required this.capsule_count,
     required this.benefits,
     required this.descriptions,
   });
 
   int id;
   String name;
-  String cfu;
+  String capsule_count;
   String benefits;
   String descriptions;
 
   factory Supplement.fromJson(Map<String, dynamic> json) => Supplement(
         id: json["id"],
         name: json["name"],
-        cfu: json["cfu"],
+        capsule_count: json["capsule_count"],
         benefits: json["benefits"],
         descriptions: json["descriptions"],
       );
@@ -216,7 +216,7 @@ class Supplement {
   Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
-        "cfu": cfu,
+        "capsule_count": capsule_count,
         "benefits": benefits,
         "descriptions": descriptions,
       };

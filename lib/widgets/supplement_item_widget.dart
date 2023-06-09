@@ -35,7 +35,7 @@ class SupplementItemWidget extends StatelessWidget {
                 height: MyTheme.marginSmall,
               ),
               Text(
-                supplement.cfu.isEmpty ? "" : "${supplement.cfu} CFU",
+                supplement.capsule_count,
                 style: textStyleNormal.copyWith(
                   color: MyTheme.colorTextLight,
                 ),

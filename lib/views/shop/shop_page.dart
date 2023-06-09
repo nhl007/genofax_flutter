@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/controller/shop_controller.dart';
+import 'package:genofax_flutter/model/product_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/shop/product_details_page.dart';
 import 'package:get/get.dart';
 
+import '../../repository/shop_repository.dart';
 import '../../widgets/product_item_widget.dart';
 
 class ShopPage extends StatefulWidget {
@@ -14,12 +15,15 @@ class ShopPage extends StatefulWidget {
 }
 
 class _ShopPageState extends State<ShopPage> {
-  var shopController = Get.put(ShopController());
+  //var shopController = Get.put(ShopController());
+  var productList = <Product>[];
+  var isLoading = true;
 
   @override
   void initState() {
     super.initState();
-    shopController.fetchProductList();
+    //shopController.fetchProductList();
+    fetchProductList();
   }
 
   @override
@@ -100,8 +104,65 @@ class _ShopPageState extends State<ShopPage> {
             ),
           ),
           SliverList(
-              delegate: SliverChildListDelegate([
-                GetX<ShopController>(
+            delegate: SliverChildListDelegate(
+              [
+                SizedBox(
+                  child: isLoading
+                      ? SizedBox(
+                          height: context.height * 0.6,
+                          width: context.width,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: MyTheme.colorPrimary,
+                            ),
+                          ),
+                        )
+                      : productList.isNotEmpty
+                          ? ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              padding: EdgeInsets.zero,
+                              itemCount: 4,
+                              itemBuilder: (context, index) {
+                                //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
+                                return ProductItemWidget(
+                                  product: productList[index],
+                                  onClicked: () {
+                                    Get.to(
+                                      () => ProductDetailsPage(
+                                        productHandle:
+                                            productList[index].node.handle,
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
+                            )
+                          : SizedBox(
+                              height: context.height * 0.6,
+                              width: context.width,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    "assets/icons/ic_no_data.png",
+                                    height: 130,
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginSmall,
+                                  ),
+                                  Text(
+                                    "No products available",
+                                    style: textStyleNormal.copyWith(
+                                      color: MyTheme.colorTextLight,
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                ),
+                /*GetX<ShopController>(
                   builder: (controller) {
                     if (shopController.productList.isEmpty) {
                       return SizedBox(
@@ -125,10 +186,12 @@ class _ShopPageState extends State<ShopPage> {
                             product: shopController.productList[index],
                             onClicked: () {
                               Get.to(
-                                () => ProductDetailsPage(
-                                  productHandle: shopController
-                                      .productList[index].node.handle,
-                                ),
+                                    () =>
+                                    ProductDetailsPage(
+                                      productHandle:
+                                      shopController.productList[index].node
+                                          .handle,
+                                    ),
                               );
                             },
                           );
@@ -136,10 +199,20 @@ class _ShopPageState extends State<ShopPage> {
                       );
                     }
                   },
-                )
-              ]))
+                )*/
+              ],
+            ),
+          )
         ],
       ),
     );
+  }
+
+  void fetchProductList() async {
+    var productListResponse = await ShopRepository().getProductList();
+    setState(() {
+      productList = productListResponse.products;
+      isLoading = false;
+    });
   }
 }

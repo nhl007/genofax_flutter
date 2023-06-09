@@ -9,22 +9,34 @@ class User {
   int? id;
   String? name;
   String? email;
-  bool? is_verified;
+  bool? isVerified;
+  bool? hasKit;
+  bool? hasReport;
 
-  User({this.id, this.name, this.email, this.is_verified});
+  User(
+      {this.id,
+      this.name,
+      this.email,
+      this.isVerified,
+      this.hasKit,
+      this.hasReport});
 
   factory User.fromJson(Map<String, dynamic> json) => User(
         id: json["id"],
         name: json["name"],
         email: json["email"],
-        is_verified: json["is_verified"],
+        isVerified: json["is_verified"],
+        hasKit: json["has_kit"],
+        hasReport: json["has_report"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
         "email": email,
-        "is_verified": is_verified,
+        "is_verified": isVerified,
+        "has_kit": hasKit,
+        "has_report": hasReport,
       };
 }
 

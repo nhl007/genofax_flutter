@@ -4,24 +4,35 @@ import 'package:genofax_flutter/repository/questionnaire_repository.dart';
 import 'package:get/get.dart';
 
 class QuestionnaireController extends GetxController {
-  var questionModuleList = <QuestionModuleItem>[].obs;
+  var mainModuleList = <QuestionModuleItem>[].obs;
+  var followupModuleList = <QuestionModuleItem>[].obs;
   var questionnaireList = <QuestionItem>[].obs;
   var questionCount = 0.obs;
   var answerCount = 0.obs;
 
   void fetchQuestionModuleList({required int kitId}) async {
-    questionModuleList.value = [];
+    mainModuleList.value = [];
     var questionModuleListResponse =
         await QuestionnaireRepository().getQuestionModuleList(kitId);
-    questionModuleList.value = questionModuleListResponse.data.modules;
+    mainModuleList.value = questionModuleListResponse.data.modules;
+    followupModuleList.value = questionModuleListResponse.data.followupModules;
 
     questionCount.value = 0;
     answerCount.value = 0;
 
-    for (var element in questionModuleList.value) {
+    for (var element in mainModuleList.value) {
       questionCount.value += element.questionsCount;
       if (element.is_answered) {
         answerCount.value += element.questionsCount;
+      }
+    }
+
+    if (followupModuleList.value.isNotEmpty) {
+      for (var element in followupModuleList.value) {
+        questionCount.value += element.questionsCount;
+        if (element.is_answered) {
+          answerCount.value += element.questionsCount;
+        }
       }
     }
   }

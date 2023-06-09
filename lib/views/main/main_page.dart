@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/main/nutrition_page.dart';
 import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 
+import '../questions/question_category_page.dart';
 import 'home_page.dart';
 import 'menu_page.dart';
 
@@ -18,7 +20,6 @@ class MainPage extends StatefulWidget {
 }
 
 class _MainPageState extends State<MainPage> {
-  int _currentIndex = 0;
   var navigationController = Get.put(NavigationController());
 
   final List _pages = [
@@ -124,7 +125,7 @@ class _MainPageState extends State<MainPage> {
             ),
           ],
           onTap: (index) {
-            navigationController.selectedNavigation.value = index;
+            changeTab(index);
           },
         ),
       );
@@ -132,9 +133,12 @@ class _MainPageState extends State<MainPage> {
   }
 
   void changeTab(int index) {
-    setState(() {
-      _currentIndex = index;
-      _currentPage = _pages[index];
-    });
+    if (!Variables.hasReport && index > 0 && index < 3) {
+      Navigator.push(context, MaterialPageRoute(builder: (context) {
+        return const QuestionCategoryPage();
+      }));
+    } else {
+      navigationController.selectedNavigation.value = index;
+    }
   }
 }

@@ -21,6 +21,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
 
   var kitList = <KitInfo>[];
   var selectedKitId = 0;
+  var selectedKitCode = "";
   KitInfo? selectedKit;
   var dropDownHint = "";
 
@@ -289,6 +290,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                               setState(() {
                                                 selectedKit = kitItem!;
                                                 selectedKitId = kitItem.id;
+                                                selectedKitCode = kitItem.code;
                                                 questionnaireController
                                                     .fetchQuestionModuleList(
                                                         kitId: selectedKitId);
@@ -304,6 +306,21 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           SizedBox(
                             height: MyTheme.marginMedium,
                           ),
+                          Text(
+                            "Main Module",
+                            style: textStyleSubHeading,
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginExtraSmall,
+                          ),
+                          Container(
+                            width: 60,
+                            height: 1.5,
+                            color: MyTheme.colorSecondary,
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginMedium,
+                          ),
                         ],
                       ),
                     ),
@@ -315,26 +332,28 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
           SliverToBoxAdapter(
             child: GetX<QuestionnaireController>(
               builder: (controller) {
-                return questionnaireController.questionModuleList.isNotEmpty
+                return questionnaireController.mainModuleList.isNotEmpty
                     ? ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         padding: EdgeInsets.zero,
                         itemCount:
-                            questionnaireController.questionModuleList.length,
+                            questionnaireController.mainModuleList.length,
                         itemBuilder: (context, index) {
                           return QuestionCategoryItemWidget(
-                            questionModuleItem: questionnaireController
-                                .questionModuleList[index],
+                            questionModuleItem:
+                                questionnaireController.mainModuleList[index],
                             onClicked: () {
-                              if (selectedKitId != 0) {
+                              if (selectedKitId != 0 &&
+                                  selectedKitCode.isNotEmpty) {
                                 Get.to(
                                   () => QuestionnairePage(
                                     moduleId: questionnaireController
-                                        .questionModuleList[index].id,
+                                        .mainModuleList[index].id,
                                     moduleName: questionnaireController
-                                        .questionModuleList[index].name,
+                                        .mainModuleList[index].name,
                                     kitId: selectedKitId,
+                                    kitCode: selectedKitCode,
                                   ),
                                 );
                               }
@@ -355,6 +374,74 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                       );
               },
             ),
+          ),
+          SliverToBoxAdapter(
+            child: GetX<QuestionnaireController>(
+              builder: (controller) {
+                return questionnaireController.followupModuleList.isNotEmpty
+                    ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: MyTheme.marginRegular),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  height: MyTheme.marginMedium,
+                                ),
+                                Text(
+                                  "Followup Module",
+                                  style: textStyleSubHeading,
+                                ),
+                                SizedBox(
+                                  height: MyTheme.marginExtraSmall,
+                                ),
+                                Container(
+                                  width: 60,
+                                  height: 1.5,
+                                  color: MyTheme.colorSecondary,
+                                ),
+                                SizedBox(
+                                  height: MyTheme.marginMedium,
+                                ),
+                              ],
+                            ),
+                          ),
+                          ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.zero,
+                            itemCount:
+                                questionnaireController.mainModuleList.length,
+                            itemBuilder: (context, index) {
+                              return QuestionCategoryItemWidget(
+                                questionModuleItem: questionnaireController
+                                    .mainModuleList[index],
+                                onClicked: () {
+                                  if (selectedKitId != 0 &&
+                                      selectedKitCode.isNotEmpty) {
+                                    Get.to(
+                                      () => QuestionnairePage(
+                                        moduleId: questionnaireController
+                                            .mainModuleList[index].id,
+                                        moduleName: questionnaireController
+                                            .mainModuleList[index].name,
+                                        kitId: selectedKitId,
+                                        kitCode: selectedKitCode,
+                                      ),
+                                    );
+                                  }
+                                },
+                              );
+                            },
+                          ),
+                        ],
+                      )
+                    : Container();
+              },
+            ),
           )
         ],
       ),
@@ -368,6 +455,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
       if (dropDownHint.isEmpty && kitList.isNotEmpty) {
         dropDownHint = kitList[0].code;
         selectedKitId = kitList[0].id;
+        selectedKitCode = kitList[0].code;
         questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
       }
     });

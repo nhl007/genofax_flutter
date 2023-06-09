@@ -26,6 +26,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   String _productTitle = "",
       _productDescription = "",
       _productPrice = "",
+      _discountedPrice = "",
       _productVariant = "",
       _productTag = "",
       _purchaseUrl = "";
@@ -116,9 +117,23 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         SizedBox(
                           height: MyTheme.marginMedium,
                         ),
-                        Text(
-                          "$_productPrice USD",
-                          style: textStyleLarge,
+                        Row(
+                          children: [
+                            Text(
+                              _productPrice,
+                              style: textStyleLarge,
+                            ),
+                            SizedBox(
+                              width: MyTheme.marginExtraSmall,
+                            ),
+                            Text(
+                              _discountedPrice,
+                              style: textStyleSmall.copyWith(
+                                color: MyTheme.colorTextLight,
+                                decoration: TextDecoration.lineThrough,
+                              ),
+                            ),
+                          ],
                         ),
                         Text(
                           "(plus tax, if applicable)",
@@ -302,7 +317,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ? productDetailsResponse.product.tags[0]
         : "";
     _productPrice =
-        "\$${productDetailsResponse.product.priceRange.minVariantPrice.amount}";
+        "\$${productDetailsResponse.product.priceRange.minVariantPrice.amount} ${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode}";
+    _discountedPrice =
+        "\$${productDetailsResponse.product.compareAtPriceRange.minVariantPrice.amount}";
     _productDescription = productDetailsResponse.product.descriptionHtml;
     if (_isSubscription) {
       _productVariant =
