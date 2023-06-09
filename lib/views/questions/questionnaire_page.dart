@@ -658,6 +658,35 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
+  _getNumberTypeInputField(QuestionItem questionItem) {
+    if (questionItem.answer != null) {
+      answerEditingController.text = questionItem.answer!.answer;
+    }
+
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      decoration: BoxDecoration(
+        color: MyTheme.colorViewBackground,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(8.0),
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(MyTheme.marginMedium),
+        child: TextField(
+          keyboardType: TextInputType.number,
+          obscureText: false,
+          maxLines: 4,
+          style: textStyleNormal,
+          controller: answerEditingController,
+          decoration: const InputDecoration.collapsed(
+            hintText: "Please type your ans...",
+          ),
+        ),
+      ),
+    );
+  }
+
   _getDropDown(QuestionItem questionItem) {
     optionList = questionItem.options;
     if (optionTextList.isEmpty) {
@@ -1042,6 +1071,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       return _getCountryDropDown(questionItem);
     } else if (questionItem.type == "image") {
       return _getDropDownWithImage(questionItem);
+    } else if (questionItem.type == "number") {
+      return _getNumberTypeInputField(questionItem);
     } else {
       return _getInputField(questionItem);
     }
