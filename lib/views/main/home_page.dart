@@ -870,57 +870,106 @@ class _HomePageState extends State<HomePage> {
                   ],
                 )
               : authController.isUserInfoLoaded
-                  ? Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            "No Report Generated.",
-                            style: textStyleHeading,
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginExtraSmall,
-                          ),
-                          Text(
-                            "Please proceed to the questionnaires section to proceed.",
-                            style: textStyleNormal,
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginRegular,
-                          ),
-                          MaterialButton(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: MyTheme.marginLarge),
-                            onPressed: () {
-                              Navigator.push(context,
-                                  MaterialPageRoute(builder: (context) {
-                                return const QuestionCategoryPage();
-                              }));
-                            },
-                            color: MyTheme.colorPrimary,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(4),
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Stack(
+                          children: [
+                            Image.asset(
+                              "assets/images/image_mushroom.png",
+                              width: double.infinity,
+                              height: 220,
+                              fit: BoxFit.cover,
                             ),
-                            height: 45,
-                            child: Text(
-                              "My Questionnaire",
-                              style: TextStyle(
-                                  color: MyTheme.white,
-                                  fontSize: MyTheme.textSizeSmall),
+                            Positioned(
+                              top: 170,
+                              left: 15,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    greetingText,
+                                    style: textStyleSmallLight,
+                                  ),
+                                  Row(
+                                    children: [
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.65,
+                                        child: GetX<AuthController>(
+                                          builder: (controller) {
+                                            return Text(
+                                              authController.userName,
+                                              style: TextStyle(
+                                                  fontSize:
+                                                      MyTheme.textSizeLarge,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white),
+                                            );
+                                          },
+                                        ),
+                                      )
+                                    ],
+                                  )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            SizedBox(
+                              height: MyTheme.marginExtraLarge,
                             ),
-                          ),
-                        ],
-                      ),
+                            Text(
+                              "No Report Generated.",
+                              style: textStyleHeadingSmall.copyWith(
+                                color: MyTheme.colorTextDark,
+                              ),
+                            ),
+                            SizedBox(
+                              height: MyTheme.marginExtraSmall,
+                            ),
+                            Text(
+                              "Please proceed to the questionnaires section to proceed.",
+                              style: textStyleNormal,
+                            ),
+                            SizedBox(
+                              height: MyTheme.marginRegular,
+                            ),
+                            MaterialButton(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: MyTheme.marginLarge),
+                              onPressed: () {
+                                Navigator.push(context,
+                                    MaterialPageRoute(builder: (context) {
+                                  return const QuestionCategoryPage();
+                                }));
+                              },
+                              color: MyTheme.colorPrimary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              height: 45,
+                              child: Text(
+                                "My Questionnaire",
+                                style: TextStyle(
+                                    color: MyTheme.white,
+                                    fontSize: MyTheme.textSizeSmall),
+                              ),
+                            ),
+                          ],
+                        )
+                      ],
                     )
                   : Center(
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          backgroundColor: MyTheme.colorPrimary,
-                          strokeWidth: 5,
-                          color: MyTheme.colorItemBackground,
-                        ),
+                      child: CircularProgressIndicator(
+                        backgroundColor: MyTheme.colorPrimary,
+                        strokeWidth: 5,
+                        color: MyTheme.colorItemBackground,
                       ),
                     );
         },
