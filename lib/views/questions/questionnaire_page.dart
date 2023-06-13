@@ -1046,18 +1046,40 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 value: optionMap[option.title!] ?? false,
                 activeColor: MyTheme.colorPrimary,
                 dense: true,
-                onChanged: (bool? value) {
+                onChanged: (bool? isChecked) {
                   setState(() {
-                    optionMap[option.title!] = value!;
-                    if (option.title?.trim() == "Other") {
-                      isOtherChecked = value;
-                    }
-                    if (value) {
-                      if (option.title?.trim() != "Other") {
-                        answerItemList.add(option.title!);
+                    if (questionItem.maxSelect != null) {
+                      if (questionItem.maxSelect! > answerItemList.length) {
+                        optionMap[option.title!] = isChecked!;
+                        if (option.title?.trim() == "Other") {
+                          isOtherChecked = isChecked;
+                        }
+                        if (isChecked) {
+                          if (option.title?.trim() != "Other") {
+                            answerItemList.add(option.title!);
+                          }
+                        } else {
+                          answerItemList.remove(option.title!);
+                        }
+                      } else if (!isChecked!) {
+                        if (option.title?.trim() == "Other") {
+                          isOtherChecked = isChecked;
+                        }
+                        optionMap[option.title!] = isChecked;
+                        answerItemList.remove(option.title!);
                       }
                     } else {
-                      answerItemList.remove(option.title!);
+                      optionMap[option.title!] = isChecked!;
+                      if (option.title?.trim() == "Other") {
+                        isOtherChecked = isChecked;
+                      }
+                      if (isChecked) {
+                        if (option.title?.trim() != "Other") {
+                          answerItemList.add(option.title!);
+                        }
+                      } else {
+                        answerItemList.remove(option.title!);
+                      }
                     }
                   });
                 },
