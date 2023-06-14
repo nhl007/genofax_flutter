@@ -1025,7 +1025,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null && optionMap.isEmpty) {
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
-        optionMap[element.split("->")[0]] = true;
+        optionMap[element.split("->")[0].trim()] = true;
         answerItemList.add(element);
         if (element.split("->")[0] == "Other") {
           isOtherChecked = true;
@@ -1043,30 +1043,30 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             .map(
               (option) => CheckboxListTile(
                 controlAffinity: ListTileControlAffinity.leading,
-                value: optionMap[option.title!] ?? false,
+                value: optionMap[option.title!.trim()] ?? false,
                 activeColor: MyTheme.colorPrimary,
                 dense: true,
                 onChanged: (bool? isChecked) {
                   setState(() {
                     if (questionItem.maxSelect != null) {
                       if (questionItem.maxSelect! > answerItemList.length) {
-                        optionMap[option.title!] = isChecked!;
+                        optionMap[option.title!.trim()] = isChecked!;
                         if (option.title?.trim() == "Other") {
                           isOtherChecked = isChecked;
                         }
                         if (isChecked) {
                           if (option.title?.trim() != "Other") {
-                            answerItemList.add(option.title!);
+                            answerItemList.add(option.title!.trim());
                           }
                         } else {
-                          answerItemList.remove(option.title!);
+                          answerItemList.remove(option.title!.trim());
                         }
                       } else if (!isChecked!) {
                         if (option.title?.trim() == "Other") {
                           isOtherChecked = isChecked;
                         }
-                        optionMap[option.title!] = isChecked;
-                        answerItemList.remove(option.title!);
+                        optionMap[option.title!.trim()] = false;
+                        answerItemList.remove(option.title!.trim());
                       }
                     } else {
                       optionMap[option.title!] = isChecked!;
@@ -1075,10 +1075,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       }
                       if (isChecked) {
                         if (option.title?.trim() != "Other") {
-                          answerItemList.add(option.title!);
+                          answerItemList.add(option.title!.trim());
                         }
                       } else {
-                        answerItemList.remove(option.title!);
+                        answerItemList.remove(option.title!.trim());
                       }
                     }
                   });
@@ -1114,7 +1114,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     } else if (questionItem.type == "length") {
       return _getToggleLayout(questionItem, ["INCH", "CM"]);
     } else if (questionItem.type == "duration") {
-      return _getToggleLayout(questionItem, ["DAY", "MONTH", "YEAR"]);
+      return _getToggleLayout(questionItem, ["DAYS", "MONTHS", "YEARS"]);
     } else if (questionItem.type == "date") {
       return _showDatePickerLayout(questionItem);
     } else if (questionItem.type == "multiple") {
