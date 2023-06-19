@@ -415,7 +415,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                             "Please type / or select your answer");
                                                   } else {
                                                     answer =
-                                                        "$answer${answerType.toLowerCase()}";
+                                                        "$answer ${answerType.toLowerCase()}";
                                                     _collectAndSaveAnswer(
                                                         false);
                                                     _verifyNextQuestion(
