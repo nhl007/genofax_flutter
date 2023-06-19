@@ -8,6 +8,7 @@ import 'package:genofax_flutter/model/question_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
+import 'package:genofax_flutter/utils/custom_stack.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:toggle_switch/toggle_switch.dart';
@@ -64,6 +65,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   var answerItemList = <String>[];
 
   var answerList = <AnswerItem>[];
+
+  var questionStack = CustomStack<int>();
 
   @override
   void initState() {
@@ -303,6 +306,46 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         Visibility(
+                                          visible: !questionStack.isEmpty,
+                                          child: OutlinedButton.icon(
+                                            onPressed: () {
+                                              setState(() {
+                                                var questionId =
+                                                    questionStack.pop();
+                                                var question =
+                                                    questionnaireController
+                                                        .questionnaireList
+                                                        .where((e) =>
+                                                            e.id == questionId);
+                                                currentQuestionPos =
+                                                    questionnaireController
+                                                        .questionnaireList
+                                                        .indexOf(
+                                                            question.first);
+                                                selectedOptionPos = null;
+                                                selectedItem = null;
+                                                countrySelectedItem = null;
+                                                answer = "";
+                                                answerType = "";
+                                                answerItemList.clear();
+                                                answerEditingController.clear();
+                                              });
+                                            },
+                                            icon: Icon(
+                                              Icons.arrow_back_ios,
+                                              color: MyTheme.colorPrimary,
+                                              size: 16,
+                                            ),
+                                            label: Text(
+                                              "Previous",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  color: MyTheme.colorPrimary),
+                                            ),
+                                          ),
+                                        ),
+                                        const Spacer(),
+                                        Visibility(
                                           visible:
                                               currentQuestion?.isOptional ??
                                                   false,
@@ -386,6 +429,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                         message:
                                                             "Please enter last name");
                                                   } else {
+                                                    questionStack.push(
+                                                        currentQuestionId);
+
                                                     answer =
                                                         "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
                                                     _collectAndSaveAnswer(
@@ -414,6 +460,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                         message:
                                                             "Please type / or select your answer");
                                                   } else {
+                                                    questionStack.push(
+                                                        currentQuestionId);
                                                     answer =
                                                         "$answer ${answerType.toLowerCase()}";
                                                     _collectAndSaveAnswer(
@@ -440,6 +488,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                       message:
                                                           "Please type / or select your answer");
                                                 } else {
+                                                  questionStack
+                                                      .push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
                                                   _verifyNextQuestion(
                                                       selectedOptionPos);
@@ -462,6 +512,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                       message:
                                                           "Please type / or select your answer");
                                                 } else {
+                                                  questionStack
+                                                      .push(currentQuestionId);
                                                   _collectAndSaveAnswer(true);
                                                 }
                                               }
@@ -1181,7 +1233,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         answer = answer.substring(0, answer.length - 1);
       }
     }
+
+    questionnaireController.questionnaireList[currentQuestionPos].answer =
+        Answer(questionId: currentQuestionId, answer: answer);
+
+    answerList.removeWhere((item) => item.questionId == currentQuestionId);
     answerList.add(AnswerItem(questionId: currentQuestionId, answer: answer));
+
     answer = "";
     answerType = "";
     answerItemList.clear();

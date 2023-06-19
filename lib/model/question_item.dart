@@ -145,9 +145,6 @@ class Option {
 
 class Answer {
   Answer({
-    this.id,
-    this.kitId,
-    this.individualId,
     this.questionId,
     required this.answer,
   });
@@ -159,9 +156,6 @@ class Answer {
   String answer;
 
   factory Answer.fromJson(Map<String, dynamic> json) => Answer(
-        id: json["id"],
-        kitId: json["kit_id"],
-        individualId: json["individual_id"],
         questionId: json["question_id"],
         answer: json["answer"],
       );
