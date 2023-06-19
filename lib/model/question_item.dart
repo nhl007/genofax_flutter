@@ -105,6 +105,7 @@ class Option {
     this.questionId,
     this.title,
     this.value,
+    this.extraInfo,
     this.nextQuestionId,
     this.createdAt,
     this.updatedAt,
@@ -114,6 +115,7 @@ class Option {
   int? questionId;
   String? title;
   String? value;
+  String? extraInfo;
   int? nextQuestionId;
   DateTime? createdAt;
   DateTime? updatedAt;
@@ -123,6 +125,7 @@ class Option {
         questionId: json["question_id"],
         title: json["title"],
         value: json["value"],
+        extraInfo: json["extra_info"],
         nextQuestionId: json["next_question_id"],
         createdAt: json["created_at"] == null
             ? null
@@ -137,6 +140,7 @@ class Option {
         "question_id": questionId,
         "title": title,
         "value": value,
+        "extra_info": extraInfo,
         "next_question_id": nextQuestionId,
         "created_at": createdAt,
         "updated_at": updatedAt,
