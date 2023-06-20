@@ -633,7 +633,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         child: TextField(
           keyboardType: TextInputType.number,
           obscureText: false,
-          maxLines: 4,
+          maxLines: 1,
           style: textStyleNormal,
           controller: answerEditingController,
           decoration: const InputDecoration.collapsed(
