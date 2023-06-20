@@ -8,11 +8,13 @@ import 'package:genofax_flutter/model/question_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
+import 'package:genofax_flutter/utils/custom_stack.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 
 import '../../controller/questionnaire_controller.dart';
+import '../../widgets/input_field_with_title.dart';
 
 class QuestionnairePage extends StatefulWidget {
   int moduleId;
@@ -41,8 +43,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       TextEditingController();
   final TextEditingController lastNameEditingController =
       TextEditingController();
-  final TextEditingController otherTextEditingController =
-      TextEditingController();
   DateTime? _selectedDate;
   var currentQuestionPos = 0;
   var totalQuestions = 0;
@@ -51,7 +51,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   int? selectedOptionPos;
   Option? selectedItem;
   String? countrySelectedItem;
-  String otherValue = "";
+  String otherValue = "Specify other";
   QuestionItem? currentQuestion;
   var optionList = <Option>[];
   var optionTextList = <String>[];
@@ -64,6 +64,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   var answerItemList = <String>[];
 
   var answerList = <AnswerItem>[];
+
+  var questionStack = CustomStack<int>();
+  final Map<String, TextEditingController> _controllers = HashMap();
+  HashMap<String, String?> othersMap = HashMap();
 
   @override
   void initState() {
@@ -254,54 +258,52 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                     _showOptionsOrInput(
                                       questionList[currentQuestionPos],
                                     ),
-                                    Visibility(
-                                      visible: isOtherChecked,
-                                      child: SizedBox(
-                                        height: MyTheme.marginExtraSmall,
-                                      ),
-                                    ),
-                                    Visibility(
-                                      visible: isOtherChecked,
-                                      child: Padding(
-                                        padding: EdgeInsets.only(
-                                          left: MyTheme.marginRegular,
-                                        ),
-                                        child: Container(
-                                          width:
-                                              MediaQuery.of(context).size.width,
-                                          decoration: BoxDecoration(
-                                            color: MyTheme.colorViewBackground,
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                              Radius.circular(8.0),
-                                            ),
-                                          ),
-                                          child: Padding(
-                                            padding: EdgeInsets.all(
-                                                MyTheme.marginSmall),
-                                            child: TextField(
-                                              keyboardType: TextInputType.text,
-                                              obscureText: false,
-                                              maxLines: 1,
-                                              style: textStyleNormal.copyWith(
-                                                  color: MyTheme.colorTextDark),
-                                              controller:
-                                                  otherTextEditingController,
-                                              decoration: const InputDecoration
-                                                  .collapsed(
-                                                hintText: "Specify Other",
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
                                     SizedBox(
                                       height: MyTheme.marginRegular,
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
+                                        Visibility(
+                                          visible: !questionStack.isEmpty,
+                                          child: OutlinedButton.icon(
+                                            onPressed: () {
+                                              setState(() {
+                                                var questionId =
+                                                    questionStack.pop();
+                                                var question =
+                                                    questionnaireController
+                                                        .questionnaireList
+                                                        .where((e) =>
+                                                            e.id == questionId);
+                                                currentQuestionPos =
+                                                    questionnaireController
+                                                        .questionnaireList
+                                                        .indexOf(
+                                                            question.first);
+                                                selectedOptionPos = null;
+                                                selectedItem = null;
+                                                countrySelectedItem = null;
+                                                answer = "";
+                                                answerType = "";
+                                                answerItemList.clear();
+                                                answerEditingController.clear();
+                                              });
+                                            },
+                                            icon: Icon(
+                                              Icons.arrow_back_ios,
+                                              color: MyTheme.colorPrimary,
+                                              size: 16,
+                                            ),
+                                            label: Text(
+                                              "Previous",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  color: MyTheme.colorPrimary),
+                                            ),
+                                          ),
+                                        ),
+                                        const Spacer(),
                                         Visibility(
                                           visible:
                                               currentQuestion?.isOptional ??
@@ -339,10 +341,26 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         OutlinedButton.icon(
                                           onPressed: () {
                                             setState(() {
-                                              otherValue =
-                                                  otherTextEditingController
-                                                      .text
-                                                      .toString();
+                                              othersMap.forEach((key, value) {
+                                                TextEditingController?
+                                                    controller =
+                                                    _controllers[key];
+                                                var text =
+                                                    controller?.text ?? "";
+                                                othersMap[key] =
+                                                    text;
+                                                if (text.isEmpty) {
+                                                  otherValue = "";
+                                                }
+                                              });
+
+                                              isOtherChecked =
+                                                  othersMap.isNotEmpty;
+                                              othersMap.forEach((key, value) {
+                                                if (value == null) {
+                                                  otherValue = "";
+                                                }
+                                              });
                                               isQuestionsEnd =
                                                   currentQuestionPos ==
                                                       totalQuestions - 2;
@@ -386,6 +404,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                         message:
                                                             "Please enter last name");
                                                   } else {
+                                                    questionStack.push(
+                                                        currentQuestionId);
+
                                                     answer =
                                                         "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
                                                     _collectAndSaveAnswer(
@@ -414,6 +435,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                         message:
                                                             "Please type / or select your answer");
                                                   } else {
+                                                    questionStack.push(
+                                                        currentQuestionId);
                                                     answer =
                                                         "$answer ${answerType.toLowerCase()}";
                                                     _collectAndSaveAnswer(
@@ -440,6 +463,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                       message:
                                                           "Please type / or select your answer");
                                                 } else {
+                                                  questionStack
+                                                      .push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
                                                   _verifyNextQuestion(
                                                       selectedOptionPos);
@@ -462,6 +487,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                       message:
                                                           "Please type / or select your answer");
                                                 } else {
+                                                  questionStack
+                                                      .push(currentQuestionId);
                                                   _collectAndSaveAnswer(true);
                                                 }
                                               }
@@ -1025,72 +1052,93 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null && optionMap.isEmpty) {
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
-        optionMap[element.split("->")[0].trim()] = true;
+        if (element.contains("->")) {
+          optionMap[element.split("->")[0].trim()] = true;
+          othersMap[element.split("->")[0].trim()] =
+              element.split("->")[1].trim();
+        } else {
+          optionMap[element.trim()] = true;
+        }
         answerItemList.add(element);
         if (element.split("->")[0] == "Other") {
           isOtherChecked = true;
-          otherTextEditingController.text = element.split("->")[1];
+          //otherTextEditingController.text = element.split("->")[1];
         }
       }
     }
 
-    return ListView(
+    //clear text editing controller
+    for (var controller in _controllers.values) {
+      controller.dispose();
+    }
+    _controllers.clear();
+
+    return ListView.builder(
       padding: EdgeInsets.zero,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      children: [
-        ...questionItem.options
-            .map(
-              (option) => CheckboxListTile(
-                controlAffinity: ListTileControlAffinity.leading,
-                value: optionMap[option.title!.trim()] ?? false,
-                activeColor: MyTheme.colorPrimary,
-                dense: true,
-                onChanged: (bool? isChecked) {
-                  setState(() {
-                    if (questionItem.maxSelect != null) {
-                      if (questionItem.maxSelect! > answerItemList.length) {
-                        optionMap[option.title!.trim()] = isChecked!;
-                        if (option.title?.trim() == "Other") {
-                          isOtherChecked = isChecked;
-                        }
-                        if (isChecked) {
-                          if (option.title?.trim() != "Other") {
-                            answerItemList.add(option.title!.trim());
-                          }
-                        } else {
-                          answerItemList.remove(option.title!.trim());
-                        }
-                      } else if (!isChecked!) {
-                        if (option.title?.trim() == "Other") {
-                          isOtherChecked = isChecked;
-                        }
-                        optionMap[option.title!.trim()] = false;
-                        answerItemList.remove(option.title!.trim());
-                      }
-                    } else {
-                      optionMap[option.title!] = isChecked!;
-                      if (option.title?.trim() == "Other") {
-                        isOtherChecked = isChecked;
-                      }
-                      if (isChecked) {
-                        if (option.title?.trim() != "Other") {
-                          answerItemList.add(option.title!.trim());
-                        }
-                      } else {
-                        answerItemList.remove(option.title!.trim());
-                      }
+      itemCount: questionItem.options.length,
+      itemBuilder: (context, index) {
+        var option = questionItem.options[index];
+        TextEditingController controller = TextEditingController();
+        _controllers[option.title!.trim()] = controller;
+        controller.text = othersMap[option.title!.trim()] ?? "";
+
+        return CheckboxListTile(
+          controlAffinity: ListTileControlAffinity.leading,
+          value: optionMap[option.title!.trim()] ?? false,
+          activeColor: MyTheme.colorPrimary,
+          dense: true,
+          onChanged: (bool? isChecked) {
+            setState(() {
+              if (questionItem.maxSelect != null) {
+                if (questionItem.maxSelect! > answerItemList.length) {
+                  optionMap[option.title!.trim()] = isChecked!;
+                  if (isChecked) {
+                    if (option.extraInfo == "text box") {
+                      othersMap[option.title!.trim()] = null;
                     }
-                  });
-                },
-                title: Text(
-                  option.title!,
-                  style: textStyleNormal,
-                ),
-              ),
-            )
-            .toList()
-      ],
+                    answerItemList.add(option.title!.trim());
+                  } else {
+                    othersMap.remove(option.title!.trim());
+                    answerItemList.remove(option.title!.trim());
+                  }
+                } else if (!isChecked!) {
+                  optionMap[option.title!.trim()] = false;
+                  othersMap.remove(option.title!.trim());
+                  answerItemList.remove(option.title!.trim());
+                }
+              } else {
+                optionMap[option.title!.trim()] = isChecked!;
+                if (isChecked) {
+                  if (option.extraInfo == "text box") {
+                    othersMap[option.title!.trim()] = null;
+                  }
+                  answerItemList.add(option.title!.trim());
+                } else {
+                  othersMap.remove(option.title!.trim());
+                  answerItemList.remove(option.title!.trim());
+                }
+              }
+            });
+          },
+          title: Text(
+            option.title!,
+            style: textStyleNormal,
+          ),
+          subtitle: (option.extraInfo == "text box" &&
+                      optionMap.containsKey(option.title!.trim())
+                  ? optionMap[option.title!.trim()]!
+                  : false)
+              ? InputFieldWithTitle(
+                  hint: "Please specify",
+                  isPassword: false,
+                  isEnabled: true,
+                  textEditingController: _controllers[option.title!.trim()],
+                )
+              : null,
+        );
+      },
     );
   }
 
@@ -1181,13 +1229,24 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         answer = answer.substring(0, answer.length - 1);
       }
     }
+
+    questionnaireController.questionnaireList[currentQuestionPos].answer =
+        Answer(questionId: currentQuestionId, answer: answer);
+
+    answerList.removeWhere((item) => item.questionId == currentQuestionId);
     answerList.add(AnswerItem(questionId: currentQuestionId, answer: answer));
+
     answer = "";
     answerType = "";
     answerItemList.clear();
     answerEditingController.clear();
-    otherTextEditingController.clear();
     optionMap.clear();
+
+    //dispose all controller & clear list
+    for (var controller in _controllers.values) {
+      controller.dispose();
+    }
+    _controllers.clear();
 
     if (isEnd) {
       questionnaireController.questionnaireList.value = [];
