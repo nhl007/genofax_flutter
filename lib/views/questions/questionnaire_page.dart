@@ -37,12 +37,9 @@ class QuestionnairePage extends StatefulWidget {
 class _QuestionnairePageState extends State<QuestionnairePage> {
   var questionnaireController = Get.put(QuestionnaireController());
   final TextEditingController answerEditingController = TextEditingController();
-  final TextEditingController firstNameEditingController =
-      TextEditingController();
-  final TextEditingController middleNameEditingController =
-      TextEditingController();
-  final TextEditingController lastNameEditingController =
-      TextEditingController();
+  final TextEditingController firstNameEditingController = TextEditingController();
+  final TextEditingController middleNameEditingController = TextEditingController();
+  final TextEditingController lastNameEditingController = TextEditingController();
   DateTime? _selectedDate;
   var currentQuestionPos = 0;
   var totalQuestions = 0;
@@ -51,7 +48,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   int? selectedOptionPos;
   Option? selectedItem;
   String? countrySelectedItem;
-  String otherValue = "Specify other";
+  String otherValue = "Please specify";
   QuestionItem? currentQuestion;
   var optionList = <Option>[];
   var optionTextList = <String>[];
@@ -173,9 +170,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                             Navigator.pop(context);
                           },
                           child: Container(
-                            decoration: BoxDecoration(
-                                color: MyTheme.colorAccent,
-                                shape: BoxShape.circle),
+                            decoration: BoxDecoration(color: MyTheme.colorAccent, shape: BoxShape.circle),
                             child: Padding(
                               padding: EdgeInsets.all(MyTheme.marginExtraSmall),
                               child: const Icon(
@@ -198,8 +193,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       width: MediaQuery.of(context).size.width,
                       child: GetX<QuestionnaireController>(
                         builder: (controller) {
-                          var questionList =
-                              questionnaireController.questionnaireList;
+                          var questionList = questionnaireController.questionnaireList;
                           totalQuestions = questionList.length;
                           if (totalQuestions == 0) {
                             return SizedBox(
@@ -226,16 +220,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Expanded(
                                           child: Text(
-                                            questionList.isNotEmpty
-                                                ? questionList[
-                                                        currentQuestionPos]
-                                                    .title
-                                                : "",
+                                            questionList.isNotEmpty ? questionList[currentQuestionPos].title : "",
                                             style: textStyleTitle.copyWith(
                                               color: MyTheme.colorTextDark,
                                             ),
@@ -269,18 +258,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           child: OutlinedButton.icon(
                                             onPressed: () {
                                               setState(() {
-                                                var questionId =
-                                                    questionStack.pop();
-                                                var question =
-                                                    questionnaireController
-                                                        .questionnaireList
-                                                        .where((e) =>
-                                                            e.id == questionId);
+                                                var questionId = questionStack.pop();
+                                                var question = questionnaireController.questionnaireList
+                                                    .where((e) => e.id == questionId);
                                                 currentQuestionPos =
-                                                    questionnaireController
-                                                        .questionnaireList
-                                                        .indexOf(
-                                                            question.first);
+                                                    questionnaireController.questionnaireList.indexOf(question.first);
                                                 selectedOptionPos = null;
                                                 selectedItem = null;
                                                 countrySelectedItem = null;
@@ -298,21 +280,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             label: Text(
                                               "Previous",
                                               textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: MyTheme.colorPrimary),
+                                              style: TextStyle(color: MyTheme.colorPrimary),
                                             ),
                                           ),
                                         ),
                                         const Spacer(),
                                         Visibility(
-                                          visible:
-                                              currentQuestion?.isOptional ??
-                                                  false,
+                                          visible: currentQuestion?.isOptional ?? false,
                                           child: OutlinedButton.icon(
                                             onPressed: () {
                                               setState(() {
-                                                _verifyNextQuestion(
-                                                    selectedOptionPos);
+                                                _verifyNextQuestion(selectedOptionPos);
                                                 selectedOptionPos = null;
                                                 selectedItem = null;
                                                 countrySelectedItem = null;
@@ -325,8 +303,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             icon: Text(
                                               "Skip",
                                               textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: MyTheme.colorPrimary),
+                                              style: TextStyle(color: MyTheme.colorPrimary),
                                             ),
                                             label: Icon(
                                               Icons.fast_forward_rounded,
@@ -341,154 +318,92 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         OutlinedButton.icon(
                                           onPressed: () {
                                             setState(() {
+                                              isOtherChecked = othersMap.isNotEmpty;
+
+                                              otherValue = "Please specify";
                                               othersMap.forEach((key, value) {
-                                                TextEditingController?
-                                                    controller =
-                                                    _controllers[key];
-                                                var text =
-                                                    controller?.text ?? "";
-                                                othersMap[key] =
-                                                    text;
+                                                TextEditingController? controller = _controllers[key];
+                                                var text = controller?.text ?? "";
+                                                othersMap[key] = text;
                                                 if (text.isEmpty) {
                                                   otherValue = "";
                                                 }
                                               });
 
-                                              isOtherChecked =
-                                                  othersMap.isNotEmpty;
-                                              othersMap.forEach((key, value) {
-                                                if (value == null) {
-                                                  otherValue = "";
-                                                }
-                                              });
-                                              isQuestionsEnd =
-                                                  currentQuestionPos ==
-                                                      totalQuestions - 2;
-                                              if (currentQuestionPos <
-                                                  totalQuestions - 1) {
+                                              isQuestionsEnd = currentQuestionPos == totalQuestions - 2;
+                                              if (currentQuestionPos < totalQuestions - 1) {
                                                 if (answer.isEmpty) {
-                                                  answer =
-                                                      answerEditingController
-                                                          .text
-                                                          .toString();
+                                                  answer = answerEditingController.text.toString();
                                                 }
-                                                if (answer.isEmpty &&
-                                                    currentQuestion?.type ==
-                                                        "name") {
-                                                  var firstName =
-                                                      firstNameEditingController
-                                                          .text
-                                                          .toString()
-                                                          .trim();
-                                                  var middleName =
-                                                      middleNameEditingController
-                                                          .text
-                                                          .toString()
-                                                          .trim();
-                                                  var lastName =
-                                                      lastNameEditingController
-                                                          .text
-                                                          .toString()
-                                                          .trim();
+                                                if (answer.isEmpty && currentQuestion?.type == "name") {
+                                                  var firstName = firstNameEditingController.text.toString().trim();
+                                                  var middleName = middleNameEditingController.text.toString().trim();
+                                                  var lastName = lastNameEditingController.text.toString().trim();
 
                                                   if (firstName.isEmpty) {
                                                     _showSnackBar(
-                                                        title:
-                                                            "First name required",
-                                                        message:
-                                                            "Please enter first name");
+                                                        title: "First name required",
+                                                        message: "Please enter first name");
                                                   } else if (lastName.isEmpty) {
                                                     _showSnackBar(
-                                                        title:
-                                                            "Last name required",
-                                                        message:
-                                                            "Please enter last name");
+                                                        title: "Last name required", message: "Please enter last name");
                                                   } else {
-                                                    questionStack.push(
-                                                        currentQuestionId);
+                                                    questionStack.push(currentQuestionId);
 
                                                     answer =
                                                         "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
-                                                    _collectAndSaveAnswer(
-                                                        false);
-                                                    _verifyNextQuestion(
-                                                        selectedOptionPos);
+                                                    _collectAndSaveAnswer(false);
+                                                    _verifyNextQuestion(selectedOptionPos);
                                                     selectedOptionPos = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                   }
-                                                } else if (currentQuestion
-                                                            ?.type ==
-                                                        "length" ||
-                                                    currentQuestion?.type ==
-                                                        "mass" ||
-                                                    currentQuestion?.type ==
-                                                        "duration") {
-                                                  answer =
-                                                      answerEditingController
-                                                          .text
-                                                          .toString();
+                                                } else if (currentQuestion?.type == "length" ||
+                                                    currentQuestion?.type == "mass" ||
+                                                    currentQuestion?.type == "duration") {
+                                                  answer = answerEditingController.text.toString();
                                                   if (answer.isEmpty) {
                                                     _showSnackBar(
-                                                        title:
-                                                            "Answer Required",
-                                                        message:
-                                                            "Please type / or select your answer");
+                                                        title: "Answer Required",
+                                                        message: "Please type / or select your answer");
                                                   } else {
-                                                    questionStack.push(
-                                                        currentQuestionId);
-                                                    answer =
-                                                        "$answer ${answerType.toLowerCase()}";
-                                                    _collectAndSaveAnswer(
-                                                        false);
-                                                    _verifyNextQuestion(
-                                                        selectedOptionPos);
+                                                    questionStack.push(currentQuestionId);
+                                                    answer = "$answer ${answerType.toLowerCase()}";
+                                                    _collectAndSaveAnswer(false);
+                                                    _verifyNextQuestion(selectedOptionPos);
                                                     selectedOptionPos = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                   }
-                                                } else if (currentQuestion
-                                                            ?.type ==
-                                                        "multiple" &&
+                                                } else if (currentQuestion?.type == "multiple" &&
                                                     isOtherChecked &&
                                                     otherValue.isEmpty) {
                                                   _showSnackBar(
                                                       title: "Answer Required",
-                                                      message:
-                                                          "Please specify other");
-                                                } else if (answer.isEmpty &&
-                                                    answerItemList.isEmpty) {
+                                                      message: "Please specify in the text box");
+                                                } else if (answer.isEmpty && answerItemList.isEmpty) {
                                                   _showSnackBar(
                                                       title: "Answer Required",
-                                                      message:
-                                                          "Please type / or select your answer");
+                                                      message: "Please type / or select your answer");
                                                 } else {
-                                                  questionStack
-                                                      .push(currentQuestionId);
+                                                  questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
-                                                  _verifyNextQuestion(
-                                                      selectedOptionPos);
+                                                  _verifyNextQuestion(selectedOptionPos);
                                                   selectedOptionPos = null;
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                 }
                                               } else {
                                                 if (answer.isEmpty) {
-                                                  answer =
-                                                      answerEditingController
-                                                          .text
-                                                          .toString();
+                                                  answer = answerEditingController.text.toString();
                                                 }
-                                                if (answer.isEmpty &&
-                                                    answerItemList.isEmpty) {
+                                                if (answer.isEmpty && answerItemList.isEmpty) {
                                                   isQuestionsEnd = true;
                                                   _showSnackBar(
                                                       title: "Answer Required",
-                                                      message:
-                                                          "Please type / or select your answer");
+                                                      message: "Please type / or select your answer");
                                                 } else {
-                                                  questionStack
-                                                      .push(currentQuestionId);
+                                                  questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(true);
                                                 }
                                               }
@@ -497,8 +412,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           icon: Text(
                                             isQuestionsEnd ? "Submit" : "Next",
                                             textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color: MyTheme.colorPrimary),
+                                            style: TextStyle(color: MyTheme.colorPrimary),
                                           ),
                                           label: Icon(
                                             Icons.arrow_forward_ios,
@@ -520,12 +434,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
                 Visibility(
                   visible: questionnaireController.questionnaireList.isNotEmpty
-                      ? questionnaireController
-                              .questionnaireList[currentQuestionPos]
-                              .hasCopyright &&
-                          questionnaireController
-                                  .questionnaireList[currentQuestionPos].type ==
-                              "image"
+                      ? questionnaireController.questionnaireList[currentQuestionPos].hasCopyright &&
+                          questionnaireController.questionnaireList[currentQuestionPos].type == "image"
                       : false,
                   child: SizedBox(
                     height: MyTheme.marginRegular,
@@ -533,12 +443,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
                 Visibility(
                   visible: questionnaireController.questionnaireList.isNotEmpty
-                      ? questionnaireController
-                              .questionnaireList[currentQuestionPos]
-                              .hasCopyright &&
-                          questionnaireController
-                                  .questionnaireList[currentQuestionPos].type ==
-                              "image"
+                      ? questionnaireController.questionnaireList[currentQuestionPos].hasCopyright &&
+                          questionnaireController.questionnaireList[currentQuestionPos].type == "image"
                       : false,
                   child: Padding(
                     padding: EdgeInsets.symmetric(
@@ -555,8 +461,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
                 Visibility(
                   visible: questionnaireController.questionnaireList.isNotEmpty
-                      ? questionnaireController
-                          .questionnaireList[currentQuestionPos].hasCopyright
+                      ? questionnaireController.questionnaireList[currentQuestionPos].hasCopyright
                       : false,
                   child: SizedBox(
                     height: MyTheme.marginSmall,
@@ -564,8 +469,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
                 Visibility(
                   visible: questionnaireController.questionnaireList.isNotEmpty
-                      ? questionnaireController
-                          .questionnaireList[currentQuestionPos].hasCopyright
+                      ? questionnaireController.questionnaireList[currentQuestionPos].hasCopyright
                       : false,
                   child: Padding(
                     padding: EdgeInsets.symmetric(
@@ -596,8 +500,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       var answerMap = HashMap<String, String>();
       var nameList = questionItem.answer!.answer.toString().split(";");
       for (var element in nameList) {
-        answerMap[element.split("->")[0]] =
-            element.split("->").length < 2 ? "" : element.split("->")[1];
+        answerMap[element.split("->")[0]] = element.split("->").length < 2 ? "" : element.split("->")[1];
       }
 
       firstNameEditingController.text = answerMap["Firstname"] ?? "";
@@ -752,8 +655,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null && selectedItem == null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
       var answerPos = optionTextList.indexOf(answer);
-      selectedItem = optionList[answerPos];
-      selectedOptionPos = optionList.indexOf(selectedItem!);
+      if(!answerPos.isNegative){
+        selectedItem = optionList[answerPos];
+        selectedOptionPos = optionList.indexOf(selectedItem!);
+      }
     } else {
       selectedItem.isBlank ?? questionItem.options[0];
     }
@@ -792,8 +697,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               selectedItem = optionItem!;
               selectedOptionPos = optionList.indexOf(optionItem);
               answer = selectedItem!.title!;
-              isQuestionsEnd =
-                  !_hasNextQuestion(optionList.indexOf(selectedItem!));
+              isQuestionsEnd = !_hasNextQuestion(optionList.indexOf(selectedItem!));
             });
           },
         ),
@@ -833,10 +737,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
               ),
             ),
-            placeholder: (context, url) =>
-                Image.asset("assets/images/image_placeholder.png"),
-            errorWidget: (context, url, error) =>
-                Image.asset("assets/images/image_placeholder.png"),
+            placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
+            errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
           ),
         ),
         SizedBox(
@@ -945,11 +847,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null) {
       answerEditingController.text = questionItem.answer!.answer;
 
-      answerEditingController.text =
-          questionItem.answer!.answer.replaceAll(RegExp("[^.0-9]"), "");
+      answerEditingController.text = questionItem.answer!.answer.replaceAll(RegExp("[^.0-9]"), "");
 
-      answerType =
-          questionItem.answer!.answer.replaceAll(RegExp("[^A-Za-z]"), "");
+      answerType = questionItem.answer!.answer.replaceAll(RegExp("[^A-Za-z]"), "");
     }
 
     return Column(
@@ -1001,9 +901,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _showDatePickerLayout(QuestionItem questionItem) {
     if (questionItem.answer != null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
-      _selectedDate = _selectedDate == null
-          ? DateFormat("yyyy-MM-dd").parse(answer)
-          : DateTime.now();
+      _selectedDate = _selectedDate == null ? DateFormat("yyyy-MM-dd").parse(answer) : DateTime.now();
     } else {
       _selectedDate = DateTime.now();
     }
@@ -1041,8 +939,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       setState(() {
         _selectedDate = pickedDate;
         setState(() {
-          answer =
-              "${_selectedDate!.year}-${_selectedDate!.month}-${_selectedDate!.day}";
+          answer = "${_selectedDate!.year}-${_selectedDate!.month}-${_selectedDate!.day}";
         });
       });
     }
@@ -1053,25 +950,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
         if (element.contains("->")) {
+          answerItemList.add(element.split("->")[0].trim());
           optionMap[element.split("->")[0].trim()] = true;
-          othersMap[element.split("->")[0].trim()] =
-              element.split("->")[1].trim();
+          othersMap[element.split("->")[0].trim()] = element.split("->")[1].trim();
         } else {
           optionMap[element.trim()] = true;
-        }
-        answerItemList.add(element);
-        if (element.split("->")[0] == "Other") {
-          isOtherChecked = true;
-          //otherTextEditingController.text = element.split("->")[1];
+          answerItemList.add(element);
         }
       }
     }
-
-    //clear text editing controller
-    for (var controller in _controllers.values) {
-      controller.dispose();
-    }
-    _controllers.clear();
 
     return ListView.builder(
       padding: EdgeInsets.zero,
@@ -1080,9 +967,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       itemCount: questionItem.options.length,
       itemBuilder: (context, index) {
         var option = questionItem.options[index];
-        TextEditingController controller = TextEditingController();
-        _controllers[option.title!.trim()] = controller;
-        controller.text = othersMap[option.title!.trim()] ?? "";
+
+        TextEditingController controller;
+
+        if (!_controllers.containsKey(option.title!.trim())) {
+          controller = TextEditingController();
+          _controllers[option.title!.trim()] = controller;
+          controller.text = othersMap[option.title!.trim()] ?? "";
+        } else {
+          controller = _controllers[option.title!.trim()]!;
+          controller.text = othersMap[option.title!.trim()] ?? "";
+        }
 
         return CheckboxListTile(
           controlAffinity: ListTileControlAffinity.leading,
@@ -1091,6 +986,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           dense: true,
           onChanged: (bool? isChecked) {
             setState(() {
+              if (othersMap.isNotEmpty) {
+                othersMap.forEach((key, value) {
+                  othersMap[key] = _controllers[key]?.text;
+                });
+              }
               if (questionItem.maxSelect != null) {
                 if (questionItem.maxSelect! > answerItemList.length) {
                   optionMap[option.title!.trim()] = isChecked!;
@@ -1126,8 +1026,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             option.title!,
             style: textStyleNormal,
           ),
-          subtitle: (option.extraInfo == "text box" &&
-                      optionMap.containsKey(option.title!.trim())
+          subtitle: (option.extraInfo == "text box" && optionMap.containsKey(option.title!.trim())
                   ? optionMap[option.title!.trim()]!
                   : false)
               ? InputFieldWithTitle(
@@ -1184,8 +1083,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       if (optionItem.nextQuestionId != null) {
         for (var element in questionnaireController.questionnaireList) {
           if (element.id == optionItem.nextQuestionId) {
-            currentQuestionPos =
-                questionnaireController.questionnaireList.indexOf(element);
+            currentQuestionPos = questionnaireController.questionnaireList.indexOf(element);
             break;
           }
         }
@@ -1219,8 +1117,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
   void _collectAndSaveAnswer(bool isEnd) {
     if (answer.isEmpty && answerItemList.isNotEmpty) {
-      if (isOtherChecked && otherValue.isNotEmpty) {
-        answerItemList.add("Other->$otherValue");
+      if (isOtherChecked && othersMap.isNotEmpty) {
+        othersMap.forEach((key, value) {
+          if (value != null) {
+            answerItemList.removeWhere((item) => item.startsWith(key));
+            answerItemList.add("$key->$value");
+          } else {
+            answerItemList.removeWhere((item) => item.startsWith(key));
+          }
+        });
       }
       for (String answerItem in answerItemList) {
         answer += "$answerItem;";
@@ -1241,6 +1146,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     answerItemList.clear();
     answerEditingController.clear();
     optionMap.clear();
+    othersMap.clear();
 
     //dispose all controller & clear list
     for (var controller in _controllers.values) {
@@ -1255,16 +1161,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _submitAnswers() async {
-    var answerResponse = AnswerListResponse(
-        module: widget.moduleId, kit_code: widget.kitCode, answers: answerList);
+    var answerResponse = AnswerListResponse(module: widget.moduleId, kit_code: widget.kitCode, answers: answerList);
     var answersJson = jsonEncode(answerResponse.toJson());
-    var response =
-        await QuestionnaireRepository().submitAnswers(answers: answersJson);
+    var response = await QuestionnaireRepository().submitAnswers(answers: answersJson);
     if (response.statusCode == 200) {
-      _showSnackBar(
-          title: "Success",
-          message: "Answers submitted successfully",
-          isSuccess: true);
+      _showSnackBar(title: "Success", message: "Answers submitted successfully", isSuccess: true);
     } else {
       var responseBody = jsonDecode(response.body);
       var message = "";
@@ -1278,10 +1179,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     Navigator.pop(context);
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
