@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/utils/variables.dart';
+import 'package:genofax_flutter/views/kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/main/nutrition_page.dart';
 import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
@@ -22,13 +23,7 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   var navigationController = Get.put(NavigationController());
 
-  final List _pages = [
-    const HomePage(),
-    const ScorePage(),
-    const NutritionPage(),
-    const ShopPage(),
-    const MenuPage()
-  ];
+  final List _pages = [const HomePage(), const ScorePage(), const NutritionPage(), const ShopPage(), const MenuPage()];
 
   late Widget _currentPage;
 
@@ -133,7 +128,11 @@ class _MainPageState extends State<MainPage> {
   }
 
   void changeTab(int index) {
-    if (!Variables.hasReport && index > 0 && index < 3) {
+    if (!Variables.hasKit && index > 0 && index < 3) {
+      Navigator.push(context, MaterialPageRoute(builder: (context) {
+        return const AddKitPage();
+      }));
+    } else if (!Variables.hasReport && index > 0 && index < 3) {
       Navigator.push(context, MaterialPageRoute(builder: (context) {
         return const QuestionCategoryPage();
       }));
