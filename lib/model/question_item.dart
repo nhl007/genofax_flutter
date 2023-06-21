@@ -1,10 +1,8 @@
 import 'dart:convert';
 
-QuestionListResponse questionListResponseFromJson(String str) =>
-    QuestionListResponse.fromJson(json.decode(str));
+QuestionListResponse questionListResponseFromJson(String str) => QuestionListResponse.fromJson(json.decode(str));
 
-String questionListResponseToJson(QuestionListResponse data) =>
-    json.encode(data.toJson());
+String questionListResponseToJson(QuestionListResponse data) => json.encode(data.toJson());
 
 class QuestionListResponse {
   QuestionListResponse({
@@ -17,11 +15,9 @@ class QuestionListResponse {
   List<QuestionItem> data;
   String module;
 
-  factory QuestionListResponse.fromJson(Map<String, dynamic> json) =>
-      QuestionListResponse(
+  factory QuestionListResponse.fromJson(Map<String, dynamic> json) => QuestionListResponse(
         success: json["success"],
-        data: List<QuestionItem>.from(
-            json["data"].map((x) => QuestionItem.fromJson(x))),
+        data: List<QuestionItem>.from(json["data"].map((x) => QuestionItem.fromJson(x))),
         module: json["module"],
       );
 
@@ -37,6 +33,7 @@ class QuestionItem {
     required this.id,
     required this.moduleId,
     required this.title,
+    required this.optionalSubtitle,
     required this.isOptional,
     required this.hasCopyright,
     required this.type,
@@ -53,6 +50,7 @@ class QuestionItem {
   bool isOptional;
   bool hasCopyright;
   String title;
+  String? optionalSubtitle;
   String type;
   int? maxSelect;
   DateTime? createdAt;
@@ -65,28 +63,23 @@ class QuestionItem {
         id: json["id"],
         moduleId: json["module_id"],
         title: json["title"],
+        optionalSubtitle: json["optional_subtitle"],
         isOptional: json["is_optional"],
         hasCopyright: json["has_copyright"],
         type: json["type"],
         maxSelect: json["max_select"],
-        createdAt: json["created_at"] == null
-            ? null
-            : DateTime.parse(json["created_at"]),
-        updatedAt: json["updated_at"] == null
-            ? null
-            : DateTime.parse(json["updated_at"]),
-        options:
-            List<Option>.from(json["options"].map((x) => Option.fromJson(x))),
+        createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+        options: List<Option>.from(json["options"].map((x) => Option.fromJson(x))),
         answer: json["answer"] == null ? null : Answer.fromJson(json["answer"]),
-        document: json["document"] == null
-            ? null
-            : Document.fromJson(json["document"]),
+        document: json["document"] == null ? null : Document.fromJson(json["document"]),
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "module_id": moduleId,
         "title": title,
+        "optional_subtitle": optionalSubtitle,
         "is_optional": isOptional,
         "has_copyright": hasCopyright,
         "type": type,
@@ -127,12 +120,8 @@ class Option {
         value: json["value"],
         extraInfo: json["extra_info"],
         nextQuestionId: json["next_question_id"],
-        createdAt: json["created_at"] == null
-            ? null
-            : DateTime.parse(json["created_at"]),
-        updatedAt: json["updated_at"] == null
-            ? null
-            : DateTime.parse(json["updated_at"]),
+        createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {

@@ -217,7 +217,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 padding: EdgeInsets.all(MyTheme.marginRegular),
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,6 +240,22 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           ),
                                         )
                                       ],
+                                    ),
+                                    Visibility(
+                                      visible: questionList[currentQuestionPos].optionalSubtitle != null,
+                                      child: SizedBox(
+                                        height: MyTheme.marginExtraSmall,
+                                      ),
+                                    ),
+                                    Visibility(
+                                      visible: questionList[currentQuestionPos].optionalSubtitle != null,
+                                      child: Text(
+                                        questionList.isNotEmpty
+                                            ? questionList[currentQuestionPos].optionalSubtitle.toString()
+                                            : "",
+                                        textAlign: TextAlign.start,
+                                        style: textStyleNormal.copyWith(fontStyle: FontStyle.italic),
+                                      ),
                                     ),
                                     SizedBox(
                                       height: MyTheme.marginRegular,
@@ -655,7 +671,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null && selectedItem == null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
       var answerPos = optionTextList.indexOf(answer);
-      if(!answerPos.isNegative){
+      if (!answerPos.isNegative) {
         selectedItem = optionList[answerPos];
         selectedOptionPos = optionList.indexOf(selectedItem!);
       }
