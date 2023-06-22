@@ -1045,11 +1045,13 @@ class _HomePageState extends State<HomePage> {
                 SizedBox(
                   height: MyTheme.marginSmall,
                 ),
-                Html(
-                  data: food.description,
-                  style: {
-                    "body": htmlTextStyle,
-                  },
+                Expanded(
+                  child: Html(
+                    data: food.description,
+                    style: {
+                      "body": htmlTextStyle,
+                    },
+                  ),
                 ),
                 SizedBox(
                   height: MyTheme.marginSmall,

@@ -542,6 +542,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               maxLines: 1,
               style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: firstNameEditingController,
+              onTap: () => firstNameEditingController.selection =
+                  TextSelection(baseOffset: 0, extentOffset: firstNameEditingController.value.text.length),
               decoration: const InputDecoration.collapsed(
                 hintText: "First name",
               ),
@@ -567,6 +569,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               maxLines: 1,
               style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: middleNameEditingController,
+              onTap: () => middleNameEditingController.selection =
+                  TextSelection(baseOffset: 0, extentOffset: middleNameEditingController.value.text.length),
               decoration: const InputDecoration.collapsed(
                 hintText: "Middle name",
               ),
@@ -592,6 +596,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               maxLines: 1,
               style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: lastNameEditingController,
+              onTap: () => lastNameEditingController.selection =
+                  TextSelection(baseOffset: 0, extentOffset: lastNameEditingController.value.text.length),
               decoration: const InputDecoration.collapsed(
                 hintText: "Last name",
               ),
@@ -623,6 +629,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           maxLines: 4,
           style: textStyleNormal,
           controller: answerEditingController,
+          onTap: () => answerEditingController.selection = TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
           decoration: const InputDecoration.collapsed(
             hintText: "Please type your ans...",
           ),
@@ -652,6 +659,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           maxLines: 1,
           style: textStyleNormal,
           controller: answerEditingController,
+          onTap: () => answerEditingController.selection = TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
           decoration: const InputDecoration.collapsed(
             hintText: "Please type your ans...",
           ),
@@ -901,9 +909,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             child: TextField(
               keyboardType: TextInputType.number,
               obscureText: false,
-              maxLines: 2,
+              maxLines: 1,
               style: textStyleNormal,
               controller: answerEditingController,
+              onTap: () => answerEditingController.selection =
+                  TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
               decoration: const InputDecoration.collapsed(
                 hintText: "Please type your ans...",
               ),
