@@ -82,13 +82,17 @@ class _HomePageState extends State<HomePage> {
                                     Row(
                                       children: [
                                         SizedBox(
-                                          width: MediaQuery.of(context).size.width * 0.65,
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.65,
                                           child: GetX<AuthController>(
                                             builder: (controller) {
                                               return Text(
                                                 authController.userName,
                                                 style: TextStyle(
-                                                    fontSize: MyTheme.textSizeLarge,
+                                                    fontSize:
+                                                        MyTheme.textSizeLarge,
                                                     fontWeight: FontWeight.bold,
                                                     color: Colors.white),
                                               );
@@ -131,37 +135,49 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginSmall,
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: MyTheme.marginSmall),
                             child: Row(
                               children: [
                                 Expanded(
                                   flex: 1,
                                   child: SizedBox(
-                                    width: MediaQuery.of(context).size.width * 0.50,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.50,
                                     height: 200,
-                                    child: GetX<AuthController>(builder: (controller) {
+                                    child: GetX<AuthController>(
+                                        builder: (controller) {
                                       return Card(
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                kitController.dashboardCards.isNotEmpty
-                                                    ? kitController.dashboardCards[0].name!
+                                                kitController.dashboardCards
+                                                        .isNotEmpty
+                                                    ? kitController
+                                                        .dashboardCards[0].name!
                                                     : "",
                                                 style: TextStyle(
-                                                  color: MyTheme.colorTextHeading,
-                                                  fontSize: MyTheme.textSizeLarge,
+                                                  color:
+                                                      MyTheme.colorTextHeading,
+                                                  fontSize:
+                                                      MyTheme.textSizeLarge,
                                                 ),
                                               ),
                                               SizedBox(
-                                                height: MyTheme.marginExtraSmall,
+                                                height:
+                                                    MyTheme.marginExtraSmall,
                                               ),
                                               Text(
-                                                kitController.dashboardCards.isNotEmpty
-                                                    ? kitController.dashboardCards[0].group!
+                                                kitController.dashboardCards
+                                                        .isNotEmpty
+                                                    ? kitController
+                                                        .dashboardCards[0]
+                                                        .group!
                                                     : "",
                                                 style: textStyleSmall,
                                               ),
@@ -180,28 +196,48 @@ class _HomePageState extends State<HomePage> {
                                                         showTicks: false,
                                                         minimum: 0,
                                                         maximum: 10,
-                                                        axisLineStyle: AxisLineStyle(
+                                                        axisLineStyle:
+                                                            AxisLineStyle(
                                                           thickness: 30,
                                                           color: MyTheme.white,
-                                                          gradient: SweepGradient(
+                                                          gradient:
+                                                              SweepGradient(
                                                             colors: <Color>[
-                                                              MyTheme.colorExcellent,
+                                                              MyTheme
+                                                                  .colorExcellent,
                                                               MyTheme.colorSafe,
-                                                              MyTheme.colorDanger,
+                                                              MyTheme
+                                                                  .colorDanger,
                                                             ],
-                                                            stops: const <double>[0, 0.5, 1],
+                                                            stops: const <
+                                                                double>[
+                                                              0,
+                                                              0.5,
+                                                              1
+                                                            ],
                                                           ),
                                                         ),
-                                                        pointers: <GaugePointer>[
+                                                        pointers: <
+                                                            GaugePointer>[
                                                           NeedlePointer(
                                                             needleStartWidth: 1,
                                                             needleEndWidth: 1,
-                                                            lengthUnit: GaugeSizeUnit.factor,
+                                                            lengthUnit:
+                                                                GaugeSizeUnit
+                                                                    .factor,
                                                             needleLength: 0.99,
-                                                            value: kitController.dashboardCards.length > 1
-                                                                ? kitController.dashboardCards[0].position!.toDouble()
+                                                            value: kitController
+                                                                        .dashboardCards
+                                                                        .length >
+                                                                    1
+                                                                ? kitController
+                                                                    .dashboardCards[
+                                                                        0]
+                                                                    .position!
+                                                                    .toDouble()
                                                                 : 1,
-                                                            enableAnimation: true,
+                                                            enableAnimation:
+                                                                true,
                                                           )
                                                         ],
                                                       )
@@ -222,9 +258,11 @@ class _HomePageState extends State<HomePage> {
                                 Expanded(
                                   flex: 1,
                                   child: SizedBox(
-                                    width: MediaQuery.of(context).size.width * 0.50,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.50,
                                     height: 200,
-                                    child: GetX<AuthController>(builder: (controller) {
+                                    child: GetX<AuthController>(
+                                        builder: (controller) {
                                       return Card(
                                         elevation: 3,
                                         child: Padding(
@@ -235,29 +273,41 @@ class _HomePageState extends State<HomePage> {
                                             bottom: 4,
                                           ),
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                kitController.dashboardCards.length > 3
-                                                    ? kitController.dashboardCards[3].name!
+                                                kitController.dashboardCards
+                                                            .length >
+                                                        3
+                                                    ? kitController
+                                                        .dashboardCards[3].name!
                                                     : "",
                                                 style: TextStyle(
-                                                  color: MyTheme.colorTextHeading,
-                                                  fontSize: MyTheme.textSizeLarge,
+                                                  color:
+                                                      MyTheme.colorTextHeading,
+                                                  fontSize:
+                                                      MyTheme.textSizeLarge,
                                                 ),
                                               ),
                                               SizedBox(
-                                                height: MyTheme.marginExtraSmall,
+                                                height:
+                                                    MyTheme.marginExtraSmall,
                                               ),
                                               Text(
-                                                kitController.dashboardCards.length > 3
-                                                    ? kitController.dashboardCards[3].group!
+                                                kitController.dashboardCards
+                                                            .length >
+                                                        3
+                                                    ? kitController
+                                                        .dashboardCards[3]
+                                                        .group!
                                                     : "",
                                                 style: textStyleSmall,
                                               ),
                                               Expanded(
                                                 child: Row(
-                                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.end,
                                                   children: [
                                                     const Spacer(),
                                                     Image.asset(
@@ -282,37 +332,51 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginExtraSmall,
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: MyTheme.marginSmall),
                             child: Row(
                               children: [
                                 Expanded(
                                   flex: 1,
                                   child: SizedBox(
-                                    width: MediaQuery.of(context).size.width * 0.50,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.50,
                                     height: 200,
-                                    child: GetX<AuthController>(builder: (controller) {
+                                    child: GetX<AuthController>(
+                                        builder: (controller) {
                                       return Card(
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                kitController.dashboardCards.length > 1
-                                                    ? kitController.dashboardCards[1].name!
+                                                kitController.dashboardCards
+                                                            .length >
+                                                        1
+                                                    ? kitController
+                                                        .dashboardCards[1].name!
                                                     : "",
                                                 style: TextStyle(
-                                                  color: MyTheme.colorTextHeading,
-                                                  fontSize: MyTheme.textSizeLarge,
+                                                  color:
+                                                      MyTheme.colorTextHeading,
+                                                  fontSize:
+                                                      MyTheme.textSizeLarge,
                                                 ),
                                               ),
                                               SizedBox(
-                                                height: MyTheme.marginExtraSmall,
+                                                height:
+                                                    MyTheme.marginExtraSmall,
                                               ),
                                               Text(
-                                                kitController.dashboardCards.length > 1
-                                                    ? kitController.dashboardCards[1].group!
+                                                kitController.dashboardCards
+                                                            .length >
+                                                        1
+                                                    ? kitController
+                                                        .dashboardCards[1]
+                                                        .group!
                                                     : "",
                                                 style: textStyleSmall,
                                               ),
@@ -331,28 +395,48 @@ class _HomePageState extends State<HomePage> {
                                                         showTicks: false,
                                                         minimum: 0,
                                                         maximum: 10,
-                                                        axisLineStyle: AxisLineStyle(
+                                                        axisLineStyle:
+                                                            AxisLineStyle(
                                                           thickness: 30,
                                                           color: MyTheme.white,
-                                                          gradient: SweepGradient(
+                                                          gradient:
+                                                              SweepGradient(
                                                             colors: <Color>[
-                                                              MyTheme.colorDanger,
+                                                              MyTheme
+                                                                  .colorDanger,
                                                               MyTheme.colorSafe,
-                                                              MyTheme.colorExcellent,
+                                                              MyTheme
+                                                                  .colorExcellent,
                                                             ],
-                                                            stops: const <double>[0, 0.5, 1],
+                                                            stops: const <
+                                                                double>[
+                                                              0,
+                                                              0.5,
+                                                              1
+                                                            ],
                                                           ),
                                                         ),
-                                                        pointers: <GaugePointer>[
+                                                        pointers: <
+                                                            GaugePointer>[
                                                           NeedlePointer(
                                                             needleStartWidth: 1,
                                                             needleEndWidth: 1,
-                                                            lengthUnit: GaugeSizeUnit.factor,
+                                                            lengthUnit:
+                                                                GaugeSizeUnit
+                                                                    .factor,
                                                             needleLength: 0.99,
-                                                            value: kitController.dashboardCards.length > 2
-                                                                ? kitController.dashboardCards[1].position!.toDouble()
+                                                            value: kitController
+                                                                        .dashboardCards
+                                                                        .length >
+                                                                    2
+                                                                ? kitController
+                                                                    .dashboardCards[
+                                                                        1]
+                                                                    .position!
+                                                                    .toDouble()
                                                                 : 1,
-                                                            enableAnimation: true,
+                                                            enableAnimation:
+                                                                true,
                                                           )
                                                         ],
                                                       )
@@ -373,31 +457,44 @@ class _HomePageState extends State<HomePage> {
                                 Expanded(
                                   flex: 1,
                                   child: SizedBox(
-                                    width: MediaQuery.of(context).size.width * 0.50,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.50,
                                     height: 200,
-                                    child: GetX<AuthController>(builder: (controller) {
+                                    child: GetX<AuthController>(
+                                        builder: (controller) {
                                       return Card(
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                kitController.dashboardCards.length > 2
-                                                    ? kitController.dashboardCards[2].name!
+                                                kitController.dashboardCards
+                                                            .length >
+                                                        2
+                                                    ? kitController
+                                                        .dashboardCards[2].name!
                                                     : "",
                                                 style: TextStyle(
-                                                  color: MyTheme.colorTextHeading,
-                                                  fontSize: MyTheme.textSizeLarge,
+                                                  color:
+                                                      MyTheme.colorTextHeading,
+                                                  fontSize:
+                                                      MyTheme.textSizeLarge,
                                                 ),
                                               ),
                                               SizedBox(
-                                                height: MyTheme.marginExtraSmall,
+                                                height:
+                                                    MyTheme.marginExtraSmall,
                                               ),
                                               Text(
-                                                kitController.dashboardCards.length > 2
-                                                    ? kitController.dashboardCards[2].group!
+                                                kitController.dashboardCards
+                                                            .length >
+                                                        2
+                                                    ? kitController
+                                                        .dashboardCards[2]
+                                                        .group!
                                                     : "",
                                                 style: textStyleSmall,
                                               ),
@@ -416,28 +513,48 @@ class _HomePageState extends State<HomePage> {
                                                         showTicks: false,
                                                         minimum: 0,
                                                         maximum: 10,
-                                                        axisLineStyle: AxisLineStyle(
+                                                        axisLineStyle:
+                                                            AxisLineStyle(
                                                           thickness: 30,
                                                           color: MyTheme.white,
-                                                          gradient: SweepGradient(
+                                                          gradient:
+                                                              SweepGradient(
                                                             colors: <Color>[
-                                                              MyTheme.colorDanger,
+                                                              MyTheme
+                                                                  .colorDanger,
                                                               MyTheme.colorSafe,
-                                                              MyTheme.colorExcellent,
+                                                              MyTheme
+                                                                  .colorExcellent,
                                                             ],
-                                                            stops: const <double>[0, 0.5, 1],
+                                                            stops: const <
+                                                                double>[
+                                                              0,
+                                                              0.5,
+                                                              1
+                                                            ],
                                                           ),
                                                         ),
-                                                        pointers: <GaugePointer>[
+                                                        pointers: <
+                                                            GaugePointer>[
                                                           NeedlePointer(
                                                             needleStartWidth: 1,
                                                             needleEndWidth: 1,
-                                                            lengthUnit: GaugeSizeUnit.factor,
+                                                            lengthUnit:
+                                                                GaugeSizeUnit
+                                                                    .factor,
                                                             needleLength: 0.99,
-                                                            value: kitController.dashboardCards.length > 3
-                                                                ? kitController.dashboardCards[2].position!.toDouble()
+                                                            value: kitController
+                                                                        .dashboardCards
+                                                                        .length >
+                                                                    3
+                                                                ? kitController
+                                                                    .dashboardCards[
+                                                                        2]
+                                                                    .position!
+                                                                    .toDouble()
                                                                 : 1,
-                                                            enableAnimation: true,
+                                                            enableAnimation:
+                                                                true,
                                                           )
                                                         ],
                                                       )
@@ -459,7 +576,8 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginLarge,
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: MyTheme.marginRegular),
                             child: Row(
                               children: [
                                 Icon(
@@ -504,7 +622,8 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginLarge,
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: MyTheme.marginRegular),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -514,7 +633,8 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    navigationController.selectedNavigation.value = 1;
+                                    navigationController
+                                        .selectedNavigation.value = 1;
                                   },
                                   child: Text(
                                     "See all",
@@ -542,18 +662,24 @@ class _HomePageState extends State<HomePage> {
                                     builder: (controller) {
                                       return ListView.builder(
                                         padding: EdgeInsets.zero,
-                                        physics: const NeverScrollableScrollPhysics(),
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
                                         shrinkWrap: true,
-                                        itemCount: kitController.latestReport.length > 3
+                                        itemCount: kitController
+                                                    .latestReport.length >
+                                                3
                                             ? 3
                                             : kitController.latestReport.length,
                                         itemBuilder: (context, index) {
                                           return ReportItemWidget(
-                                            reportItem: kitController.latestReport[index],
+                                            reportItem: kitController
+                                                .latestReport[index],
                                             paddingExtra: 8,
                                             onClicked: () {
                                               Get.to(
-                                                () => ReportDetailsPage(reportItem: kitController.latestReport[index]),
+                                                () => ReportDetailsPage(
+                                                    reportItem: kitController
+                                                        .latestReport[index]),
                                               );
                                             },
                                           );
@@ -569,7 +695,8 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginLarge,
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: MyTheme.marginRegular),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -621,7 +748,8 @@ class _HomePageState extends State<HomePage> {
                                 height: MyTheme.marginMedium,
                               ),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
                                     child: Text(
@@ -635,7 +763,8 @@ class _HomePageState extends State<HomePage> {
                                     },
                                     child: Text(
                                       "See all",
-                                      style: textStyleNormal.copyWith(color: MyTheme.colorSecondary),
+                                      style: textStyleNormal.copyWith(
+                                          color: MyTheme.colorSecondary),
                                     ),
                                   )
                                 ],
@@ -662,7 +791,8 @@ class _HomePageState extends State<HomePage> {
                                 height: MyTheme.marginRegular,
                               ),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
                                     child: Text(
@@ -676,7 +806,8 @@ class _HomePageState extends State<HomePage> {
                                     },
                                     child: Text(
                                       "See all",
-                                      style: textStyleNormal.copyWith(color: MyTheme.colorSecondary),
+                                      style: textStyleNormal.copyWith(
+                                          color: MyTheme.colorSecondary),
                                     ),
                                   )
                                 ],
@@ -704,20 +835,25 @@ class _HomePageState extends State<HomePage> {
                                 child: GetX<KitController>(
                                   builder: (controller) {
                                     return Scrollbar(
-                                      scrollbarOrientation: ScrollbarOrientation.bottom,
+                                      scrollbarOrientation:
+                                          ScrollbarOrientation.bottom,
                                       child: Padding(
-                                        padding: EdgeInsets.only(bottom: MyTheme.marginSmall),
+                                        padding: EdgeInsets.only(
+                                            bottom: MyTheme.marginSmall),
                                         child: ListView.builder(
                                           padding: EdgeInsets.zero,
                                           shrinkWrap: true,
                                           physics: const ScrollPhysics(),
                                           scrollDirection: Axis.horizontal,
-                                          itemCount: kitController.foodList.length,
+                                          itemCount:
+                                              kitController.foodList.length,
                                           itemBuilder: (context, index) {
                                             return FoodItemWidget(
-                                              food: kitController.foodList[index],
+                                              food:
+                                                  kitController.foodList[index],
                                               onClicked: (Food food) {
-                                                showFoodDetailsBottomSheet(food);
+                                                showFoodDetailsBottomSheet(
+                                                    food);
                                               },
                                             );
                                           },
@@ -751,7 +887,8 @@ class _HomePageState extends State<HomePage> {
                                   top: 170,
                                   left: 15,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         greetingText,
@@ -760,14 +897,19 @@ class _HomePageState extends State<HomePage> {
                                       Row(
                                         children: [
                                           SizedBox(
-                                            width: MediaQuery.of(context).size.width * 0.65,
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.65,
                                             child: GetX<AuthController>(
                                               builder: (controller) {
                                                 return Text(
                                                   authController.userName,
                                                   style: TextStyle(
-                                                      fontSize: MyTheme.textSizeLarge,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontSize:
+                                                          MyTheme.textSizeLarge,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                       color: Colors.white),
                                                 );
                                               },
@@ -796,18 +938,24 @@ class _HomePageState extends State<HomePage> {
                                 SizedBox(
                                   height: MyTheme.marginExtraSmall,
                                 ),
-                                Text(
-                                  "Please proceed to the questionnaires section to proceed.",
-                                  textAlign: TextAlign.center,
-                                  style: textStyleNormal,
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginSmall),
+                                  child: Text(
+                                    "Please proceed to the questionnaires section to proceed.",
+                                    textAlign: TextAlign.center,
+                                    style: textStyleNormal,
+                                  ),
                                 ),
                                 SizedBox(
                                   height: MyTheme.marginRegular,
                                 ),
                                 MaterialButton(
-                                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginLarge),
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginLarge),
                                   onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) {
+                                    Navigator.push(context,
+                                        MaterialPageRoute(builder: (context) {
                                       return const QuestionCategoryPage();
                                     }));
                                   },
@@ -818,7 +966,9 @@ class _HomePageState extends State<HomePage> {
                                   height: 45,
                                   child: Text(
                                     "My Questionnaire",
-                                    style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                                    style: TextStyle(
+                                        color: MyTheme.white,
+                                        fontSize: MyTheme.textSizeSmall),
                                   ),
                                 ),
                               ],
@@ -840,7 +990,8 @@ class _HomePageState extends State<HomePage> {
                                   top: 170,
                                   left: 15,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         greetingText,
@@ -849,14 +1000,19 @@ class _HomePageState extends State<HomePage> {
                                       Row(
                                         children: [
                                           SizedBox(
-                                            width: MediaQuery.of(context).size.width * 0.65,
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.65,
                                             child: GetX<AuthController>(
                                               builder: (controller) {
                                                 return Text(
                                                   authController.userName,
                                                   style: TextStyle(
-                                                      fontSize: MyTheme.textSizeLarge,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontSize:
+                                                          MyTheme.textSizeLarge,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                       color: Colors.white),
                                                 );
                                               },
@@ -885,18 +1041,24 @@ class _HomePageState extends State<HomePage> {
                                 SizedBox(
                                   height: MyTheme.marginExtraSmall,
                                 ),
-                                Text(
-                                  "Please add kit to proceed.",
-                                  textAlign: TextAlign.center,
-                                  style: textStyleNormal,
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginSmall),
+                                  child: Text(
+                                    "Please add kit to proceed.",
+                                    textAlign: TextAlign.center,
+                                    style: textStyleNormal,
+                                  ),
                                 ),
                                 SizedBox(
                                   height: MyTheme.marginRegular,
                                 ),
                                 MaterialButton(
-                                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginLarge),
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginLarge),
                                   onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) {
+                                    Navigator.push(context,
+                                        MaterialPageRoute(builder: (context) {
                                       return const AddKitPage();
                                     }));
                                   },
@@ -907,7 +1069,9 @@ class _HomePageState extends State<HomePage> {
                                   height: 45,
                                   child: Text(
                                     "Add Kit",
-                                    style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                                    style: TextStyle(
+                                        color: MyTheme.white,
+                                        fontSize: MyTheme.textSizeSmall),
                                   ),
                                 ),
                               ],
@@ -945,7 +1109,12 @@ class _HomePageState extends State<HomePage> {
   buildSupplementList(context) {
     if (_supplementList.isEmpty) {
       _supplementList.add(
-        Supplement(id: 0, name: "Not Recommended", capsule_count: "", benefits: "", descriptions: ""),
+        Supplement(
+            id: 0,
+            name: "Not Recommended",
+            capsule_count: "",
+            benefits: "",
+            descriptions: ""),
       );
     }
     return Scrollbar(
@@ -1029,8 +1198,10 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                     ),
-                    placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
-                    errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
+                    placeholder: (context, url) =>
+                        Image.asset("assets/images/image_placeholder.png"),
+                    errorWidget: (context, url, error) =>
+                        Image.asset("assets/images/image_placeholder.png"),
                   ),
                 ),
                 SizedBox(
