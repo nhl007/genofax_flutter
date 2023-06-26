@@ -44,6 +44,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   var currentQuestionPos = 0;
   var totalQuestions = 0;
   var isQuestionsEnd = false;
+  var isFinished = false;
   var isOtherChecked = false;
   int? selectedOptionPos;
   Option? selectedItem;
@@ -217,7 +218,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 padding: EdgeInsets.all(MyTheme.marginRegular),
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,6 +242,22 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         )
                                       ],
                                     ),
+                                    Visibility(
+                                      visible: questionList[currentQuestionPos].optionalSubtitle != null,
+                                      child: SizedBox(
+                                        height: MyTheme.marginExtraSmall,
+                                      ),
+                                    ),
+                                    Visibility(
+                                      visible: questionList[currentQuestionPos].optionalSubtitle != null,
+                                      child: Text(
+                                        questionList.isNotEmpty
+                                            ? questionList[currentQuestionPos].optionalSubtitle.toString()
+                                            : "",
+                                        textAlign: TextAlign.start,
+                                        style: textStyleNormal.copyWith(fontStyle: FontStyle.italic),
+                                      ),
+                                    ),
                                     SizedBox(
                                       height: MyTheme.marginRegular,
                                     ),
@@ -259,8 +276,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             onPressed: () {
                                               setState(() {
                                                 var questionId = questionStack.pop();
-                                                var question = questionnaireController.questionnaireList
-                                                    .where((e) => e.id == questionId);
+                                                var question =
+                                                    questionnaireController.questionnaireList.where((e) => e.id == questionId);
                                                 currentQuestionPos =
                                                     questionnaireController.questionnaireList.indexOf(question.first);
                                                 selectedOptionPos = null;
@@ -331,7 +348,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                               });
 
                                               isQuestionsEnd = currentQuestionPos == totalQuestions - 2;
-                                              if (currentQuestionPos < totalQuestions - 1) {
+                                              if (isFinished) {
+                                                _collectAndSaveAnswer(true);
+                                              } else if (currentQuestionPos < totalQuestions - 1) {
                                                 if (answer.isEmpty) {
                                                   answer = answerEditingController.text.toString();
                                                 }
@@ -342,16 +361,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
                                                   if (firstName.isEmpty) {
                                                     _showSnackBar(
-                                                        title: "First name required",
-                                                        message: "Please enter first name");
+                                                        title: "First name required", message: "Please enter first name");
                                                   } else if (lastName.isEmpty) {
-                                                    _showSnackBar(
-                                                        title: "Last name required", message: "Please enter last name");
+                                                    _showSnackBar(title: "Last name required", message: "Please enter last name");
                                                   } else {
                                                     questionStack.push(currentQuestionId);
 
-                                                    answer =
-                                                        "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                    answer = "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
                                                     _collectAndSaveAnswer(false);
                                                     _verifyNextQuestion(selectedOptionPos);
                                                     selectedOptionPos = null;
@@ -364,8 +380,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   answer = answerEditingController.text.toString();
                                                   if (answer.isEmpty) {
                                                     _showSnackBar(
-                                                        title: "Answer Required",
-                                                        message: "Please type / or select your answer");
+                                                        title: "Answer Required", message: "Please type / or select your answer");
                                                   } else {
                                                     questionStack.push(currentQuestionId);
                                                     answer = "$answer ${answerType.toLowerCase()}";
@@ -379,12 +394,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     isOtherChecked &&
                                                     otherValue.isEmpty) {
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please specify in the text box");
+                                                      title: "Answer Required", message: "Please specify in the text box");
                                                 } else if (answer.isEmpty && answerItemList.isEmpty) {
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please type / or select your answer");
+                                                      title: "Answer Required", message: "Please type / or select your answer");
                                                 } else {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
@@ -400,8 +413,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 if (answer.isEmpty && answerItemList.isEmpty) {
                                                   isQuestionsEnd = true;
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please type / or select your answer");
+                                                      title: "Answer Required", message: "Please type / or select your answer");
                                                 } else {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(true);
@@ -526,6 +538,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               maxLines: 1,
               style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: firstNameEditingController,
+              onTap: () => firstNameEditingController.selection =
+                  TextSelection(baseOffset: 0, extentOffset: firstNameEditingController.value.text.length),
               decoration: const InputDecoration.collapsed(
                 hintText: "First name",
               ),
@@ -551,6 +565,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               maxLines: 1,
               style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: middleNameEditingController,
+              onTap: () => middleNameEditingController.selection =
+                  TextSelection(baseOffset: 0, extentOffset: middleNameEditingController.value.text.length),
               decoration: const InputDecoration.collapsed(
                 hintText: "Middle name",
               ),
@@ -576,6 +592,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               maxLines: 1,
               style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
               controller: lastNameEditingController,
+              onTap: () => lastNameEditingController.selection =
+                  TextSelection(baseOffset: 0, extentOffset: lastNameEditingController.value.text.length),
               decoration: const InputDecoration.collapsed(
                 hintText: "Last name",
               ),
@@ -607,6 +625,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           maxLines: 4,
           style: textStyleNormal,
           controller: answerEditingController,
+          onTap: () => answerEditingController.selection =
+              TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
           decoration: const InputDecoration.collapsed(
             hintText: "Please type your ans...",
           ),
@@ -636,6 +656,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           maxLines: 1,
           style: textStyleNormal,
           controller: answerEditingController,
+          onTap: () => answerEditingController.selection =
+              TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
           decoration: const InputDecoration.collapsed(
             hintText: "Please type your ans...",
           ),
@@ -655,9 +677,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null && selectedItem == null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
       var answerPos = optionTextList.indexOf(answer);
-      if(!answerPos.isNegative){
+      if (!answerPos.isNegative) {
         selectedItem = optionList[answerPos];
         selectedOptionPos = optionList.indexOf(selectedItem!);
+        isFinished = !_hasNextQuestion(selectedOptionPos);
       }
     } else {
       selectedItem.isBlank ?? questionItem.options[0];
@@ -697,7 +720,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               selectedItem = optionItem!;
               selectedOptionPos = optionList.indexOf(optionItem);
               answer = selectedItem!.title!;
-              isQuestionsEnd = !_hasNextQuestion(optionList.indexOf(selectedItem!));
+              isFinished = !_hasNextQuestion(optionList.indexOf(selectedItem!));
+              isQuestionsEnd = isFinished;
             });
           },
         ),
@@ -885,9 +909,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             child: TextField(
               keyboardType: TextInputType.number,
               obscureText: false,
-              maxLines: 2,
+              maxLines: 1,
               style: textStyleNormal,
               controller: answerEditingController,
+              onTap: () => answerEditingController.selection =
+                  TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
               decoration: const InputDecoration.collapsed(
                 hintText: "Please type your ans...",
               ),
@@ -1135,8 +1161,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     }
 
-    questionnaireController.questionnaireList[currentQuestionPos].answer =
-        Answer(questionId: currentQuestionId, answer: answer);
+    questionnaireController.questionnaireList[currentQuestionPos].answer = Answer(questionId: currentQuestionId, answer: answer);
 
     answerList.removeWhere((item) => item.questionId == currentQuestionId);
     answerList.add(AnswerItem(questionId: currentQuestionId, answer: answer));
@@ -1176,7 +1201,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
       _showSnackBar(title: "Error", message: message);
     }
-    Navigator.pop(context);
+    Navigator.of(context).pop({'isSubmitted': true});
   }
 
   void _showSnackBar({required String title, required String message, bool isSuccess = false}) {

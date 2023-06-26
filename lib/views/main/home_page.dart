@@ -13,6 +13,7 @@ import '../../model/nutrition_page_response.dart';
 import '../../widgets/food_item_widget.dart';
 import '../../widgets/report_item_widget.dart';
 import '../../widgets/supplement_item_widget.dart';
+import '../kit/add_kit_page.dart';
 import '../kit/food_page.dart';
 import '../kit/kit_report_details_page.dart';
 import '../kit/kit_report_download_page.dart';
@@ -63,7 +64,7 @@ class _HomePageState extends State<HomePage> {
                           Stack(
                             children: [
                               Image.asset(
-                                "assets/images/image_mushroom.png",
+                                "assets/images/background_header_home.png",
                                 width: double.infinity,
                                 height: 220,
                                 fit: BoxFit.cover,
@@ -870,101 +871,213 @@ class _HomePageState extends State<HomePage> {
                   ],
                 )
               : authController.isUserInfoLoaded
-                  ? Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Stack(
+                  ? authController.hasKit
+                      ? Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Image.asset(
-                              "assets/images/image_mushroom.png",
-                              width: double.infinity,
-                              height: 220,
-                              fit: BoxFit.cover,
-                            ),
-                            Positioned(
-                              top: 170,
-                              left: 15,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    greetingText,
-                                    style: textStyleSmallLight,
-                                  ),
-                                  Row(
+                            Stack(
+                              children: [
+                                Image.asset(
+                                  "assets/images/background_header_home.png",
+                                  width: double.infinity,
+                                  height: 220,
+                                  fit: BoxFit.cover,
+                                ),
+                                Positioned(
+                                  top: 170,
+                                  left: 15,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
+                                      Text(
+                                        greetingText,
+                                        style: textStyleSmallLight,
+                                      ),
+                                      Row(
+                                        children: [
+                                          SizedBox(
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
                                                 0.65,
-                                        child: GetX<AuthController>(
-                                          builder: (controller) {
-                                            return Text(
-                                              authController.userName,
-                                              style: TextStyle(
-                                                  fontSize:
-                                                      MyTheme.textSizeLarge,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.white),
-                                            );
-                                          },
-                                        ),
+                                            child: GetX<AuthController>(
+                                              builder: (controller) {
+                                                return Text(
+                                                  authController.userName,
+                                                  style: TextStyle(
+                                                      fontSize:
+                                                          MyTheme.textSizeLarge,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.white),
+                                                );
+                                              },
+                                            ),
+                                          )
+                                        ],
                                       )
                                     ],
-                                  )
-                                ],
-                              ),
+                                  ),
+                                )
+                              ],
+                            ),
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                SizedBox(
+                                  height: MyTheme.marginExtraLarge,
+                                ),
+                                Text(
+                                  "No Report Generated.",
+                                  style: textStyleHeadingSmall.copyWith(
+                                    color: MyTheme.colorTextDark,
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: MyTheme.marginExtraSmall,
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginSmall),
+                                  child: Text(
+                                    "Please proceed to the questionnaires section to proceed.",
+                                    textAlign: TextAlign.center,
+                                    style: textStyleNormal,
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: MyTheme.marginRegular,
+                                ),
+                                MaterialButton(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginLarge),
+                                  onPressed: () {
+                                    Navigator.push(context,
+                                        MaterialPageRoute(builder: (context) {
+                                      return const QuestionCategoryPage();
+                                    }));
+                                  },
+                                  color: MyTheme.colorPrimary,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  height: 45,
+                                  child: Text(
+                                    "My Questionnaire",
+                                    style: TextStyle(
+                                        color: MyTheme.white,
+                                        fontSize: MyTheme.textSizeSmall),
+                                  ),
+                                ),
+                              ],
                             )
                           ],
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.max,
+                        )
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            SizedBox(
-                              height: MyTheme.marginExtraLarge,
+                            Stack(
+                              children: [
+                                Image.asset(
+                                  "assets/images/background_header_home.png",
+                                  width: double.infinity,
+                                  height: 220,
+                                  fit: BoxFit.cover,
+                                ),
+                                Positioned(
+                                  top: 170,
+                                  left: 15,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        greetingText,
+                                        style: textStyleSmallLight,
+                                      ),
+                                      Row(
+                                        children: [
+                                          SizedBox(
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.65,
+                                            child: GetX<AuthController>(
+                                              builder: (controller) {
+                                                return Text(
+                                                  authController.userName,
+                                                  style: TextStyle(
+                                                      fontSize:
+                                                          MyTheme.textSizeLarge,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.white),
+                                                );
+                                              },
+                                            ),
+                                          )
+                                        ],
+                                      )
+                                    ],
+                                  ),
+                                )
+                              ],
                             ),
-                            Text(
-                              "No Report Generated.",
-                              style: textStyleHeadingSmall.copyWith(
-                                color: MyTheme.colorTextDark,
-                              ),
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginExtraSmall,
-                            ),
-                            Text(
-                              "Please proceed to the questionnaires section to proceed.",
-                              style: textStyleNormal,
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginRegular,
-                            ),
-                            MaterialButton(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: MyTheme.marginLarge),
-                              onPressed: () {
-                                Navigator.push(context,
-                                    MaterialPageRoute(builder: (context) {
-                                  return const QuestionCategoryPage();
-                                }));
-                              },
-                              color: MyTheme.colorPrimary,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              height: 45,
-                              child: Text(
-                                "My Questionnaire",
-                                style: TextStyle(
-                                    color: MyTheme.white,
-                                    fontSize: MyTheme.textSizeSmall),
-                              ),
-                            ),
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                SizedBox(
+                                  height: MyTheme.marginExtraLarge,
+                                ),
+                                Text(
+                                  "No Kit Added",
+                                  style: textStyleHeadingSmall.copyWith(
+                                    color: MyTheme.colorTextDark,
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: MyTheme.marginExtraSmall,
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginSmall),
+                                  child: Text(
+                                    "Please add kit to proceed.",
+                                    textAlign: TextAlign.center,
+                                    style: textStyleNormal,
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: MyTheme.marginRegular,
+                                ),
+                                MaterialButton(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: MyTheme.marginLarge),
+                                  onPressed: () {
+                                    Navigator.push(context,
+                                        MaterialPageRoute(builder: (context) {
+                                      return const AddKitPage();
+                                    }));
+                                  },
+                                  color: MyTheme.colorPrimary,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  height: 45,
+                                  child: Text(
+                                    "Add Kit",
+                                    style: TextStyle(
+                                        color: MyTheme.white,
+                                        fontSize: MyTheme.textSizeSmall),
+                                  ),
+                                ),
+                              ],
+                            )
                           ],
                         )
-                      ],
-                    )
                   : Center(
                       child: CircularProgressIndicator(
                         backgroundColor: MyTheme.colorPrimary,
@@ -1103,11 +1216,13 @@ class _HomePageState extends State<HomePage> {
                 SizedBox(
                   height: MyTheme.marginSmall,
                 ),
-                Html(
-                  data: food.description,
-                  style: {
-                    "body": htmlTextStyle,
-                  },
+                Expanded(
+                  child: Html(
+                    data: food.description,
+                    style: {
+                      "body": htmlTextStyle,
+                    },
+                  ),
                 ),
                 SizedBox(
                   height: MyTheme.marginSmall,

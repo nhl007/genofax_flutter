@@ -103,9 +103,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginRegular,
-                  vertical: MyTheme.marginLarge),
+              padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular, vertical: MyTheme.marginLarge),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -200,7 +198,14 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Get.to(() => const QuestionCategoryPage());
+                          if (Variables.hasKit) {
+                            Get.to(() => const QuestionCategoryPage());
+                          } else {
+                            _showSnackBar(
+                              title: "No kit found",
+                              message: "Please add kit to proceed",
+                            );
+                          }
                         },
                         child: Text(
                           "Your Questionnaires",
@@ -209,17 +214,23 @@ class _MenuPageState extends State<MenuPage> {
                           ),
                         ),
                       ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
+                      Visibility(
+                        visible: Variables.hasReport,
+                        child: SizedBox(
+                          height: MyTheme.marginExtraSmall,
+                        ),
                       ),
-                      GestureDetector(
-                        onTap: () {
-                          Get.to(() => const KitReportDownloadPage());
-                        },
-                        child: Text(
-                          "Download Your Report",
-                          style: textStyleLarge.copyWith(
-                            color: MyTheme.colorSecondary,
+                      Visibility(
+                        visible: Variables.hasReport,
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.to(() => const KitReportDownloadPage());
+                          },
+                          child: Text(
+                            "Download Your Report",
+                            style: textStyleLarge.copyWith(
+                              color: MyTheme.colorSecondary,
+                            ),
                           ),
                         ),
                       ),
@@ -411,8 +422,7 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          _launchUrl(Uri.parse(
-                              "https://genofax.com/terms-and-conditions"));
+                          _launchUrl(Uri.parse("https://genofax.com/terms-and-conditions"));
                         },
                         child: Text(
                           "Terms of Service",
@@ -426,8 +436,7 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          _launchUrl(Uri.parse(
-                              "https://genofax.com/privacy-policy"));
+                          _launchUrl(Uri.parse("https://genofax.com/privacy-policy"));
                         },
                         child: Text(
                           "Privacy Policy",
@@ -464,5 +473,24 @@ class _MenuPageState extends State<MenuPage> {
         return const OnBoardingPage();
       },
     ), (route) => false);
+  }
+
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+    Get.snackbar(
+      title,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.white,
+      colorText: isSuccess ? Colors.green : Colors.red,
+      icon: isSuccess
+          ? const Icon(
+              Icons.check_box_outlined,
+              color: Colors.green,
+            )
+          : const Icon(
+              Icons.warning_amber,
+              color: Colors.red,
+            ),
+    );
   }
 }

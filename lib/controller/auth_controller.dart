@@ -7,21 +7,20 @@ import '../model/user.dart';
 class AuthController extends GetxController {
   var userInfo = User().obs;
 
-  String get userName =>
-      userInfo.value.name == null ? "" : userInfo.value.name!;
+  String get userName => userInfo.value.name == null ? "" : userInfo.value.name!;
 
-  String get userEmail =>
-      userInfo.value.email == null ? "" : userInfo.value.email!;
+  String get userEmail => userInfo.value.email == null ? "" : userInfo.value.email!;
 
-  bool get hasReport =>
-      userInfo.value.hasReport == null ? false : userInfo.value.hasReport!;
+  bool get hasReport => userInfo.value.hasReport == null ? false : userInfo.value.hasReport!;
+
+  bool get hasKit => userInfo.value.hasKit == null ? false : userInfo.value.hasKit!;
 
   bool get isUserInfoLoaded => userInfo.value.email == null ? false : true;
 
   void fetchUserProfile() async {
     var userProfileResponse = await AuthRepository().getUserProfileRes();
     userInfo.value = userProfileResponse.user!;
-    Variables.hasReport =
-        userInfo.value.hasReport == null ? false : userInfo.value.hasReport!;
+    Variables.hasKit = userInfo.value.hasKit == null ? false : userInfo.value.hasKit!;
+    Variables.hasReport = userInfo.value.hasReport == null ? false : userInfo.value.hasReport!;
   }
 }

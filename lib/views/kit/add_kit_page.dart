@@ -47,8 +47,7 @@ class _AddKitPageState extends State<AddKitPage> {
                   _isScanning = false;
                 });
                 if (barcode.rawValue == null) {
-                  _showSnackBar(
-                      title: "Error", message: "Failed to scan Barcode");
+                  _showSnackBar(title: "Error", message: "Failed to scan Barcode");
                 } else {
                   final String code = barcode.rawValue!;
                   print("QR Code Result: $code");
@@ -107,9 +106,7 @@ class _AddKitPageState extends State<AddKitPage> {
                       if (!_isLoading) {
                         var kitCode = _kitCodeController.text.toString();
                         if (kitCode == "") {
-                          _showSnackBar(
-                              title: "Kit code required",
-                              message: "Please enter your kit code");
+                          _showSnackBar(title: "Kit code required", message: "Please enter your kit code");
                         } else {
                           setState(() {
                             _isLoading = true;
@@ -136,9 +133,7 @@ class _AddKitPageState extends State<AddKitPage> {
                           )
                         : Text(
                             "Add Kit".toUpperCase(),
-                            style: TextStyle(
-                                color: MyTheme.white,
-                                fontSize: MyTheme.textSizeSmall),
+                            style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                           ),
                   ),
                   SizedBox(height: MyTheme.marginSmall),
@@ -175,9 +170,7 @@ class _AddKitPageState extends State<AddKitPage> {
                                 ),
                                 Text(
                                   "Scan Kit Code".toUpperCase(),
-                                  style: TextStyle(
-                                      color: MyTheme.colorTextDark,
-                                      fontSize: MyTheme.textSizeSmall),
+                                  style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
                                 ),
                               ],
                             )),
@@ -209,16 +202,28 @@ class _AddKitPageState extends State<AddKitPage> {
       if (responseBody['message'] != null) {
         message = responseBody['message'].toString();
       } else {
-        message = responseBody['data'].toString();
+        var errorMessage = responseBody['data'];
+        if (errorMessage is Iterable) {
+          Map errorMap = responseBody['data'];
+          errorMap.forEach((key, value) {
+            if (value is Iterable) {
+              for (var data in value) {
+                message += "$data\n";
+              }
+            } else {
+              message += "$value\n";
+            }
+          });
+          message = message.substring(0, message.length - 1);
+        } else {
+          message = errorMessage.toString();
+        }
       }
       _showSnackBar(title: "Error", message: message);
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
