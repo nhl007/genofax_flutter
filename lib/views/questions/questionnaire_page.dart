@@ -1201,7 +1201,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
       _showSnackBar(title: "Error", message: message);
     }
-    Navigator.pop(context);
+    Navigator.of(context).pop({'isSubmitted': true});
   }
 
   void _showSnackBar({required String title, required String message, bool isSuccess = false}) {

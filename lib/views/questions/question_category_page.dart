@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/controller/questionnaire_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
@@ -53,11 +52,8 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           child: Card(
                             child: Container(
                               width: double.infinity,
-                              padding: EdgeInsets.only(
-                                  left: MyTheme.marginRegular,
-                                  right: MyTheme.marginRegular,
-                                  top: 10,
-                                  bottom: 60),
+                              padding:
+                                  EdgeInsets.only(left: MyTheme.marginRegular, right: MyTheme.marginRegular, top: 10, bottom: 60),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -103,12 +99,9 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                 Navigator.pop(context);
                               },
                               child: Container(
-                                decoration: BoxDecoration(
-                                    color: MyTheme.colorAccent,
-                                    shape: BoxShape.circle),
+                                decoration: BoxDecoration(color: MyTheme.colorAccent, shape: BoxShape.circle),
                                 child: Padding(
-                                  padding:
-                                      EdgeInsets.all(MyTheme.marginExtraSmall),
+                                  padding: EdgeInsets.all(MyTheme.marginExtraSmall),
                                   child: const Icon(
                                     Icons.arrow_back,
                                     size: 25,
@@ -141,9 +134,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                       GetX<QuestionnaireController>(
                                         builder: (controller) {
                                           return Text(
-                                            questionnaireController
-                                                .questionCount.value
-                                                .toString(),
+                                            questionnaireController.questionCount.value.toString(),
                                             style: textStyleNormal.copyWith(
                                               color: Colors.white,
                                             ),
@@ -173,9 +164,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                       GetX<QuestionnaireController>(
                                         builder: (controller) {
                                           return Text(
-                                            questionnaireController
-                                                .answerCount.value
-                                                .toString(),
+                                            questionnaireController.answerCount.value.toString(),
                                             style: textStyleNormal.copyWith(
                                               color: Colors.white,
                                             ),
@@ -265,8 +254,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                         ),
                                       ),
                                       child: Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: MyTheme.marginSmall),
+                                        padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
                                         child: DropdownButton(
                                           value: selectedKit,
                                           underline: const SizedBox(),
@@ -285,15 +273,12 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                             );
                                           }).toList(),
                                           onChanged: (kitItem) {
-                                            if (selectedKit?.id !=
-                                                kitItem?.id) {
+                                            if (selectedKit?.id != kitItem?.id) {
                                               setState(() {
                                                 selectedKit = kitItem!;
                                                 selectedKitId = kitItem.id;
                                                 selectedKitCode = kitItem.code;
-                                                questionnaireController
-                                                    .fetchQuestionModuleList(
-                                                        kitId: selectedKitId);
+                                                questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
                                               });
                                             }
                                           },
@@ -337,25 +322,26 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         padding: EdgeInsets.zero,
-                        itemCount:
-                            questionnaireController.mainModuleList.length,
+                        itemCount: questionnaireController.mainModuleList.length,
                         itemBuilder: (context, index) {
                           return QuestionCategoryItemWidget(
-                            questionModuleItem:
-                                questionnaireController.mainModuleList[index],
-                            onClicked: () {
-                              if (selectedKitId != 0 &&
-                                  selectedKitCode.isNotEmpty) {
-                                Get.to(
-                                  () => QuestionnairePage(
-                                    moduleId: questionnaireController
-                                        .mainModuleList[index].id,
-                                    moduleName: questionnaireController
-                                        .mainModuleList[index].name,
-                                    kitId: selectedKitId,
-                                    kitCode: selectedKitCode,
-                                  ),
-                                );
+                            questionModuleItem: questionnaireController.mainModuleList[index],
+                            onClicked: () async {
+                              if (selectedKitId != 0 && selectedKitCode.isNotEmpty) {
+                                Map results = await Navigator.of(context).push(MaterialPageRoute<dynamic>(
+                                  builder: (BuildContext context) {
+                                    return QuestionnairePage(
+                                      moduleId: questionnaireController.mainModuleList[index].id,
+                                      moduleName: questionnaireController.mainModuleList[index].name,
+                                      kitId: selectedKitId,
+                                      kitCode: selectedKitCode,
+                                    );
+                                  },
+                                ));
+
+                                if (results.containsKey('isSubmitted')) {
+                                  _loadKitList();
+                                }
                               }
                             },
                           );
@@ -380,11 +366,10 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
               builder: (controller) {
                 return questionnaireController.followupModuleList.isNotEmpty
                     ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: MyTheme.marginRegular),
+                            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -413,21 +398,16 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             padding: EdgeInsets.zero,
-                            itemCount:
-                                questionnaireController.mainModuleList.length,
+                            itemCount: questionnaireController.mainModuleList.length,
                             itemBuilder: (context, index) {
                               return QuestionCategoryItemWidget(
-                                questionModuleItem: questionnaireController
-                                    .mainModuleList[index],
+                                questionModuleItem: questionnaireController.mainModuleList[index],
                                 onClicked: () {
-                                  if (selectedKitId != 0 &&
-                                      selectedKitCode.isNotEmpty) {
+                                  if (selectedKitId != 0 && selectedKitCode.isNotEmpty) {
                                     Get.to(
                                       () => QuestionnairePage(
-                                        moduleId: questionnaireController
-                                            .mainModuleList[index].id,
-                                        moduleName: questionnaireController
-                                            .mainModuleList[index].name,
+                                        moduleId: questionnaireController.mainModuleList[index].id,
+                                        moduleName: questionnaireController.mainModuleList[index].name,
                                         kitId: selectedKitId,
                                         kitCode: selectedKitCode,
                                       ),

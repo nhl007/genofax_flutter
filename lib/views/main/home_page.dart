@@ -64,7 +64,7 @@ class _HomePageState extends State<HomePage> {
                           Stack(
                             children: [
                               Image.asset(
-                                "assets/images/image_mushroom.png",
+                                "assets/images/background_header_home.png",
                                 width: double.infinity,
                                 height: 220,
                                 fit: BoxFit.cover,
@@ -878,7 +878,7 @@ class _HomePageState extends State<HomePage> {
                             Stack(
                               children: [
                                 Image.asset(
-                                  "assets/images/image_mushroom.png",
+                                  "assets/images/background_header_home.png",
                                   width: double.infinity,
                                   height: 220,
                                   fit: BoxFit.cover,
@@ -981,7 +981,7 @@ class _HomePageState extends State<HomePage> {
                             Stack(
                               children: [
                                 Image.asset(
-                                  "assets/images/image_mushroom.png",
+                                  "assets/images/background_header_home.png",
                                   width: double.infinity,
                                   height: 220,
                                   fit: BoxFit.cover,
