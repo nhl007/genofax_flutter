@@ -69,16 +69,19 @@ class ProductItemWidget extends StatelessWidget {
                       SizedBox(
                         height: MyTheme.marginExtraSmall,
                       ),
-                      Text(
-                        product.node.tags.isNotEmpty
-                            ? product.node.tags[0]
-                            : "",
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: MyTheme.colorSecondary,
-                          fontSize: MyTheme.textSizeExtraSmall,
-                          height: 1.5,
+                      Visibility(
+                        visible: product.node.tags.isNotEmpty,
+                        child: Text(
+                          product.node.tags.isNotEmpty
+                              ? product.node.tags[0]
+                              : "",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: MyTheme.colorSecondary,
+                            fontSize: MyTheme.textSizeExtraSmall,
+                            height: 1.5,
+                          ),
                         ),
                       ),
                       SizedBox(
