@@ -1,10 +1,8 @@
 import 'dart:convert';
 
-KitListResponse kitListResponseFromJson(String str) =>
-    KitListResponse.fromJson(json.decode(str));
+KitListResponse kitListResponseFromJson(String str) => KitListResponse.fromJson(json.decode(str));
 
-String kitListResponseToJson(KitListResponse data) =>
-    json.encode(data.toJson());
+String kitListResponseToJson(KitListResponse data) => json.encode(data.toJson());
 
 class KitListResponse {
   KitListResponse({
@@ -15,8 +13,7 @@ class KitListResponse {
   bool success;
   List<KitInfo> data;
 
-  factory KitListResponse.fromJson(Map<String, dynamic> json) =>
-      KitListResponse(
+  factory KitListResponse.fromJson(Map<String, dynamic> json) => KitListResponse(
         success: json["success"],
         data: List<KitInfo>.from(json["data"].map((x) => KitInfo.fromJson(x))),
       );
@@ -43,6 +40,8 @@ class KitInfo {
     required this.resultSentAt,
     required this.resultAnalysedAt,
     required this.resultPublishedAt,
+    required this.isQuestionnaireCompleted,
+    required this.completingMessage,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -61,6 +60,8 @@ class KitInfo {
   DateTime? resultSentAt;
   DateTime? resultAnalysedAt;
   DateTime? resultPublishedAt;
+  bool isQuestionnaireCompleted;
+  String? completingMessage;
   DateTime createdAt;
   DateTime updatedAt;
 
@@ -70,33 +71,17 @@ class KitInfo {
         status: json["status"],
         progress: json["progress"],
         productType: ProductType.fromJson(json["product_type"]),
-        orderPlacedAt: json["order_placed_at"] == null
-            ? null
-            : DateTime.parse(json["order_placed_at"]),
-        sentToPartnerAt: json["sent_partner_at"] == null
-            ? null
-            : DateTime.parse(json["sent_partner_at"]),
-        partnerReceivedAt: json["partner_received_at"] == null
-            ? null
-            : DateTime.parse(json["partner_received_at"]),
-        userRegisteredAt: json["user_registered_at"] == null
-            ? null
-            : DateTime.parse(json["user_registered_at"]),
-        sampleReceivedAt: json["sample_received_at"] == null
-            ? null
-            : DateTime.parse(json["sample_received_at"]),
-        labProcessedAt: json["lab_processed_at"] == null
-            ? null
-            : DateTime.parse(json["lab_processed_at"]),
-        resultSentAt: json["result_sent_at"] == null
-            ? null
-            : DateTime.parse(json["result_sent_at"]),
-        resultAnalysedAt: json["result_analysed_at"] == null
-            ? null
-            : DateTime.parse(json["result_analysed_at"]),
-        resultPublishedAt: json["result_published_at"] == null
-            ? null
-            : DateTime.parse(json["result_published_at"]),
+        orderPlacedAt: json["order_placed_at"] == null ? null : DateTime.parse(json["order_placed_at"]),
+        sentToPartnerAt: json["sent_partner_at"] == null ? null : DateTime.parse(json["sent_partner_at"]),
+        partnerReceivedAt: json["partner_received_at"] == null ? null : DateTime.parse(json["partner_received_at"]),
+        userRegisteredAt: json["user_registered_at"] == null ? null : DateTime.parse(json["user_registered_at"]),
+        sampleReceivedAt: json["sample_received_at"] == null ? null : DateTime.parse(json["sample_received_at"]),
+        labProcessedAt: json["lab_processed_at"] == null ? null : DateTime.parse(json["lab_processed_at"]),
+        resultSentAt: json["result_sent_at"] == null ? null : DateTime.parse(json["result_sent_at"]),
+        resultAnalysedAt: json["result_analysed_at"] == null ? null : DateTime.parse(json["result_analysed_at"]),
+        resultPublishedAt: json["result_published_at"] == null ? null : DateTime.parse(json["result_published_at"]),
+        isQuestionnaireCompleted: json["is_questionnaires_completed"],
+        completingMessage: json["completing_message"],
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
       );
@@ -116,6 +101,8 @@ class KitInfo {
         "result_sent_at": resultSentAt?.toIso8601String(),
         "result_analysed_at": resultAnalysedAt?.toIso8601String(),
         "result_published_at": resultPublishedAt?.toIso8601String(),
+        "is_questionnaires_completed": isQuestionnaireCompleted,
+        "completing_message": completingMessage,
         "created_at": createdAt.toIso8601String(),
         "updated_at": updatedAt.toIso8601String(),
       };
