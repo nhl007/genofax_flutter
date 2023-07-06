@@ -122,7 +122,7 @@ class _PublicShopPageState extends State<PublicShopPage> {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           padding: EdgeInsets.zero,
-                          itemCount: 4,
+                          itemCount: productList.length,
                           itemBuilder: (context, index) {
                             //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
                             return ProductItemWidget(
