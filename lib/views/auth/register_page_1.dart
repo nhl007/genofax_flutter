@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/views/auth/register_page_2.dart';
 import 'package:genofax_flutter/views/shop/public_shop_page.dart';
-import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 
 import '../../my_theme.dart';
