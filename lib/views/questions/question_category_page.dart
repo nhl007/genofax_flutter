@@ -411,7 +411,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                 ));
 
                                 if (results.containsKey('isSubmitted')) {
-                                  _loadKitList();
+                                  _loadQuestionModule();
                                 }
                               }
                             },
@@ -512,5 +512,9 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
         questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
       }
     });
+  }
+
+  void _loadQuestionModule() {
+    questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
   }
 }
