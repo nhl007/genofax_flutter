@@ -8,6 +8,7 @@ import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/main/main_page.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:package_info/package_info.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -30,7 +31,33 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     _initPackageInfo();
-    _loadVersionInfo();
+    _checkConnection();
+  }
+
+  void _checkConnection() async {
+    final bool isConnected = await InternetConnectionChecker().hasConnection;
+
+    if (isConnected) {
+      _loadVersionInfo();
+    } else if (context.mounted) {
+      showDialog<String>(
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) => AlertDialog(
+          title: const Text('No internet connection!'),
+          content: const Text('PLease turn on your mobile data or connect with wifi and try again.'),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                _checkConnection();
+                Navigator.pop(context);
+              },
+              child: const Text('Try Again'),
+            ),
+          ],
+        ),
+      );
+    }
   }
 
   void _loadVersionInfo() async {
@@ -39,7 +66,7 @@ class _SplashScreenState extends State<SplashScreen> {
     if (versionInfo.data?.version == _packageInfo.version) {
       _checkAuthAndNext();
     } else {
-      if(versionInfo.data?.is_mandatory == true){
+      if (versionInfo.data?.is_mandatory == true && context.mounted) {
         showDialog<String>(
           context: context,
           barrierDismissible: false,
@@ -54,7 +81,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ],
           ),
         );
-      } else {
+      } else if (context.mounted) {
         showDialog<String>(
           context: context,
           barrierDismissible: false,
@@ -81,8 +108,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _checkAuthAndNext() {
-    var token =
-    Variables.sharedPreferences.getString(Constants.KEY_AUTH_TOKEN);
+    var token = Variables.sharedPreferences.getString(Constants.KEY_AUTH_TOKEN);
     if (token == null) {
       Navigator.pop(context);
       Navigator.push(context, MaterialPageRoute(builder: (context) {
@@ -121,9 +147,7 @@ class _SplashScreenState extends State<SplashScreen> {
     if (Platform.isAndroid || Platform.isIOS) {
       final appId = Platform.isAndroid ? 'com.genofax.app' : '1582401116';
       final url = Uri.parse(
-        Platform.isAndroid
-            ? "market://details?id=$appId"
-            : "https://apps.apple.com/au/app/genofax/id1659824945",
+        Platform.isAndroid ? "market://details?id=$appId" : "https://apps.apple.com/au/app/genofax/id1659824945",
       );
       launchUrl(
         url,

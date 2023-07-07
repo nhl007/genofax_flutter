@@ -105,11 +105,13 @@ class _LoginPageState extends State<LoginPage> {
                 Expanded(
                   child: GestureDetector(
                     onTap: () {
-                      Get.to(const PasswordResetPage());
+                      Get.to(() => const PasswordResetPage());
                     },
                     child: Text(
                       "Forgot your password?",
-                      style: textStyleNormalLight,
+                      style: textStyleNormalLight.copyWith(
+                        decoration: TextDecoration.underline,
+                      ),
                       textAlign: TextAlign.end,
                     ),
                   ),
@@ -141,9 +143,7 @@ class _LoginPageState extends State<LoginPage> {
                     )
                   : Text(
                       "Login".toUpperCase(),
-                      style: TextStyle(
-                          color: MyTheme.white,
-                          fontSize: MyTheme.textSizeSmall),
+                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                     ),
             )
           ],
@@ -156,31 +156,27 @@ class _LoginPageState extends State<LoginPage> {
     var email = _emailController.text.toString();
     var password = _passwordController.text.toString();
     if (email == "") {
-      _showSnackBar(
-          title: "Email required", message: "Please enter your email address");
+      _showSnackBar(title: "Email required", message: "Please enter your email address");
     } else if (password == "") {
-      _showSnackBar(
-          title: "Password required", message: "Please enter your password");
+      _showSnackBar(title: "Password required", message: "Please enter your password");
     } else if (password.length < 8) {
-      _showSnackBar(
-          title: "Invalid password",
-          message: "Password must be at least 8 characters");
+      _showSnackBar(title: "Invalid password", message: "Password must be at least 8 characters");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var response =
-          await AuthRepository().loginUser(email: email, password: password);
+      var response = await AuthRepository().loginUser(email: email, password: password);
       if (response.statusCode == 200) {
         var authResponse = authResponseFromJson(response.body);
         Variables.authToken = authResponse.access_token!;
         if (_switchValue) {
           _saveUserToken(authResponse.access_token!);
         }
-        Navigator.pushAndRemoveUntil(context,
-            MaterialPageRoute(builder: (context) {
-          return MainPage();
-        }), (route) => false);
+        if (context.mounted) {
+          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) {
+            return const MainPage();
+          }), (route) => false);
+        }
       } else {
         setState(() {
           _isLoading = false;
@@ -191,8 +187,8 @@ class _LoginPageState extends State<LoginPage> {
           message = responseBody['message'].toString();
         } else {
           var errorMessage = responseBody['data'];
-          if (errorMessage is Iterable) {
-            Map errorMap = responseBody['data'];
+          try {
+            var errorMap = responseBody['data'] as Map<String, dynamic>;
             errorMap.forEach((key, value) {
               if (value is Iterable) {
                 for (var data in value) {
@@ -203,8 +199,8 @@ class _LoginPageState extends State<LoginPage> {
               }
             });
             message = message.substring(0, message.length - 1);
-          } else {
-            message = errorMessage;
+          } catch (e) {
+            message = errorMessage.toString();
           }
         }
         _showSnackBar(title: "Error", message: message);
@@ -212,10 +208,7 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
@@ -235,7 +228,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _saveUserToken(String accessToken) async {
-    await Variables.sharedPreferences
-        .setString(Constants.KEY_AUTH_TOKEN, accessToken);
+    await Variables.sharedPreferences.setString(Constants.KEY_AUTH_TOKEN, accessToken);
   }
 }

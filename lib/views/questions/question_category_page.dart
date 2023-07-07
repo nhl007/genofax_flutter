@@ -23,6 +23,8 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
   var selectedKitCode = "";
   KitInfo? selectedKit;
   var dropDownHint = "";
+  bool isQuestionnaireCompleted = false;
+  var completingMessage = "";
 
   @override
   void initState() {
@@ -52,8 +54,8 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           child: Card(
                             child: Container(
                               width: double.infinity,
-                              padding:
-                                  EdgeInsets.only(left: MyTheme.marginRegular, right: MyTheme.marginRegular, top: 10, bottom: 60),
+                              padding: EdgeInsets.only(
+                                  left: MyTheme.marginRegular, right: MyTheme.marginRegular, top: 10, bottom: 60),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -95,20 +97,21 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           left: 15,
                           bottom: 15,
                           child: GestureDetector(
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                decoration: BoxDecoration(color: MyTheme.colorAccent, shape: BoxShape.circle),
-                                child: Padding(
-                                  padding: EdgeInsets.all(MyTheme.marginExtraSmall),
-                                  child: const Icon(
-                                    Icons.arrow_back,
-                                    size: 25,
-                                    color: Colors.white,
-                                  ),
+                            onTap: () {
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(color: MyTheme.colorAccent, shape: BoxShape.circle),
+                              child: Padding(
+                                padding: EdgeInsets.all(MyTheme.marginExtraSmall),
+                                child: const Icon(
+                                  Icons.arrow_back,
+                                  size: 25,
+                                  color: Colors.white,
                                 ),
-                              )),
+                              ),
+                            ),
+                          ),
                         ),
                         Positioned(
                           right: 10,
@@ -210,6 +213,72 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           SizedBox(
                             height: MyTheme.marginRegular,
                           ),
+                          Visibility(
+                            visible: isQuestionnaireCompleted,
+                            child: Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.all(Radius.circular(MyTheme.cornerRadiusRegular)),
+                                color: const Color(0xFFe6fffa),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Colors.grey,
+                                    offset: Offset(0.0, 0.1), //(x,y)
+                                    blurRadius: 1.0,
+                                  ),
+                                ],
+                              ),
+                              child: Column(
+                                children: [
+                                  Container(
+                                    width: double.infinity,
+                                    height: 4,
+                                    color: const Color(0xFF3db2ac),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.all(MyTheme.marginSmall),
+                                    child: Row(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: EdgeInsets.only(top: MyTheme.marginExtraSmall),
+                                          child: const Icon(
+                                            Icons.info_outline,
+                                            size: 30,
+                                            color: Color(0xFF3db2ac),
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          width: MyTheme.marginSmall,
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                "Report is generating!",
+                                                style: textStyleLarge,
+                                              ),
+                                              Text(
+                                                completingMessage,
+                                                style: textStyleNormal,
+                                              )
+                                            ],
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                          Visibility(
+                            visible: isQuestionnaireCompleted,
+                            child: SizedBox(
+                              height: MyTheme.marginRegular,
+                            ),
+                          ),
                           /*Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.center,
@@ -278,6 +347,8 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                                 selectedKit = kitItem!;
                                                 selectedKitId = kitItem.id;
                                                 selectedKitCode = kitItem.code;
+                                                isQuestionnaireCompleted = kitItem.isQuestionnaireCompleted;
+                                                completingMessage = kitItem.completingMessage ?? "";
                                                 questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
                                               });
                                             }
@@ -340,7 +411,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                 ));
 
                                 if (results.containsKey('isSubmitted')) {
-                                  _loadKitList();
+                                  _loadQuestionModule();
                                 }
                               }
                             },
@@ -436,8 +507,14 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
         dropDownHint = kitList[0].code;
         selectedKitId = kitList[0].id;
         selectedKitCode = kitList[0].code;
+        isQuestionnaireCompleted = kitList[0].isQuestionnaireCompleted;
+        completingMessage = kitList[0].completingMessage ?? "";
         questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
       }
     });
+  }
+
+  void _loadQuestionModule() {
+    questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
   }
 }

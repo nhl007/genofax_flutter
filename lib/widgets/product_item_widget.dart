@@ -7,9 +7,7 @@ class ProductItemWidget extends StatelessWidget {
   final Product product;
   final VoidCallback? onClicked;
 
-  const ProductItemWidget(
-      {Key? key, required this.product, required this.onClicked})
-      : super(key: key);
+  const ProductItemWidget({Key? key, required this.product, required this.onClicked}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -66,19 +64,23 @@ class ProductItemWidget extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
+                      Visibility(
+                        visible: product.node.tags.isNotEmpty,
+                        child: SizedBox(
+                          height: MyTheme.marginExtraSmall,
+                        ),
                       ),
-                      Text(
-                        product.node.tags.isNotEmpty
-                            ? product.node.tags[0]
-                            : "",
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: MyTheme.colorSecondary,
-                          fontSize: MyTheme.textSizeExtraSmall,
-                          height: 1.5,
+                      Visibility(
+                        visible: product.node.tags.isNotEmpty,
+                        child: Text(
+                          product.node.tags.isNotEmpty ? product.node.tags[0] : "",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: MyTheme.colorSecondary,
+                            fontSize: MyTheme.textSizeExtraSmall,
+                            height: 1.5,
+                          ),
                         ),
                       ),
                       SizedBox(
