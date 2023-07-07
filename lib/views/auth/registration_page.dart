@@ -119,9 +119,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     )
                   : Text(
                       "Registration".toUpperCase(),
-                      style: TextStyle(
-                          color: MyTheme.white,
-                          fontSize: MyTheme.textSizeSmall),
+                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                     ),
             )
           ],
@@ -139,22 +137,15 @@ class _RegistrationPageState extends State<RegistrationPage> {
     if (name.isEmpty) {
       _showSnackBar(title: "Name required", message: "Enter your name");
     } else if (email.isEmpty) {
-      _showSnackBar(
-          title: "Email required", message: "Enter your email address");
+      _showSnackBar(title: "Email required", message: "Enter your email address");
     } else if (password.isEmpty) {
       _showSnackBar(title: "Password required", message: "Enter password");
     } else if (password.length < 8) {
-      _showSnackBar(
-          title: "Password required",
-          message: "Password must be at least 8 characters");
+      _showSnackBar(title: "Password required", message: "Password must be at least 8 characters");
     } else if (confirmPassword.isEmpty) {
-      _showSnackBar(
-          title: "Password confirmation required",
-          message: "Confirm your password");
+      _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
     } else if (password != confirmPassword) {
-      _showSnackBar(
-          title: "Password Mismatched",
-          message: "Confirmation password does not match with password");
+      _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with password");
     } else {
       setState(() {
         _isLoading = true;
@@ -167,15 +158,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
         code: widget.kitCode,
       );
       if (response.statusCode == 200) {
-        _showSnackBar(
-            title: "Successful",
-            message: "Registration successful",
-            isSuccess: true);
+        _showSnackBar(title: "Successful", message: "Registration successful", isSuccess: true);
         var authResponse = authResponseFromJson(response.body);
         _saveUserToken(authResponse.access_token!);
         Variables.authToken = authResponse.access_token!;
-        Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (context) {
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) {
           return MainPage();
         }));
       } else {
@@ -188,8 +175,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
           message = responseBody['message'].toString();
         } else {
           var errorMessage = responseBody['data'];
-          if (errorMessage is Iterable) {
-            Map errorMap = responseBody['data'];
+          try {
+            var errorMap = responseBody['data'] as Map<String, dynamic>;
             errorMap.forEach((key, value) {
               if (value is Iterable) {
                 for (var data in value) {
@@ -200,8 +187,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
               }
             });
             message = message.substring(0, message.length - 1);
-          } else {
-            message = errorMessage;
+          } catch (e) {
+            message = errorMessage.toString();
           }
         }
         _showSnackBar(title: "Error", message: message);
@@ -209,10 +196,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
@@ -232,7 +216,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
   }
 
   void _saveUserToken(String accessToken) async {
-    await Variables.sharedPreferences
-        .setString(Constants.KEY_AUTH_TOKEN, accessToken);
+    await Variables.sharedPreferences.setString(Constants.KEY_AUTH_TOKEN, accessToken);
   }
 }

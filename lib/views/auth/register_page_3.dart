@@ -238,92 +238,89 @@ class _RegisterPage3State extends State<RegisterPage3> {
   Future<void> _verifyKitCode(kitCode) async {
     var response = await KitRepository().verifyKitCode(kitCode: kitCode);
     if (response.statusCode == 200) {
-      /*_showSnackBar(
-        title: "Verified",
-        message: "Kit code is valid",
-        isSuccess: true,
-      );*/
       setState(() {
         _isLoading = false;
         _isScannerLoading = false;
       });
-      showModalBottomSheet<void>(
-        context: context,
-        isDismissible: false,
-        builder: (BuildContext context) {
-          return Container(
-            color: MyTheme.colorBackground,
-            child: Padding(
-              padding: EdgeInsets.all(MyTheme.marginRegular),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Html(
-                    data:
-                        "<p>By clicking the “I Agree” button below, you are confirming your acceptance of our <a href=\"https://genofax.com/terms-and-conditions\">terms and conditions</a> and proceed with the registration process</p>",
-                    style: {
-                      "body": htmlTextStyle,
-                    },
-                    onLinkTap: (String? url, RenderContext context,
-                        Map<String, String> attributes, dom.Element? element) {
-                      if (url != null) {
-                        _launchUrl(Uri.parse(url));
-                      }
-                    },
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginSmall,
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.max,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      OutlinedButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                          _showSnackBar(
-                            title: "Error",
-                            message:
-                                "Registration cannot proceed without agreeing to our terms and conditions.",
-                            isSuccess: false,
-                          );
-                        },
-                        child: Text(
-                          "Decline",
-                          style: textStyleSmall,
-                        ),
-                      ),
-                      SizedBox(
-                        width: MyTheme.marginSmall,
-                      ),
-                      MaterialButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                          Get.to(
-                            () => RegistrationPage(
-                              kitCode: kitCode,
-                            ),
-                          );
-                        },
-                        color: MyTheme.colorPrimary,
-                        child: Text(
-                          "I Agree",
-                          style: textStyleSmall.copyWith(
-                            color: Colors.white,
+      if(context.mounted){
+        showModalBottomSheet<void>(
+          context: context,
+          isDismissible: false,
+          builder: (BuildContext context) {
+            return Container(
+              color: MyTheme.colorBackground,
+              child: Padding(
+                padding: EdgeInsets.all(MyTheme.marginRegular),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Html(
+                      data:
+                      "<p>By clicking the “I Agree” button below, you are confirming your acceptance of our <a href=\"https://genofax.com/terms-and-conditions\">terms and conditions</a> and proceed with the registration process</p>",
+                      style: {
+                        "body": htmlTextStyle,
+                      },
+                      onLinkTap: (String? url, RenderContext context,
+                          Map<String, String> attributes, dom.Element? element) {
+                        if (url != null) {
+                          _launchUrl(Uri.parse(url));
+                        }
+                      },
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        OutlinedButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                            _showSnackBar(
+                              title: "Error",
+                              message:
+                              "Registration cannot proceed without agreeing to our terms and conditions.",
+                              isSuccess: false,
+                            );
+                          },
+                          child: Text(
+                            "Decline",
+                            style: textStyleSmall,
                           ),
                         ),
-                      )
-                    ],
-                  )
-                ],
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        MaterialButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                            Get.to(
+                                  () => RegistrationPage(
+                                kitCode: kitCode,
+                              ),
+                            );
+                          },
+                          color: MyTheme.colorPrimary,
+                          child: Text(
+                            "I Agree",
+                            style: textStyleSmall.copyWith(
+                              color: Colors.white,
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
               ),
-            ),
-          );
-        },
-      );
+            );
+          },
+        );
+      }
     } else {
       setState(() {
         _isLoading = false;
@@ -334,7 +331,22 @@ class _RegisterPage3State extends State<RegisterPage3> {
       if (responseBody['message'] != null) {
         message = responseBody['message'].toString();
       } else {
-        message = responseBody['data'].toString();
+        var errorMessage = responseBody['data'];
+        try {
+          var errorMap = responseBody['data'] as Map<String, dynamic>;
+          errorMap.forEach((key, value) {
+            if (value is Iterable) {
+              for (var data in value) {
+                message += "$data\n";
+              }
+            } else {
+              message += "$value\n";
+            }
+          });
+          message = message.substring(0, message.length - 1);
+        } catch (e) {
+          message = errorMessage.toString();
+        }
       }
       _showSnackBar(title: "Error", message: message);
     }
