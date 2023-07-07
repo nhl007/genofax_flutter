@@ -153,10 +153,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
@@ -240,15 +237,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Future<void> deleteUserAccount() async {
     var password = _passwordController.text.toString();
     if (password == "") {
-      _showSnackBar(
-          title: "Password required", message: "Please enter your password");
+      _showSnackBar(title: "Password required", message: "Please enter your password");
     } else {
       Navigator.pop(context);
       setState(() {
         _isLoading = true;
       });
-      var response =
-          await AuthRepository().deleteUserAccount(password: password);
+      var response = await AuthRepository().deleteUserAccount(password: password);
       if (response.statusCode == 200) {
         _showSnackBar(
           title: "Success",
@@ -265,7 +260,22 @@ class _EditProfilePageState extends State<EditProfilePage> {
         if (responseBody['message'] != null) {
           message = responseBody['message'].toString();
         } else {
-          message = responseBody['data'].toString();
+          var errorMessage = responseBody['data'];
+          try {
+            var errorMap = responseBody['data'] as Map<String, dynamic>;
+            errorMap.forEach((key, value) {
+              if (value is Iterable) {
+                for (var data in value) {
+                  message += "$data\n";
+                }
+              } else {
+                message += "$value\n";
+              }
+            });
+            message = message.substring(0, message.length - 1);
+          } catch (e) {
+            message = errorMessage.toString();
+          }
         }
         _showSnackBar(title: "Error", message: message);
       }

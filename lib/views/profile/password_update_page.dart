@@ -155,8 +155,8 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
           message = responseBody['message'].toString();
         } else {
           var errorMessage = responseBody['data'];
-          if (errorMessage is Iterable) {
-            Map errorMap = responseBody['data'];
+          try {
+            var errorMap = responseBody['data'] as Map<String, dynamic>;
             errorMap.forEach((key, value) {
               if (value is Iterable) {
                 for (var data in value) {
@@ -167,8 +167,8 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
               }
             });
             message = message.substring(0, message.length - 1);
-          } else {
-            message = errorMessage;
+          } catch (e) {
+            message = errorMessage.toString();
           }
         }
         _showSnackBar(title: "Error", message: message);
