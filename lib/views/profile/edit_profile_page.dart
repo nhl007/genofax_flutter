@@ -146,7 +146,22 @@ class _EditProfilePageState extends State<EditProfilePage> {
         if (responseBody['message'] != null) {
           message = responseBody['message'].toString();
         } else {
-          message = responseBody['data'].toString();
+          var errorMessage = responseBody['data'];
+          try {
+            var errorMap = responseBody['data'] as Map<String, dynamic>;
+            errorMap.forEach((key, value) {
+              if (value is Iterable) {
+                for (var data in value) {
+                  message += "$data\n";
+                }
+              } else {
+                message += "$value\n";
+              }
+            });
+            message = message.substring(0, message.length - 1);
+          } catch (e) {
+            message = errorMessage.toString();
+          }
         }
         _showSnackBar(title: "Error", message: message);
       }
