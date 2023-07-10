@@ -307,7 +307,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           child: OutlinedButton.icon(
                                             onPressed: () {
                                               setState(() {
-                                                _verifyNextQuestion(selectedOptionPos);
+                                                _skipQuestion(currentQuestion?.nextQuestionId);
                                                 selectedOptionPos = null;
                                                 selectedItem = null;
                                                 countrySelectedItem = null;
@@ -1115,6 +1115,19 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         }
       } else {
         currentQuestionPos++;
+      }
+    } else {
+      currentQuestionPos++;
+    }
+  }
+
+  _skipQuestion(int? nextQuestionId) {
+    if (nextQuestionId != null) {
+      for (var element in questionnaireController.questionnaireList) {
+        if (element.id == nextQuestionId) {
+          currentQuestionPos = questionnaireController.questionnaireList.indexOf(element);
+          break;
+        }
       }
     } else {
       currentQuestionPos++;
