@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_html/style.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class MyTheme {
@@ -219,7 +219,7 @@ Style get htmlTextStyle {
       top: Margin.zero(),
       right: Margin.zero(),
     ),
-    padding: EdgeInsets.zero,
+    padding: HtmlPaddings.zero,
     fontSize: FontSize(MyTheme.textSizeRegular),
     color: MyTheme.colorTextLight,
     lineHeight: const LineHeight(1.5),

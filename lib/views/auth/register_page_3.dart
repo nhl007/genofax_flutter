@@ -262,8 +262,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                       style: {
                         "body": htmlTextStyle,
                       },
-                      onLinkTap: (String? url, RenderContext context,
-                          Map<String, String> attributes, dom.Element? element) {
+                      onLinkTap: (url, _, __) {
                         if (url != null) {
                           _launchUrl(Uri.parse(url));
                         }

@@ -9,8 +9,7 @@ class FaqItemWidget extends StatefulWidget {
   FaqItem faqItem;
   bool isExpanded = false;
 
-  FaqItemWidget({Key? key, required this.faqItem, required this.isExpanded})
-      : super(key: key);
+  FaqItemWidget({Key? key, required this.faqItem, required this.isExpanded}) : super(key: key);
 
   @override
   State<FaqItemWidget> createState() => _FaqItemWidgetState();
@@ -69,9 +68,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                       width: MyTheme.marginExtraSmall,
                     ),
                     Image.asset(
-                      widget.isExpanded
-                          ? "assets/icons/ic_faq_collapse.png"
-                          : "assets/icons/ic_faq_expand.png",
+                      widget.isExpanded ? "assets/icons/ic_faq_collapse.png" : "assets/icons/ic_faq_expand.png",
                       height: 24,
                       width: 24,
                     ),
@@ -94,10 +91,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                       style: {
                         "body": htmlTextStyle,
                       },
-                      onLinkTap: (String? url,
-                          RenderContext context,
-                          Map<String, String> attributes,
-                          dom.Element? element) {
+                      onLinkTap: (url, _, __) {
                         if (url != null) {
                           _launchUrl(Uri.parse(url));
                         }
