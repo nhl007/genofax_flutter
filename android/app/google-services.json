@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "495460260944",
+    "project_id": "genofax-96fbb",
+    "storage_bucket": "genofax-96fbb.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:495460260944:android:dca628b8b8893b63a50555",
+        "android_client_info": {
+          "package_name": "com.genofax.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "495460260944-njh02cf6o9v4dufp1smfipr1gst7q48v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.genofax.app",
+            "certificate_hash": "f7b68312b9b64ff776644103c177309ab9572c29"
+          }
+        },
+        {
+          "client_id": "495460260944-7dk3sp908ufpa9edf9tf2p23e1jk6tqq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-_exHf41EhAu_IisSlYdHbdF1F_izW_k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "495460260944-7dk3sp908ufpa9edf9tf2p23e1jk6tqq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:495460260944:android:d21033c18c551c98a50555",
+        "android_client_info": {
+          "package_name": "com.genofax.ios.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "495460260944-7dk3sp908ufpa9edf9tf2p23e1jk6tqq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-_exHf41EhAu_IisSlYdHbdF1F_izW_k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "495460260944-7dk3sp908ufpa9edf9tf2p23e1jk6tqq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
