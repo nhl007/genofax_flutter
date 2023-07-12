@@ -58,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset(
-                  "assets/images/image_placeholder.png",
+                  "assets/icons/ic_no_internet.png",
                   height: 200,
                   width: 200,
                 ),
