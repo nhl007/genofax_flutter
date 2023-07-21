@@ -41,9 +41,6 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     _getGreetingText(DateTime.now().hour);
     authController.fetchUserProfile();
-    kitController.fetchLatestReport();
-    kitController.fetchNutritionPageInfo();
-    kitController.fetchDashboardReport();
   }
 
   @override
@@ -52,6 +49,11 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: MyTheme.colorBackground,
       body: GetX<AuthController>(
         builder: (controller) {
+          if(authController.hasReport){
+            kitController.fetchLatestReport();
+            kitController.fetchNutritionPageInfo();
+            kitController.fetchDashboardReport();
+          }
           return authController.hasReport
               ? CustomScrollView(
                   physics: const BouncingScrollPhysics(

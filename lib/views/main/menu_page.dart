@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
@@ -9,7 +11,6 @@ import 'package:genofax_flutter/views/kit/track_kit_progress_page.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/profile/password_update_page.dart';
-import 'package:genofax_flutter/views/shop/public_shop_page.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -200,37 +201,28 @@ class _MenuPageState extends State<MenuPage> {
                         onTap: () {
                           if (Variables.hasKit) {
                             Get.to(() => const QuestionCategoryPage());
-                          } else {
-                            _showSnackBar(
-                              title: "No kit found",
-                              message: "Please add kit to proceed",
-                            );
                           }
                         },
                         child: Text(
                           "Your Questionnaires",
                           style: textStyleLarge.copyWith(
-                            color: MyTheme.colorSecondary,
+                            color: Variables.hasKit ? MyTheme.colorSecondary : MyTheme.colorLightGray,
                           ),
                         ),
                       ),
-                      Visibility(
-                        visible: Variables.hasReport,
-                        child: SizedBox(
-                          height: MyTheme.marginExtraSmall,
-                        ),
+                      SizedBox(
+                        height: MyTheme.marginExtraSmall,
                       ),
-                      Visibility(
-                        visible: Variables.hasReport,
-                        child: GestureDetector(
-                          onTap: () {
+                      GestureDetector(
+                        onTap: () {
+                          if (Variables.hasReport) {
                             Get.to(() => const KitReportDownloadPage());
-                          },
-                          child: Text(
-                            "Download Your Report",
-                            style: textStyleLarge.copyWith(
-                              color: MyTheme.colorSecondary,
-                            ),
+                          }
+                        },
+                        child: Text(
+                          "Download Your Report",
+                          style: textStyleLarge.copyWith(
+                            color: Variables.hasReport ? MyTheme.colorSecondary : MyTheme.colorLightGray,
                           ),
                         ),
                       ),
@@ -374,6 +366,32 @@ class _MenuPageState extends State<MenuPage> {
                         height: MyTheme.marginExtraSmall,
                       ),
                       GestureDetector(
+                        onTap: openAppInAppStore,
+                        child: Text(
+                          "Send Feedback",
+                          style: textStyleLarge.copyWith(
+                            color: MyTheme.colorSecondary,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginExtraSmall,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          _launchUrl(Uri.parse("https://www.genofax.com/learn"));
+                        },
+                        child: Text(
+                          "Blogs",
+                          style: textStyleLarge.copyWith(
+                            color: MyTheme.colorSecondary,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginExtraSmall,
+                      ),
+                      GestureDetector(
                         onTap: () {
                           Get.to(() => const FaqListPage());
                         },
@@ -459,38 +477,34 @@ class _MenuPageState extends State<MenuPage> {
     );
   }
 
-  Future<void> _launchUrl(_url) async {
-    if (!await launchUrl(_url)) {
-      throw 'Could not launch $_url';
+  Future<void> _launchUrl(url) async {
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
     }
   }
 
   _logoutUser() async {
     Variables.authToken = "";
     await Variables.sharedPreferences.remove(Constants.KEY_AUTH_TOKEN);
-    Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
-      builder: (context) {
-        return const OnBoardingPage();
-      },
-    ), (route) => false);
+    if (context.mounted) {
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
+        builder: (context) {
+          return const OnBoardingPage();
+        },
+      ), (route) => false);
+    }
   }
 
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
+  void openAppInAppStore() {
+    if (Platform.isAndroid || Platform.isIOS) {
+      final appId = Platform.isAndroid ? 'com.genofax.app' : '1582401116';
+      final url = Uri.parse(
+        Platform.isAndroid ? "market://details?id=$appId" : "https://apps.apple.com/au/app/genofax/id1659824945",
+      );
+      launchUrl(
+        url,
+        mode: LaunchMode.externalApplication,
+      );
+    }
   }
 }

@@ -40,24 +40,62 @@ class _SplashScreenState extends State<SplashScreen> {
     if (isConnected) {
       _loadVersionInfo();
     } else if (context.mounted) {
-      showDialog<String>(
-        context: context,
-        barrierDismissible: false,
-        builder: (BuildContext context) => AlertDialog(
-          title: const Text('No internet connection!'),
-          content: const Text('PLease turn on your mobile data or connect with wifi and try again.'),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                _checkConnection();
-                Navigator.pop(context);
-              },
-              child: const Text('Try Again'),
-            ),
-          ],
-        ),
-      );
+      _showNoInternetDialog(context);
     }
+  }
+
+  void _showNoInternetDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Dialog(
+          insetPadding: const EdgeInsets.all(0),
+          child: Container(
+            color: MyTheme.colorMenuBackground,
+            constraints: const BoxConstraints.expand(),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  "assets/icons/ic_no_internet.png",
+                  height: 200,
+                  width: 200,
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                Text(
+                  "No Internet Connection",
+                  style: textStyleExtraLarge.copyWith(color: MyTheme.white),
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                MaterialButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    _checkConnection();
+                  },
+                  color: MyTheme.colorPrimary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  height: 45,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
+                    child: Text(
+                      "Tap to Retry",
+                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   void _loadVersionInfo() async {

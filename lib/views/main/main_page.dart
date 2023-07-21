@@ -25,12 +25,10 @@ class _MainPageState extends State<MainPage> {
 
   final List _pages = [const HomePage(), const ScorePage(), const NutritionPage(), const ShopPage(), const MenuPage()];
 
-  late Widget _currentPage;
-
   @override
   void initState() {
     super.initState();
-    _currentPage = _pages[0];
+    navigationController.selectedNavigation.value = 0;
   }
 
   @override

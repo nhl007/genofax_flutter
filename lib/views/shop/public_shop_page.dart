@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/views/shop/product_details_page.dart';
 import 'package:get/get.dart';
 
-import '../../controller/shop_controller.dart';
 import '../../model/product_item.dart';
 import '../../my_theme.dart';
 import '../../repository/shop_repository.dart';

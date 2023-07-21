@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/input_field_with_title.dart';
 import 'package:get/get.dart';
-import 'package:get/get_navigation/src/snackbar/snackbar.dart';
 
 import '../../repository/kit_repository.dart';
 
@@ -41,8 +40,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                     height: 180,
                     decoration: const BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(
-                            "assets/images/image_report_background.png"),
+                        image: AssetImage("assets/images/image_report_background.png"),
                         fit: BoxFit.fill,
                       ),
                     ),
@@ -56,8 +54,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                       Navigator.pop(context);
                     },
                     child: Container(
-                      decoration: BoxDecoration(
-                          color: MyTheme.colorAccent, shape: BoxShape.circle),
+                      decoration: BoxDecoration(color: MyTheme.colorAccent, shape: BoxShape.circle),
                       child: Padding(
                         padding: EdgeInsets.all(MyTheme.marginExtraSmall),
                         child: const Icon(
@@ -109,9 +106,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                       if (!_isLoading) {
                         var email = _emailInputController.text.toString();
                         if (email == "") {
-                          _showSnackBar(
-                              title: "Email required",
-                              message: "Please enter email address");
+                          _showSnackBar(title: "Email required", message: "Please enter email address");
                         } else {
                           setState(() {
                             _isLoading = true;
@@ -169,7 +164,9 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
         message: "Report will be sent to your entered email address",
         isSuccess: true,
       );
-      Navigator.pop(context);
+      if (context.mounted) {
+        Navigator.pop(context);
+      }
     } else {
       setState(() {
         _isLoading = false;
@@ -185,10 +182,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
