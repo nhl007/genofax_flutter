@@ -8,7 +8,6 @@ import 'package:genofax_flutter/widgets/input_field.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:html/dom.dart' as dom;
 
 import '../../repository/kit_repository.dart';
 
@@ -52,11 +51,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
                   _isScanning = false;
                 });
                 if (barcode.rawValue == null) {
-                  _showSnackBar(
-                      title: "Error", message: "Failed to scan Barcode");
+                  _showSnackBar(title: "Error", message: "Failed to scan Barcode");
                 } else {
                   final String code = barcode.rawValue!;
-                  print("QR Code Result: $code");
                   if (code.length > 9 && code.length < 20) {
                     setState(
                       () {
@@ -85,9 +82,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                     height: MyTheme.marginExtraLarge,
                   ),
                   Text(
-                    _isTyping
-                        ? "Register Your Kit"
-                        : "We’d like to access your camera",
+                    _isTyping ? "Register Your Kit" : "We’d like to access your camera",
                     style: TextStyle(
                       fontFamily: 'Wulkan',
                       fontSize: MyTheme.textSizeHeadingSmall,
@@ -126,9 +121,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                             if (!_isLoading) {
                               var kitCode = _kitCodeController.text.toString();
                               if (kitCode == "") {
-                                _showSnackBar(
-                                    title: "Kit code required",
-                                    message: "Please enter your kit");
+                                _showSnackBar(title: "Kit code required", message: "Please enter your kit");
                               } else {
                                 setState(() {
                                   _isLoading = true;
@@ -137,9 +130,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                               }
                             }
                           },
-                          color: _isLoading
-                              ? MyTheme.darkGrey
-                              : MyTheme.colorPrimary,
+                          color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4),
                           ),
@@ -157,9 +148,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                                 )
                               : Text(
                                   "Add Kit".toUpperCase(),
-                                  style: TextStyle(
-                                      color: MyTheme.white,
-                                      fontSize: MyTheme.textSizeSmall),
+                                  style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                                 ),
                         ),
                         SizedBox(
@@ -183,12 +172,8 @@ class _RegisterPage3State extends State<RegisterPage3> {
                     minWidth: double.infinity,
                     height: 45,
                     child: Text(
-                      _isTyping
-                          ? "Enter code with camera".toUpperCase()
-                          : "Enable camera access".toUpperCase(),
-                      style: TextStyle(
-                          color: MyTheme.white,
-                          fontSize: MyTheme.textSizeSmall),
+                      _isTyping ? "Enter code with camera".toUpperCase() : "Enable camera access".toUpperCase(),
+                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                     ),
                   ),
                   SizedBox(height: MyTheme.marginMedium),
@@ -219,9 +204,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                             ),
                             Text(
                               "Enter kit id manually".toUpperCase(),
-                              style: TextStyle(
-                                  color: MyTheme.colorTextDark,
-                                  fontSize: MyTheme.textSizeSmall),
+                              style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
                             ),
                           ],
                         )),
@@ -242,7 +225,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
         _isLoading = false;
         _isScannerLoading = false;
       });
-      if(context.mounted){
+      if (context.mounted) {
         showModalBottomSheet<void>(
           context: context,
           isDismissible: false,
@@ -258,7 +241,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                   children: <Widget>[
                     Html(
                       data:
-                      "<p>By clicking the “I Agree” button below, you are confirming your acceptance of our <a href=\"https://genofax.com/terms-and-conditions\">terms and conditions</a> and proceed with the registration process</p>",
+                          "<p>By clicking the “I Agree” button below, you are confirming your acceptance of our <a href=\"https://genofax.com/terms-and-conditions\">terms and conditions</a> and proceed with the registration process</p>",
                       style: {
                         "body": htmlTextStyle,
                       },
@@ -281,8 +264,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                             Navigator.pop(context);
                             _showSnackBar(
                               title: "Error",
-                              message:
-                              "Registration cannot proceed without agreeing to our terms and conditions.",
+                              message: "Registration cannot proceed without agreeing to our terms and conditions.",
                               isSuccess: false,
                             );
                           },
@@ -298,7 +280,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                           onPressed: () {
                             Navigator.pop(context);
                             Get.to(
-                                  () => RegistrationPage(
+                              () => RegistrationPage(
                                 kitCode: kitCode,
                               ),
                             );
@@ -374,9 +356,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
     );
   }
 
-  Future<void> _launchUrl(_url) async {
-    if (!await launchUrl(_url)) {
-      throw 'Could not launch $_url';
+  Future<void> _launchUrl(url) async {
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
     }
   }
 }

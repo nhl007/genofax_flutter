@@ -50,7 +50,6 @@ class _AddKitPageState extends State<AddKitPage> {
                   _showSnackBar(title: "Error", message: "Failed to scan Barcode");
                 } else {
                   final String code = barcode.rawValue!;
-                  print("QR Code Result: $code");
                   if (code.length > 9 && code.length < 20) {
                     setState(() {
                       _isScannerLoading = true;

@@ -162,9 +162,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
         var authResponse = authResponseFromJson(response.body);
         _saveUserToken(authResponse.access_token!);
         Variables.authToken = authResponse.access_token!;
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) {
-          return MainPage();
-        }));
+        if (context.mounted) {
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) {
+            return const MainPage();
+          }));
+        }
       } else {
         setState(() {
           _isLoading = false;

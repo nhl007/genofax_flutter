@@ -94,9 +94,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                     )
                   : Text(
                       "Send password reset link".toUpperCase(),
-                      style: TextStyle(
-                          color: MyTheme.white,
-                          fontSize: MyTheme.textSizeSmall),
+                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                     ),
             )
           ],
@@ -108,22 +106,21 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
   void _sendPasswordResetLink() async {
     var email = _emailController.text.toString();
     if (email.isEmpty) {
-      _showSnackBar(
-          title: "Email required",
-          message: "Please enter your registered email address");
+      _showSnackBar(title: "Email required", message: "Please enter your registered email address");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var response =
-          await AuthRepository().sendPasswordResetEmail(email: email);
+      var response = await AuthRepository().sendPasswordResetEmail(email: email);
 
       if (response.statusCode == 200) {
         _showSnackBar(
             title: "Email send successfully",
             message: "We have sent an email to your given email address",
             isSuccess: true);
-        Navigator.pop(context);
+        if (context.mounted) {
+          Navigator.pop(context);
+        }
       } else {
         setState(() {
           _isLoading = false;
@@ -155,10 +152,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
