@@ -101,7 +101,7 @@ class KitRepository {
       "Content-Type": "application/json",
       "Authorization": "Bearer ${Variables.authToken}"
     };
-    Uri url = Uri.parse("${Constants.BASE_URL}/dashboard");
+    Uri url = Uri.parse("${Constants.BASE_URL}/bacteria");
     final response = await http.get(url, headers: authHeaders);
     return bacteriaListResponseFromJson(response.body);
   }
