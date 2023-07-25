@@ -190,7 +190,9 @@ class _AddKitPageState extends State<AddKitPage> {
         message: "Kit added successfully",
         isSuccess: true,
       );
-      Navigator.pop(context);
+      if (context.mounted) {
+        Navigator.pop(context);
+      }
     } else {
       setState(() {
         _isLoading = false;

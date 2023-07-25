@@ -4,9 +4,9 @@ import 'package:genofax_flutter/model/nutrition_page_response.dart';
 import '../my_theme.dart';
 
 class BacteriaItemWidget extends StatelessWidget {
-  ProbioticBacterium probioticBacterium;
+  final ProbioticBacterium probioticBacterium;
 
-  BacteriaItemWidget({
+  const BacteriaItemWidget({
     Key? key,
     required this.probioticBacterium,
   }) : super(key: key);

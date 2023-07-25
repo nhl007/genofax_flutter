@@ -17,12 +17,12 @@ import '../../controller/questionnaire_controller.dart';
 import '../../widgets/input_field_with_title.dart';
 
 class QuestionnairePage extends StatefulWidget {
-  int moduleId;
-  String moduleName;
-  int kitId;
-  String kitCode;
+  final int moduleId;
+  final String moduleName;
+  final int kitId;
+  final String kitCode;
 
-  QuestionnairePage({
+  const QuestionnairePage({
     Key? key,
     required this.moduleId,
     required this.moduleName,
@@ -1224,7 +1224,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
       _showSnackBar(title: "Error", message: message);
     }
-    Navigator.of(context).pop({'isSubmitted': true});
+    if (context.mounted) {
+      Navigator.of(context).pop({'isSubmitted': true});
+    }
   }
 
   void _showSnackBar({required String title, required String message, bool isSuccess = false}) {

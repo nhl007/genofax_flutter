@@ -7,17 +7,14 @@ class FoodItemWidget extends StatelessWidget {
   Food food;
   Function onClicked;
 
-  FoodItemWidget({Key? key, required this.food, required this.onClicked})
-      : super(key: key);
+  FoodItemWidget({Key? key, required this.food, required this.onClicked}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.all(MyTheme.marginExtraSmall),
       child: InkWell(
-        onTap: (){
-          onClicked(food);
-        },
+        onTap: onClicked(food),
         child: Ink(
           decoration: BoxDecoration(
             border: Border.all(
@@ -44,10 +41,8 @@ class FoodItemWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-                    placeholder: (context, url) =>
-                        Image.asset("assets/images/image_placeholder.png"),
-                    errorWidget: (context, url, error) =>
-                        Image.asset("assets/images/image_placeholder.png"),
+                    placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
+                    errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
                   ),
                 ),
                 SizedBox(

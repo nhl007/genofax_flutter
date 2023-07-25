@@ -136,7 +136,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
           message: "Profile updated successfully",
           isSuccess: true,
         );
-        Navigator.pop(context);
+        if (context.mounted) {
+          Navigator.pop(context);
+        }
       } else {
         setState(() {
           _isLoading = false;
@@ -262,10 +264,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
       if (response.statusCode == 200) {
         _showSnackBar(
           title: "Success",
-          message: "We have received your request to delete your account. We will send you an email with a deletion link.",
+          message:
+              "We have received your request to delete your account. We will send you an email with a deletion link.",
           isSuccess: true,
         );
-        Navigator.pop(context);
+        if (context.mounted) {
+          Navigator.pop(context);
+        }
       } else {
         setState(() {
           _isLoading = false;

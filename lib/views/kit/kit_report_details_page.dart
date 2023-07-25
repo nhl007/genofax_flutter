@@ -4,9 +4,9 @@ import 'package:genofax_flutter/model/report_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
 
 class ReportDetailsPage extends StatefulWidget {
-  ReportItem reportItem;
+  final ReportItem reportItem;
 
-  ReportDetailsPage({Key? key, required this.reportItem}) : super(key: key);
+  const ReportDetailsPage({Key? key, required this.reportItem}) : super(key: key);
 
   @override
   State<ReportDetailsPage> createState() => _ReportDetailsPageState();

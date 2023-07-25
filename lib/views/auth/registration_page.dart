@@ -12,9 +12,9 @@ import '../../utils/variables.dart';
 import '../../widgets/input_field.dart';
 
 class RegistrationPage extends StatefulWidget {
-  String kitCode;
+  final String kitCode;
 
-  RegistrationPage({Key? key, required this.kitCode}) : super(key: key);
+  const RegistrationPage({Key? key, required this.kitCode}) : super(key: key);
 
   @override
   State<RegistrationPage> createState() => _RegistrationPageState();

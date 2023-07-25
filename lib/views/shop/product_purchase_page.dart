@@ -6,9 +6,9 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../my_theme.dart';
 
 class ProductPurchasePage extends StatefulWidget {
-  var purchaseUrl;
+  final String purchaseUrl;
 
-  ProductPurchasePage({Key? key, required this.purchaseUrl}) : super(key: key);
+  const ProductPurchasePage({Key? key, required this.purchaseUrl}) : super(key: key);
 
   @override
   State<ProductPurchasePage> createState() => _ProductPurchasePageState();
