@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/views/auth/register_page_2.dart';
+import 'package:genofax_flutter/views/auth/register_page_3.dart';
+import 'package:genofax_flutter/views/shop/public_shop_page.dart';
 import 'package:get/get.dart';
 
 import '../../model/onboarding_content_item.dart';
@@ -57,28 +60,33 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 },
                 itemBuilder: (_, i) {
                   return Padding(
-                    padding: const EdgeInsets.all(40),
+                    padding: EdgeInsets.symmetric(
+                      vertical: 40,
+                      horizontal: MyTheme.marginSmall,
+                    ),
                     child: Center(
                       child: Column(
-                        mainAxisSize: MainAxisSize.min,
+                        mainAxisSize: MainAxisSize.max,
                         children: [
-                          SizedBox(
-                            height: MyTheme.marginRegular,
-                          ),
-                          Expanded(
-                            child: Image.asset(
-                              contents[i].image,
+                          const Spacer(),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: MyTheme.marginMedium,
+                            ),
+                            child: Expanded(
+                              child: Image.asset(
+                                contents[i].image,
+                              ),
                             ),
                           ),
-                          SizedBox(
-                            height: MyTheme.marginRegular,
-                          ),
+                          const Spacer(),
                           Text(
                             contents[i].title,
                             textAlign: TextAlign.center,
                             style: textStyleHeadingSmall.copyWith(
                               color: Colors.white,
                               fontFamily: 'Wulkan',
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                           SizedBox(height: MyTheme.marginSmall),
@@ -90,7 +98,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             ),
                           ),
                           SizedBox(
-                            height: MyTheme.marginRegular,
+                            height: MyTheme.marginMedium,
                           ),
                         ],
                       ),
@@ -107,29 +115,68 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               ),
             ),
             Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginRegular,
-                  vertical: MyTheme.marginRegular,
+              padding: EdgeInsets.only(
+                left: MyTheme.marginSmall,
+                right: MyTheme.marginSmall,
+                top: MyTheme.marginRegular,
+                bottom: MyTheme.marginExtraSmall,
+              ),
+              child: MaterialButton(
+                onPressed: () {
+                  Get.to(const PublicShopPage());
+                },
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4),
                 ),
-                child: MaterialButton(
+                minWidth: double.infinity,
+                height: 45,
+                color: MyTheme.colorPrimary,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      "assets/icons/ic_shopping_bag.png",
+                      width: 20,
+                      height: 20,
+                      color: MyTheme.white,
+                    ),
+                    SizedBox(
+                      width: MyTheme.marginSmall,
+                    ),
+                    Text(
+                      "Shop genofax products".toUpperCase(),
+                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginSmall,
+                vertical: MyTheme.marginSmall,
+              ),
+              child: ButtonTheme(
+                height: 45,
+                minWidth: double.infinity,
+                child: OutlinedButton(
                   onPressed: () {
                     Get.to(const LoginPage());
                   },
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4),
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(width: 1.0, color: MyTheme.white),
+                    minimumSize: const Size.fromHeight(45),
                   ),
-                  minWidth: double.infinity,
-                  height: 45,
-                  color: MyTheme.colorPrimary,
                   child: Text(
                     "Login".toUpperCase(),
-                    style: TextStyle(
-                        color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                    style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                   ),
-                )),
+                ),
+              ),
+            ),
             GestureDetector(
               onTap: () {
-                Get.to(() => const RegisterPage1());
+                Get.to(() => const RegisterPage2());
               },
               child: Text(
                 "New to Genofax?  Register",
@@ -154,9 +201,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
       margin: const EdgeInsets.only(right: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: currentIndex == index
-            ? Theme.of(context).primaryColor
-            : MyTheme.colorViewBackground,
+        color: currentIndex == index ? Theme.of(context).primaryColor : MyTheme.colorViewBackground,
       ),
     );
   }
