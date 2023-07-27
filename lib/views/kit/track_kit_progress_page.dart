@@ -44,10 +44,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                             child: Container(
                               width: double.infinity,
                               padding: EdgeInsets.only(
-                                  left: MyTheme.marginRegular,
-                                  right: MyTheme.marginRegular,
-                                  top: 10,
-                                  bottom: 40),
+                                  left: MyTheme.marginRegular, right: MyTheme.marginRegular, top: 10, bottom: 40),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -82,12 +79,9 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                                 Navigator.pop(context);
                               },
                               child: Container(
-                                decoration: BoxDecoration(
-                                    color: MyTheme.colorAccent,
-                                    shape: BoxShape.circle),
+                                decoration: BoxDecoration(color: MyTheme.colorAccent, shape: BoxShape.circle),
                                 child: Padding(
-                                  padding:
-                                      EdgeInsets.all(MyTheme.marginExtraSmall),
+                                  padding: EdgeInsets.all(MyTheme.marginExtraSmall),
                                   child: const Icon(
                                     Icons.arrow_back,
                                     size: 25,
@@ -107,17 +101,27 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
             child: SizedBox(
               child: GetX<KitController>(
                 builder: (controller) {
-                  return ListView.builder(
-                    padding: EdgeInsets.zero,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: kitController.kitList.length,
-                    itemBuilder: (context, index) {
-                      return KitProgressItemWidget(
-                        kitInfo: kitController.kitList[index],
-                      );
-                    },
-                  );
+                  return kitController.kitList.isNotEmpty
+                      ? ListView.builder(
+                          padding: EdgeInsets.zero,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: kitController.kitList.length,
+                          itemBuilder: (context, index) {
+                            return KitProgressItemWidget(
+                              kitInfo: kitController.kitList[index],
+                            );
+                          },
+                        )
+                      : SizedBox(
+                          width: context.width,
+                          height: context.height * 0.7,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: MyTheme.colorPrimary,
+                            ),
+                          ),
+                        );
                 },
               ),
             ),

@@ -18,11 +18,9 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
   bool _isLoading = false;
 
   //controllers
-  final TextEditingController _currentPasswordController =
-      TextEditingController();
+  final TextEditingController _currentPasswordController = TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -107,28 +105,17 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
     var newPassword = _newPasswordController.text.toString();
     var confirmPassword = _confirmPasswordController.text.toString();
     if (currentPassword.isEmpty) {
-      _showSnackBar(
-          title: "Current Password required",
-          message: "Enter your current password");
+      _showSnackBar(title: "Current Password required", message: "Enter your current password");
     } else if (currentPassword.length < 7) {
-      _showSnackBar(
-          title: "Current Password required",
-          message: "Current password must be at least 8 characters");
+      _showSnackBar(title: "Current Password required", message: "Current password must be at least 8 characters");
     } else if (newPassword.isEmpty) {
-      _showSnackBar(
-          title: "New Password required", message: "Enter new password");
+      _showSnackBar(title: "New Password required", message: "Enter new password");
     } else if (newPassword.length < 7) {
-      _showSnackBar(
-          title: "New Password required",
-          message: "New password must be at least 8 characters");
+      _showSnackBar(title: "New Password required", message: "New password must be at least 8 characters");
     } else if (confirmPassword.isEmpty) {
-      _showSnackBar(
-          title: "Password confirmation required",
-          message: "Confirm your password");
+      _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
     } else if (newPassword != confirmPassword) {
-      _showSnackBar(
-          title: "Password Mismatched",
-          message: "Confirmation password does not match with new password");
+      _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with new password");
     } else {
       setState(() {
         _isLoading = true;
@@ -144,7 +131,9 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
           message: "Password changed successfully",
           isSuccess: true,
         );
-        Navigator.pop(context);
+        if (context.mounted) {
+          Navigator.pop(context);
+        }
       } else {
         setState(() {
           _isLoading = false;
@@ -176,10 +165,7 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,

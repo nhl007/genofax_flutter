@@ -9,9 +9,9 @@ import '../../my_theme.dart';
 import '../../repository/shop_repository.dart';
 
 class ProductDetailsPage extends StatefulWidget {
-  String productHandle;
+  final String productHandle;
 
-  ProductDetailsPage({Key? key, required this.productHandle}) : super(key: key);
+  const ProductDetailsPage({Key? key, required this.productHandle}) : super(key: key);
 
   @override
   State<ProductDetailsPage> createState() => _ProductDetailsPageState();
@@ -148,9 +148,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           onPressed: () {
                             if (!_isLoading) _getProductPurchaseUrl();
                           },
-                          color: _isLoading
-                              ? MyTheme.darkGrey
-                              : MyTheme.colorPrimary,
+                          color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4),
                           ),
@@ -179,12 +177,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       width: MyTheme.marginMedium,
                                     ),
                                     Text(
-                                      _isSubscription
-                                          ? "Order Subscription".toUpperCase()
-                                          : "Buy now".toUpperCase(),
-                                      style: TextStyle(
-                                          color: MyTheme.white,
-                                          fontSize: MyTheme.textSizeSmall),
+                                      _isSubscription ? "Order Subscription".toUpperCase() : "Buy now".toUpperCase(),
+                                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                                     )
                                   ],
                                 ),
@@ -268,13 +262,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           return Container(
                             width: 7.0,
                             height: 7.0,
-                            margin: const EdgeInsets.symmetric(
-                                vertical: 10.0, horizontal: 4.0),
+                            margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 4.0),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: _currentSlider == index
-                                  ? MyTheme.white
-                                  : const Color.fromRGBO(112, 112, 112, .3),
+                              color: _currentSlider == index ? MyTheme.white : const Color.fromRGBO(112, 112, 112, .3),
                             ),
                           );
                         },
@@ -304,29 +295,23 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   }
 
   void _fetchProductDetails({required String handle}) async {
-    var productDetailsResponse =
-        await ShopRepository().getProductDetails(handle: handle);
+    var productDetailsResponse = await ShopRepository().getProductDetails(handle: handle);
     for (var element in productDetailsResponse.product.images.edges) {
       _carouselImageList.add(element.node.originalSrc);
     }
     _isCarouselInitial = false;
-    _isSubscription =
-        productDetailsResponse.product.sellingPlanGroups.edges.isNotEmpty;
+    _isSubscription = productDetailsResponse.product.sellingPlanGroups.edges.isNotEmpty;
     _productTitle = productDetailsResponse.product.title;
-    _productTag = productDetailsResponse.product.tags.isNotEmpty
-        ? productDetailsResponse.product.tags[0]
-        : "";
+    _productTag = productDetailsResponse.product.tags.isNotEmpty ? productDetailsResponse.product.tags[0] : "";
     _productPrice =
         "\$${productDetailsResponse.product.priceRange.minVariantPrice.amount} ${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode}";
-    _discountedPrice =
-        "\$${productDetailsResponse.product.compareAtPriceRange.minVariantPrice.amount}";
+    _discountedPrice = "\$${productDetailsResponse.product.compareAtPriceRange.minVariantPrice.amount}";
     _productDescription = productDetailsResponse.product.descriptionHtml;
     if (_isSubscription) {
       _productVariant =
           "${productDetailsResponse.product.sellingPlanGroups.edges[0].node.sellingPlans.edges[0].node.id}/${productDetailsResponse.product.variants.edges[0].node.id}";
     } else {
-      _productVariant =
-          productDetailsResponse.product.variants.edges[0].node.id;
+      _productVariant = productDetailsResponse.product.variants.edges[0].node.id;
     }
     setState(() {});
   }
@@ -336,12 +321,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       _isLoading = true;
     });
     if (_isSubscription) {
-      var purchaseInfoResponse =
-          await ShopRepository().getSubscriptionUrl(variants: _productVariant);
+      var purchaseInfoResponse = await ShopRepository().getSubscriptionUrl(variants: _productVariant);
       _purchaseUrl = purchaseInfoResponse.checkoutUrl;
     } else {
-      var purchaseInfoResponse = await ShopRepository()
-          .getProductPurchaseUrl(variants: _productVariant);
+      var purchaseInfoResponse = await ShopRepository().getProductPurchaseUrl(variants: _productVariant);
       _purchaseUrl = purchaseInfoResponse.checkoutUrl;
     }
     setState(() {

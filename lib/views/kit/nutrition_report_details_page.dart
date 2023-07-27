@@ -5,18 +5,15 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
 class NutritionReportDetailsPage extends StatefulWidget {
-  FoodAndNutrition reportItem;
+  final FoodAndNutrition reportItem;
 
-  NutritionReportDetailsPage({Key? key, required this.reportItem})
-      : super(key: key);
+  const NutritionReportDetailsPage({Key? key, required this.reportItem}) : super(key: key);
 
   @override
-  State<NutritionReportDetailsPage> createState() =>
-      _NutritionReportDetailsPageState();
+  State<NutritionReportDetailsPage> createState() => _NutritionReportDetailsPageState();
 }
 
-class _NutritionReportDetailsPageState
-    extends State<NutritionReportDetailsPage> {
+class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,8 +35,7 @@ class _NutritionReportDetailsPageState
                         Navigator.pop(context);
                       },
                       child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: MyTheme.marginRegular),
+                        padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
                         child: Row(
                           children: [
                             const Icon(Icons.keyboard_arrow_left),
@@ -246,9 +242,7 @@ class _NutritionReportDetailsPageState
                                 ),
                                 Expanded(
                                   child: Text(
-                                    widget.reportItem.scores.length == 3
-                                        ? widget.reportItem.scores[2].name
-                                        : "",
+                                    widget.reportItem.scores.length == 3 ? widget.reportItem.scores[2].name : "",
                                     style: textStyleTitle,
                                   ),
                                 ),
@@ -300,9 +294,7 @@ class _NutritionReportDetailsPageState
                           Visibility(
                             visible: widget.reportItem.scores.length == 3,
                             child: Html(
-                              data: widget.reportItem.scores.length == 3
-                                  ? widget.reportItem.scores[2].desc
-                                  : "",
+                              data: widget.reportItem.scores.length == 3 ? widget.reportItem.scores[2].desc : "",
                               style: {
                                 "body": htmlTextStyle,
                               },
