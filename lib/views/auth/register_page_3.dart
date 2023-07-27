@@ -180,34 +180,35 @@ class _RegisterPage3State extends State<RegisterPage3> {
                   Visibility(
                     visible: !_isTyping,
                     child: MaterialButton(
-                        onPressed: () {
-                          setState(() {
-                            _isTyping = true;
-                          });
-                        },
-                        color: MyTheme.colorBackground,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        minWidth: double.infinity,
-                        height: 45,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              "assets/icons/ic_keyboard.png",
-                              width: 18,
-                              height: 18,
-                            ),
-                            SizedBox(
-                              width: MyTheme.marginSmall,
-                            ),
-                            Text(
-                              "Enter kit id manually".toUpperCase(),
-                              style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
-                            ),
-                          ],
-                        )),
+                      onPressed: () {
+                        setState(() {
+                          _isTyping = true;
+                        });
+                      },
+                      color: MyTheme.colorBackground,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      minWidth: double.infinity,
+                      height: 45,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                            "assets/icons/ic_keyboard.png",
+                            width: 18,
+                            height: 18,
+                          ),
+                          SizedBox(
+                            width: MyTheme.marginSmall,
+                          ),
+                          Text(
+                            "Enter kit id manually".toUpperCase(),
+                            style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                   SizedBox(
                     height: MyTheme.marginLarge,
