@@ -14,7 +14,9 @@ class FoodItemWidget extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.all(MyTheme.marginExtraSmall),
       child: InkWell(
-        onTap: onClicked(food),
+        onTap: () {
+          onClicked(food);
+        },
         child: Ink(
           decoration: BoxDecoration(
             border: Border.all(
