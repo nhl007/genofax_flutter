@@ -68,25 +68,24 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
                         children: [
-                          const Spacer(),
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: MyTheme.marginMedium,
-                            ),
-                            child: Expanded(
-                              child: Image.asset(
-                                contents[i].image,
-                              ),
+                          SizedBox(
+                            height: MyTheme.marginRegular,
+                          ),
+                          Expanded(
+                            child: Image.asset(
+                              contents[i].image,
                             ),
                           ),
-                          const Spacer(),
+                          SizedBox(
+                            height: MyTheme.marginRegular,
+                          ),
                           Text(
                             contents[i].title,
                             textAlign: TextAlign.center,
                             style: textStyleHeadingSmall.copyWith(
                               color: Colors.white,
                               fontFamily: 'Wulkan',
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.bold
                             ),
                           ),
                           SizedBox(height: MyTheme.marginSmall),
@@ -98,7 +97,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             ),
                           ),
                           SizedBox(
-                            height: MyTheme.marginMedium,
+                            height: MyTheme.marginRegular,
                           ),
                         ],
                       ),
