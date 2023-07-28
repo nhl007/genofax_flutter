@@ -1,4 +1,4 @@
-# Flutter Project Installation Guide
+# Genofax-Flutter Project Installation Guide
 
 This guide provides step-by-step instructions on how to install and set up a Flutter project on your development machine.
 
