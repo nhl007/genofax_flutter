@@ -974,6 +974,7 @@ class _HomePageState extends State<HomePage> {
   void showFoodDetailsBottomSheet(Food food) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (BuildContext context) {
         return Container(
@@ -1018,8 +1019,10 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                     ),
-                    placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
-                    errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
+                    placeholder: (context, url) =>
+                        Image.asset("assets/images/image_placeholder.png"),
+                    errorWidget: (context, url, error) =>
+                        Image.asset("assets/images/image_placeholder.png"),
                   ),
                 ),
                 SizedBox(
@@ -1034,13 +1037,11 @@ class _HomePageState extends State<HomePage> {
                 SizedBox(
                   height: MyTheme.marginSmall,
                 ),
-                Expanded(
-                  child: Html(
-                    data: food.description,
-                    style: {
-                      "body": htmlTextStyle,
-                    },
-                  ),
+                Html(
+                  data: food.description,
+                  style: {
+                    "body": htmlTextStyle,
+                  },
                 ),
                 SizedBox(
                   height: MyTheme.marginSmall,

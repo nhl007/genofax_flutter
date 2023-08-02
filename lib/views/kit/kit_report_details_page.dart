@@ -34,8 +34,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         Navigator.pop(context);
                       },
                       child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: MyTheme.marginRegular),
+                        padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
                         child: Row(
                           children: [
                             const Icon(Icons.keyboard_arrow_left),
@@ -91,8 +90,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         widget.reportItem.lowMax!,
                                         widget.reportItem.averageMax!,
                                       ),
-                                      borderRadius: const BorderRadius.all(
-                                          Radius.circular(4))),
+                                      borderRadius: const BorderRadius.all(Radius.circular(4))),
                                   child: Padding(
                                     padding: const EdgeInsets.all(3),
                                     child: Text(
@@ -140,21 +138,14 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                             MyTheme.colorExcellent,
                                             MyTheme.colorExcellent,
                                           ],
-                                          begin:
-                                              const FractionalOffset(0.0, 0.0),
+                                          begin: const FractionalOffset(0.0, 0.0),
                                           end: const FractionalOffset(1.0, 0.0),
                                           stops: [
                                             0.0,
-                                            widget.reportItem.lowMax! / 100 -
-                                                0.07,
-                                            widget.reportItem.lowMax! / 100 +
-                                                0.07,
-                                            widget.reportItem.averageMax! /
-                                                    100 -
-                                                0.07,
-                                            widget.reportItem.averageMax! /
-                                                    100 +
-                                                0.07,
+                                            widget.reportItem.lowMax! / 100 - 0.07,
+                                            widget.reportItem.lowMax! / 100 + 0.07,
+                                            widget.reportItem.averageMax! / 100 - 0.07,
+                                            widget.reportItem.averageMax! / 100 + 0.07,
                                             1.0
                                           ],
                                           tileMode: TileMode.clamp,
@@ -164,19 +155,15 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   ),
                                   Positioned(
                                     left: (MediaQuery.of(context).size.width -
-                                            (widget.reportItem.position == 100
-                                                ? 76
-                                                : 68)) *
+                                            (widget.reportItem.position == 100 ? 76 : 68)) *
                                         widget.reportItem.position! /
                                         100,
                                     top: 0,
                                     child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
+                                      crossAxisAlignment: CrossAxisAlignment.end,
                                       children: [
                                         Text(
-                                          widget.reportItem.position!
-                                              .toString(),
+                                          widget.reportItem.position!.toString(),
                                           style: textStyleNormal.copyWith(
                                             color: _getColor(
                                               widget.reportItem.position!,
@@ -225,8 +212,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                     ),
                                     Text(
                                       widget.reportItem.firstLabel!,
-                                      style: textStyleNormal.copyWith(
-                                          color: MyTheme.colorTextDark),
+                                      style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
                                     )
                                   ],
                                 ),
@@ -242,8 +228,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                     ),
                                     Text(
                                       widget.reportItem.secondLabel!,
-                                      style: textStyleNormal.copyWith(
-                                          color: MyTheme.colorTextDark),
+                                      style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
                                     )
                                   ],
                                 ),
@@ -259,8 +244,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                     ),
                                     Text(
                                       widget.reportItem.thirdLabel!,
-                                      style: textStyleNormal.copyWith(
-                                          color: MyTheme.colorTextDark),
+                                      style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
                                     )
                                   ],
                                 ),
@@ -319,9 +303,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ),
                               Text(
                                 "${widget.reportItem.firstLabel}: ${widget.reportItem.minValue!.toInt()} - ${widget.reportItem.lowMax!.toInt()}",
-                                style: TextStyle(
-                                    fontSize: MyTheme.textSizeLarge,
-                                    color: MyTheme.colorTextDark),
+                                style: TextStyle(fontSize: MyTheme.textSizeLarge, color: MyTheme.colorTextDark),
                               ),
                             ],
                           ),
@@ -350,9 +332,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ),
                               Text(
                                 "${widget.reportItem.secondLabel}: ${widget.reportItem.lowMax!.toInt() + 1} - ${widget.reportItem.averageMax!.toInt()}",
-                                style: TextStyle(
-                                    fontSize: MyTheme.textSizeLarge,
-                                    color: MyTheme.colorTextDark),
+                                style: TextStyle(fontSize: MyTheme.textSizeLarge, color: MyTheme.colorTextDark),
                               ),
                             ],
                           ),
@@ -381,9 +361,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ),
                               Text(
                                 "${widget.reportItem.thirdLabel}: ${widget.reportItem.averageMax!.toInt() + 1} - ${widget.reportItem.maxValue!.toInt()}",
-                                style: TextStyle(
-                                    fontSize: MyTheme.textSizeLarge,
-                                    color: MyTheme.colorTextDark),
+                                style: TextStyle(fontSize: MyTheme.textSizeLarge, color: MyTheme.colorTextDark),
                               ),
                             ],
                           ),
@@ -402,41 +380,38 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           ),
                         ],
                       ),
-                    ),
-                    Card(
-                      elevation: 3,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: MyTheme.marginRegular,
-                          vertical: MyTheme.marginMedium,
-                        ),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Share My Results",
-                                style: textStyleLarge.copyWith(
-                                  color: MyTheme.colorAccent,
-                                ),
-                              ),
-                              SizedBox(
-                                height: MyTheme.marginMedium,
-                              ),
-                              Text(
-                                "Learn more",
-                                style: textStyleLarge.copyWith(
-                                  color: MyTheme.colorAccent,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                     )
                   ],
                 ),
+                Card(
+                  elevation: 3,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: MyTheme.marginRegular,
+                      vertical: MyTheme.marginMedium,
+                    ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          GestureDetector(
+                            child: Text("Share My Results", style: textStyleLarge.copyWith(color: MyTheme.colorAccent)),
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginMedium,
+                          ),
+                          Text(
+                            "Learn more",
+                            style: textStyleLarge.copyWith(
+                              color: MyTheme.colorAccent,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                )
               ],
             ),
           )
