@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/auth/register_page_2.dart';
-import 'package:genofax_flutter/views/auth/register_page_3.dart';
 import 'package:genofax_flutter/views/shop/public_shop_page.dart';
 import 'package:get/get.dart';
 
 import '../../model/onboarding_content_item.dart';
 import '../auth/login_page.dart';
-import '../auth/register_page_1.dart';
 
 class OnBoardingPage extends StatefulWidget {
   const OnBoardingPage({Key? key}) : super(key: key);
@@ -83,10 +81,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             contents[i].title,
                             textAlign: TextAlign.center,
                             style: textStyleHeadingSmall.copyWith(
-                              color: Colors.white,
-                              fontFamily: 'Wulkan',
-                              fontWeight: FontWeight.bold
-                            ),
+                                color: Colors.white, fontFamily: 'Wulkan', fontWeight: FontWeight.bold),
                           ),
                           SizedBox(height: MyTheme.marginSmall),
                           Text(
@@ -122,7 +117,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               ),
               child: MaterialButton(
                 onPressed: () {
-                  Get.to(const PublicShopPage());
+                  Get.to(() => const PublicShopPage());
                 },
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4),
@@ -160,7 +155,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 minWidth: double.infinity,
                 child: OutlinedButton(
                   onPressed: () {
-                    Get.to(const LoginPage());
+                    Get.to(() =>const LoginPage());
                   },
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(width: 1.0, color: MyTheme.white),
