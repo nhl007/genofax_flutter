@@ -72,14 +72,16 @@ class _HomePageState extends State<HomePage> {
                                 fit: BoxFit.cover,
                               ),
                               Positioned(
-                                top: 170,
+                                top: 160,
                                 left: 15,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       greetingText,
-                                      style: textStyleSmallLight,
+                                      style: textStyleSmallLight.copyWith(
+                                        color: MyTheme.colorSecondary,
+                                      ),
                                     ),
                                     Row(
                                       children: [
@@ -90,9 +92,10 @@ class _HomePageState extends State<HomePage> {
                                               return Text(
                                                 authController.userName,
                                                 style: TextStyle(
-                                                    fontSize: MyTheme.textSizeLarge,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.white),
+                                                  fontSize: MyTheme.textSizeLarge,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: MyTheme.colorSecondary,
+                                                ),
                                               );
                                             },
                                           ),
