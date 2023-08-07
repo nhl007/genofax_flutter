@@ -34,6 +34,7 @@ class _HomePageState extends State<HomePage> {
   final _supplementList = [];
   var healthSummery = "";
   var greetingText = "";
+  var isProbioticsAvailable = false;
 
   @override
   void initState() {
@@ -141,6 +142,12 @@ class _HomePageState extends State<HomePage> {
                                     width: MediaQuery.of(context).size.width * 0.50,
                                     height: 200,
                                     child: GetX<AuthController>(builder: (controller) {
+                                      for (var element in kitController.dashboardCards) {
+                                        if (element.tableName == "precision_supplements") {
+                                          isProbioticsAvailable = true;
+                                          break;
+                                        }
+                                      }
                                       return Card(
                                         elevation: 3,
                                         child: Padding(
@@ -220,60 +227,63 @@ class _HomePageState extends State<HomePage> {
                                 SizedBox(
                                   width: MyTheme.marginExtraSmall,
                                 ),
-                                Expanded(
-                                  flex: 1,
-                                  child: SizedBox(
-                                    width: MediaQuery.of(context).size.width * 0.50,
-                                    height: 200,
-                                    child: GetX<AuthController>(builder: (controller) {
-                                      return Card(
-                                        elevation: 3,
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 12,
-                                            right: 12,
-                                            top: 12,
-                                            bottom: 4,
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                kitController.dashboardCards.length > 3
-                                                    ? kitController.dashboardCards[3].name!
-                                                    : "",
-                                                style: TextStyle(
-                                                  color: MyTheme.colorTextHeading,
-                                                  fontSize: MyTheme.textSizeLarge,
+                                Visibility(
+                                  visible: isProbioticsAvailable,
+                                  child: Expanded(
+                                    flex: 1,
+                                    child: SizedBox(
+                                      width: MediaQuery.of(context).size.width * 0.50,
+                                      height: 200,
+                                      child: GetX<AuthController>(builder: (controller) {
+                                        return Card(
+                                          elevation: 3,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                              left: 12,
+                                              right: 12,
+                                              top: 12,
+                                              bottom: 4,
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  kitController.dashboardCards.length > 3
+                                                      ? kitController.dashboardCards[3].name!
+                                                      : "",
+                                                  style: TextStyle(
+                                                    color: MyTheme.colorTextHeading,
+                                                    fontSize: MyTheme.textSizeLarge,
+                                                  ),
                                                 ),
-                                              ),
-                                              SizedBox(
-                                                height: MyTheme.marginExtraSmall,
-                                              ),
-                                              Text(
-                                                kitController.dashboardCards.length > 3
-                                                    ? kitController.dashboardCards[3].group!
-                                                    : "",
-                                                style: textStyleSmall,
-                                              ),
-                                              Expanded(
-                                                child: Row(
-                                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                                  children: [
-                                                    const Spacer(),
-                                                    Image.asset(
-                                                      "assets/icons/ic_probiotics.png",
-                                                      height: 60,
-                                                      width: 60,
-                                                    ),
-                                                  ],
+                                                SizedBox(
+                                                  height: MyTheme.marginExtraSmall,
                                                 ),
-                                              ),
-                                            ],
+                                                Text(
+                                                  kitController.dashboardCards.length > 3
+                                                      ? kitController.dashboardCards[3].group!
+                                                      : "",
+                                                  style: textStyleSmall,
+                                                ),
+                                                Expanded(
+                                                  child: Row(
+                                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                                    children: [
+                                                      const Spacer(),
+                                                      Image.asset(
+                                                        "assets/icons/ic_probiotics.png",
+                                                        height: 60,
+                                                        width: 60,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      );
-                                    }),
+                                        );
+                                      }),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -545,7 +555,9 @@ class _HomePageState extends State<HomePage> {
                                         padding: EdgeInsets.zero,
                                         physics: const NeverScrollableScrollPhysics(),
                                         shrinkWrap: true,
-                                        itemCount: kitController.latestReport.length > 3 ? 3 : kitController.latestReport.length,
+                                        itemCount: kitController.latestReport.length > 3
+                                            ? 3
+                                            : kitController.latestReport.length,
                                         itemBuilder: (context, index) {
                                           return ReportItemWidget(
                                             reportItem: kitController.latestReport[index],
@@ -694,10 +706,6 @@ class _HomePageState extends State<HomePage> {
                               SizedBox(
                                 height: MyTheme.marginSmall,
                               ),
-                              /*SizedBox(
-                      height: 110,
-                      child: buildFoodList(context),
-                    ),*/
                               SizedBox(
                                 height: 165,
                                 child: GetX<KitController>(
@@ -1019,10 +1027,8 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                     ),
-                    placeholder: (context, url) =>
-                        Image.asset("assets/images/image_placeholder.png"),
-                    errorWidget: (context, url, error) =>
-                        Image.asset("assets/images/image_placeholder.png"),
+                    placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
+                    errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
                   ),
                 ),
                 SizedBox(
