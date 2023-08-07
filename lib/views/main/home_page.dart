@@ -69,7 +69,7 @@ class _HomePageState extends State<HomePage> {
                                 "assets/images/background_header_home.png",
                                 width: double.infinity,
                                 height: 220,
-                                fit: BoxFit.cover,
+                                fit: BoxFit.fill,
                               ),
                               Positioned(
                                 top: 160,
