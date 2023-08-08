@@ -54,6 +54,12 @@ class _HomePageState extends State<HomePage> {
             kitController.fetchNutritionPageInfo();
             kitController.fetchDashboardReport();
           }
+          for (var element in kitController.dashboardCards) {
+            if (element.tableName == "precision_supplements") {
+              isProbioticsAvailable = true;
+              break;
+            }
+          }
           return authController.hasReport
               ? CustomScrollView(
                   physics: const BouncingScrollPhysics(
@@ -145,12 +151,6 @@ class _HomePageState extends State<HomePage> {
                                     width: MediaQuery.of(context).size.width * 0.50,
                                     height: 200,
                                     child: GetX<AuthController>(builder: (controller) {
-                                      for (var element in kitController.dashboardCards) {
-                                        if (element.tableName == "precision_supplements") {
-                                          isProbioticsAvailable = true;
-                                          break;
-                                        }
-                                      }
                                       return Card(
                                         elevation: 3,
                                         child: Padding(
