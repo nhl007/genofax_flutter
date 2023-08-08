@@ -144,7 +144,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                     height: MyTheme.marginExtraLarge,
                   ),
                   Text(
-                    "By choosing to make your Genofax™ report public, you are actively deciding to expose your private health records and data and take full accountability for it. Our app ensures the protection of your personal data by storing it in a secure environment. Your personal information comprises your registration details, sample data, self-reported information, and any other form of personally identifiable information that falls under the Genofax™ Privacy Policy.",
+                    "By choosing to make your Genofax® report public, you are actively deciding to expose your private health records and data and take full accountability for it. Our app ensures the protection of your personal data by storing it in a secure environment. Your personal information comprises your registration details, sample data, self-reported information, and any other form of personally identifiable information that falls under the Genofax® Privacy Policy.",
                     style: textStyleNormal,
                   )
                 ],

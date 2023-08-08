@@ -338,6 +338,7 @@ class _NutritionPageState extends State<NutritionPage> {
   void showFoodDetailsBottomSheet(Food food) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (BuildContext context) {
         return Container(
