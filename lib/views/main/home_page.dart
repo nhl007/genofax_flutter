@@ -35,6 +35,7 @@ class _HomePageState extends State<HomePage> {
   var healthSummery = "";
   var greetingText = "";
   var isProbioticsAvailable = false;
+  var isApiCalled = false;
 
   @override
   void initState() {
@@ -49,10 +50,11 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: MyTheme.colorBackground,
       body: GetX<AuthController>(
         builder: (controller) {
-          if (authController.hasReport) {
+          if (authController.hasReport && !isApiCalled) {
             kitController.fetchLatestReport();
             kitController.fetchNutritionPageInfo();
             kitController.fetchDashboardReport();
+            isApiCalled = true;
           }
           for (var element in kitController.dashboardCards) {
             if (element.tableName == "precision_supplements") {
