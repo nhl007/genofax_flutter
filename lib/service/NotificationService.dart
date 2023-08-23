@@ -30,7 +30,6 @@ class NotificationServices {
   void firebaseInit(BuildContext context) {
     FirebaseMessaging.onMessage.listen((message) {
       RemoteNotification? notification = message.notification;
-      AndroidNotification? android = message.notification!.android;
 
       if (kDebugMode) {
         print("notifications title:${notification!.title}");
@@ -118,11 +117,11 @@ class NotificationServices {
     return token!;
   }
 
-  void isTokenRefresh() async {
+  void refreshToken() async {
     messaging.onTokenRefresh.listen((event) {
       event.toString();
       if (kDebugMode) {
-        print('refresh');
+        print('token refreshed');
       }
     });
   }

@@ -37,7 +37,7 @@ class _MainPageState extends State<MainPage> {
     notificationServices.foregroundMessage();
     notificationServices.firebaseInit(context);
     notificationServices.setupInteractMessage(context);
-    notificationServices.isTokenRefresh();
+    notificationServices.refreshToken();
 
     notificationServices.getDeviceToken().then((value) {
       if (kDebugMode) {
