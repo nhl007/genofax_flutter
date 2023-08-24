@@ -10,6 +10,7 @@ import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 
+import '../../repository/auth_repository.dart';
 import '../../service/NotificationService.dart';
 import '../questions/question_category_page.dart';
 import 'home_page.dart';
@@ -40,6 +41,7 @@ class _MainPageState extends State<MainPage> {
     notificationServices.refreshToken();
 
     notificationServices.getDeviceToken().then((value) {
+      saveFcmToken(value);
       if (kDebugMode) {
         print(value);
       }
@@ -152,5 +154,9 @@ class _MainPageState extends State<MainPage> {
     } else {
       navigationController.selectedNavigation.value = index;
     }
+  }
+
+  void saveFcmToken(String token) async {
+    await AuthRepository().saveFcmToken(token: token);
   }
 }

@@ -137,4 +137,21 @@ class AuthRepository {
 
     return response;
   }
+
+  Future<http.Response> saveFcmToken({required String token}) async {
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
+
+    var postBody = jsonEncode({
+      "fcm_token": token,
+    });
+
+    Uri url = Uri.parse("${Constants.BASE_URL}/user/store/token");
+    final response = await http.post(url, headers: authHeaders, body: postBody);
+
+    return response;
+  }
 }
