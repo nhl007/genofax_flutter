@@ -31,7 +31,9 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
   @override
   void initState() {
     super.initState();
-    questionnaireController.fetchQuestionModuleList(kitId: widget.kitId);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      questionnaireController.fetchQuestionModuleList(kitId: widget.kitId);
+    });
   }
 
   @override
