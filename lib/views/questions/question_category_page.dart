@@ -76,10 +76,10 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                   SizedBox(
                                     height: MyTheme.marginSmall,
                                   ),
-                                  Image.asset(
-                                    "assets/icons/ic_line_decor.png",
+                                  Container(
+                                    color: MyTheme.colorSecondary,
                                     width: 100,
-                                    height: 6,
+                                    height: 2,
                                   ),
                                   SizedBox(
                                     height: MyTheme.marginExtraSmall,
@@ -87,6 +87,9 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                   Text(
                                     "Take a moment to answer these questionnaires so we can tailor your results to you.",
                                     style: textStyleNormal,
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginSmall,
                                   ),
                                 ],
                               ),
