@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
@@ -9,6 +10,8 @@ import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 
+import '../../repository/auth_repository.dart';
+import '../../service/NotificationService.dart';
 import '../questions/question_category_page.dart';
 import 'home_page.dart';
 import 'menu_page.dart';
@@ -23,12 +26,26 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   var navigationController = Get.put(NavigationController());
 
+  NotificationServices notificationServices = NotificationServices();
+
   final List _pages = [const HomePage(), const ScorePage(), const NutritionPage(), const ShopPage(), const MenuPage()];
 
   @override
   void initState() {
     super.initState();
     navigationController.selectedNavigation.value = 0;
+    notificationServices.requestNotificationPermission();
+    notificationServices.foregroundMessage();
+    notificationServices.firebaseInit(context);
+    notificationServices.setupInteractMessage(context);
+    notificationServices.refreshToken();
+
+    notificationServices.getDeviceToken().then((value) {
+      saveFcmToken(value);
+      if (kDebugMode) {
+        print(value);
+      }
+    });
   }
 
   @override
@@ -137,5 +154,9 @@ class _MainPageState extends State<MainPage> {
     } else {
       navigationController.selectedNavigation.value = index;
     }
+  }
+
+  void saveFcmToken(String token) async {
+    await AuthRepository().saveFcmToken(token: token);
   }
 }

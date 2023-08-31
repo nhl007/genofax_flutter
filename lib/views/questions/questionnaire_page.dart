@@ -9,6 +9,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/custom_stack.dart';
+import 'package:genofax_flutter/views/questions/answer_submitted_page.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:toggle_switch/toggle_switch.dart';
@@ -1213,7 +1214,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     var answersJson = jsonEncode(answerResponse.toJson());
     var response = await QuestionnaireRepository().submitAnswers(answers: answersJson);
     if (response.statusCode == 200) {
-      _showSnackBar(title: "Success", message: "Answers submitted successfully", isSuccess: true);
+      //_showSnackBar(title: "Success", message: "Answers submitted successfully", isSuccess: true);
+      if (context.mounted) {
+        Navigator.of(context).pop({'isSubmitted': true});
+        Get.to(() => AnswerSubmittedPage(
+              moduleId: widget.moduleId,
+              kitId: widget.kitId,
+              kitCode: widget.kitCode,
+            ));
+      }
     } else {
       var responseBody = jsonDecode(response.body);
       var message = "";
@@ -1223,9 +1232,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         message = responseBody['data'].toString();
       }
       _showSnackBar(title: "Error", message: message);
-    }
-    if (context.mounted) {
-      Navigator.of(context).pop({'isSubmitted': true});
     }
   }
 
