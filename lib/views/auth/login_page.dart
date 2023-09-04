@@ -58,27 +58,28 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
-              width: 290,
-              height: 80,
+              width: 250,
             ),
             SizedBox(
               height: MyTheme.marginExtraLarge,
             ),
             InputFieldLight(
-              hint: 'Email',
+              title: "Email",
+              hint: "Email",
               isPassword: false,
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: MyTheme.marginRegular,
             ),
             InputFieldLight(
-              hint: 'Password',
+              title: "Password",
+              hint: "Password",
               isPassword: true,
               textEditingController: _passwordController,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: MyTheme.marginRegular,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -119,7 +120,7 @@ class _LoginPageState extends State<LoginPage> {
               ],
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: MyTheme.marginRegular,
             ),
             MaterialButton(
               onPressed: () {

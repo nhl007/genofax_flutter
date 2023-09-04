@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/auth/register_page_2.dart';
+import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/views/shop/public_shop_page.dart';
 import 'package:get/get.dart';
 
@@ -170,7 +171,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
             ),
             GestureDetector(
               onTap: () {
-                Get.to(() => const RegisterPage2());
+                Get.to(() => const RegistrationPage());
               },
               child: Text(
                 "New to Genofax?  Register",

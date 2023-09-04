@@ -50,11 +50,10 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
           children: [
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
-              width: 290,
-              height: 80,
+              width: 250,
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: MyTheme.marginRegular,
             ),
             Text(
               "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
@@ -62,15 +61,16 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               textAlign: TextAlign.center,
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: MyTheme.marginLarge,
             ),
             InputFieldLight(
-              hint: 'Email',
+              title: "Email",
+              hint: "Email",
               isPassword: false,
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: MyTheme.marginLarge,
             ),
             MaterialButton(
               onPressed: () {
