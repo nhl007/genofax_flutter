@@ -153,7 +153,7 @@ class _PublicShopPageState extends State<PublicShopPage> {
                               ),
                               Text(
                                 "No products available",
-                                style: textStyleNormal.copyWith(
+                                style: textStyleRegular.copyWith(
                                   color: MyTheme.colorTextLight,
                                 ),
                               )

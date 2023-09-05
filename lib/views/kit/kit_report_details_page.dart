@@ -175,7 +175,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                           children: [
                                             Text(
                                               widget.reportItem.position!.toString(),
-                                              style: textStyleNormal.copyWith(
+                                              style: textStyleRegular.copyWith(
                                                 color: _getColor(
                                                   widget.reportItem.position!,
                                                   widget.reportItem.lowMax!,
@@ -223,7 +223,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.firstLabel!,
-                                          style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
                                         )
                                       ],
                                     ),
@@ -239,7 +239,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.secondLabel!,
-                                          style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
                                         )
                                       ],
                                     ),
@@ -255,7 +255,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.thirdLabel!,
-                                          style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
                                         )
                                       ],
                                     ),
@@ -325,7 +325,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 padding: EdgeInsets.only(left: MyTheme.marginSmall),
                                 child: Text(
                                   "Nearly ${widget.reportItem.lowPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                  style: textStyleNormal,
+                                  style: textStyleRegular,
                                 ),
                               ),
                               SizedBox(
@@ -354,7 +354,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 padding: EdgeInsets.only(left: MyTheme.marginSmall),
                                 child: Text(
                                   "Nearly ${widget.reportItem.avgPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                  style: textStyleNormal,
+                                  style: textStyleRegular,
                                 ),
                               ),
                               SizedBox(
@@ -383,7 +383,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 padding: EdgeInsets.only(left: MyTheme.marginSmall),
                                 child: Text(
                                   "Nearly ${widget.reportItem.highPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                  style: textStyleNormal,
+                                  style: textStyleRegular,
                                 ),
                               ),
                               SizedBox(

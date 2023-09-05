@@ -169,7 +169,7 @@ TextStyle get textStyleLarge {
   );
 }
 
-TextStyle get textStyleNormal {
+TextStyle get textStyleRegular {
   return GoogleFonts.lato(
     textStyle: TextStyle(
       fontSize: MyTheme.textSizeRegular,
@@ -202,7 +202,7 @@ TextStyle get textStyleSmallLight {
   );
 }
 
-TextStyle get textStyleNormalLight {
+TextStyle get textStyleRegularLight {
   return GoogleFonts.roboto(
     textStyle: TextStyle(
       fontSize: MyTheme.textSizeRegular,

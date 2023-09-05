@@ -122,7 +122,7 @@ class _MenuPageState extends State<MenuPage> {
                         ),
                         Text(
                           "Exclude meat, poultry, fish, and shellfish",
-                          style: textStyleNormal,
+                          style: textStyleRegular,
                         ),
                       ],
                     ),

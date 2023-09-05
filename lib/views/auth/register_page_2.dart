@@ -51,7 +51,7 @@ class RegisterPage2 extends StatelessWidget {
             ),
             Text(
               "Let's get you started! Have you registered a kit before?",
-              style: textStyleNormalLight,
+              style: textStyleRegularLight,
             ),
             SizedBox(height: MyTheme.marginLarge),
             MaterialButton(

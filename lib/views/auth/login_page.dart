@@ -86,7 +86,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   child: Text(
                     widget.message,
-                    style: textStyleNormal.copyWith(
+                    style: textStyleRegular.copyWith(
                       color: MyTheme.white,
                     ),
                   ),
@@ -102,7 +102,7 @@ class _LoginPageState extends State<LoginPage> {
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: MyTheme.marginMedium,
             ),
             InputFieldLight(
               title: "Password",
@@ -131,7 +131,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     Text(
                       "Remember me",
-                      style: textStyleNormalLight,
+                      style: textStyleRegularLight,
                     ),
                   ],
                 ),
@@ -142,7 +142,7 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     child: Text(
                       "Forgot your password?",
-                      style: textStyleNormalLight.copyWith(
+                      style: textStyleRegularLight.copyWith(
                         decoration: TextDecoration.underline,
                       ),
                       textAlign: TextAlign.end,

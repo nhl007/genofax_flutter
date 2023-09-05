@@ -44,14 +44,14 @@ class _InputFieldLightState extends State<InputFieldLight> {
                 ),
                 child: Text(
                   widget.title!,
-                  style: textStyleNormal.copyWith(color: MyTheme.white),
+                  style: textStyleRegular.copyWith(color: MyTheme.white),
                 ),
               )
             : Container(),
         Container(
           margin: widget.title != null ? EdgeInsets.only(top: MyTheme.marginSmall) : EdgeInsets.zero,
           padding: const EdgeInsets.only(left: 12),
-          height: 50,
+          height: 45,
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
@@ -63,7 +63,7 @@ class _InputFieldLightState extends State<InputFieldLight> {
             cursorColor: Colors.white,
             keyboardType: widget.isPhone ? TextInputType.number : TextInputType.text,
             controller: widget.textEditingController,
-            style: textStyleNormalLight,
+            style: textStyleRegularLight,
             decoration: InputDecoration(
               hintText: widget.hint,
               hintStyle: hintTextStyle.copyWith(color: MyTheme.colorHintTextDark),

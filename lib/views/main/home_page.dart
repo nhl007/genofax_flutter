@@ -131,7 +131,7 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                   child: Text(
                                     "Download Report",
-                                    style: textStyleNormal.copyWith(
+                                    style: textStyleRegular.copyWith(
                                       color: MyTheme.colorAccent,
                                       fontStyle: FontStyle.italic,
                                     ),
@@ -534,7 +534,7 @@ class _HomePageState extends State<HomePage> {
                                   },
                                   child: Text(
                                     "See all",
-                                    style: textStyleNormal.copyWith(
+                                    style: textStyleRegular.copyWith(
                                       color: MyTheme.colorSecondary,
                                     ),
                                   ),
@@ -623,7 +623,7 @@ class _HomePageState extends State<HomePage> {
                             children: [
                               Text(
                                 "Some intro about our personalized recommendation for probiotics, prebiotics and other supplements",
-                                style: textStyleNormal,
+                                style: textStyleRegular,
                               ),
                               SizedBox(
                                 height: MyTheme.marginMedium,
@@ -651,7 +651,7 @@ class _HomePageState extends State<HomePage> {
                                     },
                                     child: Text(
                                       "See all",
-                                      style: textStyleNormal.copyWith(color: MyTheme.colorSecondary),
+                                      style: textStyleRegular.copyWith(color: MyTheme.colorSecondary),
                                     ),
                                   )
                                 ],
@@ -661,7 +661,7 @@ class _HomePageState extends State<HomePage> {
                               ),
                               Text(
                                 "We recommend Personalized Probiotics™ that are formulated with the combination of probiotic bacterial strains required for your optimal gut health. In oppose to the over-the-counter generic probiotics, we select right probiotic strains for you and manufacure highly stable probiotic strains targeting your unique microbiome and health. Not only the Personalized Probiotics™, we also include Personalized Prebiotics that help to promote the growth and persistence of probiotic bacteria in your gut",
-                                style: textStyleNormal.copyWith(
+                                style: textStyleRegular.copyWith(
                                   color: MyTheme.colorTextLight,
                                 ),
                                 maxLines: 3,
@@ -692,7 +692,7 @@ class _HomePageState extends State<HomePage> {
                                     },
                                     child: Text(
                                       "See all",
-                                      style: textStyleNormal.copyWith(color: MyTheme.colorSecondary),
+                                      style: textStyleRegular.copyWith(color: MyTheme.colorSecondary),
                                     ),
                                   )
                                 ],
@@ -702,7 +702,7 @@ class _HomePageState extends State<HomePage> {
                               ),
                               Text(
                                 "Foods have strong influence on reshaping the gut microbiome since specific foods increase the growth of probiotic bacteria or decrease the pathogenic bacteria. The presence or absence of certain bacteria indicates which foods are utilized by your gut bacteria and hence, allow us to infer the food recommendations for your to improve your Gut Status™ scores.",
-                                style: textStyleNormal.copyWith(
+                                style: textStyleRegular.copyWith(
                                   color: MyTheme.colorTextLight,
                                 ),
                                 maxLines: 3,
@@ -813,7 +813,7 @@ class _HomePageState extends State<HomePage> {
                                   child: Text(
                                     "Please proceed to the questionnaires section to proceed.",
                                     textAlign: TextAlign.center,
-                                    style: textStyleNormal,
+                                    style: textStyleRegular,
                                   ),
                                 ),
                                 SizedBox(
@@ -905,7 +905,7 @@ class _HomePageState extends State<HomePage> {
                                   child: Text(
                                     "Please add kit to proceed.",
                                     textAlign: TextAlign.center,
-                                    style: textStyleNormal,
+                                    style: textStyleRegular,
                                   ),
                                 ),
                                 SizedBox(

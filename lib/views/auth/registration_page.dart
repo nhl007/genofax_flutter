@@ -61,241 +61,239 @@ class _RegistrationPageState extends State<RegistrationPage> {
             onPressed: () => Navigator.of(context).pop(),
           )),
       body: Container(
+        height: double.infinity,
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage("assets/images/background_auth_screen.png"),
             fit: BoxFit.cover,
           ),
         ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 25,
-        ),
+        padding: const EdgeInsets.all(25),
         child: SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints.tightFor(
-              height: mq.size.height,
-            ),
-            child: SizedBox(
-              height: double.infinity,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.max,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+              Image.asset(
+                "assets/images/ic_genofax_horizontal.png",
+                width: 250,
+              ),
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+              Row(
                 children: [
-                  Image.asset(
-                    "assets/images/ic_genofax_horizontal.png",
-                    width: 250,
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginRegular,
-                  ),
-                  Row(
-                    children: [
-                      Flexible(
-                        child: InputFieldLight(
-                          title: "First name",
-                          hint: "First name",
-                          textEditingController: _firstNameController,
-                        ),
-                      ),
-                      SizedBox(
-                        width: MyTheme.marginSmall,
-                      ),
-                      Flexible(
-                        child: InputFieldLight(
-                          title: "Last name",
-                          hint: "Last name",
-                          textEditingController: _lastNameController,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginRegular,
-                  ),
-                  InputFieldLight(
-                    title: "Email",
-                    hint: "Email",
-                    textEditingController: _emailController,
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginRegular,
-                  ),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      "Phone number",
-                      style: textStyleNormal.copyWith(
-                        color: MyTheme.white,
-                      ),
+                  Flexible(
+                    child: InputFieldLight(
+                      title: "First name",
+                      hint: "First name",
+                      textEditingController: _firstNameController,
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    width: MyTheme.marginSmall,
                   ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: MyTheme.colorBorder),
-                        ),
-                        width: MediaQuery.of(context).size.width * 0.28,
-                        child: CountryCodePicker(
-                          onChanged: (code) {
-                            countryCode = code.toString();
-                          },
-                          hideSearch: true,
-                          dialogSize: Size(
-                            MediaQuery.sizeOf(context).width * 0.2,
-                            MediaQuery.sizeOf(context).height * 0.2,
+                  Flexible(
+                    child: InputFieldLight(
+                      title: "Last name",
+                      hint: "Last name",
+                      textEditingController: _lastNameController,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              InputFieldLight(
+                title: "Email",
+                hint: "Email",
+                textEditingController: _emailController,
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  "Phone number",
+                  style: textStyleRegular.copyWith(
+                    color: MyTheme.white,
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: MyTheme.marginSmall,
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: MyTheme.colorBorder),
+                    ),
+                    height: 45,
+                    width: MediaQuery.of(context).size.width * 0.28,
+                    child: CountryCodePicker(
+                      onChanged: (code) {
+                        countryCode = code.toString();
+                      },
+                      hideSearch: true,
+                      dialogSize: Size(
+                        MediaQuery.sizeOf(context).width * 0.2,
+                        MediaQuery.sizeOf(context).height * 0.25,
+                      ),
+                      padding: EdgeInsets.zero,
+                      initialSelection: 'AU',
+                      showCountryOnly: false,
+                      showOnlyCountryWhenClosed: false,
+                      alignLeft: true,
+                      countryList: countryList,
+                      showDropDownButton: false,
+                      textStyle: textStyleRegular.copyWith(color: MyTheme.white),
+                      dialogBackgroundColor: MyTheme.colorBackground,
+                    ),
+                  ),
+                  SizedBox(
+                    width: MyTheme.marginSmall,
+                  ),
+                  Expanded(
+                    child: InputFieldLight(
+                      hint: "Phone number",
+                      isPhone: true,
+                      textEditingController: _phoneNumberController,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              InputFieldLight(
+                title: "Password",
+                hint: "Password",
+                isPassword: true,
+                textEditingController: _passwordController,
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              InputFieldLight(
+                title: "Password Confirmation",
+                hint: "Password Confirmation",
+                isPassword: true,
+                textEditingController: _confirmPasswordController,
+              ),
+              SizedBox(
+                height: MyTheme.marginSmall,
+              ),
+              Theme(
+                data: ThemeData(
+                  unselectedWidgetColor: MyTheme.colorBorder,
+                ),
+                child: CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: GestureDetector(
+                    onTap: () {
+                      _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
+                    },
+                    child: Html(
+                      data: privacyPolicyText,
+                      style: {
+                        "body": htmlTextStyle.copyWith(
+                          color: MyTheme.white,
+                          fontSize: FontSize(
+                            MyTheme.textSizeRegular,
                           ),
-                          padding: EdgeInsets.zero,
-                          initialSelection: 'AU',
-                          showCountryOnly: false,
-                          showOnlyCountryWhenClosed: false,
-                          alignLeft: true,
-                          countryList: countryList,
-                          showDropDownButton: false,
-                          textStyle: textStyleNormal.copyWith(color: MyTheme.white),
-                          dialogBackgroundColor: MyTheme.colorBackground,
                         ),
-                      ),
-                      SizedBox(
-                        width: MyTheme.marginSmall,
-                      ),
-                      Expanded(
-                        child: InputFieldLight(
-                          hint: "Phone number",
-                          isPhone: true,
-                          textEditingController: _phoneNumberController,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginRegular,
-                  ),
-                  InputFieldLight(
-                    title: "Password",
-                    hint: "Password",
-                    isPassword: true,
-                    textEditingController: _passwordController,
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginRegular,
-                  ),
-                  InputFieldLight(
-                    title: "Password Confirmation",
-                    hint: "Password Confirmation",
-                    isPassword: true,
-                    textEditingController: _confirmPasswordController,
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginSmall,
-                  ),
-                  Theme(
-                    data: ThemeData(
-                      unselectedWidgetColor: MyTheme.colorBorder,
-                    ),
-                    child: CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      title: GestureDetector(
-                        onTap: () {
-                          _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
-                        },
-                        child: Html(
-                          data: privacyPolicyText,
-                          style: {
-                            "body": htmlTextStyle.copyWith(
-                              color: MyTheme.white,
-                              fontSize: FontSize(
-                                MyTheme.textSizeRegular,
-                              ),
-                            ),
-                          },
-                          onLinkTap: (url, _, __) {
-                            if (url != null) {
-                              _launchUrl(Uri.parse(url));
-                            }
-                          },
-                        ),
-                      ),
-                      dense: true,
-                      value: _isCheckedPrivacyPolicy,
-                      activeColor: MyTheme.colorPrimary,
-                      checkColor: MyTheme.white,
-                      onChanged: (isChecked) {
-                        setState(() {
-                          _isCheckedPrivacyPolicy = isChecked!;
-                        });
+                      },
+                      onLinkTap: (url, _, __) {
+                        if (url != null) {
+                          _launchUrl(Uri.parse(url));
+                        }
                       },
                     ),
                   ),
-                  SizedBox(
-                    height: MyTheme.marginMedium,
-                  ),
-                  MaterialButton(
-                    onPressed: () {
-                      if (!_isLoading) _registerUser();
-                    },
-                    color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    disabledColor: MyTheme.darkGrey,
-                    minWidth: double.infinity,
-                    height: 45,
-                    child: _isLoading
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              backgroundColor: Colors.white,
-                              strokeWidth: 3,
-                              color: Colors.black,
-                            ),
-                          )
-                        : Text(
-                            "Create Account".toUpperCase(),
-                            style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
-                          ),
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginRegular,
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.max,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Already have an account?",
-                        style: textStyleNormal.copyWith(color: MyTheme.white),
-                      ),
-                      SizedBox(
-                        width: MyTheme.marginExtraSmall,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.pop(context);
-                          Get.to(() => LoginPage());
-                        },
-                        child: Text(
-                          "Log in",
-                          style: textStyleNormal.copyWith(
-                            color: MyTheme.white,
-                            fontWeight: FontWeight.bold,
-                          ),
+                  dense: true,
+                  value: _isCheckedPrivacyPolicy,
+                  activeColor: MyTheme.colorPrimary,
+                  checkColor: MyTheme.white,
+                  onChanged: (isChecked) {
+                    setState(() {
+                      _isCheckedPrivacyPolicy = isChecked!;
+                    });
+                  },
+                ),
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              MaterialButton(
+                onPressed: () {
+                  if (!_isLoading) _registerUser();
+                },
+                color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                disabledColor: MyTheme.darkGrey,
+                minWidth: double.infinity,
+                height: 45,
+                child: _isLoading
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          backgroundColor: Colors.white,
+                          strokeWidth: 3,
+                          color: Colors.black,
                         ),
+                      )
+                    : Text(
+                        "Create Account".toUpperCase(),
+                        style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                       ),
-                    ],
-                  )
+              ),
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.max,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Already have an account?",
+                    style: textStyleRegular.copyWith(color: MyTheme.white),
+                  ),
+                  SizedBox(
+                    width: MyTheme.marginExtraSmall,
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context);
+                      Get.to(() => LoginPage());
+                    },
+                    child: Text(
+                      "Log in",
+                      style: textStyleRegular.copyWith(
+                        color: MyTheme.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 ],
               ),
-            ),
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+            ],
           ),
         ),
       ),

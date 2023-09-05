@@ -101,7 +101,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         SizedBox(height: MyTheme.marginExtraSmall),
                         Text(
                           _productTag,
-                          style: textStyleNormal.copyWith(
+                          style: textStyleRegular.copyWith(
                             color: MyTheme.colorSecondary,
                           ),
                         ),
@@ -137,7 +137,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         ),
                         Text(
                           "(plus tax, if applicable)",
-                          style: textStyleNormal.copyWith(
+                          style: textStyleRegular.copyWith(
                             color: MyTheme.colorTextDark,
                           ),
                         ),

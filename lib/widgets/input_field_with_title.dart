@@ -27,21 +27,27 @@ class InputFieldWithTitle extends StatelessWidget {
       children: [
         title != null
             ? Padding(
-                padding: EdgeInsets.zero,
+                padding: const EdgeInsets.only(left: 2),
                 child: Text(
                   title!,
                   style: TextStyle(
                     color: MyTheme.colorTextDark,
-                    fontSize: MyTheme.textSizeLarge,
+                    fontSize: MyTheme.textSizeRegular,
                   ),
                 ),
               )
             : Container(),
         Container(
-          margin: const EdgeInsets.only(top: 8),
-          padding: const EdgeInsets.only(left: 10),
-          width: double.infinity,
+          margin: title != null
+              ? EdgeInsets.only(
+                  top: MyTheme.marginSmall,
+                )
+              : EdgeInsets.zero,
+          padding: const EdgeInsets.only(
+            left: 12,
+          ),
           height: 45,
+          width: double.infinity,
           decoration: BoxDecoration(
             color: MyTheme.colorItemBackground,
             borderRadius: BorderRadius.circular(4),
@@ -60,30 +66,20 @@ class InputFieldWithTitle extends StatelessWidget {
                   controller: textEditingController,
                   style: TextStyle(
                     fontSize: MyTheme.textSizeRegular,
-                    color: isEnabled
-                        ? MyTheme.colorTextDark
-                        : MyTheme.colorLightGray,
+                    color: isEnabled ? MyTheme.colorTextDark : MyTheme.colorHintTextDark,
                   ),
                   decoration: InputDecoration(
                     hintText: hint,
+                    border: InputBorder.none,
                     hintStyle: hintTextStyle,
-                    focusedBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(
-                        color: MyTheme.colorBackground,
-                        width: 0,
-                      ),
-                    ),
-                    enabledBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(
-                        color: MyTheme.colorBackground,
-                        width: 0,
-                      ),
-                    ),
                   ),
                 ),
               ),
               widget != null
                   ? Container(
+                      margin: EdgeInsets.only(
+                        right: MyTheme.marginExtraSmall,
+                      ),
                       child: widget,
                     )
                   : Container(),

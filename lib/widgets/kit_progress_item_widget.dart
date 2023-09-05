@@ -73,11 +73,11 @@ class KitProgressItemWidget extends StatelessWidget {
                             kitInfo.userRegisteredAt == null
                                 ? ""
                                 : "Registration Date: ${DateFormat.yMd().format(kitInfo.userRegisteredAt!)}",
-                            style: textStyleNormal,
+                            style: textStyleRegular,
                           ),
                           Text(
                             "Sample ID: ${kitInfo.code}",
-                            style: textStyleNormal,
+                            style: textStyleRegular,
                           )
                         ],
                       ),
@@ -96,7 +96,7 @@ class KitProgressItemWidget extends StatelessWidget {
                     children: [
                       Text(
                         "Current Status",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       Text(
                         kitInfo.progress,
@@ -130,7 +130,7 @@ class KitProgressItemWidget extends StatelessWidget {
                                     ? ""
                                     : DateFormat.yMMMd()
                                         .format(kitInfo.partnerReceivedAt!),
-                                style: textStyleNormal,
+                                style: textStyleRegular,
                               ),
                             ],
                           )
@@ -164,7 +164,7 @@ class KitProgressItemWidget extends StatelessWidget {
                                     ? ""
                                     : DateFormat.yMMMd()
                                         .format(kitInfo.labProcessedAt!),
-                                style: textStyleNormal,
+                                style: textStyleRegular,
                               ),
                             ],
                           )
@@ -198,7 +198,7 @@ class KitProgressItemWidget extends StatelessWidget {
                                     ? ""
                                     : DateFormat.yMMMd()
                                         .format(kitInfo.resultAnalysedAt!),
-                                style: textStyleNormal,
+                                style: textStyleRegular,
                               ),
                             ],
                           )
@@ -232,7 +232,7 @@ class KitProgressItemWidget extends StatelessWidget {
                                     ? ""
                                     : DateFormat.yMMMd()
                                         .format(kitInfo.resultPublishedAt!),
-                                style: textStyleNormal,
+                                style: textStyleRegular,
                               ),
                             ],
                           )

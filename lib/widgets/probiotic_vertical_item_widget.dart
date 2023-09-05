@@ -49,7 +49,7 @@ class ProbioticVerticalItemWidget extends StatelessWidget {
               Text(
                 probioticBacterium.result,
                 textAlign: TextAlign.center,
-                style: textStyleNormal.copyWith(
+                style: textStyleRegular.copyWith(
                   color: MyTheme.colorSafe,
                 ),
               )

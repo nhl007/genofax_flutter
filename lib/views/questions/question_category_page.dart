@@ -86,7 +86,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                   ),
                                   Text(
                                     "Take a moment to answer these questionnaires so we can tailor your results to you.",
-                                    style: textStyleNormal,
+                                    style: textStyleRegular,
                                   ),
                                   SizedBox(
                                     height: MyTheme.marginSmall,
@@ -129,7 +129,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                     children: [
                                       Text(
                                         "Questionnaires",
-                                        style: textStyleNormal.copyWith(
+                                        style: textStyleRegular.copyWith(
                                           color: Colors.white,
                                         ),
                                       ),
@@ -141,7 +141,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                         builder: (controller) {
                                           return Text(
                                             questionnaireController.questionCount.value.toString(),
-                                            style: textStyleNormal.copyWith(
+                                            style: textStyleRegular.copyWith(
                                               color: Colors.white,
                                             ),
                                           );
@@ -159,7 +159,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                     children: [
                                       Text(
                                         "Answered",
-                                        style: textStyleNormal.copyWith(
+                                        style: textStyleRegular.copyWith(
                                           color: Colors.white,
                                         ),
                                       ),
@@ -171,7 +171,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                         builder: (controller) {
                                           return Text(
                                             questionnaireController.answerCount.value.toString(),
-                                            style: textStyleNormal.copyWith(
+                                            style: textStyleRegular.copyWith(
                                               color: Colors.white,
                                             ),
                                           );
@@ -211,7 +211,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           ),
                           Text(
                             "It's best to complete your questionnaires as soon as possible. Incomplete questions will delay your results.",
-                            style: textStyleNormal,
+                            style: textStyleRegular,
                           ),
                           SizedBox(
                             height: MyTheme.marginRegular,
@@ -264,7 +264,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                               ),
                                               Text(
                                                 completingMessage,
-                                                style: textStyleNormal,
+                                                style: textStyleRegular,
                                               )
                                             ],
                                           ),
@@ -333,14 +333,14 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                           isExpanded: true,
                                           hint: Text(
                                             dropDownHint,
-                                            style: textStyleNormal,
+                                            style: textStyleRegular,
                                           ),
                                           items: kitList.map((kitItem) {
                                             return DropdownMenuItem(
                                               value: kitItem,
                                               child: Text(
                                                 kitItem.code,
-                                                style: textStyleNormal,
+                                                style: textStyleRegular,
                                               ),
                                             );
                                           }).toList(),

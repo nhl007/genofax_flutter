@@ -36,7 +36,7 @@ class SupplementItemWidget extends StatelessWidget {
               ),
               Text(
                 supplement.capsule_count,
-                style: textStyleNormal.copyWith(
+                style: textStyleRegular.copyWith(
                   color: MyTheme.colorTextLight,
                 ),
               )

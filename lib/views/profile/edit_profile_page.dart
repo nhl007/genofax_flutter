@@ -1,9 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/views/profile/phone_verification_page.dart';
 import 'package:genofax_flutter/widgets/input_field_with_title.dart';
 import 'package:get/get.dart';
 
+import '../../controller/auth_controller.dart';
 import '../../my_theme.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
@@ -16,18 +18,21 @@ class EditProfilePage extends StatefulWidget {
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
-  bool _isLoading = true;
+  bool _isLoading = false;
   static const List<String> choices = <String>[Constants.delete];
+
+  var authController = Get.put(AuthController());
 
   //controllers
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _loadUserProfile();
+    authController.fetchUserProfile();
   }
 
   @override
@@ -51,72 +56,116 @@ class _EditProfilePageState extends State<EditProfilePage> {
           )
         ],
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: MyTheme.marginMedium,
+      body: GetX<AuthController>(
+        builder: (controller) {
+          _nameController.text = authController.userName;
+          _emailController.text = authController.userEmail;
+          _phoneController.text = authController.userPhone;
+
+          return SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                Image.asset(
+                  "assets/icons/ic_user.png",
+                  height: 120,
+                  width: 120,
+                ),
+                SizedBox(
+                  height: MyTheme.marginExtraLarge,
+                ),
+                InputFieldWithTitle(
+                  title: "Name",
+                  hint: "Enter your name",
+                  textEditingController: _nameController,
+                  isPassword: false,
+                  isEnabled: true,
+                ),
+                SizedBox(
+                  height: MyTheme.marginMedium,
+                ),
+                InputFieldWithTitle(
+                  title: "Email",
+                  hint: "Enter your email address",
+                  textEditingController: _emailController,
+                  isPassword: false,
+                  isEnabled: false,
+                  widget: authController.isEmailVerified
+                      ? Image.asset(
+                          "assets/icons/ic_check_badge.png",
+                          height: 24,
+                          width: 24,
+                          color: MyTheme.colorPrimary,
+                        )
+                      : null,
+                ),
+                SizedBox(
+                  height: MyTheme.marginMedium,
+                ),
+                InputFieldWithTitle(
+                  title: "Phone",
+                  hint: "Enter your phone number",
+                  textEditingController: _phoneController,
+                  isPassword: false,
+                  isEnabled: false,
+                  widget: authController.isPhoneVerified
+                      ? Image.asset(
+                          "assets/icons/ic_check_badge.png",
+                          height: 24,
+                          width: 24,
+                          color: MyTheme.colorPrimary,
+                        )
+                      : GestureDetector(
+                          onTap: () {
+                            Get.to(() => const PhoneVerificationPage());
+                          },
+                          child: Text(
+                            "Verify ",
+                            style: textStyleSmall.copyWith(
+                              color: MyTheme.colorSafe,
+                            ),
+                          ),
+                        ),
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                MaterialButton(
+                  onPressed: () {
+                    if (!_isLoading) _updateUserProfile();
+                  },
+                  color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  minWidth: double.infinity,
+                  height: 45,
+                  child: _isLoading
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            backgroundColor: Colors.white,
+                            strokeWidth: 3,
+                            color: Colors.black,
+                          ),
+                        )
+                      : Text(
+                          "Update Profile",
+                          style: TextStyle(
+                            color: MyTheme.white,
+                            fontSize: MyTheme.textSizeRegular,
+                          ),
+                        ),
+                )
+              ],
             ),
-            Image.asset(
-              "assets/icons/ic_user.png",
-              height: 100,
-              width: 100,
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraLarge,
-            ),
-            InputFieldWithTitle(
-              title: "Name",
-              hint: "Enter your name",
-              textEditingController: _nameController,
-              isPassword: false,
-              isEnabled: true,
-            ),
-            SizedBox(
-              height: MyTheme.marginMedium,
-            ),
-            InputFieldWithTitle(
-              title: "Email",
-              hint: "Enter your email address",
-              textEditingController: _emailController,
-              isPassword: false,
-              isEnabled: false,
-            ),
-            SizedBox(
-              height: MyTheme.marginMedium,
-            ),
-            MaterialButton(
-              onPressed: () {
-                if (!_isLoading) _updateUserProfile();
-              },
-              color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
-              ),
-              minWidth: double.infinity,
-              height: 45,
-              child: _isLoading
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        backgroundColor: Colors.white,
-                        strokeWidth: 3,
-                        color: Colors.black,
-                      ),
-                    )
-                  : Text(
-                      "Update Profile",
-                      style: TextStyle(
-                        color: MyTheme.white,
-                        fontSize: MyTheme.textSizeRegular,
-                      ),
-                    ),
-            )
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -136,6 +185,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           message: "Profile updated successfully",
           isSuccess: true,
         );
+        authController.fetchUserProfile();
         if (context.mounted) {
           Navigator.pop(context);
         }
@@ -189,15 +239,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
     );
   }
 
-  void _loadUserProfile() async {
-    var profile = await AuthRepository().getUserProfileRes();
-    setState(() {
-      _nameController.text = profile.user!.name!;
-      _emailController.text = profile.user!.email!;
-      _isLoading = false;
-    });
-  }
-
   void choiceAction(String choice) {
     if (choice == Constants.delete) {
       showDeleteDialog();
@@ -216,7 +257,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             children: [
               Text(
                 "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
-                style: textStyleNormal,
+                style: textStyleRegular,
               ),
               SizedBox(
                 height: MyTheme.marginMedium,
@@ -236,7 +277,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 },
                 child: Text(
                   "Cancel".toUpperCase(),
-                  style: textStyleNormal,
+                  style: textStyleRegular,
                 )),
             TextButton(
               onPressed: () {
@@ -244,7 +285,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               },
               child: Text(
                 "Delete".toUpperCase(),
-                style: textStyleNormal.copyWith(color: MyTheme.colorDanger),
+                style: textStyleRegular.copyWith(color: MyTheme.colorDanger),
               ),
             ),
           ],

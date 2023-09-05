@@ -11,6 +11,12 @@ class AuthController extends GetxController {
 
   String get userEmail => userInfo.value.email == null ? "" : userInfo.value.email!;
 
+  String get userPhone => userInfo.value.phone == null ? "" : userInfo.value.phone!;
+
+  bool get isEmailVerified => userInfo.value.isEmailVerified == null ? false : userInfo.value.isEmailVerified!;
+
+  bool get isPhoneVerified => userInfo.value.isPhoneVerified == null ? false : userInfo.value.isPhoneVerified!;
+
   bool get hasReport => userInfo.value.hasReport == null ? false : userInfo.value.hasReport!;
 
   bool get hasKit => userInfo.value.hasKit == null ? false : userInfo.value.hasKit!;

@@ -88,7 +88,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                           Text(
                             contents[i].description,
                             textAlign: TextAlign.center,
-                            style: textStyleNormal.copyWith(
+                            style: textStyleRegular.copyWith(
                               color: Colors.white,
                             ),
                           ),
