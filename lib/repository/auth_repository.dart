@@ -33,13 +33,13 @@ class AuthRepository {
       required String email,
       required String password,
       required String passwordConfirmation,
-      required String code}) async {
+      required String phone}) async {
     var postBody = jsonEncode({
       "name": name,
       "email": email,
       "password": password,
       "password_confirmation": passwordConfirmation,
-      "code": code
+      "phone": phone
     });
 
     Uri url = Uri.parse("${Constants.BASE_URL}/register");

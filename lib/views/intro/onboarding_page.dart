@@ -156,7 +156,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 minWidth: double.infinity,
                 child: OutlinedButton(
                   onPressed: () {
-                    Get.to(() =>const LoginPage());
+                    Get.to(() => LoginPage());
                   },
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(width: 1.0, color: MyTheme.white),

@@ -6,12 +6,17 @@ class InputFieldLight extends StatefulWidget {
   final String? title;
   final String hint;
   final TextEditingController? textEditingController;
-  final Widget? widget;
   final bool isPassword;
+  final bool isPhone;
 
-  const InputFieldLight(
-      {Key? key, this.title, required this.hint, this.textEditingController, this.widget, required this.isPassword})
-      : super(key: key);
+  const InputFieldLight({
+    Key? key,
+    this.title,
+    required this.hint,
+    this.textEditingController,
+    this.isPassword = false,
+    this.isPhone = false,
+  }) : super(key: key);
 
   @override
   State<InputFieldLight> createState() => _InputFieldLightState();
@@ -56,6 +61,7 @@ class _InputFieldLightState extends State<InputFieldLight> {
             autofocus: false,
             obscureText: widget.isPassword && _isObscureText,
             cursorColor: Colors.white,
+            keyboardType: widget.isPhone ? TextInputType.number : TextInputType.text,
             controller: widget.textEditingController,
             style: textStyleNormalLight,
             decoration: InputDecoration(

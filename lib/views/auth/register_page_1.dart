@@ -43,9 +43,7 @@ class RegisterPage1 extends StatelessWidget {
               height: 45,
               child: Text(
                 "Register A Kit".toUpperCase(),
-                style: TextStyle(
-                    color: MyTheme.colorTextDark,
-                    fontSize: MyTheme.textSizeSmall),
+                style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
               ),
             ),
             const SizedBox(
@@ -54,7 +52,7 @@ class RegisterPage1 extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
-                  return const LoginPage();
+                  return LoginPage();
                 }));
               },
               child: Row(

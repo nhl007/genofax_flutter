@@ -4,7 +4,7 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
-import 'package:genofax_flutter/views/main/main_page.dart';
+import 'package:genofax_flutter/views/auth/login_page.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -33,8 +33,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
   final TextEditingController _confirmPasswordController = TextEditingController();
   final List<Map<String, String>> countryList = [];
 
+  String countryCode = "+61";
   final privacyPolicyText = 'I have read and agree with <u>terms & conditions</u>';
-
 
   @override
   void initState() {
@@ -95,7 +95,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         child: InputFieldLight(
                           title: "First name",
                           hint: "First name",
-                          isPassword: false,
                           textEditingController: _firstNameController,
                         ),
                       ),
@@ -106,7 +105,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         child: InputFieldLight(
                           title: "Last name",
                           hint: "Last name",
-                          isPassword: false,
                           textEditingController: _lastNameController,
                         ),
                       ),
@@ -118,7 +116,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   InputFieldLight(
                     title: "Email",
                     hint: "Email",
-                    isPassword: false,
                     textEditingController: _emailController,
                   ),
                   SizedBox(
@@ -146,7 +143,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         ),
                         width: MediaQuery.of(context).size.width * 0.28,
                         child: CountryCodePicker(
-                          onChanged: print,
+                          onChanged: (code) {
+                            countryCode = code.toString();
+                          },
                           hideSearch: true,
                           dialogSize: Size(
                             MediaQuery.sizeOf(context).width * 0.2,
@@ -169,7 +168,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       Expanded(
                         child: InputFieldLight(
                           hint: "Phone number",
-                          isPassword: false,
+                          isPhone: true,
                           textEditingController: _phoneNumberController,
                         ),
                       ),
@@ -203,21 +202,26 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     child: CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
-                      title: Html(
-                        data: privacyPolicyText,
-                        style: {
-                          "body": htmlTextStyle.copyWith(
-                            color: MyTheme.white,
-                            fontSize: FontSize(
-                              MyTheme.textSizeRegular,
+                      title: GestureDetector(
+                        onTap: () {
+                          _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
+                        },
+                        child: Html(
+                          data: privacyPolicyText,
+                          style: {
+                            "body": htmlTextStyle.copyWith(
+                              color: MyTheme.white,
+                              fontSize: FontSize(
+                                MyTheme.textSizeRegular,
+                              ),
                             ),
-                          ),
-                        },
-                        onLinkTap: (url, _, __) {
-                          if (url != null) {
-                            _launchUrl(Uri.parse(url));
-                          }
-                        },
+                          },
+                          onLinkTap: (url, _, __) {
+                            if (url != null) {
+                              _launchUrl(Uri.parse(url));
+                            }
+                          },
+                        ),
                       ),
                       dense: true,
                       value: _isCheckedPrivacyPolicy,
@@ -231,7 +235,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: MyTheme.marginMedium,
                   ),
                   MaterialButton(
                     onPressed: () {
@@ -258,6 +262,36 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             "Create Account".toUpperCase(),
                             style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                           ),
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginRegular,
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.max,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Already have an account?",
+                        style: textStyleNormal.copyWith(color: MyTheme.white),
+                      ),
+                      SizedBox(
+                        width: MyTheme.marginExtraSmall,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.pop(context);
+                          Get.to(() => LoginPage());
+                        },
+                        child: Text(
+                          "Log in",
+                          style: textStyleNormal.copyWith(
+                            color: MyTheme.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
                   )
                 ],
               ),
@@ -269,15 +303,21 @@ class _RegistrationPageState extends State<RegistrationPage> {
   }
 
   void _registerUser() async {
-    var name = _firstNameController.text.toString();
+    var firstname = _firstNameController.text.toString();
+    var lastname = _lastNameController.text.toString();
     var email = _emailController.text.toString();
+    var phone = _phoneNumberController.text.toString();
     var password = _passwordController.text.toString();
     var confirmPassword = _confirmPasswordController.text.toString();
 
-    if (name.isEmpty) {
-      _showSnackBar(title: "Name required", message: "Enter your name");
+    if (firstname.isEmpty) {
+      _showSnackBar(title: "First name required", message: "Enter your first name");
+    } else if (lastname.isEmpty) {
+      _showSnackBar(title: "Last name required", message: "Enter your last name");
     } else if (email.isEmpty) {
       _showSnackBar(title: "Email required", message: "Enter your email address");
+    } else if (phone.isEmpty) {
+      _showSnackBar(title: "Phone number required", message: "Enter your phone number");
     } else if (password.isEmpty) {
       _showSnackBar(title: "Password required", message: "Enter password");
     } else if (password.length < 8) {
@@ -286,25 +326,27 @@ class _RegistrationPageState extends State<RegistrationPage> {
       _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
     } else if (password != confirmPassword) {
       _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with password");
+    } else if (!_isCheckedPrivacyPolicy) {
+      _showSnackBar(title: "Attention required", message: "You have to accept our terms & conditions");
     } else {
       setState(() {
         _isLoading = true;
       });
       var response = await AuthRepository().registerUser(
-        name: name,
+        name: "$firstname $lastname",
         email: email,
         password: password,
         passwordConfirmation: confirmPassword,
-        code: "",
+        phone: "$countryCode$phone",
       );
       if (response.statusCode == 200) {
-        _showSnackBar(title: "Successful", message: "Registration successful", isSuccess: true);
         var authResponse = authResponseFromJson(response.body);
-        _saveUserToken(authResponse.access_token!);
-        Variables.authToken = authResponse.access_token!;
+        _showSnackBar(title: "Successful", message: authResponse.message.toString(), isSuccess: true);
         if (context.mounted) {
           Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) {
-            return const MainPage();
+            return LoginPage(
+              message: authResponse.message.toString(),
+            );
           }));
         }
       } else {
