@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:get/get.dart';
 
+import '../../controller/auth_controller.dart';
 import '../../my_theme.dart';
+import '../../repository/auth_repository.dart';
 
 class PhoneVerificationPage extends StatefulWidget {
   const PhoneVerificationPage({super.key});
@@ -14,6 +17,8 @@ class PhoneVerificationPage extends StatefulWidget {
 }
 
 class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
+  var authController = Get.put(AuthController());
+
   bool _isLoading = false;
   bool _isResendEnabled = false;
 
@@ -75,7 +80,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
             ),
             MaterialButton(
               onPressed: () {
-                if (otp.length > 5){
+                if (otp.length > 5) {
                   if (!_isLoading) _verifyOTP();
                 } else {
                   _showSnackBar(title: "OTP Required", message: "Enter valid OTP");
@@ -130,11 +135,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
             ),
             GestureDetector(
               onTap: () {
-                setState(() {
-                  _isResendEnabled = false;
-                  _remainingSeconds = 179;
-                  startTimer();
-                });
+                _requestOTP();
               },
               child: Text(
                 "Resend OTP",
@@ -191,10 +192,91 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
     super.dispose();
   }
 
-  void _verifyOTP() {
+  void _verifyOTP() async {
     setState(() {
       _isLoading = true;
     });
+    var response = await AuthRepository().verifyOTP(otp: otp);
+    if (response.statusCode == 200) {
+      _showSnackBar(
+        title: "Success",
+        message: "Phone number successfully verified",
+        isSuccess: true,
+      );
+      authController.fetchUserProfile();
+      if (context.mounted) {
+        Navigator.pop(context);
+      }
+    } else {
+      setState(() {
+        _isLoading = false;
+      });
+      var responseBody = jsonDecode(response.body);
+      var message = "";
+      if (responseBody['message'] != null) {
+        message = responseBody['message'].toString();
+      } else {
+        var errorMessage = responseBody['data'];
+        try {
+          var errorMap = responseBody['data'] as Map<String, dynamic>;
+          errorMap.forEach((key, value) {
+            if (value is Iterable) {
+              for (var data in value) {
+                message += "$data\n";
+              }
+            } else {
+              message += "$value\n";
+            }
+          });
+          message = message.substring(0, message.length - 1);
+        } catch (e) {
+          message = errorMessage.toString();
+        }
+      }
+      _showSnackBar(title: "Error", message: message);
+    }
+  }
+
+  void _requestOTP() async {
+    setState(() {
+      _isLoading = true;
+    });
+    var response = await AuthRepository().requestOTP();
+    if (response.statusCode == 200) {
+      setState(() {
+        _isLoading = false;
+        _isResendEnabled = false;
+        _remainingSeconds = 179;
+        startTimer();
+      });
+    } else {
+      setState(() {
+        _isLoading = false;
+      });
+      var responseBody = jsonDecode(response.body);
+      var message = "";
+      if (responseBody['message'] != null) {
+        message = responseBody['message'].toString();
+      } else {
+        var errorMessage = responseBody['data'];
+        try {
+          var errorMap = responseBody['data'] as Map<String, dynamic>;
+          errorMap.forEach((key, value) {
+            if (value is Iterable) {
+              for (var data in value) {
+                message += "$data\n";
+              }
+            } else {
+              message += "$value\n";
+            }
+          });
+          message = message.substring(0, message.length - 1);
+        } catch (e) {
+          message = errorMessage.toString();
+        }
+      }
+      _showSnackBar(title: "Error", message: message);
+    }
   }
 
   void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
@@ -206,13 +288,13 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
       colorText: isSuccess ? Colors.green : Colors.red,
       icon: isSuccess
           ? const Icon(
-        Icons.check_box_outlined,
-        color: Colors.green,
-      )
+              Icons.check_box_outlined,
+              color: Colors.green,
+            )
           : const Icon(
-        Icons.error_outline,
-        color: Colors.red,
-      ),
+              Icons.error_outline,
+              color: Colors.red,
+            ),
     );
   }
 }

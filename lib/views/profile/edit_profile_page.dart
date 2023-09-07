@@ -121,7 +121,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         )
                       : GestureDetector(
                           onTap: () {
-                            Get.to(() => const PhoneVerificationPage());
+                            _requestOTP();
                           },
                           child: Text(
                             "Verify ",
@@ -220,6 +220,46 @@ class _EditProfilePageState extends State<EditProfilePage> {
     }
   }
 
+  void _requestOTP() async {
+    setState(() {
+      _isLoading = true;
+    });
+    var response = await AuthRepository().requestOTP();
+    if (response.statusCode == 200) {
+      setState(() {
+        _isLoading = false;
+      });
+      Get.to(() => const PhoneVerificationPage());
+    } else {
+      setState(() {
+        _isLoading = false;
+      });
+      var responseBody = jsonDecode(response.body);
+      var message = "";
+      if (responseBody['message'] != null) {
+        message = responseBody['message'].toString();
+      } else {
+        var errorMessage = responseBody['data'];
+        try {
+          var errorMap = responseBody['data'] as Map<String, dynamic>;
+          errorMap.forEach((key, value) {
+            if (value is Iterable) {
+              for (var data in value) {
+                message += "$data\n";
+              }
+            } else {
+              message += "$value\n";
+            }
+          });
+          message = message.substring(0, message.length - 1);
+        } catch (e) {
+          message = errorMessage.toString();
+        }
+      }
+      _showSnackBar(title: "Error", message: message);
+    }
+  }
+
   void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
@@ -305,8 +345,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       if (response.statusCode == 200) {
         _showSnackBar(
           title: "Success",
-          message:
-              "We have received your request to delete your account. We will send you an email with a deletion link.",
+          message: "We have received your request to delete your account. We will send you an email with a deletion link.",
           isSuccess: true,
         );
         if (context.mounted) {
