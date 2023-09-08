@@ -9,6 +9,7 @@ class InputFieldWithTitle extends StatelessWidget {
   final Widget? widget;
   final bool isPassword;
   final bool isEnabled;
+  final bool isPhone;
 
   const InputFieldWithTitle({
     Key? key,
@@ -16,8 +17,9 @@ class InputFieldWithTitle extends StatelessWidget {
     required this.hint,
     this.textEditingController,
     this.widget,
-    required this.isPassword,
     required this.isEnabled,
+    this.isPassword = false,
+    this.isPhone = false,
   }) : super(key: key);
 
   @override
@@ -64,6 +66,7 @@ class InputFieldWithTitle extends StatelessWidget {
                   obscureText: isPassword,
                   cursorColor: MyTheme.colorTextDark,
                   controller: textEditingController,
+                  keyboardType: isPhone ? TextInputType.number : TextInputType.text,
                   style: TextStyle(
                     fontSize: MyTheme.textSizeRegular,
                     color: isEnabled ? MyTheme.colorTextDark : MyTheme.colorHintTextDark,

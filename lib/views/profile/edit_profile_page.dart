@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/views/profile/phone_verification_page.dart';
 import 'package:genofax_flutter/widgets/input_field_with_title.dart';
@@ -27,11 +28,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _newPhoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+
+  final List<Map<String, String>> countryList = [];
+  String countryCode = "+61";
 
   @override
   void initState() {
     super.initState();
+    prepareCountryPicker();
     authController.fetchUserProfile();
   }
 
@@ -106,30 +112,98 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 SizedBox(
                   height: MyTheme.marginMedium,
                 ),
-                InputFieldWithTitle(
-                  title: "Phone",
-                  hint: "Enter your phone number",
-                  textEditingController: _phoneController,
-                  isPassword: false,
-                  isEnabled: false,
-                  widget: authController.isPhoneVerified
-                      ? Image.asset(
-                          "assets/icons/ic_check_badge.png",
-                          height: 24,
-                          width: 24,
-                          color: MyTheme.colorPrimary,
-                        )
-                      : GestureDetector(
-                          onTap: () {
-                            _requestOTP();
-                          },
-                          child: Text(
-                            "Verify ",
-                            style: textStyleSmall.copyWith(
-                              color: MyTheme.colorSafe,
+                Visibility(
+                  visible: authController.userPhone.isNotEmpty,
+                  child: InputFieldWithTitle(
+                    title: "Phone",
+                    hint: "Enter your phone number",
+                    textEditingController: _phoneController,
+                    isPassword: false,
+                    isEnabled: false,
+                    widget: authController.isPhoneVerified
+                        ? Image.asset(
+                            "assets/icons/ic_check_badge.png",
+                            height: 24,
+                            width: 24,
+                            color: MyTheme.colorPrimary,
+                          )
+                        : GestureDetector(
+                            onTap: () {
+                              _requestOTP();
+                            },
+                            child: Text(
+                              "Verify ",
+                              style: textStyleSmall.copyWith(
+                                color: MyTheme.colorSafe,
+                              ),
                             ),
                           ),
+                  ),
+                ),
+                Visibility(
+                  visible: authController.userPhone.isEmpty,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      "Phone number",
+                      style: textStyleRegular.copyWith(
+                        color: MyTheme.colorTextDark,
+                      ),
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: authController.userPhone.isEmpty,
+                  child: SizedBox(
+                    height: MyTheme.marginSmall,
+                  ),
+                ),
+                Visibility(
+                  visible: authController.userPhone.isEmpty,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: MyTheme.colorLightGray.withOpacity(.8)),
                         ),
+                        height: 45,
+                        width: MediaQuery.of(context).size.width * 0.28,
+                        child: CountryCodePicker(
+                          onChanged: (code) {
+                            countryCode = code.toString();
+                          },
+                          hideSearch: true,
+                          dialogSize: Size(
+                            MediaQuery.sizeOf(context).width * 0.2,
+                            MediaQuery.sizeOf(context).height * 0.22,
+                          ),
+                          padding: EdgeInsets.zero,
+                          initialSelection: 'AU',
+                          showCountryOnly: false,
+                          showOnlyCountryWhenClosed: false,
+                          alignLeft: true,
+                          countryList: countryList,
+                          showDropDownButton: false,
+                          textStyle: textStyleRegular.copyWith(color: MyTheme.colorHintTextDark),
+                          dialogBackgroundColor: MyTheme.colorBackground,
+                        ),
+                      ),
+                      SizedBox(
+                        width: MyTheme.marginSmall,
+                      ),
+                      Expanded(
+                        child: InputFieldWithTitle(
+                          hint: "Phone number",
+                          isPhone: true,
+                          isEnabled: true,
+                          textEditingController: _newPhoneController,
+                          isPassword: false,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 SizedBox(
                   height: MyTheme.marginRegular,
@@ -172,13 +246,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   Future<void> _updateUserProfile() async {
     var name = _nameController.text.toString();
+    var phone = _newPhoneController.text.toString();
     if (name == "") {
       _showSnackBar(title: "Name required", message: "Please enter your name");
+    } else if (authController.userPhone.isEmpty && phone.length < 4) {
+      _showSnackBar(title: "Phone number required", message: "Please enter valid phone number");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var response = await AuthRepository().updateUserProfile(name: name);
+      var response = await AuthRepository().updateUserProfile(name: name, phone: "$countryCode$phone");
       if (response.statusCode == 200) {
         _showSnackBar(
           title: "Success",
@@ -332,6 +409,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
         ),
       );
 
+  void prepareCountryPicker() {
+    countryList.add(countryMap("Australia", "AU", "+61"));
+    //countryList.add(countryMap("Bangladesh", "BD", "+880"));
+    countryList.add(countryMap("United States", "US", "+1"));
+  }
+
+  Map<String, String> countryMap(String name, String code, String dialCode) {
+    return {"name": name, "code": code, "dial_code": dialCode};
+  }
+
   Future<void> deleteUserAccount() async {
     var password = _passwordController.text.toString();
     if (password == "") {
@@ -345,7 +432,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
       if (response.statusCode == 200) {
         _showSnackBar(
           title: "Success",
-          message: "We have received your request to delete your account. We will send you an email with a deletion link.",
+          message:
+              "We have received your request to delete your account. We will send you an email with a deletion link.",
           isSuccess: true,
         );
         if (context.mounted) {

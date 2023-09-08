@@ -8,7 +8,11 @@ import 'package:http/http.dart' as http;
 class AuthRepository {
   static var client = http.Client();
 
-  static var headers = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+  static var headers = {
+    "Accept": "*/*",
+    "Content-Type": "application/json",
+    "Authorization": "Bearer ${Variables.authToken}"
+  };
 
   Future<http.Response> loginUser({required String email, required String password}) async {
     var postBody = jsonEncode({
@@ -29,8 +33,13 @@ class AuthRepository {
       required String password,
       required String passwordConfirmation,
       required String phone}) async {
-    var postBody = jsonEncode(
-        {"name": name, "email": email, "password": password, "password_confirmation": passwordConfirmation, "phone": phone});
+    var postBody = jsonEncode({
+      "name": name,
+      "email": email,
+      "password": password,
+      "password_confirmation": passwordConfirmation,
+      "phone": phone
+    });
 
     Uri url = Uri.parse("${Constants.BASE_URL}/register");
     final response = await http.post(url, headers: headers, body: postBody);
@@ -53,7 +62,11 @@ class AuthRepository {
     required String newPassword,
     required String passwordConfirmation,
   }) async {
-    var authHeaders = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
 
     var postBody = jsonEncode({
       "current_password": currentPassword,
@@ -68,7 +81,11 @@ class AuthRepository {
   }
 
   Future<http.Response> getUserProfile() async {
-    var authHeaders = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
     Uri url = Uri.parse("${Constants.BASE_URL}/user");
     final response = await http.post(url, headers: authHeaders);
 
@@ -76,18 +93,27 @@ class AuthRepository {
   }
 
   Future<AuthResponse> getUserProfileRes() async {
-    var authHeaders = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
     Uri url = Uri.parse("${Constants.BASE_URL}/user");
     final response = await http.post(url, headers: authHeaders);
 
     return authResponseFromJson(response.body);
   }
 
-  Future<http.Response> updateUserProfile({required String name}) async {
-    var authHeaders = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+  Future<http.Response> updateUserProfile({required String name, required String phone}) async {
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
 
     var postBody = jsonEncode({
       "name": name,
+      "phone": phone,
     });
 
     Uri url = Uri.parse("${Constants.BASE_URL}/user/update");
@@ -97,7 +123,11 @@ class AuthRepository {
   }
 
   Future<http.Response> deleteUserAccount({required String password}) async {
-    var authHeaders = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
     var postBody = jsonEncode({
       "password": password,
     });
@@ -109,7 +139,11 @@ class AuthRepository {
   }
 
   Future<http.Response> saveFcmToken({required String token}) async {
-    var authHeaders = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
 
     var postBody = jsonEncode({
       "fcm_token": token,
@@ -122,7 +156,11 @@ class AuthRepository {
   }
 
   Future<http.Response> requestOTP() async {
-    var authHeaders = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
     Uri url = Uri.parse("${Constants.BASE_URL}/request/otp");
     final response = await http.post(url, headers: authHeaders);
 
@@ -130,7 +168,11 @@ class AuthRepository {
   }
 
   Future<http.Response> verifyOTP({required String otp}) async {
-    var authHeaders = {"Accept": "*/*", "Content-Type": "application/json", "Authorization": "Bearer ${Variables.authToken}"};
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
 
     var postBody = jsonEncode({
       "otp": otp,

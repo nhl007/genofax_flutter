@@ -10,8 +10,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/user.dart';
 import '../../my_theme.dart';
-import '../../utils/constants.dart';
-import '../../utils/variables.dart';
 import '../../widgets/input_field.dart';
 
 class RegistrationPage extends StatefulWidget {
@@ -44,7 +42,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQueryData.fromView(WidgetsBinding.instance.platformDispatcher.views.single);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -146,7 +143,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       hideSearch: true,
                       dialogSize: Size(
                         MediaQuery.sizeOf(context).width * 0.2,
-                        MediaQuery.sizeOf(context).height * 0.25,
+                        MediaQuery.sizeOf(context).height * 0.22,
                       ),
                       padding: EdgeInsets.zero,
                       initialSelection: 'AU',
@@ -397,13 +394,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
     );
   }
 
-  void _saveUserToken(String accessToken) async {
-    await Variables.sharedPreferences.setString(Constants.KEY_AUTH_TOKEN, accessToken);
-  }
-
   void prepareCountryPicker() {
     countryList.add(countryMap("Australia", "AU", "+61"));
-    countryList.add(countryMap("Bangladesh", "BD", "+880"));
+    //countryList.add(countryMap("Bangladesh", "BD", "+880"));
     countryList.add(countryMap("United States", "US", "+1"));
   }
 
