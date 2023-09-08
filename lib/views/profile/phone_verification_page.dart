@@ -135,7 +135,9 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
             ),
             GestureDetector(
               onTap: () {
-                _requestOTP();
+                if (_isResendEnabled) {
+                  _requestOTP();
+                }
               },
               child: Text(
                 "Resend OTP",
@@ -243,6 +245,11 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
     });
     var response = await AuthRepository().requestOTP();
     if (response.statusCode == 200) {
+      _showSnackBar(
+        title: "Success",
+        message: "An OTP sent to your phone number",
+        isSuccess: true,
+      );
       setState(() {
         _isLoading = false;
         _isResendEnabled = false;
