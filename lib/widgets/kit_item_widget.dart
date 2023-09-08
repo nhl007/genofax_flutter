@@ -36,7 +36,7 @@ class KitItemWidget extends StatelessWidget {
                     Text(
                       kitInfo.code,
                       style:
-                          textStyleNormal.apply(color: MyTheme.colorTextLight),
+                          textStyleRegular.apply(color: MyTheme.colorTextLight),
                     )
                   ],
                 ),

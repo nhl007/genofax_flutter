@@ -54,7 +54,7 @@ class _ScorePageState extends State<ScorePage> {
                       ),
                       Text(
                         "From your gut microbiome data, we generated 10+ scores on microbiome composition, function, and recommended a list of foods to promote your healthy gut microbiome.",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginLarge,
@@ -76,7 +76,7 @@ class _ScorePageState extends State<ScorePage> {
                       ),
                       Text(
                         "This set of scores represents a holistic evaluation of your gut microbial health and composition. Your scores are compared with the healthy and unhealthy individuals in our database.",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginMedium,
@@ -156,7 +156,7 @@ class _ScorePageState extends State<ScorePage> {
                       ),
                       Text(
                         "Bacteria in your gut perform specific functions which can be interpreted from their presence and abundance. Know the functions of your gut bacteria from our functional scores.",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginRegular,
@@ -229,7 +229,7 @@ class _ScorePageState extends State<ScorePage> {
                       ),
                       Text(
                         "In the human gut, there are three major bacterial populations which are associated with the dietary contents e.g., fiber, protein, fat etc. Know more about the",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginSmall,

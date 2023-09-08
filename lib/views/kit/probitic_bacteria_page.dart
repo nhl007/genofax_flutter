@@ -85,7 +85,7 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                       ),
                       Text(
                         "Your gut is full of good or beneficial bacteria  playing critical roles in food digestion, stimulating immune system, synthesizing essential metabolites etc. It’s important to have a balanced gut microbiome with plenty of beneficial bacteria. Here is the list of beneficial bacteria in your gut and their abundances indicated as Low, Average and High based on the expected abundances in healthy individuals.",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginRegular,
@@ -114,7 +114,7 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                       ),
                       Text(
                         "High levels of beneficial and probiotic bacteria maintain vitamin and butyrate synthesis, support immune health, and help protect against inflammation.",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginMedium,

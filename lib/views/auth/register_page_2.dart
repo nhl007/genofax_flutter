@@ -51,7 +51,7 @@ class RegisterPage2 extends StatelessWidget {
             ),
             Text(
               "Let's get you started! Have you registered a kit before?",
-              style: textStyleNormalLight,
+              style: textStyleRegularLight,
             ),
             SizedBox(height: MyTheme.marginLarge),
             MaterialButton(
@@ -68,14 +68,13 @@ class RegisterPage2 extends StatelessWidget {
               height: 45,
               child: Text(
                 "No, i have not registered a kit".toUpperCase(),
-                style: TextStyle(
-                    color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
               ),
             ),
             SizedBox(height: MyTheme.marginSmall),
             MaterialButton(
               onPressed: () {
-                Get.to(() => const LoginPage());
+                Get.to(() => LoginPage());
               },
               color: MyTheme.colorBackground,
               shape: RoundedRectangleBorder(
@@ -85,9 +84,7 @@ class RegisterPage2 extends StatelessWidget {
               height: 45,
               child: Text(
                 "Yes, i have registered a kit before".toUpperCase(),
-                style: TextStyle(
-                    color: MyTheme.colorTextDark,
-                    fontSize: MyTheme.textSizeSmall),
+                style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
               ),
             ),
             SizedBox(

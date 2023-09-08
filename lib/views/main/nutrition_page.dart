@@ -97,7 +97,7 @@ class _NutritionPageState extends State<NutritionPage> {
                           },
                           child: Text(
                             "See all",
-                            style: textStyleNormal.copyWith(
+                            style: textStyleRegular.copyWith(
                                 color: MyTheme.colorSecondary),
                           ),
                         ),
@@ -108,7 +108,7 @@ class _NutritionPageState extends State<NutritionPage> {
                     ),
                     Text(
                       "Learn about the beneficial bacteria living in your gut, get indications on their abundances as Low, Average or High.",
-                      style: textStyleNormal,
+                      style: textStyleRegular,
                     ),
                   ],
                 ),
@@ -160,7 +160,7 @@ class _NutritionPageState extends State<NutritionPage> {
                           },
                           child: Text(
                             "See all",
-                            style: textStyleNormal.copyWith(
+                            style: textStyleRegular.copyWith(
                                 color: MyTheme.colorSecondary),
                           ),
                         ),
@@ -171,7 +171,7 @@ class _NutritionPageState extends State<NutritionPage> {
                     ),
                     Text(
                       "Based on the assessment of your gut health, we might recommend specific probiotic strains formulated for you.",
-                      style: textStyleNormal,
+                      style: textStyleRegular,
                     ),
                   ],
                 ),
@@ -221,7 +221,7 @@ class _NutritionPageState extends State<NutritionPage> {
                           },
                           child: Text(
                             "See all",
-                            style: textStyleNormal.copyWith(
+                            style: textStyleRegular.copyWith(
                                 color: MyTheme.colorSecondary),
                           ),
                         )
@@ -232,7 +232,7 @@ class _NutritionPageState extends State<NutritionPage> {
                     ),
                     Text(
                       "Specific foods promote the growth of beneficial bacteria in your gut. We recommend foods to boost your gut health.",
-                      style: textStyleNormal,
+                      style: textStyleRegular,
                     ),
                   ],
                 ),

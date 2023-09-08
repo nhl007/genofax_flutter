@@ -256,7 +256,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             ? questionList[currentQuestionPos].optionalSubtitle.toString()
                                             : "",
                                         textAlign: TextAlign.start,
-                                        style: textStyleNormal.copyWith(fontStyle: FontStyle.italic),
+                                        style: textStyleRegular.copyWith(fontStyle: FontStyle.italic),
                                       ),
                                     ),
                                     SizedBox(
@@ -544,7 +544,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               keyboardType: TextInputType.text,
               obscureText: false,
               maxLines: 1,
-              style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
+              style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
               controller: firstNameEditingController,
               onTap: () => firstNameEditingController.selection =
                   TextSelection(baseOffset: 0, extentOffset: firstNameEditingController.value.text.length),
@@ -571,7 +571,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               keyboardType: TextInputType.text,
               obscureText: false,
               maxLines: 1,
-              style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
+              style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
               controller: middleNameEditingController,
               onTap: () => middleNameEditingController.selection =
                   TextSelection(baseOffset: 0, extentOffset: middleNameEditingController.value.text.length),
@@ -598,7 +598,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               keyboardType: TextInputType.text,
               obscureText: false,
               maxLines: 1,
-              style: textStyleNormal.copyWith(color: MyTheme.colorTextDark),
+              style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
               controller: lastNameEditingController,
               onTap: () => lastNameEditingController.selection =
                   TextSelection(baseOffset: 0, extentOffset: lastNameEditingController.value.text.length),
@@ -631,7 +631,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           keyboardType: TextInputType.text,
           obscureText: false,
           maxLines: 4,
-          style: textStyleNormal,
+          style: textStyleRegular,
           controller: answerEditingController,
           onTap: () => answerEditingController.selection =
               TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
@@ -662,7 +662,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           keyboardType: TextInputType.number,
           obscureText: false,
           maxLines: 1,
-          style: textStyleNormal,
+          style: textStyleRegular,
           controller: answerEditingController,
           onTap: () => answerEditingController.selection =
               TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
@@ -712,14 +712,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           value: selectedItem,
           hint: Text(
             "Select an Option",
-            style: textStyleNormal,
+            style: textStyleRegular,
           ),
           items: questionItem.options.map((optionItem) {
             return DropdownMenuItem(
               value: optionItem,
               child: Text(
                 optionItem.title!,
-                style: textStyleNormal,
+                style: textStyleRegular,
               ),
             );
           }).toList(),
@@ -803,14 +803,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               isExpanded: true,
               hint: Text(
                 "Select an Option",
-                style: textStyleNormal,
+                style: textStyleRegular,
               ),
               items: questionItem.options.map((optionItem) {
                 return DropdownMenuItem(
                   value: optionItem,
                   child: Text(
                     optionItem.title!,
-                    style: textStyleNormal,
+                    style: textStyleRegular,
                   ),
                 );
               }).toList(),
@@ -854,14 +854,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           isExpanded: true,
           hint: Text(
             "Select an Option",
-            style: textStyleNormal,
+            style: textStyleRegular,
           ),
           items: Constants.countryList.map((optionItem) {
             return DropdownMenuItem(
               value: optionItem,
               child: Text(
                 optionItem,
-                style: textStyleNormal,
+                style: textStyleRegular,
               ),
             );
           }).toList(),
@@ -920,7 +920,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               keyboardType: TextInputType.number,
               obscureText: false,
               maxLines: 1,
-              style: textStyleNormal,
+              style: textStyleRegular,
               controller: answerEditingController,
               onTap: () => answerEditingController.selection =
                   TextSelection(baseOffset: 0, extentOffset: answerEditingController.value.text.length),
@@ -956,7 +956,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           onTap: _getDateFromUser,
           child: Text(
             answer.isEmpty ? "Select a date" : answer,
-            style: textStyleNormal,
+            style: textStyleRegular,
           ),
         ),
       ),
@@ -1060,7 +1060,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           },
           title: Text(
             option.title!,
-            style: textStyleNormal,
+            style: textStyleRegular,
           ),
           subtitle: (option.extraInfo == "text box" && optionMap.containsKey(option.title!.trim())
                   ? optionMap[option.title!.trim()]!

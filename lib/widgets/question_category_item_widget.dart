@@ -38,14 +38,14 @@ class QuestionCategoryItemWidget extends StatelessWidget {
                       ),
                       Text(
                         questionModuleItem.details,
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginExtraSmall,
                       ),
                       Text(
                         "${(questionModuleItem.questionsCount * 0.5).toInt()} min",
-                        style: textStyleNormal.copyWith(
+                        style: textStyleRegular.copyWith(
                           fontStyle: FontStyle.italic,
                         ),
                       )

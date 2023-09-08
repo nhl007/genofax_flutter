@@ -85,14 +85,14 @@ class _FoodPageState extends State<FoodPage> {
                       ),
                       Text(
                         "Foods have strong influence on reshaping the gut microbiome since specific foods increase the growth of probiotic bacteria or decrease the pathogenic bacteria. The presence or absence of certain bacteria indicates which foods are utilized by your gut bacteria and hence, allow us to infer the food recommendations for your to improve your Gut Status™ scores.",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginRegular,
                       ),
                       Text(
                         "Certain foods can help to reduce symptoms of gastrointestinal and metabolic disorders through promoting the growth of beneficial bacteria. Here are some of good foods for you to choose from.",
-                        style: textStyleNormal.copyWith(
+                        style: textStyleRegular.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -145,7 +145,7 @@ class _FoodPageState extends State<FoodPage> {
                         padding: EdgeInsets.all(MyTheme.marginSmall),
                         child: Text(
                           isCollapsed ? "See more" : "See less",
-                          style: textStyleNormal.copyWith(
+                          style: textStyleRegular.copyWith(
                             color: MyTheme.colorSecondary,
                           ),
                           textAlign: TextAlign.end,

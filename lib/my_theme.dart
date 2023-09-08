@@ -14,6 +14,8 @@ class MyTheme {
   static Color colorViewBackground = const Color(0xFFD9D9D9);
   static Color colorCardBackground = const Color(0xFFF9F9F9);
   static Color colorItemBackground = const Color(0xFFF8F8F8);
+  static Color colorHintTextDark = const Color(0xFF606060);
+  static Color colorBorder = const Color(0xFF7D7D7D);
 
   static Color colorTextHeading = const Color(0xFF000000);
   static Color colorTextDark = const Color(0xFF0C171B);
@@ -167,7 +169,7 @@ TextStyle get textStyleLarge {
   );
 }
 
-TextStyle get textStyleNormal {
+TextStyle get textStyleRegular {
   return GoogleFonts.lato(
     textStyle: TextStyle(
       fontSize: MyTheme.textSizeRegular,
@@ -200,7 +202,7 @@ TextStyle get textStyleSmallLight {
   );
 }
 
-TextStyle get textStyleNormalLight {
+TextStyle get textStyleRegularLight {
   return GoogleFonts.roboto(
     textStyle: TextStyle(
       fontSize: MyTheme.textSizeRegular,

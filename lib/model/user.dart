@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-AuthResponse authResponseFromJson(String str) =>
-    AuthResponse.fromJson(json.decode(str));
+AuthResponse authResponseFromJson(String str) => AuthResponse.fromJson(json.decode(str));
 
 String authResponseToJson(AuthResponse data) => json.encode(data.toJson());
 
@@ -9,7 +8,9 @@ class User {
   int? id;
   String? name;
   String? email;
-  bool? isVerified;
+  String? phone;
+  bool? isEmailVerified;
+  bool? isPhoneVerified;
   bool? hasKit;
   bool? hasReport;
 
@@ -17,7 +18,9 @@ class User {
       {this.id,
       this.name,
       this.email,
-      this.isVerified,
+      this.phone,
+      this.isEmailVerified,
+      this.isPhoneVerified,
       this.hasKit,
       this.hasReport});
 
@@ -25,7 +28,9 @@ class User {
         id: json["id"],
         name: json["name"],
         email: json["email"],
-        isVerified: json["is_verified"],
+        phone: json["phone"],
+        isEmailVerified: json["is_email_verified"],
+        isPhoneVerified: json["is_phone_verified"],
         hasKit: json["has_kit"],
         hasReport: json["has_report"],
       );
@@ -34,7 +39,9 @@ class User {
         "id": id,
         "name": name,
         "email": email,
-        "is_verified": isVerified,
+        "phone": phone,
+        "is_email_verified": isEmailVerified,
+        "is_phone_verified": isPhoneVerified,
         "has_kit": hasKit,
         "has_report": hasReport,
       };
@@ -46,11 +53,7 @@ class AuthResponse {
   String? access_token;
   String? message;
 
-  AuthResponse(
-      {required this.user,
-      required this.access_token,
-      required this.success,
-      required this.message});
+  AuthResponse({required this.user, required this.access_token, required this.success, required this.message});
 
   factory AuthResponse.fromJson(Map<String, dynamic> json) => AuthResponse(
         success: json["success"],

@@ -85,7 +85,7 @@ class _SupplementPageState extends State<SupplementPage> {
                       ),
                       Text(
                         "We recommend Personalized Probiotics™ that are formulated with the combination of probiotic bacterial strains required for your optimal gut health. In oppose to the over-the-counter generic probiotics, we select right probiotic strains for you and manufacture highly stable probiotic strains targeting your unique microbiome and health. Not only the Personalized Probiotics™, we also include Personalized Prebiotics that help to promote the growth and persistence of probiotic bacteria in your gut.",
-                        style: textStyleNormal,
+                        style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginRegular,

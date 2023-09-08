@@ -14,7 +14,9 @@ import '../../my_theme.dart';
 import '../../widgets/input_field.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({Key? key}) : super(key: key);
+  String message;
+
+  LoginPage({Key? key, this.message = ""}) : super(key: key);
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -58,27 +60,58 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
-              width: 290,
-              height: 80,
+              width: 250,
+            ),
+            Visibility(
+              visible: widget.message.isNotEmpty,
+              child: SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+            ),
+            Visibility(
+              visible: widget.message.isNotEmpty,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: MyTheme.colorPrimary.withOpacity(0.80),
+                  shape: BoxShape.rectangle,
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(
+                      MyTheme.cornerRadiusRegular,
+                    ),
+                  ),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(
+                    MyTheme.marginSmall,
+                  ),
+                  child: Text(
+                    widget.message,
+                    style: textStyleRegular.copyWith(
+                      color: MyTheme.white,
+                    ),
+                  ),
+                ),
+              ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: MyTheme.marginRegular,
             ),
             InputFieldLight(
-              hint: 'Email',
-              isPassword: false,
+              title: "Email",
+              hint: "Email",
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: MyTheme.marginMedium,
             ),
             InputFieldLight(
-              hint: 'Password',
+              title: "Password",
+              hint: "Password",
               isPassword: true,
               textEditingController: _passwordController,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: MyTheme.marginRegular,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -98,7 +131,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     Text(
                       "Remember me",
-                      style: textStyleNormalLight,
+                      style: textStyleRegularLight,
                     ),
                   ],
                 ),
@@ -109,7 +142,7 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     child: Text(
                       "Forgot your password?",
-                      style: textStyleNormalLight.copyWith(
+                      style: textStyleRegularLight.copyWith(
                         decoration: TextDecoration.underline,
                       ),
                       textAlign: TextAlign.end,
@@ -119,7 +152,7 @@ class _LoginPageState extends State<LoginPage> {
               ],
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: MyTheme.marginRegular,
             ),
             MaterialButton(
               onPressed: () {

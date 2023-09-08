@@ -14,8 +14,7 @@ class AuthRepository {
     "Authorization": "Bearer ${Variables.authToken}"
   };
 
-  Future<http.Response> loginUser(
-      {required String email, required String password}) async {
+  Future<http.Response> loginUser({required String email, required String password}) async {
     var postBody = jsonEncode({
       "email": email,
       "password": password,
@@ -33,13 +32,13 @@ class AuthRepository {
       required String email,
       required String password,
       required String passwordConfirmation,
-      required String code}) async {
+      required String phone}) async {
     var postBody = jsonEncode({
       "name": name,
       "email": email,
       "password": password,
       "password_confirmation": passwordConfirmation,
-      "code": code
+      "phone": phone
     });
 
     Uri url = Uri.parse("${Constants.BASE_URL}/register");
@@ -105,7 +104,7 @@ class AuthRepository {
     return authResponseFromJson(response.body);
   }
 
-  Future<http.Response> updateUserProfile({required String name}) async {
+  Future<http.Response> updateUserProfile({required String name, required String phone}) async {
     var authHeaders = {
       "Accept": "*/*",
       "Content-Type": "application/json",
@@ -114,6 +113,7 @@ class AuthRepository {
 
     var postBody = jsonEncode({
       "name": name,
+      "phone": phone,
     });
 
     Uri url = Uri.parse("${Constants.BASE_URL}/user/update");
@@ -150,6 +150,35 @@ class AuthRepository {
     });
 
     Uri url = Uri.parse("${Constants.BASE_URL}/user/store/token");
+    final response = await http.post(url, headers: authHeaders, body: postBody);
+
+    return response;
+  }
+
+  Future<http.Response> requestOTP() async {
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
+    Uri url = Uri.parse("${Constants.BASE_URL}/request/otp");
+    final response = await http.post(url, headers: authHeaders);
+
+    return response;
+  }
+
+  Future<http.Response> verifyOTP({required String otp}) async {
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
+
+    var postBody = jsonEncode({
+      "otp": otp,
+    });
+
+    Uri url = Uri.parse("${Constants.BASE_URL}/verify/otp");
     final response = await http.post(url, headers: authHeaders, body: postBody);
 
     return response;

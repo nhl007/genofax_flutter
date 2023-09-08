@@ -62,7 +62,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                 ),
                 Text(
                   "Thank you for submitting your answers. We appreciate your completion of all the modules.",
-                  style: textStyleNormal.copyWith(
+                  style: textStyleRegular.copyWith(
                     color: MyTheme.colorTextDark,
                   ),
                   textAlign: TextAlign.center,

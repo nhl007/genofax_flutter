@@ -5,7 +5,7 @@ description: A new Flutter project.
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.1.4+15
+version: 1.1.5+16
 
 environment:
   sdk: '>=2.18.2 <3.0.0'
@@ -29,6 +29,7 @@ dependencies:
   url_launcher: ^6.1.7
   intl: ^0.17.0
   toggle_switch: ^2.0.1
+  country_code_picker: ^3.0.0
   cached_network_image: ^3.1.0
   package_info: ^2.0.2
   internet_connection_checker: ^1.0.0+1
@@ -40,6 +41,7 @@ dependencies:
   share_plus: ^7.0.2
   flutter_local_notifications: ^15.0.0
   path_provider: ^2.0.15
+  flutter_otp_text_field: ^1.1.1
 
 dev_dependencies:
   flutter_test:

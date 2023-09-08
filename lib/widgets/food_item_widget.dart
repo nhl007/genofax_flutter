@@ -52,7 +52,7 @@ class FoodItemWidget extends StatelessWidget {
                 ),
                 Text(
                   food.name,
-                  style: textStyleNormal.copyWith(
+                  style: textStyleRegular.copyWith(
                     color: MyTheme.colorTextDark,
                   ),
                 ),

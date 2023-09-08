@@ -103,7 +103,7 @@ class ReportItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             reportItem.position!.toString(),
-                            style: textStyleNormal.copyWith(
+                            style: textStyleRegular.copyWith(
                               color: _getColor(
                                 reportItem.position!,
                                 reportItem.lowMax!,

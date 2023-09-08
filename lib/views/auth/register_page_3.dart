@@ -281,9 +281,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
                           onPressed: () {
                             Navigator.pop(context);
                             Get.to(
-                              () => RegistrationPage(
-                                kitCode: kitCode,
-                              ),
+                              () => const RegistrationPage(
+                                  //kitCode: kitCode,
+                                  ),
                             );
                           },
                           color: MyTheme.colorPrimary,

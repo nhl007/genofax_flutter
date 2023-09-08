@@ -122,7 +122,7 @@ class _MenuPageState extends State<MenuPage> {
                         ),
                         Text(
                           "Exclude meat, poultry, fish, and shellfish",
-                          style: textStyleNormal,
+                          style: textStyleRegular,
                         ),
                       ],
                     ),
@@ -292,12 +292,14 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Get.to(() => const TrackKitProgressPage());
+                          if (Variables.hasKit) {
+                            Get.to(() => const TrackKitProgressPage());
+                          }
                         },
                         child: Text(
                           "Track Your Sample",
                           style: textStyleLarge.copyWith(
-                            color: MyTheme.colorSecondary,
+                            color: Variables.hasKit ? MyTheme.colorSecondary : MyTheme.colorLightGray,
                           ),
                         ),
                       ),
