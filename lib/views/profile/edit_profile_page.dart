@@ -255,7 +255,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
       setState(() {
         _isLoading = true;
       });
-      var response = await AuthRepository().updateUserProfile(name: name, phone: "$countryCode$phone");
+      var phoneNumber = authController.userPhone.isEmpty ? "$countryCode$phone" : authController.userPhone;
+      var response = await AuthRepository().updateUserProfile(name: name, phone: phoneNumber);
       if (response.statusCode == 200) {
         _showSnackBar(
           title: "Success",
