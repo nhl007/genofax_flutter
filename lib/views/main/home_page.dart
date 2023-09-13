@@ -10,9 +10,13 @@ import 'package:syncfusion_flutter_gauges/gauges.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../model/nutrition_page_response.dart';
+import '../../repository/auth_repository.dart';
+import '../../utils/constants.dart';
+import '../../utils/variables.dart';
 import '../../widgets/food_item_widget.dart';
 import '../../widgets/report_item_widget.dart';
 import '../../widgets/supplement_item_widget.dart';
+import '../intro/onboarding_page.dart';
 import '../kit/add_kit_page.dart';
 import '../kit/food_page.dart';
 import '../kit/kit_report_details_page.dart';
@@ -41,6 +45,7 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _getGreetingText(DateTime.now().hour);
+    _loadUserProfile();
     authController.fetchUserProfile();
   }
 
@@ -560,9 +565,7 @@ class _HomePageState extends State<HomePage> {
                                         padding: EdgeInsets.zero,
                                         physics: const NeverScrollableScrollPhysics(),
                                         shrinkWrap: true,
-                                        itemCount: kitController.latestReport.length > 3
-                                            ? 3
-                                            : kitController.latestReport.length,
+                                        itemCount: kitController.latestReport.length > 3 ? 3 : kitController.latestReport.length,
                                         itemBuilder: (context, index) {
                                           return ReportItemWidget(
                                             reportItem: kitController.latestReport[index],
@@ -1063,5 +1066,24 @@ class _HomePageState extends State<HomePage> {
         );
       },
     );
+  }
+
+  _loadUserProfile() async {
+    var response = await AuthRepository().getUserProfile();
+    if (response.statusCode != 200) {
+      _logoutUser();
+    }
+  }
+
+  _logoutUser() async {
+    Variables.authToken = "";
+    await Variables.sharedPreferences.remove(Constants.KEY_AUTH_TOKEN);
+    if (context.mounted) {
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
+        builder: (context) {
+          return const OnBoardingPage();
+        },
+      ), (route) => false);
+    }
   }
 }
