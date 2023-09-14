@@ -67,13 +67,20 @@ class ReportItemWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4),
                         gradient: LinearGradient(
-                          colors: <Color>[
+                          colors: !reportItem.isReversed! ? <Color>[
                             MyTheme.colorDanger,
                             MyTheme.colorDanger,
                             MyTheme.colorSafe,
                             MyTheme.colorSafe,
                             MyTheme.colorExcellent,
                             MyTheme.colorExcellent,
+                          ] : <Color>[
+                            MyTheme.colorExcellent,
+                            MyTheme.colorExcellent,
+                            MyTheme.colorSafe,
+                            MyTheme.colorSafe,
+                            MyTheme.colorDanger,
+                            MyTheme.colorDanger,
                           ],
                           begin: const FractionalOffset(0.0, 0.0),
                           end: const FractionalOffset(1.0, 0.0),
@@ -141,11 +148,11 @@ class ReportItemWidget extends StatelessWidget {
 
   _getColor(num position, num lowMax, num highMax) {
     if (position <= lowMax) {
-      return MyTheme.colorDanger;
+      return !reportItem.isReversed! ? MyTheme.colorDanger : MyTheme.colorExcellent;
     } else if (lowMax < position && position <= highMax) {
       return MyTheme.colorSafe;
     } else {
-      return MyTheme.colorExcellent;
+      return !reportItem.isReversed! ? MyTheme.colorExcellent : MyTheme.colorDanger;
     }
   }
 }
