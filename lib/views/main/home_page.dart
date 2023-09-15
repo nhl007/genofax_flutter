@@ -4,6 +4,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/views/kit/track_kit_progress_page.dart';
 import 'package:genofax_flutter/views/questions/question_category_page.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
@@ -714,52 +715,7 @@ class _HomePageState extends State<HomePage> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             _getHeaderLayout(),
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.max,
-                              children: [
-                                SizedBox(
-                                  height: MyTheme.marginExtraLarge,
-                                ),
-                                Text(
-                                  "No Report Generated.",
-                                  style: textStyleHeadingSmall.copyWith(
-                                    color: MyTheme.colorTextDark,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: MyTheme.marginExtraSmall,
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
-                                  child: Text(
-                                    "Please proceed to the questionnaires section to proceed.",
-                                    textAlign: TextAlign.center,
-                                    style: textStyleRegular,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: MyTheme.marginRegular,
-                                ),
-                                MaterialButton(
-                                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginLarge),
-                                  onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) {
-                                      return const QuestionCategoryPage();
-                                    }));
-                                  },
-                                  color: MyTheme.colorPrimary,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  height: 45,
-                                  child: Text(
-                                    "My Questionnaire",
-                                    style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
-                                  ),
-                                ),
-                              ],
-                            )
+                            _getReportUnavailableLayout(),
                           ],
                         )
                       : Column(
@@ -923,6 +879,90 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  _getReportUnavailableLayout() {
+    return Container(
+      margin: EdgeInsets.symmetric(
+        horizontal: MyTheme.marginRegular,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
+            ),
+            Image.asset(
+              "assets/icons/ic_questions.png",
+              width: MediaQuery.of(context).size.width * 0.35,
+            ),
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
+            ),
+            Text(
+              "Report Not Generated",
+              style: textStyleSubHeading.copyWith(
+                color: MyTheme.colorTextDark,
+              ),
+            ),
+            SizedBox(
+              height: MyTheme.marginExtraSmall,
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginSmall,
+              ),
+              child: Text(
+                "We strongly recommend to complete your questionnaires as soon as possible, as incomplete responses may cause delays in obtaining your results. Once you have submitted your questionnaire, kindly await the publication of your results. You can conveniently monitor the progress of your kit by clicking on the 'Track your kit progress' button.",
+                textAlign: TextAlign.center,
+                style: textStyleRegular,
+              ),
+            ),
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
+            ),
+            MaterialButton(
+              onPressed: () {
+                Get.to(() => const QuestionCategoryPage());
+              },
+              color: MyTheme.colorPrimary,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(4),
+              ),
+              minWidth: double.infinity,
+              height: 45,
+              child: Text(
+                "My Questionnaire".toUpperCase(),
+                style: TextStyle(
+                  color: MyTheme.white,
+                  fontSize: MyTheme.textSizeSmall,
+                ),
+              ),
+            ),
+            SizedBox(
+              height: MyTheme.marginSmall,
+            ),
+            SizedBox(
+              width: double.infinity,
+              height: 45,
+              child: OutlinedButton(
+                onPressed: () {
+                  Get.to(() => const TrackKitProgressPage());
+                },
+                child: Text(
+                  "Track Your Kit Progress".toUpperCase(),
+                  style: TextStyle(
+                    color: MyTheme.colorTextLight,
+                    fontSize: MyTheme.textSizeSmall,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
