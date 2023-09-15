@@ -278,7 +278,7 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Get.to(() => const AddKitPage());
+                          Get.to(() => AddKitPage());
                         },
                         child: Text(
                           "Register a Kit",

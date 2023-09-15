@@ -9,7 +9,9 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../widgets/input_field.dart';
 
 class AddKitPage extends StatefulWidget {
-  const AddKitPage({Key? key}) : super(key: key);
+  bool isScanning;
+
+  AddKitPage({Key? key, this.isScanning = false}) : super(key: key);
 
   @override
   State<AddKitPage> createState() => _AddKitPageState();
@@ -17,7 +19,6 @@ class AddKitPage extends StatefulWidget {
 
 class _AddKitPageState extends State<AddKitPage> {
   bool _isLoading = false;
-  bool _isScanning = false;
   bool _isScannerLoading = false;
 
   final TextEditingController _kitCodeController = TextEditingController();
@@ -39,12 +40,12 @@ class _AddKitPageState extends State<AddKitPage> {
             ),
             onPressed: () => Navigator.of(context).pop(),
           )),
-      body: _isScanning
+      body: widget.isScanning
           ? MobileScanner(
               allowDuplicates: false,
               onDetect: (barcode, args) {
                 setState(() {
-                  _isScanning = false;
+                  widget.isScanning = false;
                 });
                 if (barcode.rawValue == null) {
                   _showSnackBar(title: "Error", message: "Failed to scan Barcode");
@@ -140,7 +141,7 @@ class _AddKitPageState extends State<AddKitPage> {
                       onPressed: () {
                         if (!_isScannerLoading) {
                           setState(() {
-                            _isScanning = true;
+                            widget.isScanning = true;
                           });
                         }
                       },
