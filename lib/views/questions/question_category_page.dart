@@ -258,30 +258,6 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                               height: MyTheme.marginRegular,
                             ),
                           ),
-                          /*Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                height: 8,
-                                width: 8,
-                                decoration: BoxDecoration(
-                                  color: MyTheme.colorAccent,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              SizedBox(
-                                width: MyTheme.marginSmall,
-                              ),
-                              Text(
-                                "November 05, 2022",
-                                style: textStyleSmall,
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginExtraSmall,
-                          ),*/
                           kitList.isNotEmpty
                               ? Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
