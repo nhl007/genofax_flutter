@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:get/get.dart';
@@ -18,6 +19,7 @@ class AddKitPage extends StatefulWidget {
 }
 
 class _AddKitPageState extends State<AddKitPage> {
+  final authController = Get.put(AuthController());
   bool _isLoading = false;
   bool _isScannerLoading = false;
 
@@ -133,47 +135,51 @@ class _AddKitPageState extends State<AddKitPage> {
                           )
                         : Text(
                             "Add Kit".toUpperCase(),
-                            style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                            style: TextStyle(
+                              color: MyTheme.white,
+                              fontSize: MyTheme.textSizeSmall,
+                            ),
                           ),
                   ),
                   SizedBox(height: MyTheme.marginSmall),
                   MaterialButton(
-                      onPressed: () {
-                        if (!_isScannerLoading) {
-                          setState(() {
-                            widget.isScanning = true;
-                          });
-                        }
-                      },
-                      color: MyTheme.colorBackground,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      minWidth: double.infinity,
-                      height: 45,
-                      child: _isScannerLoading
-                          ? SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                backgroundColor: MyTheme.colorPrimary,
-                                strokeWidth: 3,
-                                color: Colors.black,
+                    onPressed: () {
+                      if (!_isScannerLoading) {
+                        setState(() {
+                          widget.isScanning = true;
+                        });
+                      }
+                    },
+                    color: MyTheme.colorBackground,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    minWidth: double.infinity,
+                    height: 45,
+                    child: _isScannerLoading
+                        ? SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              backgroundColor: MyTheme.colorPrimary,
+                              strokeWidth: 3,
+                              color: Colors.black,
+                            ),
+                          )
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.qr_code_scanner),
+                              SizedBox(
+                                width: MyTheme.marginSmall,
                               ),
-                            )
-                          : Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(Icons.qr_code_scanner),
-                                SizedBox(
-                                  width: MyTheme.marginSmall,
-                                ),
-                                Text(
-                                  "Scan Kit Code".toUpperCase(),
-                                  style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
-                                ),
-                              ],
-                            )),
+                              Text(
+                                "Scan Kit Code".toUpperCase(),
+                                style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
+                              ),
+                            ],
+                          ),
+                  ),
                   SizedBox(
                     height: MyTheme.marginLarge,
                   )
@@ -191,6 +197,7 @@ class _AddKitPageState extends State<AddKitPage> {
         message: "Kit added successfully",
         isSuccess: true,
       );
+      authController.fetchUserProfile();
       if (context.mounted) {
         Navigator.pop(context);
       }
