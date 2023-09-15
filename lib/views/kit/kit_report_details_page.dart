@@ -225,7 +225,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         Container(
                                           height: 5,
                                           width: 30,
-                                          color: !widget.reportItem.isReversed! ? MyTheme.colorDanger : MyTheme.colorExcellent,
+                                          color: !widget.reportItem.isReversed!
+                                              ? MyTheme.colorDanger
+                                              : MyTheme.colorExcellent,
                                         ),
                                         SizedBox(
                                           height: MyTheme.marginExtraSmall,
@@ -257,7 +259,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         Container(
                                           height: 5,
                                           width: 30,
-                                          color: !widget.reportItem.isReversed! ? MyTheme.colorExcellent : MyTheme.colorDanger,
+                                          color: !widget.reportItem.isReversed!
+                                              ? MyTheme.colorExcellent
+                                              : MyTheme.colorDanger,
                                         ),
                                         SizedBox(
                                           height: MyTheme.marginExtraSmall,
@@ -290,6 +294,51 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   "body": htmlTextStyle,
                                 },
                               ),
+                              Visibility(
+                                visible: widget.reportItem.insights != null,
+                                child: SizedBox(
+                                  height: MyTheme.marginRegular,
+                                ),
+                              ),
+                              Visibility(
+                                visible: widget.reportItem.insights != null,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: MyTheme.colorInsightBackground,
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(
+                                        MyTheme.cornerRadiusLarge,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: MyTheme.marginSmall,
+                                      horizontal: MyTheme.marginMedium,
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "Insight and recommendation",
+                                          style: textStyleRegular.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: MyTheme.marginExtraSmall,
+                                        ),
+                                        Html(
+                                          data: widget.reportItem.insights ?? "",
+                                          style: {
+                                            "body": htmlTextStyle,
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
                               SizedBox(
                                 height: MyTheme.marginLarge,
                               ),
@@ -316,7 +365,8 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   Container(
                                     width: 4,
                                     height: 20,
-                                    color: !widget.reportItem.isReversed! ? MyTheme.colorDanger : MyTheme.colorExcellent,
+                                    color:
+                                        !widget.reportItem.isReversed! ? MyTheme.colorDanger : MyTheme.colorExcellent,
                                   ),
                                   SizedBox(
                                     width: MyTheme.marginExtraSmall,
@@ -374,7 +424,8 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   Container(
                                     width: 4,
                                     height: 20,
-                                    color: !widget.reportItem.isReversed! ? MyTheme.colorExcellent : MyTheme.colorDanger,
+                                    color:
+                                        !widget.reportItem.isReversed! ? MyTheme.colorExcellent : MyTheme.colorDanger,
                                   ),
                                   SizedBox(
                                     width: MyTheme.marginExtraSmall,

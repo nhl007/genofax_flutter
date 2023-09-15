@@ -51,6 +51,7 @@ class ReportItem {
     this.lowPopText,
     this.avgPopText,
     this.highPopText,
+    this.insights,
     this.isVisible,
     this.isReversed,
     this.description,
@@ -75,6 +76,7 @@ class ReportItem {
   String? lowPopText;
   String? avgPopText;
   String? highPopText;
+  String? insights;
   bool? isVisible;
   bool? isReversed;
   String? description;
@@ -99,6 +101,7 @@ class ReportItem {
         lowPopText: json["low_pop_text"],
         avgPopText: json["avg_pop_text"],
         highPopText: json["high_pop_text"],
+        insights: json["insights"],
         isVisible: json["is_visible"],
         isReversed: json["is_reversed"],
         description: json["description"],
@@ -124,6 +127,7 @@ class ReportItem {
         "low_pop_text": lowPopText,
         "avg_pop_text": avgPopText,
         "high_pop_text": highPopText,
+        "insights": insights,
         "is_reversed": isReversed,
         "is_visible": isVisible,
         "description": description,
