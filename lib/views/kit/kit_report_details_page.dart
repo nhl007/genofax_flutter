@@ -291,7 +291,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               Html(
                                 data: widget.reportItem.description!,
                                 style: {
-                                  "body": htmlTextStyle,
+                                  "body": htmlTextStyle.copyWith(
+                                    color: MyTheme.colorTextDark,
+                                  ),
                                 },
                               ),
                               Visibility(
@@ -322,8 +324,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         Text(
                                           "Insight and recommendation",
                                           style: textStyleRegular.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                              fontWeight: FontWeight.bold, color: MyTheme.colorTextDark),
                                         ),
                                         SizedBox(
                                           height: MyTheme.marginExtraSmall,
@@ -331,7 +332,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         Html(
                                           data: widget.reportItem.insights ?? "",
                                           style: {
-                                            "body": htmlTextStyle,
+                                            "body": htmlTextStyle.copyWith(
+                                              color: MyTheme.colorTextDark,
+                                            ),
                                           },
                                         ),
                                       ],
