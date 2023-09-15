@@ -143,14 +143,7 @@ class _MainPageState extends State<MainPage> {
   }
 
   void changeTab(int index) {
-    if (!Variables.hasKit && index > 0 && index < 3) {
-      Navigator.push(context, MaterialPageRoute(builder: (context) {
-        return AddKitPage();
-      }));
-    } else if (!Variables.hasReport && index > 0 && index < 3) {
-      Navigator.push(context, MaterialPageRoute(builder: (context) {
-        return const QuestionCategoryPage();
-      }));
+    if (!Variables.hasReport && index > 0 && index < 3) {
     } else {
       navigationController.selectedNavigation.value = index;
     }
