@@ -7,6 +7,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/kit/track_kit_progress_page.dart';
 import 'package:genofax_flutter/views/questions/question_category_page.dart';
 import 'package:get/get.dart';
+import 'package:screenshot/screenshot.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
 import '../../controller/kit_controller.dart';
@@ -847,35 +848,33 @@ class _HomePageState extends State<HomePage> {
           SizedBox(
             height: MyTheme.marginMedium,
           ),
-          MaterialButton(
-            onPressed: () {
-              Get.to(() => AddKitPage());
-            },
-            color: MyTheme.colorBackground,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(4),
-            ),
-            minWidth: double.infinity,
+          SizedBox(
+            width: double.infinity,
             height: 45,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(
-                  "assets/icons/ic_keyboard.png",
-                  width: 18,
-                  height: 18,
-                ),
-                SizedBox(
-                  width: MyTheme.marginSmall,
-                ),
-                Text(
-                  "Enter kit id manually".toUpperCase(),
-                  style: TextStyle(
-                    color: MyTheme.colorTextDark,
-                    fontSize: MyTheme.textSizeSmall,
+            child: OutlinedButton(
+              onPressed: () {
+                Get.to(() => AddKitPage());
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    "assets/icons/ic_keyboard.png",
+                    width: 18,
+                    height: 18,
                   ),
-                ),
-              ],
+                  SizedBox(
+                    width: MyTheme.marginSmall,
+                  ),
+                  Text(
+                    "Enter kit id manually".toUpperCase(),
+                    style: TextStyle(
+                      color: MyTheme.colorTextDark,
+                      fontSize: MyTheme.textSizeSmall,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -884,84 +883,90 @@ class _HomePageState extends State<HomePage> {
   }
 
   _getReportUnavailableLayout() {
-    return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginRegular,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: MyTheme.marginExtraLarge,
-            ),
-            Image.asset(
-              "assets/icons/ic_questions.png",
-              width: MediaQuery.of(context).size.width * 0.35,
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraLarge,
-            ),
-            Text(
-              "Report Not Generated",
-              style: textStyleSubHeading.copyWith(
-                color: MyTheme.colorTextDark,
+    return Expanded(
+      child: Container(
+        margin: EdgeInsets.symmetric(
+          horizontal: MyTheme.marginRegular,
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: MyTheme.marginRegular,
               ),
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginSmall,
+              Image.asset(
+                "assets/icons/ic_questions.png",
+                width: MediaQuery.of(context).size.width * 0.30,
               ),
-              child: Text(
-                "We strongly recommend to complete your questionnaires as soon as possible, as incomplete responses may cause delays in obtaining your results. Once you have submitted your questionnaire, kindly await the publication of your results. You can conveniently monitor the progress of your kit by clicking on the 'Track your kit progress' button.",
-                textAlign: TextAlign.center,
-                style: textStyleRegular,
+              SizedBox(
+                height: MyTheme.marginRegular,
               ),
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraLarge,
-            ),
-            MaterialButton(
-              onPressed: () {
-                Get.to(() => const QuestionCategoryPage());
-              },
-              color: MyTheme.colorPrimary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
-              ),
-              minWidth: double.infinity,
-              height: 45,
-              child: Text(
-                "My Questionnaire".toUpperCase(),
-                style: TextStyle(
-                  color: MyTheme.white,
-                  fontSize: MyTheme.textSizeSmall,
+              Text(
+                "Report Not Generated",
+                style: textStyleSubHeading.copyWith(
+                  color: MyTheme.colorTextDark,
                 ),
               ),
-            ),
-            SizedBox(
-              height: MyTheme.marginSmall,
-            ),
-            SizedBox(
-              width: double.infinity,
-              height: 45,
-              child: OutlinedButton(
-                onPressed: () {
-                  Get.to(() => const TrackKitProgressPage());
-                },
+              SizedBox(
+                height: MyTheme.marginExtraSmall,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: MyTheme.marginSmall,
+                ),
                 child: Text(
-                  "Track Your Kit Progress".toUpperCase(),
+                  "We strongly recommend to complete your questionnaires as soon as possible, as incomplete responses may cause delays in obtaining your results. Once you have submitted your questionnaire, kindly await the publication of your results.",
+                  textAlign: TextAlign.center,
+                  style: textStyleRegular,
+                ),
+              ),
+              SizedBox(
+                height: MyTheme.marginExtraLarge,
+              ),
+              MaterialButton(
+                onPressed: () {
+                  Get.to(() => const QuestionCategoryPage());
+                },
+                color: MyTheme.colorPrimary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                minWidth: double.infinity,
+                height: 45,
+                child: Text(
+                  "My Questionnaire".toUpperCase(),
                   style: TextStyle(
-                    color: MyTheme.colorTextLight,
+                    color: MyTheme.white,
                     fontSize: MyTheme.textSizeSmall,
                   ),
                 ),
               ),
-            ),
-          ],
+              SizedBox(
+                height: MyTheme.marginSmall,
+              ),
+              SizedBox(
+                width: double.infinity,
+                height: 45,
+                child: OutlinedButton(
+                  onPressed: () {
+                    Get.to(() => const TrackKitProgressPage());
+                  },
+                  child: Text(
+                    "Track Your Kit Progress".toUpperCase(),
+                    style: TextStyle(
+                      color: MyTheme.colorTextLight,
+                      fontSize: MyTheme.textSizeSmall,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+            ],
+          ),
         ),
       ),
     );
