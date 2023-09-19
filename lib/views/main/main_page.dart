@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/utils/variables.dart';
-import 'package:genofax_flutter/views/kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/main/nutrition_page.dart';
 import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
@@ -12,7 +11,6 @@ import 'package:get/get.dart';
 
 import '../../repository/auth_repository.dart';
 import '../../service/NotificationService.dart';
-import '../questions/question_category_page.dart';
 import 'home_page.dart';
 import 'menu_page.dart';
 
