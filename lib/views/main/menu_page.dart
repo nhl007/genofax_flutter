@@ -303,17 +303,23 @@ class _MenuPageState extends State<MenuPage> {
                           ),
                         ),
                       ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
+                      Visibility(
+                        visible: !Variables.isUserFromUSA,
+                        child: SizedBox(
+                          height: MyTheme.marginExtraSmall,
+                        ),
                       ),
-                      GestureDetector(
-                        onTap: () {
-                          navigationController.selectedNavigation.value = 3;
-                        },
-                        child: Text(
-                          "Shop Tests, Plans & Supplements",
-                          style: textStyleLarge.copyWith(
-                            color: MyTheme.colorSecondary,
+                      Visibility(
+                        visible: !Variables.isUserFromUSA,
+                        child: GestureDetector(
+                          onTap: () {
+                            navigationController.selectedNavigation.value = 3;
+                          },
+                          child: Text(
+                            "Shop Tests, Plans & Supplements",
+                            style: textStyleLarge.copyWith(
+                              color: MyTheme.colorSecondary,
+                            ),
                           ),
                         ),
                       ),

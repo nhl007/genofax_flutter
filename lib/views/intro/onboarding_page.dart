@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/register_page_2.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/views/shop/public_shop_page.dart';
@@ -109,40 +110,45 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 (index) => buildDot(index, context),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.only(
-                left: MyTheme.marginSmall,
-                right: MyTheme.marginSmall,
-                top: MyTheme.marginRegular,
-                bottom: MyTheme.marginExtraSmall,
-              ),
-              child: MaterialButton(
-                onPressed: () {
-                  Get.to(() => const PublicShopPage());
-                },
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
+            SizedBox(
+              height: MyTheme.marginRegular,
+            ),
+            Visibility(
+              visible: !Variables.isUserFromUSA,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: MyTheme.marginSmall,
+                  right: MyTheme.marginSmall,
+                  bottom: MyTheme.marginExtraSmall,
                 ),
-                minWidth: double.infinity,
-                height: 45,
-                color: MyTheme.colorPrimary,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      "assets/icons/ic_shopping_bag.png",
-                      width: 20,
-                      height: 20,
-                      color: MyTheme.white,
-                    ),
-                    SizedBox(
-                      width: MyTheme.marginSmall,
-                    ),
-                    Text(
-                      "Shop genofax products".toUpperCase(),
-                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
-                    ),
-                  ],
+                child: MaterialButton(
+                  onPressed: () {
+                    Get.to(() => const PublicShopPage());
+                  },
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  minWidth: double.infinity,
+                  height: 45,
+                  color: MyTheme.colorPrimary,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                        "assets/icons/ic_shopping_bag.png",
+                        width: 20,
+                        height: 20,
+                        color: MyTheme.white,
+                      ),
+                      SizedBox(
+                        width: MyTheme.marginSmall,
+                      ),
+                      Text(
+                        "Shop genofax products".toUpperCase(),
+                        style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

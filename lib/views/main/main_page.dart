@@ -26,11 +26,12 @@ class _MainPageState extends State<MainPage> {
 
   NotificationServices notificationServices = NotificationServices();
 
-  final List _pages = [const HomePage(), const ScorePage(), const NutritionPage(), const ShopPage(), const MenuPage()];
+  final List _pages = [];
 
   @override
   void initState() {
     super.initState();
+    _buildPages();
     navigationController.selectedNavigation.value = 0;
     notificationServices.requestNotificationPermission();
     notificationServices.foregroundMessage();
@@ -70,68 +71,7 @@ class _MainPageState extends State<MainPage> {
           selectedFontSize: MyTheme.textSizeExtraSmall,
           unselectedFontSize: MyTheme.textSizeExtraSmall,
           type: BottomNavigationBarType.fixed,
-          items: [
-            BottomNavigationBarItem(
-              icon: Padding(
-                padding: EdgeInsets.only(
-                  top: MyTheme.marginExtraSmall,
-                  bottom: MyTheme.marginExtraSmall,
-                ),
-                child: const ImageIcon(
-                  AssetImage("assets/icons/ic_home.png"),
-                ),
-              ),
-              label: "Home",
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                padding: EdgeInsets.only(
-                  top: MyTheme.marginExtraSmall,
-                  bottom: MyTheme.marginExtraSmall,
-                ),
-                child: const ImageIcon(
-                  AssetImage("assets/icons/ic_scores.png"),
-                ),
-              ),
-              label: "Health",
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                padding: EdgeInsets.only(
-                  top: MyTheme.marginExtraSmall,
-                  bottom: MyTheme.marginExtraSmall,
-                ),
-                child: const ImageIcon(
-                  AssetImage("assets/icons/ic_nutrition.png"),
-                ),
-              ),
-              label: "Nutrition",
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                padding: EdgeInsets.only(
-                  top: MyTheme.marginExtraSmall,
-                  bottom: MyTheme.marginExtraSmall,
-                ),
-                child: const ImageIcon(
-                  AssetImage("assets/icons/ic_shopping_basket.png"),
-                ),
-              ),
-              label: "Shop",
-            ),
-            BottomNavigationBarItem(
-              icon: Padding(
-                padding: EdgeInsets.only(
-                  top: MyTheme.marginExtraSmall,
-                  bottom: MyTheme.marginExtraSmall,
-                ),
-                child: const ImageIcon(
-                  AssetImage("assets/icons/ic_menu.png"),
-                ),
-              ),
-              label: "Menu",
-            ),
-          ],
+          items: _getBottomNavigationItems(),
           onTap: (index) {
             changeTab(index);
           },
@@ -149,5 +89,82 @@ class _MainPageState extends State<MainPage> {
 
   void saveFcmToken(String token) async {
     await AuthRepository().saveFcmToken(token: token);
+  }
+
+  _buildPages() {
+    _pages.add(const HomePage());
+    _pages.add(const ScorePage());
+    _pages.add(const NutritionPage());
+    if (!Variables.isUserFromUSA) {
+      _pages.add(const ShopPage());
+    }
+    _pages.add(const MenuPage());
+  }
+
+  _getBottomNavigationItems() {
+    var navigationItems = <BottomNavigationBarItem>[];
+    navigationItems.add(BottomNavigationBarItem(
+      icon: Padding(
+        padding: EdgeInsets.only(
+          top: MyTheme.marginExtraSmall,
+          bottom: MyTheme.marginExtraSmall,
+        ),
+        child: const ImageIcon(
+          AssetImage("assets/icons/ic_home.png"),
+        ),
+      ),
+      label: "Home",
+    ));
+    navigationItems.add(BottomNavigationBarItem(
+      icon: Padding(
+        padding: EdgeInsets.only(
+          top: MyTheme.marginExtraSmall,
+          bottom: MyTheme.marginExtraSmall,
+        ),
+        child: const ImageIcon(
+          AssetImage("assets/icons/ic_scores.png"),
+        ),
+      ),
+      label: "Health",
+    ));
+    navigationItems.add(BottomNavigationBarItem(
+      icon: Padding(
+        padding: EdgeInsets.only(
+          top: MyTheme.marginExtraSmall,
+          bottom: MyTheme.marginExtraSmall,
+        ),
+        child: const ImageIcon(
+          AssetImage("assets/icons/ic_nutrition.png"),
+        ),
+      ),
+      label: "Nutrition",
+    ));
+    if (!Variables.isUserFromUSA) {
+      navigationItems.add(BottomNavigationBarItem(
+        icon: Padding(
+          padding: EdgeInsets.only(
+            top: MyTheme.marginExtraSmall,
+            bottom: MyTheme.marginExtraSmall,
+          ),
+          child: const ImageIcon(
+            AssetImage("assets/icons/ic_shopping_basket.png"),
+          ),
+        ),
+        label: "Shop",
+      ));
+    }
+    navigationItems.add(BottomNavigationBarItem(
+      icon: Padding(
+        padding: EdgeInsets.only(
+          top: MyTheme.marginExtraSmall,
+          bottom: MyTheme.marginExtraSmall,
+        ),
+        child: const ImageIcon(
+          AssetImage("assets/icons/ic_menu.png"),
+        ),
+      ),
+      label: "Menu",
+    ));
+    return navigationItems;
   }
 }
