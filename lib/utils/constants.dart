@@ -1,8 +1,12 @@
+import 'package:flutter/foundation.dart';
+
 var thisYear = DateTime.now().year.toString();
 
 class Constants {
   static const String APP_NAME = "Genofax®";
-  static const String BASE_URL = "https://app.genofax.com/api";
+  static const String BASE_URL_DEBUG = "https://qa.genofax.com/api";
+  static const String BASE_URL_RELEASED = "https://app.genofax.com/api";
+  static const String BASE_URL = kReleaseMode ? BASE_URL_RELEASED : BASE_URL_DEBUG;
   static const String BASE_URL_SHOP = "https://genofax.com/api";
 
   // shared pref

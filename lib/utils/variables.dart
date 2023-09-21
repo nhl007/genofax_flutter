@@ -5,4 +5,5 @@ class Variables {
   static String authToken = "";
   static bool hasKit = false;
   static bool hasReport = false;
+  static bool isUserFromUSA = false;
 }

@@ -62,10 +62,6 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                   const SizedBox(
                                     height: 60,
                                   ),
-                                  Text(
-                                    "QUESTIONNAIRES",
-                                    style: textStyleSmall,
-                                  ),
                                   SizedBox(
                                     height: MyTheme.marginExtraSmall,
                                   ),
@@ -85,7 +81,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                     height: MyTheme.marginExtraSmall,
                                   ),
                                   Text(
-                                    "Take a moment to answer these questionnaires so we can tailor your results to you.",
+                                    "It's best to complete your questionnaires as soon as possible. Incomplete questions will delay your results.",
                                     style: textStyleRegular,
                                   ),
                                   SizedBox(
@@ -187,7 +183,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                       ],
                     ),
                     SizedBox(
-                      height: MyTheme.marginExtraLarge,
+                      height: MyTheme.marginMedium,
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(
@@ -196,26 +192,6 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Image.asset("assets/icons/ic_tips.png"),
-                          SizedBox(
-                            height: MyTheme.marginExtraSmall,
-                          ),
-                          Text(
-                            "Quick Tip",
-                            style: textStyleSubHeading.copyWith(
-                              color: MyTheme.colorTextDark,
-                            ),
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginSmall,
-                          ),
-                          Text(
-                            "It's best to complete your questionnaires as soon as possible. Incomplete questions will delay your results.",
-                            style: textStyleRegular,
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginRegular,
-                          ),
                           Visibility(
                             visible: isQuestionnaireCompleted,
                             child: Container(
@@ -282,30 +258,6 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                               height: MyTheme.marginRegular,
                             ),
                           ),
-                          /*Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                height: 8,
-                                width: 8,
-                                decoration: BoxDecoration(
-                                  color: MyTheme.colorAccent,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              SizedBox(
-                                width: MyTheme.marginSmall,
-                              ),
-                              Text(
-                                "November 05, 2022",
-                                style: textStyleSmall,
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginExtraSmall,
-                          ),*/
                           kitList.isNotEmpty
                               ? Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
