@@ -4,6 +4,8 @@ import 'package:genofax_flutter/utils/variables.dart';
 class CountryDetector {
   void detectCountry() async {
     var timeZone = await FlutterNativeTimezone.getLocalTimezone();
-    Variables.isUserFromUSA = timeZone.toString().toLowerCase().contains("us") || timeZone.toString().toLowerCase().contains("america");
+    var country = timeZone.split("/")[0];
+    Variables.isUserFromUSA =
+        country.toString().toLowerCase() == "us" || country.toString().toLowerCase().contains("america") || country.toString().toLowerCase().contains("pacific");
   }
 }
