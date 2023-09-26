@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/views/others/faq_list_page.dart';
+import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
@@ -485,10 +487,15 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           SizedBox(
                             height: MyTheme.marginMedium,
                           ),
-                          Text(
-                            "Learn more",
-                            style: textStyleLarge.copyWith(
-                              color: MyTheme.colorAccent,
+                          GestureDetector(
+                            onTap: () {
+                              Get.to(() => const FaqListPage());
+                            },
+                            child: Text(
+                              "Learn more",
+                              style: textStyleLarge.copyWith(
+                                color: MyTheme.colorAccent,
+                              ),
                             ),
                           ),
                         ],

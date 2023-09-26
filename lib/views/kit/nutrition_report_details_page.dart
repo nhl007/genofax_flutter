@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+
+import '../others/faq_list_page.dart';
 
 class NutritionReportDetailsPage extends StatefulWidget {
   final FoodAndNutrition reportItem;
@@ -347,10 +350,15 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                           SizedBox(
                             height: MyTheme.marginMedium,
                           ),
-                          Text(
-                            "Learn more",
-                            style: textStyleExtraLarge.copyWith(
-                              color: MyTheme.colorAccent,
+                          GestureDetector(
+                            onTap: () {
+                              Get.to(() => const FaqListPage());
+                            },
+                            child: Text(
+                              "Learn more",
+                              style: textStyleExtraLarge.copyWith(
+                                color: MyTheme.colorAccent,
+                              ),
                             ),
                           ),
                         ],
