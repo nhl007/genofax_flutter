@@ -2,12 +2,14 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/password_reset_page.dart';
 import 'package:genofax_flutter/views/main/main_page.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/user.dart';
 import '../../my_theme.dart';
@@ -58,6 +60,8 @@ class _LoginPageState extends State<LoginPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            const Spacer(),
+            const Spacer(),
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
@@ -178,7 +182,26 @@ class _LoginPageState extends State<LoginPage> {
                       "Login".toUpperCase(),
                       style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                     ),
-            )
+            ),
+            const Spacer(),
+            GestureDetector(
+              onTap: () {
+                _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
+              },
+              child: Html(
+                data: "By logging into genofax®, you agree <br> to our <u>terms of service</u>".toUpperCase(),
+                style: {
+                  "body": htmlTextStyle.copyWith(
+                    color: MyTheme.white,
+                    fontSize: FontSize(
+                      MyTheme.textSizeSmall,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                },
+              ),
+            ),
+            const Spacer()
           ],
         ),
       ),
@@ -262,5 +285,11 @@ class _LoginPageState extends State<LoginPage> {
 
   void _saveUserToken(String accessToken) async {
     await Variables.sharedPreferences.setString(Constants.KEY_AUTH_TOKEN, accessToken);
+  }
+
+  Future<void> _launchUrl(url) async {
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
+    }
   }
 }
