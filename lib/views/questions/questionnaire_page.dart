@@ -55,6 +55,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   var optionList = <Option>[];
   var optionTextList = <String>[];
   var optionMap = HashMap<String, bool>();
+  List<List<bool>> tableAnswer = [];
 
   //for answers
   var currentQuestionId = 0;
@@ -1070,6 +1071,67 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
+  _getTableTypeInput(QuestionItem questionItem) {
+    final colHeadingList = <String>[];
+    final rowHeadingList = <String>[];
+
+    colHeadingList.add("Title");
+
+    for (var element in questionItem.options) {
+      if (element.extraInfo == "col") {
+        colHeadingList.add(element.title.toString());
+      } else if (element.extraInfo == "row") {
+        rowHeadingList.add(element.title.toString());
+      }
+    }
+
+    if (tableAnswer.isEmpty) {
+      tableAnswer = List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: DataTable(
+        columns: [
+          for (var header in colHeadingList)
+            DataColumn(
+              label: Text(
+                header,
+                style: textStyleRegular,
+              ),
+            ),
+        ],
+        rows: List.generate(
+          rowHeadingList.length,
+          (rowIndex) => DataRow(
+            cells: [
+              DataCell(
+                Text(
+                  rowHeadingList[rowIndex],
+                  style: textStyleRegular,
+                ),
+              ),
+              for (var colIndex = 1; colIndex < colHeadingList.length; colIndex++)
+                DataCell(
+                  Checkbox(
+                    activeColor: MyTheme.colorPrimary,
+                    value: tableAnswer[rowIndex][colIndex],
+                    onChanged: (value) {
+                      print("[$rowIndex][$colIndex] = $value");
+                      print("[${rowHeadingList[rowIndex]}][${colHeadingList[colIndex]}] = $value");
+                      setState(() {
+                        tableAnswer[rowIndex][colIndex] = value ?? false;
+                      });
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   _showOptionsOrInput(QuestionItem questionItem) {
     currentQuestion = questionItem;
     currentQuestionId = questionItem.id;
@@ -1245,56 +1307,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               Icons.warning_amber,
               color: Colors.red,
             ),
-    );
-  }
-
-  _getTableTypeInput(QuestionItem questionItem) {
-    final colHeadingList = <String>[];
-    final rowHeadingList = <String>[];
-
-    colHeadingList.add("Title");
-
-    for (var element in questionItem.options) {
-      if (element.extraInfo == "col") {
-        colHeadingList.add(element.title.toString());
-      } else if (element.extraInfo == "row") {
-        rowHeadingList.add(element.title.toString());
-      }
-    }
-    // 2D list to store user input (checkmarks)
-    List<List<bool>> userAnswers =
-        List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
-
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: DataTable(
-        columns: [
-          for (var header in colHeadingList)
-            DataColumn(
-              label: Text(header),
-            ),
-        ],
-        rows: List.generate(
-          rowHeadingList.length,
-          (rowIndex) => DataRow(
-            cells: [
-              DataCell(Text(rowHeadingList[rowIndex])),
-              for (var colIndex = 0; colIndex < colHeadingList.length - 1; colIndex++)
-                DataCell(
-                  Checkbox(
-                    value: userAnswers[rowIndex][colIndex],
-                    onChanged: (value) {
-                      print("${userAnswers[rowIndex][colIndex]} = $value");
-                      setState(() {
-                        userAnswers[rowIndex][colIndex] = value ?? false;
-                      });
-                    },
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
