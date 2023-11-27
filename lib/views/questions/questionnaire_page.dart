@@ -277,8 +277,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             onPressed: () {
                                               setState(() {
                                                 var questionId = questionStack.pop();
-                                                var question = questionnaireController.questionnaireList
-                                                    .where((e) => e.id == questionId);
+                                                var question =
+                                                    questionnaireController.questionnaireList.where((e) => e.id == questionId);
                                                 currentQuestionPos =
                                                     questionnaireController.questionnaireList.indexOf(question.first);
                                                 selectedOptionPos = null;
@@ -362,16 +362,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
                                                   if (firstName.isEmpty) {
                                                     _showSnackBar(
-                                                        title: "First name required",
-                                                        message: "Please enter first name");
+                                                        title: "First name required", message: "Please enter first name");
                                                   } else if (lastName.isEmpty) {
-                                                    _showSnackBar(
-                                                        title: "Last name required", message: "Please enter last name");
+                                                    _showSnackBar(title: "Last name required", message: "Please enter last name");
                                                   } else {
                                                     questionStack.push(currentQuestionId);
 
-                                                    answer =
-                                                        "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                    answer = "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
                                                     _collectAndSaveAnswer(false);
                                                     _verifyNextQuestion(selectedOptionPos);
                                                     selectedOptionPos = null;
@@ -384,8 +381,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   answer = answerEditingController.text.toString();
                                                   if (answer.isEmpty) {
                                                     _showSnackBar(
-                                                        title: "Answer Required",
-                                                        message: "Please type / or select your answer");
+                                                        title: "Answer Required", message: "Please type / or select your answer");
                                                   } else {
                                                     questionStack.push(currentQuestionId);
                                                     answer = "$answer ${answerType.toLowerCase()}";
@@ -399,12 +395,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     isOtherChecked &&
                                                     otherValue.isEmpty) {
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please specify in the text box");
+                                                      title: "Answer Required", message: "Please specify in the text box");
                                                 } else if (answer.isEmpty && answerItemList.isEmpty) {
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please type / or select your answer");
+                                                      title: "Answer Required", message: "Please type / or select your answer");
                                                 } else {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
@@ -420,8 +414,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 if (answer.isEmpty && answerItemList.isEmpty) {
                                                   isQuestionsEnd = true;
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please type / or select your answer");
+                                                      title: "Answer Required", message: "Please type / or select your answer");
                                                 } else {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(true);
@@ -1108,6 +1101,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       return _getDropDownWithImage(questionItem);
     } else if (questionItem.type == "number") {
       return _getNumberTypeInputField(questionItem);
+    } else if (questionItem.type == "table") {
+      return _getTableTypeInput(questionItem);
     } else {
       return _getInputField(questionItem);
     }
@@ -1184,8 +1179,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     }
 
-    questionnaireController.questionnaireList[currentQuestionPos].answer =
-        Answer(questionId: currentQuestionId, answer: answer);
+    questionnaireController.questionnaireList[currentQuestionPos].answer = Answer(questionId: currentQuestionId, answer: answer);
 
     answerList.removeWhere((item) => item.questionId == currentQuestionId);
     answerList.add(AnswerItem(questionId: currentQuestionId, answer: answer));
@@ -1251,6 +1245,56 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               Icons.warning_amber,
               color: Colors.red,
             ),
+    );
+  }
+
+  _getTableTypeInput(QuestionItem questionItem) {
+    final colHeadingList = <String>[];
+    final rowHeadingList = <String>[];
+
+    colHeadingList.add("Title");
+
+    for (var element in questionItem.options) {
+      if (element.extraInfo == "col") {
+        colHeadingList.add(element.title.toString());
+      } else if (element.extraInfo == "row") {
+        rowHeadingList.add(element.title.toString());
+      }
+    }
+    // 2D list to store user input (checkmarks)
+    List<List<bool>> userAnswers =
+        List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: DataTable(
+        columns: [
+          for (var header in colHeadingList)
+            DataColumn(
+              label: Text(header),
+            ),
+        ],
+        rows: List.generate(
+          rowHeadingList.length,
+          (rowIndex) => DataRow(
+            cells: [
+              DataCell(Text(rowHeadingList[rowIndex])),
+              for (var colIndex = 0; colIndex < colHeadingList.length - 1; colIndex++)
+                DataCell(
+                  Checkbox(
+                    value: userAnswers[rowIndex][colIndex],
+                    onChanged: (value) {
+                      print("${userAnswers[rowIndex][colIndex]} = $value");
+                      setState(() {
+                        userAnswers[rowIndex][colIndex] = value ?? false;
+                      });
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
