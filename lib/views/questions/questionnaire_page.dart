@@ -1089,6 +1089,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       tableAnswer = List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
     }
 
+    if (questionItem.answer != null && answerItemList.isEmpty) {
+      var answerList = questionItem.answer!.answer.toString().split(";");
+      for (var element in answerList) {
+        if (!element.contains("->")) return;
+        var rowText = element.split("->")[0];
+        var columnText = element.split("->")[1];
+        if (!rowHeadingList.contains(rowText) || !colHeadingList.contains(columnText)) return;
+        tableAnswer[rowHeadingList.indexOf(rowText)][colHeadingList.indexOf(columnText)] = true;
+        answerItemList.add(element);
+      }
+    }
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: DataTable(
@@ -1119,6 +1131,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     onChanged: (value) {
                       print("[$rowIndex][$colIndex] = $value");
                       print("[${rowHeadingList[rowIndex]}][${colHeadingList[colIndex]}] = $value");
+                      if (value == true) {
+                        answerItemList.add("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
+                      } else {
+                        answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
+                      }
                       setState(() {
                         tableAnswer[rowIndex][colIndex] = value ?? false;
                       });
