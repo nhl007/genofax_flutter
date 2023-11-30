@@ -55,7 +55,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   var optionList = <Option>[];
   var optionTextList = <String>[];
   var optionMap = HashMap<String, bool>();
+
+  //for table type question
   List<List<bool>> tableAnswer = [];
+  var selectedRows = <int>[];
 
   //for answers
   var currentQuestionId = 0;
@@ -375,6 +378,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedOptionPos = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
+                                                    tableAnswer.clear();
+                                                    selectedRows.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "length" ||
                                                     currentQuestion?.type == "mass" ||
@@ -391,6 +396,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedOptionPos = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
+                                                    tableAnswer.clear();
+                                                    selectedRows.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "multiple" &&
                                                     isOtherChecked &&
@@ -407,6 +414,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   selectedOptionPos = null;
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
+                                                  tableAnswer.clear();
+                                                  selectedRows.clear();
                                                 }
                                               } else {
                                                 if (answer.isEmpty) {
@@ -1085,11 +1094,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     }
 
-    if (tableAnswer.isEmpty) {
-      tableAnswer = List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
+    if (currentQuestionId != questionItem.id) {
+      tableAnswer = [];
     }
 
-    if (questionItem.answer != null && answerItemList.isEmpty) {
+    if (questionItem.answer != null && tableAnswer.isEmpty) {
+      tableAnswer = List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
+
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
         if (!element.contains("->")) return;
@@ -1098,7 +1109,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         if (!rowHeadingList.contains(rowText) || !colHeadingList.contains(columnText)) return;
         tableAnswer[rowHeadingList.indexOf(rowText)][colHeadingList.indexOf(columnText)] = true;
         answerItemList.add(element);
+        if (questionItem.maxSelect != null) {
+          selectedRows.add(rowHeadingList.indexOf(rowText));
+        }
       }
+    } else if (tableAnswer.isEmpty) {
+      tableAnswer = List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
     }
 
     return SingleChildScrollView(
@@ -1129,15 +1145,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     activeColor: MyTheme.colorPrimary,
                     value: tableAnswer[rowIndex][colIndex],
                     onChanged: (value) {
-                      print("[$rowIndex][$colIndex] = $value");
-                      print("[${rowHeadingList[rowIndex]}][${colHeadingList[colIndex]}] = $value");
-                      if (value == true) {
-                        answerItemList.add("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
-                      } else {
-                        answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
-                      }
                       setState(() {
-                        tableAnswer[rowIndex][colIndex] = value ?? false;
+                        if (value == true) {
+                          if (selectedRows.contains(rowIndex) || selectedRows.length < (questionItem.maxSelect ?? 99)) {
+                            if (!selectedRows.contains(rowIndex)) selectedRows.add(rowIndex);
+                            answerItemList.add("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
+                            tableAnswer[rowIndex][colIndex] = true;
+                          }
+                        } else {
+                          if (!isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
+                          answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
+                          tableAnswer[rowIndex][colIndex] = false;
+                        }
                       });
                     },
                   ),
@@ -1147,6 +1166,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
       ),
     );
+  }
+
+  bool isRowChecked(List<bool> row) {
+    for (bool value in row) {
+      if (!value) {
+        return false; // If any checkbox is not checked, return false
+      }
+    }
+    return true; // If all checkboxes are checked, return true
   }
 
   _showOptionsOrInput(QuestionItem questionItem) {
