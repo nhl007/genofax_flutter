@@ -1109,8 +1109,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         if (!rowHeadingList.contains(rowText) || !colHeadingList.contains(columnText)) return;
         tableAnswer[rowHeadingList.indexOf(rowText)][colHeadingList.indexOf(columnText)] = true;
         answerItemList.add(element);
-        if (questionItem.maxSelect != null) {
-          selectedRows.add(rowHeadingList.indexOf(rowText));
+        var rowIndex = rowHeadingList.indexOf(rowText);
+        if (questionItem.maxSelect != null && !selectedRows.contains(rowIndex)) {
+          selectedRows.add(rowIndex);
         }
       }
     } else if (tableAnswer.isEmpty) {
@@ -1153,7 +1154,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                             tableAnswer[rowIndex][colIndex] = true;
                           }
                         } else {
-                          if (!isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
+                          if (isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
                           answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
                           tableAnswer[rowIndex][colIndex] = false;
                         }
@@ -1170,11 +1171,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
   bool isRowChecked(List<bool> row) {
     for (bool value in row) {
-      if (!value) {
-        return false; // If any checkbox is not checked, return false
+      if (value) {
+        return true;
       }
     }
-    return true; // If all checkboxes are checked, return true
+    return false;
   }
 
   _showOptionsOrInput(QuestionItem questionItem) {
