@@ -1084,7 +1084,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     final colHeadingList = <String>[];
     final rowHeadingList = <String>[];
 
-    colHeadingList.add("Title");
+    colHeadingList.add("");
 
     for (var element in questionItem.options) {
       if (element.extraInfo == "col") {
@@ -1121,6 +1121,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: DataTable(
+        headingRowColor: MaterialStateProperty.all<Color>(
+          MyTheme.colorItemBackground,
+        ),
+        border: TableBorder.all(
+          borderRadius: BorderRadius.circular(
+            MyTheme.cornerRadiusLarge,
+          ),
+          color: MyTheme.colorViewBackground,
+        ),
         columns: [
           for (var header in colHeadingList)
             DataColumn(
@@ -1135,31 +1144,40 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           (rowIndex) => DataRow(
             cells: [
               DataCell(
-                Text(
-                  rowHeadingList[rowIndex],
-                  style: textStyleRegular,
+                Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  color: MyTheme.colorItemBackground,
+                  child: Center(
+                    child: Text(
+                      rowHeadingList[rowIndex],
+                      style: textStyleRegular,
+                    ),
+                  ),
                 ),
               ),
               for (var colIndex = 1; colIndex < colHeadingList.length; colIndex++)
                 DataCell(
-                  Checkbox(
-                    activeColor: MyTheme.colorPrimary,
-                    value: tableAnswer[rowIndex][colIndex],
-                    onChanged: (value) {
-                      setState(() {
-                        if (value == true) {
-                          if (selectedRows.contains(rowIndex) || selectedRows.length < (questionItem.maxSelect ?? 99)) {
-                            if (!selectedRows.contains(rowIndex)) selectedRows.add(rowIndex);
-                            answerItemList.add("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
-                            tableAnswer[rowIndex][colIndex] = true;
+                  Center(
+                    child: Checkbox(
+                      activeColor: MyTheme.colorPrimary,
+                      value: tableAnswer[rowIndex][colIndex],
+                      onChanged: (value) {
+                        setState(() {
+                          if (value == true) {
+                            if (selectedRows.contains(rowIndex) || selectedRows.length < (questionItem.maxSelect ?? 99)) {
+                              if (!selectedRows.contains(rowIndex)) selectedRows.add(rowIndex);
+                              answerItemList.add("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
+                              tableAnswer[rowIndex][colIndex] = true;
+                            }
+                          } else {
+                            if (isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
+                            answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
+                            tableAnswer[rowIndex][colIndex] = false;
                           }
-                        } else {
-                          if (isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
-                          answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
-                          tableAnswer[rowIndex][colIndex] = false;
-                        }
-                      });
-                    },
+                        });
+                      },
+                    ),
                   ),
                 ),
             ],
