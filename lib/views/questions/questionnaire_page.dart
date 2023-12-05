@@ -1189,10 +1189,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               tableAnswer[rowIndex][colIndex] = true;
                             }
                           } else {
-                            if (isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
-                            answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
                             tableAnswer[rowIndex][colIndex] = false;
+                            if (!isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
+                            answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
                           }
+                          print("${isRowChecked(tableAnswer[rowIndex])}: ${tableAnswer[rowIndex][colIndex]}");
                         });
                       },
                     ),
@@ -1206,12 +1207,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   bool isRowChecked(List<bool> row) {
-    for (bool value in row) {
-      if (value) {
-        return true;
+    bool isTruePresent = false;
+    for (var value in row) {
+      if (value == true) {
+        isTruePresent = true;
+        break;
       }
     }
-    return false;
+    return isTruePresent;
   }
 
   _showOptionsOrInput(QuestionItem questionItem) {
