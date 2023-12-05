@@ -1193,7 +1193,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                             if (!isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
                             answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
                           }
-                          print("${isRowChecked(tableAnswer[rowIndex])}: ${tableAnswer[rowIndex][colIndex]}");
                         });
                       },
                     ),
