@@ -2,10 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
+import 'package:genofax_flutter/controller/faq_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/views/kit/track_kit_progress_page.dart';
 import 'package:genofax_flutter/views/questions/question_category_page.dart';
+import 'package:genofax_flutter/widgets/kit_progress_item_widget.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
@@ -14,6 +15,7 @@ import '../../model/nutrition_page_response.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
 import '../../utils/variables.dart';
+import '../../widgets/faq_item_widget.dart';
 import '../../widgets/food_item_widget.dart';
 import '../../widgets/report_item_widget.dart';
 import '../../widgets/supplement_item_widget.dart';
@@ -35,6 +37,7 @@ class _HomePageState extends State<HomePage> {
   var authController = Get.put(AuthController());
   var kitController = Get.put(KitController());
   var navigationController = Get.put(NavigationController());
+  var faqController = Get.put(FaqController());
 
   final _supplementList = [];
   var healthSummery = "";
@@ -60,6 +63,10 @@ class _HomePageState extends State<HomePage> {
             kitController.fetchLatestReport();
             kitController.fetchNutritionPageInfo();
             kitController.fetchDashboardReport();
+            isApiCalled = true;
+          } else if (authController.hasKit && !isApiCalled) {
+            faqController.fetchFaqList(type: "");
+            kitController.fetchKitList();
             isApiCalled = true;
           }
           for (var element in kitController.dashboardCards) {
@@ -523,9 +530,7 @@ class _HomePageState extends State<HomePage> {
                                         padding: EdgeInsets.zero,
                                         physics: const NeverScrollableScrollPhysics(),
                                         shrinkWrap: true,
-                                        itemCount: kitController.latestReport.length > 3
-                                            ? 3
-                                            : kitController.latestReport.length,
+                                        itemCount: kitController.latestReport.length > 3 ? 3 : kitController.latestReport.length,
                                         itemBuilder: (context, index) {
                                           return ReportItemWidget(
                                             reportItem: kitController.latestReport[index],
@@ -711,12 +716,15 @@ class _HomePageState extends State<HomePage> {
                 )
               : authController.isUserInfoLoaded
                   ? authController.hasKit
-                      ? Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _getHeaderLayout(),
-                            _getReportUnavailableLayout(),
-                          ],
+                      ? SingleChildScrollView(
+                          scrollDirection: Axis.vertical,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _getHeaderLayout(),
+                              _getReportUnavailableLayout(),
+                            ],
+                          ),
                         )
                       : Column(
                           mainAxisSize: MainAxisSize.min,
@@ -882,91 +890,139 @@ class _HomePageState extends State<HomePage> {
   }
 
   _getReportUnavailableLayout() {
-    return Expanded(
-      child: Container(
-        margin: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
-        ),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                height: MyTheme.marginRegular,
-              ),
-              Image.asset(
-                "assets/icons/ic_questions.png",
-                width: MediaQuery.of(context).size.width * 0.30,
-              ),
-              SizedBox(
-                height: MyTheme.marginRegular,
-              ),
-              Text(
-                "Report Not Generated",
-                style: textStyleSubHeading.copyWith(
-                  color: MyTheme.colorTextDark,
+    return Container(
+      margin: EdgeInsets.symmetric(
+        horizontal: MyTheme.marginMedium,
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: MyTheme.marginRegular,
+          ),
+          GetX<KitController>(builder: (controller) {
+            if (kitController.kitList.isEmpty) {
+              return Center(
+                child: CircularProgressIndicator(
+                  backgroundColor: MyTheme.colorPrimary,
+                  strokeWidth: 5,
+                  color: MyTheme.colorItemBackground,
                 ),
+              );
+            } else {
+              return KitProgressItemWidget(
+                name: authController.userName,
+                kitInfo: kitController.kitList.last,
+              );
+            }
+          }),
+          SizedBox(
+            height: MyTheme.marginSmall,
+          ),
+          Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(
+                MyTheme.cornerRadiusLarge,
               ),
-              SizedBox(
-                height: MyTheme.marginExtraSmall,
+            ),
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(
+                MyTheme.marginMedium,
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginSmall,
-                ),
-                child: Text(
-                  "We strongly recommend to complete your questionnaires as soon as possible, as incomplete responses may cause delays in obtaining your results. Once you have submitted your questionnaire, kindly await the publication of your results.",
-                  textAlign: TextAlign.center,
-                  style: textStyleRegular,
-                ),
-              ),
-              SizedBox(
-                height: MyTheme.marginExtraLarge,
-              ),
-              MaterialButton(
-                onPressed: () {
-                  Get.to(() => const QuestionCategoryPage());
-                },
-                color: MyTheme.colorPrimary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                minWidth: double.infinity,
-                height: 45,
-                child: Text(
-                  "My Questionnaire".toUpperCase(),
-                  style: TextStyle(
-                    color: MyTheme.white,
-                    fontSize: MyTheme.textSizeSmall,
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: MyTheme.marginSmall,
-              ),
-              SizedBox(
-                width: double.infinity,
-                height: 45,
-                child: OutlinedButton(
-                  onPressed: () {
-                    Get.to(() => const TrackKitProgressPage());
-                  },
-                  child: Text(
-                    "Track Your Kit Progress".toUpperCase(),
-                    style: TextStyle(
-                      color: MyTheme.colorTextLight,
-                      fontSize: MyTheme.textSizeSmall,
+              child: Column(
+                children: [
+                  Text(
+                    "Complete the Questionnaire",
+                    style: textStyleExtraLarge.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                ),
+                  SizedBox(
+                    height: MyTheme.marginExtraSmall,
+                  ),
+                  Text(
+                    "Your report is shaping up! To enhance its accuracy and personalization, please complete our brief health questionnaire. Your insights await!",
+                    style: textStyleSmall,
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginMedium,
+                  ),
+                  MaterialButton(
+                    elevation: 0,
+                    hoverElevation: 0,
+                    focusElevation: 0,
+                    highlightElevation: 0,
+                    onPressed: () {
+                      Get.to(() => const QuestionCategoryPage());
+                    },
+                    color: Colors.black,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    height: 45,
+                    child: Text(
+                      "Click Here to Start",
+                      style: TextStyle(
+                        color: MyTheme.white,
+                        fontSize: MyTheme.textSizeSmall,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(
-                height: MyTheme.marginRegular,
-              ),
-            ],
+            ),
           ),
-        ),
+          SizedBox(
+            height: MyTheme.marginMedium,
+          ),
+          Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: MyTheme.marginSmall,
+            ),
+            child: Text(
+              "FAQ Section",
+              style: textStyleExtraLarge.copyWith(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: MyTheme.marginSmall,
+            ),
+            child: Text(
+              "Got Questions? We've Got Answers! Browse through our FAQs for insights into our process, your report, and more.",
+              style: textStyleSmall,
+            ),
+          ),
+          SizedBox(
+            height: MyTheme.marginRegular,
+          ),
+          GetX<FaqController>(
+            builder: (controller) {
+              return ListView.builder(
+                padding: EdgeInsets.zero,
+                shrinkWrap: true,
+                physics: const ScrollPhysics(),
+                itemCount: faqController.faqList.length,
+                itemBuilder: (context, index) {
+                  return FaqItemWidget(
+                    faqItem: faqController.faqList[index],
+                    isExpanded: index == 0,
+                  );
+                },
+              );
+            },
+          )
+        ],
       ),
     );
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
-import 'package:genofax_flutter/widgets/kit_progress_item_widget.dart';
+import 'package:genofax_flutter/widgets/kit_status_item_widget.dart';
 import 'package:get/get.dart';
 
 import '../../my_theme.dart';
@@ -108,7 +108,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: kitController.kitList.length,
                           itemBuilder: (context, index) {
-                            return KitProgressItemWidget(
+                            return KitStatusItemWidget(
                               kitInfo: kitController.kitList[index],
                             );
                           },
