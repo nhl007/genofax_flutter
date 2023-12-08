@@ -93,7 +93,7 @@ class KitProgressItemWidget extends StatelessWidget {
                 height: MyTheme.marginExtraSmall,
               ),
               Text(
-                "Your sample has reached our lab. Sequencing is now in progress. Our experts are meticulously analyzing your sample for accurate insights.",
+                kitInfo.progressMessage,
                 style: textStyleSmall.copyWith(
                   fontStyle: FontStyle.italic,
                 ),
