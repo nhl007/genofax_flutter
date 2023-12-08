@@ -65,10 +65,14 @@ class _HomePageState extends State<HomePage> {
             kitController.fetchDashboardReport();
             isApiCalled = true;
           } else if (authController.hasKit && !isApiCalled) {
-            faqController.fetchFaqList(type: "");
+            faqController.fetchFaqList(type: "no-report");
             kitController.fetchKitList();
             isApiCalled = true;
+          } else if (!authController.hasKit && !isApiCalled) {
+            faqController.fetchFaqList(type: "add-kit");
+            isApiCalled = true;
           }
+
           for (var element in kitController.dashboardCards) {
             if (element.tableName == "precision_supplements") {
               isProbioticsAvailable = true;
@@ -728,9 +732,15 @@ class _HomePageState extends State<HomePage> {
                             ],
                           ),
                         )
-                      : Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [_getHeaderLayout(), _getKitUnavailableLayout()],
+                      : SingleChildScrollView(
+                          scrollDirection: Axis.vertical,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _getHeaderLayout(),
+                              _getKitUnavailableLayout(),
+                            ],
+                          ),
                         )
                   : Center(
                       child: CircularProgressIndicator(
@@ -796,97 +806,147 @@ class _HomePageState extends State<HomePage> {
       margin: EdgeInsets.symmetric(
         horizontal: MyTheme.marginRegular,
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          SizedBox(
-            height: MyTheme.marginExtraLarge,
-          ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Image.asset(
-                "assets/icons/ic_add_kit.png",
-                height: 20,
-                width: 20,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Image.asset(
+                  "assets/icons/ic_add_kit.png",
+                  height: 20,
+                  width: 20,
+                ),
+                SizedBox(
+                  width: MyTheme.marginSmall,
+                ),
+                Text(
+                  "Register Your Kit",
+                  style: textStyleExtraLarge.copyWith(
+                    color: MyTheme.colorTextDark,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: MyTheme.marginSmall,
+            ),
+            Text(
+              "Let’s get you started! Register your kit to know your gut status.",
+              style: textStyleRegular,
+            ),
+            SizedBox(
+              height: MyTheme.marginRegular,
+            ),
+            MaterialButton(
+              onPressed: () {
+                Get.to(
+                  () => AddKitPage(
+                    isScanning: true,
+                  ),
+                );
+              },
+              color: MyTheme.colorPrimary,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(4),
               ),
-              SizedBox(
-                width: MyTheme.marginSmall,
+              minWidth: double.infinity,
+              height: 45,
+              child: Text(
+                "Enable Camera Access".toUpperCase(),
+                style: TextStyle(
+                  color: MyTheme.white,
+                  fontSize: MyTheme.textSizeSmall,
+                ),
               ),
-              Text(
-                "Register Your Kit",
+            ),
+            SizedBox(
+              height: MyTheme.marginMedium,
+            ),
+            SizedBox(
+              width: double.infinity,
+              height: 45,
+              child: OutlinedButton(
+                onPressed: () {
+                  Get.to(() => AddKitPage());
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      "assets/icons/ic_keyboard.png",
+                      width: 18,
+                      height: 18,
+                    ),
+                    SizedBox(
+                      width: MyTheme.marginSmall,
+                    ),
+                    Text(
+                      "Enter kit id manually".toUpperCase(),
+                      style: TextStyle(
+                        color: MyTheme.colorTextDark,
+                        fontSize: MyTheme.textSizeSmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(
+              height: MyTheme.marginRegular,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginSmall,
+              ),
+              child: Text(
+                "FAQ Section",
                 style: textStyleExtraLarge.copyWith(
                   color: MyTheme.colorTextDark,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-            ],
-          ),
-          SizedBox(
-            height: MyTheme.marginSmall,
-          ),
-          Text(
-            "Let’s get you started! Register your kit to know your gut status.",
-            style: textStyleRegular,
-          ),
-          SizedBox(
-            height: MyTheme.marginRegular,
-          ),
-          MaterialButton(
-            onPressed: () {
-              Get.to(
-                () => AddKitPage(
-                  isScanning: true,
-                ),
-              );
-            },
-            color: MyTheme.colorPrimary,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(4),
             ),
-            minWidth: double.infinity,
-            height: 45,
-            child: Text(
-              "Enable Camera Access".toUpperCase(),
-              style: TextStyle(
-                color: MyTheme.white,
-                fontSize: MyTheme.textSizeSmall,
+            SizedBox(
+              height: MyTheme.marginExtraSmall,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginSmall,
+              ),
+              child: Text(
+                "Got Questions? We've Got Answers! Browse through our FAQs for insights into our process, your report, and more.",
+                style: textStyleSmall,
               ),
             ),
-          ),
-          SizedBox(
-            height: MyTheme.marginMedium,
-          ),
-          SizedBox(
-            width: double.infinity,
-            height: 45,
-            child: OutlinedButton(
-              onPressed: () {
-                Get.to(() => AddKitPage());
+            SizedBox(
+              height: MyTheme.marginRegular,
+            ),
+            GetX<FaqController>(
+              builder: (controller) {
+                return ListView.builder(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  physics: const ScrollPhysics(),
+                  itemCount: faqController.faqList.length,
+                  itemBuilder: (context, index) {
+                    return FaqItemWidget(
+                      faqItem: faqController.faqList[index],
+                      isExpanded: index == 0,
+                    );
+                  },
+                );
               },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    "assets/icons/ic_keyboard.png",
-                    width: 18,
-                    height: 18,
-                  ),
-                  SizedBox(
-                    width: MyTheme.marginSmall,
-                  ),
-                  Text(
-                    "Enter kit id manually".toUpperCase(),
-                    style: TextStyle(
-                      color: MyTheme.colorTextDark,
-                      fontSize: MyTheme.textSizeSmall,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
+            )
+          ],
+        ),
       ),
     );
   }
