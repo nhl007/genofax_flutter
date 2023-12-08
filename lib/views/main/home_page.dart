@@ -530,7 +530,9 @@ class _HomePageState extends State<HomePage> {
                                         padding: EdgeInsets.zero,
                                         physics: const NeverScrollableScrollPhysics(),
                                         shrinkWrap: true,
-                                        itemCount: kitController.latestReport.length > 3 ? 3 : kitController.latestReport.length,
+                                        itemCount: kitController.latestReport.length > 3
+                                            ? 3
+                                            : kitController.latestReport.length,
                                         itemBuilder: (context, index) {
                                           return ReportItemWidget(
                                             reportItem: kitController.latestReport[index],
@@ -917,15 +919,13 @@ class _HomePageState extends State<HomePage> {
               );
             }
           }),
-          SizedBox(
-            height: MyTheme.marginSmall,
-          ),
           Card(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 MyTheme.cornerRadiusLarge,
               ),
             ),
+            elevation: 3,
             child: Container(
               width: double.infinity,
               padding: EdgeInsets.all(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
-import 'package:genofax_flutter/widgets/kit_status_item_widget.dart';
+import 'package:genofax_flutter/widgets/kit_progress_item_widget.dart';
 import 'package:get/get.dart';
 
 import '../../my_theme.dart';
@@ -98,7 +98,10 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
             ),
           ),
           SliverToBoxAdapter(
-            child: SizedBox(
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginMedium,
+              ),
               child: GetX<KitController>(
                 builder: (controller) {
                   return kitController.kitList.isNotEmpty
@@ -108,8 +111,9 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: kitController.kitList.length,
                           itemBuilder: (context, index) {
-                            return KitStatusItemWidget(
+                            return KitProgressItemWidget(
                               kitInfo: kitController.kitList[index],
+                              name: null,
                             );
                           },
                         )
