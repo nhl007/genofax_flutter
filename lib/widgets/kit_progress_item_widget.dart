@@ -17,23 +17,22 @@ class KitProgressItemWidget extends StatelessWidget {
     if (kitInfo.partnerReceivedAt != null) {
       progress += 10;
       popupText = "Sequencing";
+      paddingExtra = -35;
     }
     if (kitInfo.labProcessedAt != null) {
       progress += 10;
       popupText = "Report Analysing";
+      paddingExtra = 25;
     }
     if (kitInfo.resultAnalysedAt != null) {
       progress += 10;
       popupText = "Report Preparing";
+      paddingExtra = 25;
     }
     if (kitInfo.resultPublishedAt != null) {
       progress += 10;
       popupText = "Report Ready";
       paddingExtra = 15;
-    }
-
-    if (progress == 50) {
-      paddingExtra = 5;
     }
 
     return Padding(
@@ -152,7 +151,7 @@ class KitProgressItemWidget extends StatelessWidget {
                       ),
                     ),
                     Positioned(
-                      left: ((MediaQuery.of(context).size.width - 140 - paddingExtra) * (progress / 70)),
+                      left: ((MediaQuery.of(context).size.width - (170 - paddingExtra)) * (progress / 70)),
                       top: 45,
                       child: Container(
                         padding: EdgeInsets.symmetric(
