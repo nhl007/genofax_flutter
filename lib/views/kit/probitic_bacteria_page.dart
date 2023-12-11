@@ -45,8 +45,7 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                     Navigator.pop(context);
                   },
                   child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
+                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
                     child: Row(
                       children: [
                         const Icon(Icons.keyboard_arrow_left),
@@ -65,8 +64,7 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                   height: MyTheme.marginLarge,
                 ),
                 Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -148,21 +146,26 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                 SizedBox(
                   height: MyTheme.marginExtraLarge,
                 ),
-                GetX<FaqController>(
-                  builder: (controller) {
-                    return ListView.builder(
-                      padding: EdgeInsets.zero,
-                      shrinkWrap: true,
-                      physics: const ScrollPhysics(),
-                      itemCount: faqController.faqList.length,
-                      itemBuilder: (context, index) {
-                        return FaqItemWidget(
-                          faqItem: faqController.faqList[index],
-                          isExpanded: index == 0,
-                        );
-                      },
-                    );
-                  },
+                Container(
+                  margin: EdgeInsets.symmetric(
+                    horizontal: MyTheme.marginExtraSmall,
+                  ),
+                  child: GetX<FaqController>(
+                    builder: (controller) {
+                      return ListView.builder(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        physics: const ScrollPhysics(),
+                        itemCount: faqController.faqList.length,
+                        itemBuilder: (context, index) {
+                          return FaqItemWidget(
+                            faqItem: faqController.faqList[index],
+                            isExpanded: index == 0,
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ),
                 SizedBox(
                   height: MyTheme.marginExtraLarge,

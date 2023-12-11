@@ -19,7 +19,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginSmall,
+        horizontal: MyTheme.marginExtraSmall,
         vertical: 2,
       ),
       child: Card(
