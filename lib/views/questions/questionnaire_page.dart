@@ -127,41 +127,43 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               SizedBox(
                                 width: MyTheme.marginSmall,
                               ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Questionnaire".toUpperCase(),
-                                    style: textStyleSmall.copyWith(
-                                      color: MyTheme.colorTextLight,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Questionnaire".toUpperCase(),
+                                      style: textStyleSmall.copyWith(
+                                        color: MyTheme.colorTextLight,
+                                      ),
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginExtraSmall,
-                                  ),
-                                  Text(
-                                    widget.moduleName.toUpperCase(),
-                                    style: textStyleExtraLarge.copyWith(
-                                      color: MyTheme.colorTextDark,
+                                    SizedBox(
+                                      height: MyTheme.marginExtraSmall,
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginSmall,
-                                  ),
-                                  Container(
-                                    color: MyTheme.colorSecondary,
-                                    width: 80,
-                                    height: 1,
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginExtraSmall,
-                                  ),
-                                  Container(
-                                    color: MyTheme.colorSecondary,
-                                    width: 50,
-                                    height: 1,
-                                  ),
-                                ],
+                                    Text(
+                                      widget.moduleName.toUpperCase(),
+                                      style: textStyleExtraLarge.copyWith(
+                                        color: MyTheme.colorTextDark,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: MyTheme.marginSmall,
+                                    ),
+                                    Container(
+                                      color: MyTheme.colorSecondary,
+                                      width: 80,
+                                      height: 1,
+                                    ),
+                                    SizedBox(
+                                      height: MyTheme.marginExtraSmall,
+                                    ),
+                                    Container(
+                                      color: MyTheme.colorSecondary,
+                                      width: 50,
+                                      height: 1,
+                                    ),
+                                  ],
+                                ),
                               )
                             ],
                           ),

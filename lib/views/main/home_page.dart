@@ -70,7 +70,7 @@ class _HomePageState extends State<HomePage> {
             isApiCalled = true;
           } else if (!authController.hasKit && !isApiCalled) {
             faqController.fetchFaqList(type: "add-kit");
-            isApiCalled = true;
+            //isApiCalled = true;
           }
 
           for (var element in kitController.dashboardCards) {
@@ -965,11 +965,16 @@ class _HomePageState extends State<HomePage> {
           ),
           GetX<KitController>(builder: (controller) {
             if (kitController.kitList.isEmpty) {
-              return Center(
-                child: CircularProgressIndicator(
-                  backgroundColor: MyTheme.colorPrimary,
-                  strokeWidth: 5,
-                  color: MyTheme.colorItemBackground,
+              return Container(
+                margin: EdgeInsets.all(
+                  MyTheme.marginRegular,
+                ),
+                child: Center(
+                  child: CircularProgressIndicator(
+                    backgroundColor: MyTheme.colorPrimary,
+                    strokeWidth: 5,
+                    color: MyTheme.colorItemBackground,
+                  ),
                 ),
               );
             } else {
