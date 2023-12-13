@@ -10,24 +10,19 @@ class KitProgressItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var popupText = "Sample at Home";
+    var popupText = "Kit sent to client";
     var progress = 30;
     var paddingExtra = 0;
 
     if (kitInfo.partnerReceivedAt != null) {
       progress += 10;
-      popupText = "Sequencing";
+      popupText = "Sequencing in process";
       paddingExtra = -35;
     }
     if (kitInfo.labProcessedAt != null) {
       progress += 10;
-      popupText = "Report Analysing";
-      paddingExtra = 25;
-    }
-    if (kitInfo.resultAnalysedAt != null) {
-      progress += 10;
-      popupText = "Report Preparing";
-      paddingExtra = 25;
+      popupText = "Crafting your personalized report";
+      paddingExtra = -105;
     }
     if (kitInfo.resultPublishedAt != null) {
       progress += 10;
@@ -136,13 +131,13 @@ class KitProgressItemWidget extends StatelessWidget {
                       ),
                       child: LinearProgressIndicator(
                         minHeight: 5,
-                        value: progress / 70,
+                        value: progress / 60,
                         backgroundColor: MyTheme.colorViewBackground,
                         valueColor: AlwaysStoppedAnimation<Color>(MyTheme.colorSecondary),
                       ),
                     ),
                     Positioned(
-                      left: ((MediaQuery.of(context).size.width - 100) * (progress / 70)),
+                      left: ((MediaQuery.of(context).size.width - 100) * (progress / 60)),
                       top: 0,
                       child: Image.asset(
                         "assets/icons/ic_dna_progress.png",
@@ -151,7 +146,7 @@ class KitProgressItemWidget extends StatelessWidget {
                       ),
                     ),
                     Positioned(
-                      left: ((MediaQuery.of(context).size.width - (170 - paddingExtra)) * (progress / 70)),
+                      left: ((MediaQuery.of(context).size.width - (170 - paddingExtra)) * (progress / 60)),
                       top: 45,
                       child: Container(
                         padding: EdgeInsets.symmetric(
@@ -160,7 +155,7 @@ class KitProgressItemWidget extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: AssetImage(progress == 70
+                            image: AssetImage(progress >= 50
                                 ? "assets/images/background_popup_text_end.png"
                                 : "assets/images/background_popup_text.png"),
                             fit: BoxFit.fill,
@@ -180,7 +175,7 @@ class KitProgressItemWidget extends StatelessWidget {
                     ),
                     CustomCircle(
                       position: CirclePosition.end,
-                      color: progress == 70 ? MyTheme.colorSecondary : MyTheme.colorViewBackground,
+                      color: progress == 60 ? MyTheme.colorSecondary : MyTheme.colorViewBackground,
                     ),
                   ],
                 ),
