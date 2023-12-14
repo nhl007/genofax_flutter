@@ -98,7 +98,7 @@ class _MenuPageState extends State<MenuPage> {
                     );
                   }),
                   SizedBox(
-                    height: MyTheme.marginMedium,
+                    height: MyTheme.marginExtraSmall,
                   ),
                 ],
               ),
