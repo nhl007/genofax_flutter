@@ -58,7 +58,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
   //for table type question
   List<List<bool>> tableAnswer = [];
-  var selectedRows = <int>[];
 
   //for answers
   var currentQuestionId = 0;
@@ -384,7 +383,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
-                                                    selectedRows.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "length" ||
                                                     currentQuestion?.type == "mass" ||
@@ -403,7 +401,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
-                                                    selectedRows.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "multiple" &&
                                                     isOtherChecked &&
@@ -423,7 +420,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
-                                                  selectedRows.clear();
                                                 }
                                               } else {
                                                 if (answer.isEmpty) {
@@ -1118,10 +1114,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         if (!rowHeadingList.contains(rowText) || !colHeadingList.contains(columnText)) return;
         tableAnswer[rowHeadingList.indexOf(rowText)][colHeadingList.indexOf(columnText)] = true;
         answerItemList.add(element);
-        var rowIndex = rowHeadingList.indexOf(rowText);
-        if (questionItem.maxSelect != null && !selectedRows.contains(rowIndex)) {
-          selectedRows.add(rowIndex);
-        }
       }
     } else if (tableAnswer.isEmpty) {
       tableAnswer = List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
@@ -1167,11 +1159,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   width: double.infinity,
                   height: double.infinity,
                   color: MyTheme.colorItemBackground,
-                  child: Center(
-                    child: Text(
-                      rowHeadingList[rowIndex],
-                      style: textStyleRegular,
-                    ),
+                  child: Text(
+                    rowHeadingList[rowIndex],
+                    style: textStyleRegular,
+                    maxLines: null,
+                    overflow: TextOverflow.visible,
                   ),
                 ),
               ),
@@ -1182,17 +1174,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       activeColor: MyTheme.colorPrimary,
                       value: tableAnswer[rowIndex][colIndex],
                       onChanged: (value) {
+                        var selectedNum = 0;
+                        for (var element in tableAnswer[rowIndex]) {
+                          if (element) selectedNum++;
+                        }
                         setState(() {
                           if (value == true) {
-                            if (selectedRows.contains(rowIndex) ||
-                                selectedRows.length < (questionItem.maxSelect ?? 99)) {
-                              if (!selectedRows.contains(rowIndex)) selectedRows.add(rowIndex);
+                            if (selectedNum < (questionItem.maxSelect ?? 99)) {
                               answerItemList.add("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
                               tableAnswer[rowIndex][colIndex] = true;
                             }
                           } else {
                             tableAnswer[rowIndex][colIndex] = false;
-                            if (!isRowChecked(tableAnswer[rowIndex])) selectedRows.remove(rowIndex);
                             answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
                           }
                         });
