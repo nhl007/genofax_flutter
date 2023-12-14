@@ -67,6 +67,7 @@ class KitProgressItemWidget extends StatelessWidget {
                 height: MyTheme.marginExtraSmall,
               ),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     "Report Progress: ",
@@ -75,10 +76,12 @@ class KitProgressItemWidget extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Text(
-                    kitInfo.progress,
-                    style: textStyleRegular.copyWith(
-                      color: MyTheme.colorSecondary,
+                  Expanded(
+                    child: Text(
+                      kitInfo.progress,
+                      style: textStyleRegular.copyWith(
+                        color: MyTheme.colorSecondary,
+                      ),
                     ),
                   )
                 ],
