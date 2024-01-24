@@ -6,8 +6,8 @@ import '../model/faq_item.dart';
 class FaqController extends GetxController {
   var faqList = <FaqItem>[].obs;
 
-  void fetchFaqList({required String type}) async {
-    var faqListResponse = await FaqRepository().getFaqList(type: type);
+  void fetchFaqList({required String type, String locale = "au"}) async {
+    var faqListResponse = await FaqRepository().getFaqList(type: type, locale: locale);
     faqList.value = faqListResponse.data;
   }
 }

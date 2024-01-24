@@ -6,13 +6,13 @@ import '../utils/constants.dart';
 import '../utils/variables.dart';
 
 class FaqRepository {
-  Future<FaqListResponse> getFaqList({required String type}) async {
+  Future<FaqListResponse> getFaqList({required String type, required String locale}) async {
     var authHeaders = {
       "Accept": "*/*",
       "Content-Type": "application/json",
       "Authorization": "Bearer ${Variables.authToken}"
     };
-    Uri url = Uri.parse("${Constants.BASE_URL}/faqs?type=$type");
+    Uri url = Uri.parse("${Constants.BASE_URL}/faqs?type=$type&locale=$locale");
     final response = await http.get(url, headers: authHeaders);
     return faqListResponseFromJson(response.body);
   }

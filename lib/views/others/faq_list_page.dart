@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/faq_controller.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/widgets/faq_item_widget.dart';
 import 'package:get/get.dart';
 
@@ -18,7 +19,7 @@ class _FaqListPageState extends State<FaqListPage> {
   @override
   void initState() {
     super.initState();
-    faqController.fetchFaqList(type: "");
+    faqController.fetchFaqList(type: "", locale: Variables.isUserFromUSA ? "us" : "au");
   }
 
   @override
