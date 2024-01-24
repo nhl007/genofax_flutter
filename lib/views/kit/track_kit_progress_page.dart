@@ -98,7 +98,10 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
             ),
           ),
           SliverToBoxAdapter(
-            child: SizedBox(
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginMedium,
+              ),
               child: GetX<KitController>(
                 builder: (controller) {
                   return kitController.kitList.isNotEmpty
@@ -110,6 +113,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                           itemBuilder: (context, index) {
                             return KitProgressItemWidget(
                               kitInfo: kitController.kitList[index],
+                              name: null,
                             );
                           },
                         )

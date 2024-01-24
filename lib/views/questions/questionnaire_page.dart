@@ -56,6 +56,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   var optionTextList = <String>[];
   var optionMap = HashMap<String, bool>();
 
+  //for table type question
+  List<List<bool>> tableAnswer = [];
+
   //for answers
   var currentQuestionId = 0;
   var answer = "";
@@ -123,41 +126,43 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               SizedBox(
                                 width: MyTheme.marginSmall,
                               ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Questionnaire".toUpperCase(),
-                                    style: textStyleSmall.copyWith(
-                                      color: MyTheme.colorTextLight,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Questionnaire".toUpperCase(),
+                                      style: textStyleSmall.copyWith(
+                                        color: MyTheme.colorTextLight,
+                                      ),
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginExtraSmall,
-                                  ),
-                                  Text(
-                                    widget.moduleName.toUpperCase(),
-                                    style: textStyleExtraLarge.copyWith(
-                                      color: MyTheme.colorTextDark,
+                                    SizedBox(
+                                      height: MyTheme.marginExtraSmall,
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginSmall,
-                                  ),
-                                  Container(
-                                    color: MyTheme.colorSecondary,
-                                    width: 80,
-                                    height: 1,
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginExtraSmall,
-                                  ),
-                                  Container(
-                                    color: MyTheme.colorSecondary,
-                                    width: 50,
-                                    height: 1,
-                                  ),
-                                ],
+                                    Text(
+                                      widget.moduleName.toUpperCase(),
+                                      style: textStyleExtraLarge.copyWith(
+                                        color: MyTheme.colorTextDark,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: MyTheme.marginSmall,
+                                    ),
+                                    Container(
+                                      color: MyTheme.colorSecondary,
+                                      width: 80,
+                                      height: 1,
+                                    ),
+                                    SizedBox(
+                                      height: MyTheme.marginExtraSmall,
+                                    ),
+                                    Container(
+                                      color: MyTheme.colorSecondary,
+                                      width: 50,
+                                      height: 1,
+                                    ),
+                                  ],
+                                ),
                               )
                             ],
                           ),
@@ -377,6 +382,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedOptionPos = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
+                                                    tableAnswer.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "length" ||
                                                     currentQuestion?.type == "mass" ||
@@ -394,6 +400,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedOptionPos = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
+                                                    tableAnswer.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "multiple" &&
                                                     isOtherChecked &&
@@ -412,6 +419,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   selectedOptionPos = null;
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
+                                                  tableAnswer.clear();
                                                 }
                                               } else {
                                                 if (answer.isEmpty) {
@@ -1077,6 +1085,132 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
+  _getTableTypeInput(QuestionItem questionItem) {
+    final colHeadingList = <String>[];
+    final rowHeadingList = <String>[];
+
+    colHeadingList.add("");
+
+    for (var element in questionItem.options) {
+      if (element.extraInfo == "col") {
+        colHeadingList.add(element.title.toString());
+      } else if (element.extraInfo == "row") {
+        rowHeadingList.add(element.title.toString());
+      }
+    }
+
+    if (currentQuestionId != questionItem.id) {
+      tableAnswer = [];
+    }
+
+    if (questionItem.answer != null && tableAnswer.isEmpty) {
+      tableAnswer = List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
+
+      var answerList = questionItem.answer!.answer.toString().split(";");
+      for (var element in answerList) {
+        if (!element.contains("->")) return;
+        var rowText = element.split("->")[0];
+        var columnText = element.split("->")[1];
+        if (!rowHeadingList.contains(rowText) || !colHeadingList.contains(columnText)) return;
+        tableAnswer[rowHeadingList.indexOf(rowText)][colHeadingList.indexOf(columnText)] = true;
+        answerItemList.add(element);
+      }
+    } else if (tableAnswer.isEmpty) {
+      tableAnswer = List.generate(rowHeadingList.length, (index) => List<bool>.filled(colHeadingList.length, false));
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: DataTable(
+        horizontalMargin: 0,
+        columnSpacing: 0,
+        headingRowColor: MaterialStateProperty.all<Color>(
+          MyTheme.colorItemBackground,
+        ),
+        border: TableBorder.all(
+          /*borderRadius: BorderRadius.circular(
+            MyTheme.cornerRadiusLarge,
+          ),*/
+          color: MyTheme.colorViewBackground,
+        ),
+        columns: [
+          for (var header in colHeadingList)
+            DataColumn(
+              label: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: MyTheme.marginMedium,
+                ),
+                child: Text(
+                  header,
+                  style: textStyleRegular,
+                ),
+              ),
+            ),
+        ],
+        rows: List.generate(
+          rowHeadingList.length,
+          (rowIndex) => DataRow(
+            cells: [
+              DataCell(
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: MyTheme.marginMedium,
+                  ),
+                  width: double.infinity,
+                  height: double.infinity,
+                  color: MyTheme.colorItemBackground,
+                  child: Text(
+                    rowHeadingList[rowIndex],
+                    style: textStyleRegular,
+                    maxLines: null,
+                    overflow: TextOverflow.visible,
+                  ),
+                ),
+              ),
+              for (var colIndex = 1; colIndex < colHeadingList.length; colIndex++)
+                DataCell(
+                  Center(
+                    child: Checkbox(
+                      activeColor: MyTheme.colorPrimary,
+                      value: tableAnswer[rowIndex][colIndex],
+                      onChanged: (value) {
+                        var selectedNum = 0;
+                        for (var element in tableAnswer[rowIndex]) {
+                          if (element) selectedNum++;
+                        }
+                        setState(() {
+                          if (value == true) {
+                            if (selectedNum < (questionItem.maxSelect ?? 99)) {
+                              answerItemList.add("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
+                              tableAnswer[rowIndex][colIndex] = true;
+                            }
+                          } else {
+                            tableAnswer[rowIndex][colIndex] = false;
+                            answerItemList.remove("${rowHeadingList[rowIndex]}->${colHeadingList[colIndex]}");
+                          }
+                        });
+                      },
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  bool isRowChecked(List<bool> row) {
+    bool isTruePresent = false;
+    for (var value in row) {
+      if (value == true) {
+        isTruePresent = true;
+        break;
+      }
+    }
+    return isTruePresent;
+  }
+
   _showOptionsOrInput(QuestionItem questionItem) {
     currentQuestion = questionItem;
     currentQuestionId = questionItem.id;
@@ -1108,6 +1242,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       return _getDropDownWithImage(questionItem);
     } else if (questionItem.type == "number") {
       return _getNumberTypeInputField(questionItem);
+    } else if (questionItem.type == "table") {
+      return _getTableTypeInput(questionItem);
     } else {
       return _getInputField(questionItem);
     }

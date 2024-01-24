@@ -30,6 +30,7 @@ class KitInfo {
     required this.code,
     required this.status,
     required this.progress,
+    required this.progressMessage,
     required this.productType,
     required this.orderPlacedAt,
     required this.sentToPartnerAt,
@@ -50,6 +51,7 @@ class KitInfo {
   String code;
   String? status;
   String progress;
+  String progressMessage;
   ProductType productType;
   DateTime? orderPlacedAt;
   DateTime? sentToPartnerAt;
@@ -70,6 +72,7 @@ class KitInfo {
         code: json["code"],
         status: json["status"],
         progress: json["progress"],
+        progressMessage: json["progress_message"],
         productType: ProductType.fromJson(json["product_type"]),
         orderPlacedAt: json["order_placed_at"] == null ? null : DateTime.parse(json["order_placed_at"]),
         sentToPartnerAt: json["sent_partner_at"] == null ? null : DateTime.parse(json["sent_partner_at"]),
@@ -91,6 +94,7 @@ class KitInfo {
         "code": code,
         "status": status,
         "progress": progress,
+        "progress_message": progressMessage,
         "product_type": productType.toJson(),
         "order_placed_at": orderPlacedAt?.toIso8601String(),
         "sent_partner_at": sentToPartnerAt?.toIso8601String(),

@@ -144,7 +144,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                         width: MyTheme.marginSmall,
                       ),
                       Text(
-                        "Shop genofax products".toUpperCase(),
+                        "Shop genofax® products".toUpperCase(),
                         style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
                       ),
                     ],
@@ -180,7 +180,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 Get.to(() => const RegistrationPage());
               },
               child: Text(
-                "New to Genofax?  Register",
+                "New to Genofax®?  Register",
                 style: textStyleLarge.copyWith(
                   color: Colors.white,
                 ),

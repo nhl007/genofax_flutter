@@ -41,8 +41,7 @@ class _FaqListPageState extends State<FaqListPage> {
                     Navigator.pop(context);
                   },
                   child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
+                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
                     child: Row(
                       children: [
                         const Icon(Icons.keyboard_arrow_left),
@@ -61,8 +60,7 @@ class _FaqListPageState extends State<FaqListPage> {
                   height: MyTheme.marginLarge,
                 ),
                 Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -86,31 +84,36 @@ class _FaqListPageState extends State<FaqListPage> {
             ),
           ),
           SliverToBoxAdapter(
-            child: GetX<FaqController>(
-              builder: (controller) {
-                return faqController.faqList.isNotEmpty
-                    ? ListView.builder(
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        physics: const ScrollPhysics(),
-                        itemCount: faqController.faqList.length,
-                        itemBuilder: (context, index) {
-                          return FaqItemWidget(
-                            faqItem: faqController.faqList[index],
-                            isExpanded: index == 0,
-                          );
-                        },
-                      )
-                    : SizedBox(
-                        width: context.width,
-                        height: context.height * 0.7,
-                        child: Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.colorPrimary,
+            child: Container(
+              margin: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginSmall,
+              ),
+              child: GetX<FaqController>(
+                builder: (controller) {
+                  return faqController.faqList.isNotEmpty
+                      ? ListView.builder(
+                          padding: EdgeInsets.zero,
+                          shrinkWrap: true,
+                          physics: const ScrollPhysics(),
+                          itemCount: faqController.faqList.length,
+                          itemBuilder: (context, index) {
+                            return FaqItemWidget(
+                              faqItem: faqController.faqList[index],
+                              isExpanded: index == 0,
+                            );
+                          },
+                        )
+                      : SizedBox(
+                          width: context.width,
+                          height: context.height * 0.7,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: MyTheme.colorPrimary,
+                            ),
                           ),
-                        ),
-                      );
-              },
+                        );
+                },
+              ),
             ),
           ),
           SliverList(

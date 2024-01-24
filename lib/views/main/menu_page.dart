@@ -78,16 +78,6 @@ class _MenuPageState extends State<MenuPage> {
                     thickness: 1,
                     color: MyTheme.white,
                   ),
-                  SizedBox(
-                    height: MyTheme.marginExtraSmall,
-                  ),
-                  Text(
-                    "EMAIL",
-                    style: TextStyle(
-                      fontSize: MyTheme.textSizeExtraLarge,
-                      color: MyTheme.white,
-                    ),
-                  ),
                   GetX<AuthController>(builder: (controller) {
                     return Text(
                       authController.userEmail,
@@ -98,7 +88,7 @@ class _MenuPageState extends State<MenuPage> {
                     );
                   }),
                   SizedBox(
-                    height: MyTheme.marginMedium,
+                    height: MyTheme.marginExtraSmall,
                   ),
                 ],
               ),
@@ -361,7 +351,7 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          _launchUrl(Uri.parse("https://genofax.com/contact"));
+                          _launchUrl(Uri.parse("https://genofax.com/contact-us"));
                         },
                         child: Text(
                           "Contact Support",
@@ -387,7 +377,7 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          _launchUrl(Uri.parse("https://www.genofax.com/learn"));
+                          _launchUrl(Uri.parse("https://www.genofax.com/blog"));
                         },
                         child: Text(
                           "Blogs",
