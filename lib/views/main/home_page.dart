@@ -984,13 +984,12 @@ class _HomePageState extends State<HomePage> {
                   ),
                 );
               } else {
-                if (dropDownHint.isEmpty && selectedKit == null) {
-                  selectedKit = kitController.kitList.last;
-                  dropDownHint = selectedKit!.code;
+                if (dropDownHint.isEmpty) {
+                  dropDownHint = "${kitController.kitList.last.individual.name} - ${kitController.kitList.last.code}";
                 }
                 return Column(
                   children: [
-                    /*Container(
+                    Container(
                       width: MediaQuery.of(context).size.width * 0.9,
                       decoration: BoxDecoration(
                         color: MyTheme.colorItemBackground,
@@ -1031,10 +1030,9 @@ class _HomePageState extends State<HomePage> {
                     ),
                     SizedBox(
                       height: MyTheme.marginMedium,
-                    ),*/
+                    ),
                     KitProgressItemWidget(
-                      name: authController.userName,
-                      kitInfo: selectedKit!,
+                      kitInfo: selectedKit ?? kitController.kitList.last,
                     ),
                   ],
                 );
