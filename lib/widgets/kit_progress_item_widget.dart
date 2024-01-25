@@ -3,10 +3,9 @@ import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
 
 class KitProgressItemWidget extends StatelessWidget {
-  final String? name;
   final KitInfo kitInfo;
 
-  const KitProgressItemWidget({super.key, required this.name, required this.kitInfo});
+  const KitProgressItemWidget({super.key, required this.kitInfo});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +49,7 @@ class KitProgressItemWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                name == null ? "We’re almost there!" : "Hello $name, We’re almost there!",
+                "Hello ${kitInfo.individual.name}, We’re almost there!",
                 style: textStyleTitle.copyWith(
                   fontWeight: FontWeight.bold,
                   color: MyTheme.colorSecondary,

@@ -113,7 +113,6 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                           itemBuilder: (context, index) {
                             return KitProgressItemWidget(
                               kitInfo: kitController.kitList[index],
-                              name: null,
                             );
                           },
                         )
