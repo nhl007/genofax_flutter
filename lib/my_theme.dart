@@ -14,7 +14,7 @@ class MyTheme {
   static Color colorInsightBackground = const Color(0xFFCAFFF4);
   static Color colorViewBackground = const Color(0xFFD9D9D9);
   static Color colorCardBackground = const Color(0xFFF9F9F9);
-  static Color colorItemBackground = const Color(0xFFF8F8F8);
+  static Color colorItemBackground = const Color(0xFFF4F4F4);
   static Color colorHintTextDark = const Color(0xFF606060);
   static Color colorBorder = const Color(0xFF7D7D7D);
 
@@ -38,7 +38,6 @@ class MyTheme {
   static Color grey153 = const Color.fromRGBO(153, 153, 153, 1);
   static Color fontGrey = const Color.fromRGBO(73, 73, 73, 1);
   static Color textFieldGrey = const Color.fromRGBO(209, 209, 209, 1);
-  static Color golden = const Color(0xFF282828);
 
 // Text size
   static double textSizeExtraSmall = 12.0;
@@ -185,6 +184,17 @@ TextStyle get textStyleSmall {
   return GoogleFonts.lato(
     textStyle: TextStyle(
       fontSize: MyTheme.textSizeSmall,
+      fontWeight: FontWeight.w400,
+      color: MyTheme.colorTextDark,
+      height: 1.5,
+    ),
+  );
+}
+
+TextStyle get textStyleExtraSmall {
+  return GoogleFonts.lato(
+    textStyle: TextStyle(
+      fontSize: MyTheme.textSizeExtraSmall,
       fontWeight: FontWeight.w400,
       color: MyTheme.colorTextDark,
       height: 1.5,

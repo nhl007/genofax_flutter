@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
 import '../../controller/kit_controller.dart';
+import '../../model/kit_info.dart';
 import '../../model/nutrition_page_response.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
@@ -44,6 +45,9 @@ class _HomePageState extends State<HomePage> {
   var greetingText = "";
   var isProbioticsAvailable = false;
   var isApiCalled = false;
+
+  KitInfo? selectedKit;
+  var dropDownHint = "";
 
   @override
   void initState() {
@@ -79,6 +83,7 @@ class _HomePageState extends State<HomePage> {
               break;
             }
           }
+
           return authController.hasReport
               ? CustomScrollView(
                   physics: const BouncingScrollPhysics(
@@ -963,27 +968,79 @@ class _HomePageState extends State<HomePage> {
           SizedBox(
             height: MyTheme.marginRegular,
           ),
-          GetX<KitController>(builder: (controller) {
-            if (kitController.kitList.isEmpty) {
-              return Container(
-                margin: EdgeInsets.all(
-                  MyTheme.marginRegular,
-                ),
-                child: Center(
-                  child: CircularProgressIndicator(
-                    backgroundColor: MyTheme.colorPrimary,
-                    strokeWidth: 5,
-                    color: MyTheme.colorItemBackground,
+          GetX<KitController>(
+            builder: (controller) {
+              if (kitController.kitList.isEmpty) {
+                return Container(
+                  margin: EdgeInsets.all(
+                    MyTheme.marginRegular,
                   ),
-                ),
-              );
-            } else {
-              return KitProgressItemWidget(
-                name: authController.userName,
-                kitInfo: kitController.kitList.last,
-              );
-            }
-          }),
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      backgroundColor: MyTheme.colorPrimary,
+                      strokeWidth: 5,
+                      color: MyTheme.colorItemBackground,
+                    ),
+                  ),
+                );
+              } else {
+                if (dropDownHint.isEmpty && selectedKit == null) {
+                  selectedKit = kitController.kitList.last;
+                  dropDownHint = selectedKit!.code;
+                }
+                return Column(
+                  children: [
+                    /*Container(
+                      width: MediaQuery.of(context).size.width * 0.9,
+                      decoration: BoxDecoration(
+                        color: MyTheme.colorItemBackground,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(8.0),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: MyTheme.marginMedium,
+                        ),
+                        child: DropdownButton(
+                          value: selectedKit,
+                          underline: const SizedBox(),
+                          isExpanded: true,
+                          hint: Text(
+                            dropDownHint,
+                            style: textStyleRegular,
+                          ),
+                          items: kitController.kitList.map((kitItem) {
+                            return DropdownMenuItem(
+                              value: kitItem,
+                              child: Text(
+                                "${kitItem.individual.name} - ${kitItem.code}",
+                                style: textStyleRegular,
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (kitItem) {
+                            if (selectedKit?.id != kitItem?.id) {
+                              setState(() {
+                                selectedKit = kitItem!;
+                              });
+                            }
+                          },
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),*/
+                    KitProgressItemWidget(
+                      name: authController.userName,
+                      kitInfo: selectedKit!,
+                    ),
+                  ],
+                );
+              }
+            },
+          ),
           Card(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(

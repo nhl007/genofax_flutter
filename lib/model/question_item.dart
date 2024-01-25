@@ -8,23 +8,19 @@ class QuestionListResponse {
   QuestionListResponse({
     required this.success,
     required this.data,
-    required this.module,
   });
 
   bool success;
   List<QuestionItem> data;
-  String module;
 
   factory QuestionListResponse.fromJson(Map<String, dynamic> json) => QuestionListResponse(
         success: json["success"],
         data: List<QuestionItem>.from(json["data"].map((x) => QuestionItem.fromJson(x))),
-        module: json["module"],
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
         "data": List<dynamic>.from(data.map((x) => x.toJson())),
-        "module": module,
       };
 }
 

@@ -32,6 +32,7 @@ class KitInfo {
     required this.progress,
     required this.progressMessage,
     required this.productType,
+    required this.individual,
     required this.orderPlacedAt,
     required this.sentToPartnerAt,
     required this.partnerReceivedAt,
@@ -53,6 +54,7 @@ class KitInfo {
   String progress;
   String progressMessage;
   ProductType productType;
+  Individual individual;
   DateTime? orderPlacedAt;
   DateTime? sentToPartnerAt;
   DateTime? partnerReceivedAt;
@@ -74,6 +76,7 @@ class KitInfo {
         progress: json["progress"],
         progressMessage: json["progress_message"],
         productType: ProductType.fromJson(json["product_type"]),
+        individual: Individual.fromJson(json["individual"]),
         orderPlacedAt: json["order_placed_at"] == null ? null : DateTime.parse(json["order_placed_at"]),
         sentToPartnerAt: json["sent_partner_at"] == null ? null : DateTime.parse(json["sent_partner_at"]),
         partnerReceivedAt: json["partner_received_at"] == null ? null : DateTime.parse(json["partner_received_at"]),
@@ -96,6 +99,7 @@ class KitInfo {
         "progress": progress,
         "progress_message": progressMessage,
         "product_type": productType.toJson(),
+        "individual": individual.toJson(),
         "order_placed_at": orderPlacedAt?.toIso8601String(),
         "sent_partner_at": sentToPartnerAt?.toIso8601String(),
         "partner_received_at": partnerReceivedAt?.toIso8601String(),
@@ -133,5 +137,25 @@ class ProductType {
         "id": id,
         "name": name,
         "sample_source": sampleSource,
+      };
+}
+
+class Individual {
+  int id;
+  String name;
+  String relation;
+
+  Individual({required this.id, required this.name, required this.relation});
+
+  factory Individual.fromJson(Map<String, dynamic> json) => Individual(
+        id: json["id"],
+        name: json["name"],
+        relation: json["relation"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "relation": relation,
       };
 }
