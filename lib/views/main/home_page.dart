@@ -1028,7 +1028,7 @@ class _HomePageState extends State<HomePage> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4),
                     ),
-                    height: 45,
+                    height: 40,
                     child: Text(
                       "Click Here to Start",
                       style: TextStyle(
@@ -1042,9 +1042,69 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           SizedBox(
+            height: MyTheme.marginSmall,
+          ),
+          Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(
+                MyTheme.cornerRadiusLarge,
+              ),
+            ),
+            elevation: 3,
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(
+                MyTheme.marginMedium,
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    "Add Another Kit",
+                    style: textStyleExtraLarge.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginExtraSmall,
+                  ),
+                  Text(
+                    "Considering another kit for yourself or a loved one? Add it now and amplify your wellness journey.",
+                    style: textStyleSmall,
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginMedium,
+                  ),
+                  MaterialButton(
+                    elevation: 0,
+                    hoverElevation: 0,
+                    focusElevation: 0,
+                    highlightElevation: 0,
+                    onPressed: () {
+                      Get.to(() => AddKitPage());
+                    },
+                    color: Colors.black,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    height: 40,
+                    child: Text(
+                      "Register Kit",
+                      style: TextStyle(
+                        color: MyTheme.white,
+                        fontSize: MyTheme.textSizeSmall,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(
             height: MyTheme.marginMedium,
           ),
-          Container(
+          /*Container(
             padding: EdgeInsets.symmetric(
               horizontal: MyTheme.marginSmall,
             ),
@@ -1086,7 +1146,7 @@ class _HomePageState extends State<HomePage> {
                 },
               );
             },
-          )
+          )*/
         ],
       ),
     );
