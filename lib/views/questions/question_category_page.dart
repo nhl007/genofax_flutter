@@ -55,7 +55,11 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                             child: Container(
                               width: double.infinity,
                               padding: EdgeInsets.only(
-                                  left: MyTheme.marginRegular, right: MyTheme.marginRegular, top: 10, bottom: 60),
+                                left: MyTheme.marginRegular,
+                                right: MyTheme.marginRegular,
+                                top: 10,
+                                bottom: 40,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -66,26 +70,25 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                     height: MyTheme.marginExtraSmall,
                                   ),
                                   Text(
-                                    "My Questionnaires",
-                                    style: textStyleSubHeadingLarge,
+                                    "My Sampling Kits",
+                                    style: textStyleSubHeading.copyWith(
+                                      color: MyTheme.colorTextHeading,
+                                    ),
                                   ),
                                   SizedBox(
-                                    height: MyTheme.marginSmall,
+                                    height: MyTheme.marginExtraSmall,
                                   ),
                                   Container(
                                     color: MyTheme.colorSecondary,
-                                    width: 100,
+                                    width: 120,
                                     height: 2,
                                   ),
                                   SizedBox(
                                     height: MyTheme.marginExtraSmall,
                                   ),
                                   Text(
-                                    "It's best to complete your questionnaires as soon as possible. Incomplete questions will delay your results.",
+                                    "Track your Genofax kit and complete our tailored questionnaire for personalized health insights. Find kit details, status updates, and helpful FAQs all in one convenient place.",
                                     style: textStyleRegular,
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginSmall,
                                   ),
                                 ],
                               ),
@@ -112,78 +115,81 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                             ),
                           ),
                         ),
-                        Positioned(
-                          right: 10,
-                          bottom: 0,
-                          child: Row(
-                            children: [
-                              Card(
-                                color: MyTheme.colorPrimary,
-                                child: Padding(
-                                  padding: EdgeInsets.all(MyTheme.marginSmall),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        "Questionnaires",
-                                        style: textStyleRegular.copyWith(
-                                          color: Colors.white,
+                        Visibility(
+                          visible: false,
+                          child: Positioned(
+                            right: 10,
+                            bottom: 0,
+                            child: Row(
+                              children: [
+                                Card(
+                                  color: MyTheme.colorPrimary,
+                                  child: Padding(
+                                    padding: EdgeInsets.all(MyTheme.marginSmall),
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          "Questionnaires",
+                                          style: textStyleRegular.copyWith(
+                                            color: Colors.white,
+                                          ),
                                         ),
-                                      ),
-                                      Divider(
-                                        thickness: 1,
-                                        color: MyTheme.colorViewBackground,
-                                      ),
-                                      GetX<QuestionnaireController>(
-                                        builder: (controller) {
-                                          return Text(
-                                            questionnaireController.questionCount.value.toString(),
-                                            style: textStyleRegular.copyWith(
-                                              color: Colors.white,
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ],
+                                        Divider(
+                                          thickness: 1,
+                                          color: MyTheme.colorViewBackground,
+                                        ),
+                                        GetX<QuestionnaireController>(
+                                          builder: (controller) {
+                                            return Text(
+                                              questionnaireController.questionCount.value.toString(),
+                                              style: textStyleRegular.copyWith(
+                                                color: Colors.white,
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                              Card(
-                                color: MyTheme.colorAccent,
-                                child: Padding(
-                                  padding: EdgeInsets.all(MyTheme.marginSmall),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        "Answered",
-                                        style: textStyleRegular.copyWith(
+                                Card(
+                                  color: MyTheme.colorAccent,
+                                  child: Padding(
+                                    padding: EdgeInsets.all(MyTheme.marginSmall),
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          "Answered",
+                                          style: textStyleRegular.copyWith(
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        const Divider(
+                                          thickness: 1,
                                           color: Colors.white,
                                         ),
-                                      ),
-                                      const Divider(
-                                        thickness: 1,
-                                        color: Colors.white,
-                                      ),
-                                      GetX<QuestionnaireController>(
-                                        builder: (controller) {
-                                          return Text(
-                                            questionnaireController.answerCount.value.toString(),
-                                            style: textStyleRegular.copyWith(
-                                              color: Colors.white,
-                                            ),
-                                          );
-                                        },
-                                      )
-                                    ],
+                                        GetX<QuestionnaireController>(
+                                          builder: (controller) {
+                                            return Text(
+                                              questionnaireController.answerCount.value.toString(),
+                                              style: textStyleRegular.copyWith(
+                                                color: Colors.white,
+                                              ),
+                                            );
+                                          },
+                                        )
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ],
                     ),
                     SizedBox(
-                      height: MyTheme.marginMedium,
+                      height: MyTheme.marginSmall,
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(
@@ -192,6 +198,20 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Text(
+                            "Digestive Wellness Questionnaire",
+                            style: textStyleExtraLarge,
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginExtraSmall,
+                          ),
+                          Text(
+                            "This detailed questionnaire is designed to capture essential aspects of your digestive health. By providing insights across various categories, it aids in crafting a tailored health strategy, ensuring a proactive approach to your gastrointestinal wellness.",
+                            style: textStyleRegular,
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginRegular,
+                          ),
                           Visibility(
                             visible: isQuestionnaireCompleted,
                             child: Container(
@@ -264,7 +284,9 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                   children: [
                                     Text(
                                       "Choose a Kit",
-                                      style: textStyleLarge,
+                                      style: textStyleRegular.copyWith(
+                                        color: MyTheme.colorTextDark,
+                                      ),
                                     ),
                                     SizedBox(
                                       height: MyTheme.marginSmall,
@@ -272,7 +294,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                     Container(
                                       width: MediaQuery.of(context).size.width,
                                       decoration: BoxDecoration(
-                                        color: MyTheme.colorViewBackground,
+                                        color: MyTheme.colorItemBackground,
                                         borderRadius: const BorderRadius.all(
                                           Radius.circular(8.0),
                                         ),
@@ -319,13 +341,13 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                           ),
                           Text(
                             "Main Module",
-                            style: textStyleSubHeading,
+                            style: textStyleExtraLarge,
                           ),
                           SizedBox(
                             height: MyTheme.marginExtraSmall,
                           ),
                           Container(
-                            width: 60,
+                            width: 90,
                             height: 1.5,
                             color: MyTheme.colorSecondary,
                           ),

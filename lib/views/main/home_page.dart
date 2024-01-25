@@ -957,7 +957,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   _getReportUnavailableLayout() {
-    print("_getReportUnavailableLayout");
     return Container(
       margin: EdgeInsets.symmetric(
         horizontal: MyTheme.marginMedium,
@@ -989,7 +988,6 @@ class _HomePageState extends State<HomePage> {
                   selectedKit = kitController.kitList.last;
                   dropDownHint = selectedKit!.code;
                 }
-                print(selectedKit);
                 return Column(
                   children: [
                     /*Container(
