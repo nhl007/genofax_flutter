@@ -132,7 +132,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                   children: [
                                     Text(
                                       "Questionnaire".toUpperCase(),
-                                      style: textStyleSmall.copyWith(
+                                      style: textStyleExtraSmall.copyWith(
                                         color: MyTheme.colorTextLight,
                                       ),
                                     ),
@@ -242,7 +242,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         ),
                                         Text(
                                           "${currentQuestionPos + 1}/$totalQuestions",
-                                          style: textStyleTitle.copyWith(
+                                          style: textStyleRegular.copyWith(
                                             color: MyTheme.colorLightGray,
                                           ),
                                         )
@@ -541,7 +541,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            color: MyTheme.colorViewBackground,
+            color: MyTheme.colorItemBackground,
             borderRadius: const BorderRadius.all(
               Radius.circular(8.0),
             ),
@@ -568,7 +568,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            color: MyTheme.colorViewBackground,
+            color: MyTheme.colorItemBackground,
             borderRadius: const BorderRadius.all(
               Radius.circular(8.0),
             ),
@@ -595,7 +595,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            color: MyTheme.colorViewBackground,
+            color: MyTheme.colorItemBackground,
             borderRadius: const BorderRadius.all(
               Radius.circular(8.0),
             ),
@@ -628,7 +628,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: MyTheme.colorViewBackground,
+        color: MyTheme.colorItemBackground,
         borderRadius: const BorderRadius.all(
           Radius.circular(8.0),
         ),
@@ -659,7 +659,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: MyTheme.colorViewBackground,
+        color: MyTheme.colorItemBackground,
         borderRadius: const BorderRadius.all(
           Radius.circular(8.0),
         ),
@@ -705,7 +705,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: MyTheme.colorViewBackground,
+        color: MyTheme.colorItemBackground,
         borderRadius: const BorderRadius.all(
           Radius.circular(8.0),
         ),
@@ -796,7 +796,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            color: MyTheme.colorViewBackground,
+            color: MyTheme.colorItemBackground,
             borderRadius: const BorderRadius.all(
               Radius.circular(8.0),
             ),
@@ -847,7 +847,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: MyTheme.colorViewBackground,
+        color: MyTheme.colorItemBackground,
         borderRadius: const BorderRadius.all(
           Radius.circular(8.0),
         ),
@@ -917,7 +917,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            color: MyTheme.colorViewBackground,
+            color: MyTheme.colorItemBackground,
             borderRadius: const BorderRadius.all(
               Radius.circular(8.0),
             ),
@@ -953,13 +953,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: MyTheme.colorViewBackground,
+        color: MyTheme.colorItemBackground,
         borderRadius: const BorderRadius.all(
           Radius.circular(8.0),
         ),
       ),
       child: Padding(
-        padding: EdgeInsets.all(MyTheme.marginMedium),
+        padding: EdgeInsets.only(
+          left: MyTheme.marginMedium,
+          right: MyTheme.marginMedium,
+          bottom: MyTheme.marginMedium,
+          top: MyTheme.marginSmall,
+        ),
         child: GestureDetector(
           onTap: _getDateFromUser,
           child: Text(
@@ -1131,7 +1136,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           /*borderRadius: BorderRadius.circular(
             MyTheme.cornerRadiusLarge,
           ),*/
-          color: MyTheme.colorViewBackground,
+          color: MyTheme.colorItemBackground,
         ),
         columns: [
           for (var header in colHeadingList)

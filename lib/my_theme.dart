@@ -38,7 +38,6 @@ class MyTheme {
   static Color grey153 = const Color.fromRGBO(153, 153, 153, 1);
   static Color fontGrey = const Color.fromRGBO(73, 73, 73, 1);
   static Color textFieldGrey = const Color.fromRGBO(209, 209, 209, 1);
-  static Color golden = const Color(0xFF282828);
 
 // Text size
   static double textSizeExtraSmall = 12.0;
@@ -185,6 +184,17 @@ TextStyle get textStyleSmall {
   return GoogleFonts.lato(
     textStyle: TextStyle(
       fontSize: MyTheme.textSizeSmall,
+      fontWeight: FontWeight.w400,
+      color: MyTheme.colorTextDark,
+      height: 1.5,
+    ),
+  );
+}
+
+TextStyle get textStyleExtraSmall {
+  return GoogleFonts.lato(
+    textStyle: TextStyle(
+      fontSize: MyTheme.textSizeExtraSmall,
       fontWeight: FontWeight.w400,
       color: MyTheme.colorTextDark,
       height: 1.5,

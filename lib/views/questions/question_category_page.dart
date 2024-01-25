@@ -307,14 +307,18 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                           isExpanded: true,
                                           hint: Text(
                                             dropDownHint,
-                                            style: textStyleRegular,
+                                            style: textStyleRegular.copyWith(
+                                              color: MyTheme.colorTextDark,
+                                            ),
                                           ),
                                           items: kitList.map((kitItem) {
                                             return DropdownMenuItem(
                                               value: kitItem,
                                               child: Text(
-                                                kitItem.code,
-                                                style: textStyleRegular,
+                                                "${kitItem.individual.name} - ${kitItem.code}",
+                                                style: textStyleRegular.copyWith(
+                                                  color: MyTheme.colorTextDark,
+                                                ),
                                               ),
                                             );
                                           }).toList(),
@@ -481,7 +485,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
     setState(() {
       kitList = kitListResponse.data;
       if (dropDownHint.isEmpty && kitList.isNotEmpty) {
-        dropDownHint = kitList[0].code;
+        dropDownHint = "${kitList[0].individual.name} - ${kitList[0].code}";
         selectedKitId = kitList[0].id;
         selectedKitCode = kitList[0].code;
         isQuestionnaireCompleted = kitList[0].isQuestionnaireCompleted;
