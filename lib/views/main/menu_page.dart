@@ -132,6 +132,7 @@ class _MenuPageState extends State<MenuPage> {
               height: MyTheme.marginSmall,
             ),
             Card(
+              color: MyTheme.white,
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: MyTheme.marginRegular,
@@ -239,6 +240,7 @@ class _MenuPageState extends State<MenuPage> {
               height: MyTheme.marginSmall,
             ),
             Card(
+              color: MyTheme.white,
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: MyTheme.marginRegular,
@@ -322,6 +324,7 @@ class _MenuPageState extends State<MenuPage> {
               height: MyTheme.marginSmall,
             ),
             Card(
+              color: MyTheme.white,
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: MyTheme.marginRegular,
@@ -409,6 +412,7 @@ class _MenuPageState extends State<MenuPage> {
               height: MyTheme.marginSmall,
             ),
             Card(
+              color: MyTheme.white,
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: MyTheme.marginRegular,

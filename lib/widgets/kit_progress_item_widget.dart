@@ -34,6 +34,7 @@ class KitProgressItemWidget extends StatelessWidget {
         bottom: MyTheme.marginSmall,
       ),
       child: Card(
+        color: MyTheme.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(
             MyTheme.cornerRadiusLarge,

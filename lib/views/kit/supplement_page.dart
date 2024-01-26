@@ -96,6 +96,7 @@ class _SupplementPageState extends State<SupplementPage> {
           ),
           SliverToBoxAdapter(
             child: Card(
+              color: MyTheme.white,
               elevation: 3.0,
               child: Padding(
                 padding: EdgeInsets.symmetric(

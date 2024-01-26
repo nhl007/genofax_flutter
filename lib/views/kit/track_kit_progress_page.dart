@@ -41,6 +41,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 30),
                           child: Card(
+                            color: MyTheme.white,
                             child: Container(
                               width: double.infinity,
                               padding: EdgeInsets.only(

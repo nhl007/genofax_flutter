@@ -133,6 +133,7 @@ class _HomePageState extends State<HomePage> {
                                     height: 200,
                                     child: GetX<AuthController>(builder: (controller) {
                                       return Card(
+                                        color: MyTheme.white,
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
@@ -220,6 +221,7 @@ class _HomePageState extends State<HomePage> {
                                       height: 200,
                                       child: GetX<AuthController>(builder: (controller) {
                                         return Card(
+                                          color: MyTheme.white,
                                           elevation: 3,
                                           child: Padding(
                                             padding: const EdgeInsets.only(
@@ -287,6 +289,7 @@ class _HomePageState extends State<HomePage> {
                                     height: 200,
                                     child: GetX<AuthController>(builder: (controller) {
                                       return Card(
+                                        color: MyTheme.white,
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
@@ -372,6 +375,7 @@ class _HomePageState extends State<HomePage> {
                                     height: 200,
                                     child: GetX<AuthController>(builder: (controller) {
                                       return Card(
+                                        color: MyTheme.white,
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
@@ -475,6 +479,7 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginRegular,
                           ),
                           Card(
+                            color: MyTheme.white,
                             elevation: 3,
                             child: Padding(
                               padding: EdgeInsets.only(
@@ -525,6 +530,7 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginRegular,
                           ),
                           Card(
+                            color: MyTheme.white,
                             elevation: 3,
                             child: Padding(
                               padding: EdgeInsets.symmetric(
@@ -539,9 +545,7 @@ class _HomePageState extends State<HomePage> {
                                         padding: EdgeInsets.zero,
                                         physics: const NeverScrollableScrollPhysics(),
                                         shrinkWrap: true,
-                                        itemCount: kitController.latestReport.length > 3
-                                            ? 3
-                                            : kitController.latestReport.length,
+                                        itemCount: kitController.latestReport.length > 3 ? 3 : kitController.latestReport.length,
                                         itemBuilder: (context, index) {
                                           return ReportItemWidget(
                                             reportItem: kitController.latestReport[index],
@@ -591,6 +595,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                     SliverToBoxAdapter(
                       child: Card(
+                        color: MyTheme.white,
                         elevation: 3,
                         child: Padding(
                           padding: EdgeInsets.symmetric(
@@ -1040,6 +1045,7 @@ class _HomePageState extends State<HomePage> {
             },
           ),
           Card(
+            color: MyTheme.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 MyTheme.cornerRadiusLarge,
@@ -1100,6 +1106,7 @@ class _HomePageState extends State<HomePage> {
             height: MyTheme.marginSmall,
           ),
           Card(
+            color: MyTheme.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 MyTheme.cornerRadiusLarge,

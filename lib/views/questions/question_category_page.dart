@@ -52,6 +52,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 30),
                           child: Card(
+                            color: MyTheme.white,
                             child: Container(
                               width: double.infinity,
                               padding: EdgeInsets.only(
