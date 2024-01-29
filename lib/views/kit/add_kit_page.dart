@@ -2,8 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
+import 'package:genofax_flutter/controller/kit_controller.dart';
+import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:genofax_flutter/views/kit/add_kit/individual_list_page.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -20,10 +23,19 @@ class AddKitPage extends StatefulWidget {
 
 class _AddKitPageState extends State<AddKitPage> {
   final authController = Get.put(AuthController());
+  final kitController = Get.put(KitController());
   bool _isLoading = false;
   bool _isScannerLoading = false;
 
+  Individual? selectedIndividual;
+
   final TextEditingController _kitCodeController = TextEditingController();
+
+  @override
+  void initState() {
+    kitController.fetchIndividualList();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +68,8 @@ class _AddKitPageState extends State<AddKitPage> {
                   if (code.length > 9 && code.length < 20) {
                     setState(() {
                       _isScannerLoading = true;
-                      _addKit(code.trim());
+                      _kitCodeController.text = code;
+                      //_addKit(code.trim());
                     });
                   } else {
                     _showSnackBar(title: "Error", message: "Invalid kit code");
@@ -74,26 +87,84 @@ class _AddKitPageState extends State<AddKitPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    height: MyTheme.marginExtraLarge,
-                  ),
                   Image.asset(
                     "assets/images/ic_genofax_horizontal.png",
                     width: 290,
-                    height: 80,
+                    height: 100,
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: MyTheme.marginLarge,
                   ),
-                  Text(
-                    "",
-                    style: TextStyle(
-                      fontSize: MyTheme.textSizeLarge,
-                      color: MyTheme.white,
+                  Container(
+                    width: MediaQuery.of(context).size.width,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: MyTheme.colorBorder),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: MyTheme.marginMedium,
+                      ),
+                      child: GetX<KitController>(builder: (controller) {
+                        return DropdownButton(
+                          underline: const SizedBox(),
+                          isExpanded: true,
+                          value: selectedIndividual,
+                          hint: Text(
+                            "${controller.individualList.first.name} ${controller.individualList.first.relation == "own" ? "(You)" : ""}",
+                            style: textStyleRegular.copyWith(
+                              color: Colors.white,
+                            ),
+                          ),
+                          items: controller.individualList.map((individual) {
+                            return DropdownMenuItem(
+                              value: individual,
+                              child: Text(
+                                "${individual.name} ${individual.relation == "own" ? "(You)" : ""}",
+                                style: individual == selectedIndividual
+                                    ? textStyleRegular.copyWith(
+                                        color: Colors.white,
+                                      )
+                                    : textStyleRegular,
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (individual) {
+                            setState(() {
+                              selectedIndividual = individual;
+                            });
+                          },
+                        );
+                      }),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: MyTheme.marginExtraSmall,
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Get.to(() => const IndividualListPage());
+                    },
+                    child: RichText(
+                      text: TextSpan(
+                        text: "If you want to add kit for your family member, please add the family member first by",
+                        style: textStyleSmall.copyWith(
+                          color: MyTheme.white,
+                        ),
+                        children: <TextSpan>[
+                          TextSpan(
+                            text: ' clicking here',
+                            style: TextStyle(
+                              color: MyTheme.colorPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                      textAlign: TextAlign.end,
+                    ),
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginMedium,
                   ),
                   InputFieldLight(
                     hint: 'Enter Kit Code',
@@ -101,7 +172,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     textEditingController: _kitCodeController,
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: MyTheme.marginMedium,
                   ),
                   MaterialButton(
                     onPressed: () {
@@ -141,7 +212,9 @@ class _AddKitPageState extends State<AddKitPage> {
                             ),
                           ),
                   ),
-                  SizedBox(height: MyTheme.marginSmall),
+                  SizedBox(
+                    height: MyTheme.marginSmall,
+                  ),
                   MaterialButton(
                     onPressed: () {
                       if (!_isScannerLoading) {

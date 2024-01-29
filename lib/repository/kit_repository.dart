@@ -51,6 +51,17 @@ class KitRepository {
     return kitListResponseFromJson(response.body);
   }
 
+  Future<IndividualListResponse> getIndividualList() async {
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
+    Uri url = Uri.parse("${Constants.BASE_URL}/individuals");
+    final response = await http.get(url, headers: authHeaders);
+    return individualListResponseFromJson(response.body);
+  }
+
   Future<ReportListResponse> getLatestReport() async {
     var authHeaders = {
       "Accept": "*/*",

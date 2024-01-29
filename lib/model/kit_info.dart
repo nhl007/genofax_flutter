@@ -140,6 +140,28 @@ class ProductType {
       };
 }
 
+IndividualListResponse individualListResponseFromJson(String str) => IndividualListResponse.fromJson(json.decode(str));
+
+class IndividualListResponse {
+  IndividualListResponse({
+    required this.success,
+    required this.data,
+  });
+
+  bool success;
+  List<Individual> data;
+
+  factory IndividualListResponse.fromJson(Map<String, dynamic> json) => IndividualListResponse(
+        success: json["success"],
+        data: List<Individual>.from(json["data"].map((x) => Individual.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "data": List<dynamic>.from(data.map((x) => x.toJson())),
+      };
+}
+
 class Individual {
   int id;
   String name;
