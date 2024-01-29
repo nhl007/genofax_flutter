@@ -14,6 +14,7 @@ class Constants {
 
   // Menu
   static const String delete = 'Delete Account';
+  static const String add = 'Add';
 
   static const countryList = [
     "Australia",
