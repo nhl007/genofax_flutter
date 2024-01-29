@@ -186,7 +186,7 @@ class _NutritionPageState extends State<NutritionPage> {
                 top: MyTheme.marginMedium,
               ),
               child: SizedBox(
-                height: 130,
+                height: 140,
                 child: buildSupplementList(context),
               ),
             ),

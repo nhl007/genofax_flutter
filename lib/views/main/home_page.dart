@@ -40,7 +40,6 @@ class _HomePageState extends State<HomePage> {
   var navigationController = Get.put(NavigationController());
   var faqController = Get.put(FaqController());
 
-  final _supplementList = [];
   var healthSummery = "";
   var greetingText = "";
   var isProbioticsAvailable = false;
@@ -545,7 +544,9 @@ class _HomePageState extends State<HomePage> {
                                         padding: EdgeInsets.zero,
                                         physics: const NeverScrollableScrollPhysics(),
                                         shrinkWrap: true,
-                                        itemCount: kitController.latestReport.length > 3 ? 3 : kitController.latestReport.length,
+                                        itemCount: kitController.latestReport.length > 3
+                                            ? 3
+                                            : kitController.latestReport.length,
                                         itemBuilder: (context, index) {
                                           return ReportItemWidget(
                                             reportItem: kitController.latestReport[index],
@@ -655,7 +656,7 @@ class _HomePageState extends State<HomePage> {
                                 height: MyTheme.marginMedium,
                               ),
                               SizedBox(
-                                height: 130,
+                                height: 140,
                                 child: buildSupplementList(context),
                               ),
                               SizedBox(
@@ -1215,8 +1216,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   buildSupplementList(context) {
-    if (_supplementList.isEmpty) {
-      _supplementList.add(
+    if (kitController.supplementList.isEmpty) {
+      kitController.supplementList.add(
         Supplement(id: 0, name: "Not Recommended", capsule_count: "", benefits: "", descriptions: ""),
       );
     }
@@ -1225,11 +1226,11 @@ class _HomePageState extends State<HomePage> {
         padding: EdgeInsets.only(bottom: MyTheme.marginSmall),
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
-          itemCount: _supplementList.length,
+          itemCount: kitController.supplementList.length,
           itemExtent: 180,
           itemBuilder: (context, index) {
             return SupplementItemWidget(
-              supplement: _supplementList[index],
+              supplement: kitController.supplementList[index],
             );
           },
         ),

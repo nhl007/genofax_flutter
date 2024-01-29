@@ -165,6 +165,9 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                     Get.to(() => LoginPage());
                   },
                   style: OutlinedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
                     side: BorderSide(width: 1.0, color: MyTheme.white),
                     minimumSize: const Size.fromHeight(45),
                   ),
