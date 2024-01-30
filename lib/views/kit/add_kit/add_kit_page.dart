@@ -10,7 +10,7 @@ import 'package:genofax_flutter/views/kit/add_kit/individual_list_page.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-import '../../widgets/input_field.dart';
+import '../../../widgets/input_field.dart';
 
 class AddKitPage extends StatefulWidget {
   bool isScanning;

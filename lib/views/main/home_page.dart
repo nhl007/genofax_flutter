@@ -21,7 +21,7 @@ import '../../widgets/food_item_widget.dart';
 import '../../widgets/report_item_widget.dart';
 import '../../widgets/supplement_item_widget.dart';
 import '../intro/onboarding_page.dart';
-import '../kit/add_kit_page.dart';
+import '../kit/add_kit/add_kit_page.dart';
 import '../kit/food_page.dart';
 import '../kit/kit_report_details_page.dart';
 import '../kit/kit_report_download_page.dart';

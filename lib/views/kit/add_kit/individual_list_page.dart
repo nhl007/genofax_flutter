@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/widgets/individual_item_widget.dart';
+import 'package:get/get.dart';
 
+import '../../../controller/kit_controller.dart';
 import '../../../utils/constants.dart';
 
 class IndividualListPage extends StatefulWidget {
@@ -31,6 +34,29 @@ class _IndividualListPageState extends State<IndividualListPage> {
               }).toList();
             },
           )
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: GetX<KitController>(
+              builder: (controller) {
+                return ListView.builder(
+                  padding: EdgeInsets.zero,
+                  itemCount: controller.individualList.length,
+                  itemBuilder: (context, index) {
+                    //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
+                    return IndividualItemWidget(
+                      individual: controller.individualList[index],
+                      onClicked: () {
+                        showAddIndividualDialog();
+                      },
+                    );
+                  },
+                );
+              },
+            ),
+          ),
         ],
       ),
     );
