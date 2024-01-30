@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../controller/kit_controller.dart';
 import '../../../utils/constants.dart';
+import '../../../widgets/input_field_with_title.dart';
 
 class IndividualListPage extends StatefulWidget {
   const IndividualListPage({super.key});
@@ -15,6 +16,8 @@ class IndividualListPage extends StatefulWidget {
 
 class _IndividualListPageState extends State<IndividualListPage> {
   static const List<String> choices = <String>[Constants.add];
+  final TextEditingController _nameController = TextEditingController();
+  String? selectedRelation;
 
   @override
   Widget build(BuildContext context) {
@@ -77,23 +80,94 @@ class _IndividualListPageState extends State<IndividualListPage> {
             textAlign: TextAlign.center,
           ),
           content: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
-            children: [],
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 2),
+                child: Text(
+                  "Relation",
+                  style: TextStyle(
+                    color: MyTheme.colorTextDark,
+                    fontSize: MyTheme.textSizeRegular,
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: MyTheme.marginSmall,
+              ),
+              Container(
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(
+                  color: MyTheme.colorItemBackground,
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(8.0),
+                  ),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: MyTheme.marginSmall,
+                    vertical: 0,
+                  ),
+                  child: DropdownButton(
+                    value: selectedRelation,
+                    underline: const SizedBox(),
+                    isExpanded: true,
+                    hint: Text(
+                      "Spouse",
+                      style: textStyleRegular.copyWith(
+                        color: MyTheme.colorTextDark,
+                      ),
+                    ),
+                    items: ["Spouse", "Son", "Daughter", "Father", "Mother", "Brother", "Sister"].map((relation) {
+                      return DropdownMenuItem(
+                        value: relation,
+                        child: Text(
+                          relation,
+                          style: textStyleRegular.copyWith(
+                            color: MyTheme.colorTextDark,
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (relation) {
+                      if (selectedRelation != relation) {
+                        print(relation);
+                        setState(() {
+                          selectedRelation = relation!;
+                        });
+                      }
+                    },
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              InputFieldWithTitle(
+                title: "Name",
+                hint: "Enter name",
+                textEditingController: _nameController,
+                isPassword: false,
+                isEnabled: true,
+              ),
+            ],
           ),
           actions: [
             TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: Text(
-                  "Not Now".toUpperCase(),
-                  style: textStyleExtraSmall,
-                )),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text(
+                "Not Now".toUpperCase(),
+                style: textStyleSmall,
+              ),
+            ),
             TextButton(
               onPressed: () {},
               child: Text(
                 "Add".toUpperCase(),
-                style: textStyleExtraSmall.copyWith(
+                style: textStyleSmall.copyWith(
                   color: MyTheme.colorPrimary,
                 ),
               ),

@@ -150,6 +150,7 @@ class _AddKitPageState extends State<AddKitPage> {
                         text: "If you want to add kit for your family member, please add the family member first by",
                         style: textStyleSmall.copyWith(
                           color: MyTheme.white,
+                          fontStyle: FontStyle.italic,
                         ),
                         children: <TextSpan>[
                           TextSpan(
