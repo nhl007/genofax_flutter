@@ -62,6 +62,37 @@ class KitRepository {
     return individualListResponseFromJson(response.body);
   }
 
+  Future<http.Response> storeIndividual({required String name, required String relation}) async {
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
+    var postBody = jsonEncode({
+      "name": name,
+      "relation": relation,
+    });
+    Uri url = Uri.parse("${Constants.BASE_URL}/individuals/store");
+    final response = await http.post(url, headers: authHeaders, body: postBody);
+    return response;
+  }
+
+  Future<http.Response> updateIndividual({required int id, required String name, required String relation}) async {
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
+    var postBody = jsonEncode({
+      "id": id,
+      "name": name,
+      "relation": relation,
+    });
+    Uri url = Uri.parse("${Constants.BASE_URL}/individuals/$id/update");
+    final response = await http.post(url, headers: authHeaders, body: postBody);
+    return response;
+  }
+
   Future<ReportListResponse> getLatestReport() async {
     var authHeaders = {
       "Accept": "*/*",

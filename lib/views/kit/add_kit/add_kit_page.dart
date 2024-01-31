@@ -105,37 +105,44 @@ class _AddKitPageState extends State<AddKitPage> {
                       padding: EdgeInsets.symmetric(
                         horizontal: MyTheme.marginMedium,
                       ),
-                      child: GetX<KitController>(builder: (controller) {
-                        return DropdownButton(
-                          underline: const SizedBox(),
-                          isExpanded: true,
-                          value: selectedIndividual,
-                          hint: Text(
-                            "${controller.individualList.first.name} ${controller.individualList.first.relation == "own" ? "(You)" : ""}",
-                            style: textStyleRegular.copyWith(
-                              color: Colors.white,
-                            ),
-                          ),
-                          items: controller.individualList.map((individual) {
-                            return DropdownMenuItem(
-                              value: individual,
-                              child: Text(
-                                "${individual.name} ${individual.relation == "own" ? "(You)" : ""}",
-                                style: individual == selectedIndividual
-                                    ? textStyleRegular.copyWith(
-                                        color: Colors.white,
-                                      )
-                                    : textStyleRegular,
-                              ),
-                            );
-                          }).toList(),
-                          onChanged: (individual) {
-                            setState(() {
-                              selectedIndividual = individual;
-                            });
-                          },
-                        );
-                      }),
+                      child: GetX<KitController>(
+                        builder: (controller) {
+                          return controller.individualList.isNotEmpty
+                              ? DropdownButton(
+                                  underline: const SizedBox(),
+                                  isExpanded: true,
+                                  value: selectedIndividual,
+                                  hint: Text(
+                                    "${controller.individualList.first.name} ${controller.individualList.first.relation == "own" ? "(You)" : ""}",
+                                    style: textStyleRegular.copyWith(
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  items: controller.individualList.map((individual) {
+                                    return DropdownMenuItem(
+                                      value: individual,
+                                      child: Text(
+                                        "${individual.name} ${individual.relation == "own" ? "(You)" : ""}",
+                                        style: individual == selectedIndividual
+                                            ? textStyleRegular.copyWith(
+                                                color: Colors.white,
+                                              )
+                                            : textStyleRegular,
+                                      ),
+                                    );
+                                  }).toList(),
+                                  onChanged: (individual) {
+                                    setState(() {
+                                      selectedIndividual = individual;
+                                    });
+                                  },
+                                )
+                              : LinearProgressIndicator(
+                                  color: MyTheme.colorPrimary,
+                                  backgroundColor: Colors.transparent,
+                                );
+                        },
+                      ),
                     ),
                   ),
                   SizedBox(
@@ -143,6 +150,7 @@ class _AddKitPageState extends State<AddKitPage> {
                   ),
                   GestureDetector(
                     onTap: () {
+                      selectedIndividual = null;
                       Get.to(() => const IndividualListPage());
                     },
                     child: RichText(
@@ -243,7 +251,9 @@ class _AddKitPageState extends State<AddKitPage> {
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.qr_code_scanner),
+                              const Icon(
+                                Icons.qr_code_scanner,
+                              ),
                               SizedBox(
                                 width: MyTheme.marginSmall,
                               ),

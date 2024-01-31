@@ -1,5 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/widgets/individual_item_widget.dart';
 import 'package:get/get.dart';
 
@@ -17,7 +21,9 @@ class IndividualListPage extends StatefulWidget {
 class _IndividualListPageState extends State<IndividualListPage> {
   static const List<String> choices = <String>[Constants.add];
   final TextEditingController _nameController = TextEditingController();
+  final kitController = Get.put(KitController());
   String? selectedRelation;
+  bool _isLoading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -39,24 +45,37 @@ class _IndividualListPageState extends State<IndividualListPage> {
           )
         ],
       ),
+      backgroundColor: MyTheme.colorBackground,
       body: Column(
         children: [
           Expanded(
             child: GetX<KitController>(
               builder: (controller) {
-                return ListView.builder(
-                  padding: EdgeInsets.zero,
-                  itemCount: controller.individualList.length,
-                  itemBuilder: (context, index) {
-                    //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
-                    return IndividualItemWidget(
-                      individual: controller.individualList[index],
-                      onClicked: () {
-                        showAddIndividualDialog();
-                      },
-                    );
-                  },
-                );
+                return _isLoading
+                    ? SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: MyTheme.colorPrimary,
+                            backgroundColor: Colors.white,
+                          ),
+                        ),
+                      )
+                    : ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: controller.individualList.length,
+                        itemBuilder: (context, index) {
+                          //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
+                          return IndividualItemWidget(
+                            individual: controller.individualList[index],
+                            onClicked: () {
+                              showAddIndividualDialog(
+                                individual: controller.individualList[index],
+                              );
+                            },
+                          );
+                        },
+                      );
               },
             ),
           ),
@@ -67,15 +86,23 @@ class _IndividualListPageState extends State<IndividualListPage> {
 
   void choiceAction(String choice) {
     if (choice == Constants.add) {
+      _nameController.text = "";
+      selectedRelation = null;
       showAddIndividualDialog();
     }
   }
 
-  Future showAddIndividualDialog() => showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
+  Future showAddIndividualDialog({Individual? individual}) async {
+    if (individual != null) {
+      _nameController.text = individual.name;
+      selectedRelation = individual.relation.capitalize;
+    }
+    showDialog(
+      context: context,
+      builder: (context) => StatefulBuilder(builder: (context, newSetState) {
+        return AlertDialog(
           title: Text(
-            "Add Family Member",
+            individual == null ? "Add Family Member" : "Update Family Member",
             style: textStyleTitle,
             textAlign: TextAlign.center,
           ),
@@ -83,6 +110,9 @@ class _IndividualListPageState extends State<IndividualListPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              SizedBox(
+                height: MyTheme.marginSmall,
+              ),
               Padding(
                 padding: const EdgeInsets.only(left: 2),
                 child: Text(
@@ -114,7 +144,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     underline: const SizedBox(),
                     isExpanded: true,
                     hint: Text(
-                      "Spouse",
+                      "Select Relation",
                       style: textStyleRegular.copyWith(
                         color: MyTheme.colorTextDark,
                       ),
@@ -132,8 +162,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     }).toList(),
                     onChanged: (relation) {
                       if (selectedRelation != relation) {
-                        print(relation);
-                        setState(() {
+                        newSetState(() {
                           selectedRelation = relation!;
                         });
                       }
@@ -164,15 +193,109 @@ class _IndividualListPageState extends State<IndividualListPage> {
               ),
             ),
             TextButton(
-              onPressed: () {},
+              onPressed: () {
+                if (_nameController.text.trim().isNotEmpty) {
+                  Navigator.pop(context);
+                  setState(() {
+                    _isLoading = true;
+                    individual == null
+                        ? addFamilyMember(name: _nameController.text, relation: selectedRelation!)
+                        : updateFamilyMember(
+                            id: individual.id, name: _nameController.text, relation: selectedRelation!);
+                  });
+                } else {
+                  _showSnackBar(title: "Error", message: "Enter name");
+                }
+              },
               child: Text(
-                "Add".toUpperCase(),
+                individual == null ? "Add".toUpperCase() : "Update".toUpperCase(),
                 style: textStyleSmall.copyWith(
                   color: MyTheme.colorPrimary,
                 ),
               ),
             ),
           ],
-        ),
-      );
+        );
+      }),
+    );
+  }
+
+  void addFamilyMember({required String name, required String relation}) async {
+    var response = await KitRepository().storeIndividual(name: name, relation: relation);
+    if (response.statusCode == 200) {
+      var responseBody = jsonDecode(response.body);
+      var message = responseBody['message'];
+      setState(() {
+        _isLoading = false;
+        _showSnackBar(title: "Success", message: message, isSuccess: true);
+        kitController.fetchIndividualList();
+      });
+    } else {
+      setState(() {
+        _isLoading = false;
+        formatErrorMessageAndShow(response.body);
+      });
+    }
+  }
+
+  void updateFamilyMember({required int id, required String name, required String relation}) async {
+    var response = await KitRepository().updateIndividual(id: id, name: name, relation: relation);
+    if (response.statusCode == 200) {
+      setState(() {
+        _isLoading = false;
+        _showSnackBar(title: "Success", message: "Family member has been updated", isSuccess: true);
+        kitController.fetchIndividualList();
+      });
+    } else {
+      setState(() {
+        _isLoading = false;
+        formatErrorMessageAndShow(response.body);
+      });
+    }
+  }
+
+  void formatErrorMessageAndShow(String body) {
+    var responseBody = jsonDecode(body);
+    var message = "";
+    if (responseBody['message'] != null) {
+      message = responseBody['message'].toString();
+    } else {
+      var errorMessage = responseBody['data'];
+      try {
+        var errorMap = responseBody['data'] as Map<String, dynamic>;
+        errorMap.forEach((key, value) {
+          if (value is Iterable) {
+            for (var data in value) {
+              message += "$data\n";
+            }
+          } else {
+            message += "$value\n";
+          }
+        });
+        message = message.substring(0, message.length - 1);
+      } catch (e) {
+        message = errorMessage.toString();
+      }
+    }
+    _showSnackBar(title: "Error", message: message);
+  }
+
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+    Get.snackbar(
+      title,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.white,
+      colorText: isSuccess ? Colors.green : Colors.red,
+      icon: isSuccess
+          ? const Icon(
+              Icons.check_box_outlined,
+              color: Colors.green,
+            )
+          : const Icon(
+              Icons.warning_amber,
+              color: Colors.red,
+            ),
+    );
+  }
 }
