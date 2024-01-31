@@ -10,9 +10,10 @@ import '../utils/constants.dart';
 import '../utils/variables.dart';
 
 class KitRepository {
-  Future<http.Response> addKit({required String kitCode}) async {
+  Future<http.Response> addKit({required String kitCode, required int individualId}) async {
     var postBody = jsonEncode({
       "code": kitCode,
+      "individual_id": individualId
     });
 
     var authHeaders = {
@@ -20,7 +21,7 @@ class KitRepository {
       "Content-Type": "application/json",
       "Authorization": "Bearer ${Variables.authToken}"
     };
-    Uri url = Uri.parse("${Constants.BASE_URL}/kits/store");
+    Uri url = Uri.parse("${Constants.BASE_URL}/v1/kits/store");
     final response = await http.post(url, headers: authHeaders, body: postBody);
     return response;
   }

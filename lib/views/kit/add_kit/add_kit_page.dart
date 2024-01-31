@@ -190,6 +190,9 @@ class _AddKitPageState extends State<AddKitPage> {
                         if (kitCode == "") {
                           _showSnackBar(title: "Kit code required", message: "Please enter your kit code");
                         } else {
+                          if (selectedIndividual == null && kitController.individualList.isNotEmpty) {
+                            selectedIndividual = kitController.individualList.first;
+                          }
                           setState(() {
                             _isLoading = true;
                             _addKit(kitCode);
@@ -274,7 +277,7 @@ class _AddKitPageState extends State<AddKitPage> {
   }
 
   Future<void> _addKit(kitCode) async {
-    var response = await KitRepository().addKit(kitCode: kitCode);
+    var response = await KitRepository().addKit(kitCode: kitCode, individualId: selectedIndividual!.id);
     if (response.statusCode == 200) {
       _showSnackBar(
         title: "Success",

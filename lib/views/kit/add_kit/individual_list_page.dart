@@ -200,8 +200,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     _isLoading = true;
                     individual == null
                         ? addFamilyMember(name: _nameController.text, relation: selectedRelation!)
-                        : updateFamilyMember(
-                            id: individual.id, name: _nameController.text, relation: selectedRelation!);
+                        : updateFamilyMember(id: individual.id, name: _nameController.text, relation: selectedRelation!);
                   });
                 } else {
                   _showSnackBar(title: "Error", message: "Enter name");
@@ -223,11 +222,9 @@ class _IndividualListPageState extends State<IndividualListPage> {
   void addFamilyMember({required String name, required String relation}) async {
     var response = await KitRepository().storeIndividual(name: name, relation: relation);
     if (response.statusCode == 200) {
-      var responseBody = jsonDecode(response.body);
-      var message = responseBody['message'];
       setState(() {
         _isLoading = false;
-        _showSnackBar(title: "Success", message: message, isSuccess: true);
+        _showSnackBar(title: "Success", message: "Family member successfully added", isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
