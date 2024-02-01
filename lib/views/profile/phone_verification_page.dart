@@ -39,7 +39,12 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
       backgroundColor: MyTheme.colorBackground,
       appBar: AppBar(
         backgroundColor: MyTheme.colorPrimary,
-        title: const Text("Phone number verification"),
+        title: const Text(
+          "Phone number verification",
+          style: TextStyle(
+            color: Colors.white,
+          ),
+        ),
       ),
       body: Container(
         margin: EdgeInsets.all(MyTheme.marginLarge),

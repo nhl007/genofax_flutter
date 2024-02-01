@@ -47,7 +47,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
       backgroundColor: MyTheme.colorBackground,
       appBar: AppBar(
         backgroundColor: MyTheme.colorPrimary,
-        title: const Text("Update Profile"),
+        title: const Text(
+          "Update Profile",
+          style: TextStyle(
+            color: Colors.white,
+          ),
+        ),
         actions: <Widget>[
           PopupMenuButton<String>(
             onSelected: choiceAction,

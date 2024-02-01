@@ -27,7 +27,12 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: MyTheme.colorPrimary,
-        title: const Text("Change Password"),
+        title: const Text(
+          "Change Password",
+          style: TextStyle(
+            color: Colors.white,
+          ),
+        ),
       ),
       backgroundColor: MyTheme.colorBackground,
       body: SingleChildScrollView(

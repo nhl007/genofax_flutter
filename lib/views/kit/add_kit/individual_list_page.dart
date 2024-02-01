@@ -19,7 +19,6 @@ class IndividualListPage extends StatefulWidget {
 }
 
 class _IndividualListPageState extends State<IndividualListPage> {
-  static const List<String> choices = <String>[Constants.add];
   final TextEditingController _nameController = TextEditingController();
   final kitController = Get.put(KitController());
   String? selectedRelation;
@@ -30,19 +29,27 @@ class _IndividualListPageState extends State<IndividualListPage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: MyTheme.colorPrimary,
-        title: const Text("Family Members"),
+        title: const Text(
+          "Family Members",
+          style: TextStyle(
+            color: Colors.white,
+          ),
+        ),
         actions: <Widget>[
-          PopupMenuButton<String>(
-            onSelected: choiceAction,
-            itemBuilder: (BuildContext context) {
-              return choices.map((String choice) {
-                return PopupMenuItem<String>(
-                  value: choice,
-                  child: Text(choice),
-                );
-              }).toList();
+          GestureDetector(
+            onTap: () {
+              _nameController.text = "";
+              selectedRelation = null;
+              showAddIndividualDialog();
             },
-          )
+            child: Text(
+              "Add   ",
+              style: textStyleLarge.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
         ],
       ),
       backgroundColor: MyTheme.colorBackground,
@@ -82,14 +89,6 @@ class _IndividualListPageState extends State<IndividualListPage> {
         ],
       ),
     );
-  }
-
-  void choiceAction(String choice) {
-    if (choice == Constants.add) {
-      _nameController.text = "";
-      selectedRelation = null;
-      showAddIndividualDialog();
-    }
   }
 
   Future showAddIndividualDialog({Individual? individual}) async {
