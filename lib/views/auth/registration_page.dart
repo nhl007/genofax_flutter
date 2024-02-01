@@ -342,6 +342,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
     } else if (password != confirmPassword) {
       _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with password");
     } else if (!_isCheckedPrivacyPolicy) {
+      _showSnackBar(title: "Attention required", message: "You have to accept our privacy policy");
+    } else if (!_isCheckedTermsAndConditions) {
       _showSnackBar(title: "Attention required", message: "You have to accept our terms & conditions");
     } else {
       setState(() {
