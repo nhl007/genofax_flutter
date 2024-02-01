@@ -193,7 +193,11 @@ class _IndividualListPageState extends State<IndividualListPage> {
             ),
             TextButton(
               onPressed: () {
-                if (_nameController.text.trim().isNotEmpty) {
+                if (selectedRelation == null) {
+                  _showSnackBar(title: "Error", message: "Select relation");
+                } else if (_nameController.text.trim().isEmpty) {
+                  _showSnackBar(title: "Error", message: "Enter name");
+                } else {
                   Navigator.pop(context);
                   setState(() {
                     _isLoading = true;
@@ -201,8 +205,6 @@ class _IndividualListPageState extends State<IndividualListPage> {
                         ? addFamilyMember(name: _nameController.text, relation: selectedRelation!)
                         : updateFamilyMember(id: individual.id, name: _nameController.text, relation: selectedRelation!);
                   });
-                } else {
-                  _showSnackBar(title: "Error", message: "Enter name");
                 }
               },
               child: Text(
