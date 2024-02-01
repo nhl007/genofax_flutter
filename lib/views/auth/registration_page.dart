@@ -2,11 +2,13 @@ import 'dart:convert';
 
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
+import 'package:genofax_flutter/utils/constants.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/login_page.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/user.dart';
 import '../../my_theme.dart';
@@ -22,6 +24,7 @@ class RegistrationPage extends StatefulWidget {
 class _RegistrationPageState extends State<RegistrationPage> {
   bool _isLoading = false;
   bool _isCheckedPrivacyPolicy = false;
+  bool _isCheckedTermsAndConditions = false;
 
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
@@ -135,7 +138,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       border: Border.all(color: MyTheme.colorBorder),
                     ),
                     height: 45,
-                    width: MediaQuery.of(context).size.width * 0.28,
+                    width: MediaQuery.of(context).size.width * 0.30,
                     child: CountryCodePicker(
                       onChanged: (code) {
                         countryCode = code.toString();
@@ -196,25 +199,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 child: CheckboxListTile(
                   contentPadding: EdgeInsets.zero,
                   controlAffinity: ListTileControlAffinity.leading,
-                  title: GestureDetector(
-                    onTap: () {
-                      _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
-                    },
-                    child: Html(
-                      data: privacyPolicyText,
-                      style: {
-                        "body": htmlTextStyle.copyWith(
-                          color: MyTheme.white,
-                          fontSize: FontSize(
-                            MyTheme.textSizeRegular,
-                          ),
-                        ),
-                      },
-                      onLinkTap: (url, _, __) {
-                        if (url != null) {
-                          _launchUrl(Uri.parse(url));
-                        }
-                      },
+                  title: Text(
+                    "I have read and agree to the Privacy Policy",
+                    style: textStyleRegular.copyWith(
+                      color: Colors.white,
                     ),
                   ),
                   dense: true,
@@ -222,9 +210,41 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   activeColor: MyTheme.colorPrimary,
                   checkColor: MyTheme.white,
                   onChanged: (isChecked) {
-                    setState(() {
-                      _isCheckedPrivacyPolicy = isChecked!;
-                    });
+                    if (isChecked == true) {
+                      showPrivacyPolicyDialog(context, true);
+                    } else {
+                      setState(() {
+                        _isCheckedPrivacyPolicy = false;
+                      });
+                    }
+                  },
+                ),
+              ),
+              Theme(
+                data: ThemeData(
+                  unselectedWidgetColor: MyTheme.colorBorder,
+                ),
+                child: CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(
+                    "I have read and agree to the Terms and Conditions",
+                    style: textStyleRegular.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                  dense: true,
+                  value: _isCheckedTermsAndConditions,
+                  activeColor: MyTheme.colorPrimary,
+                  checkColor: MyTheme.white,
+                  onChanged: (isChecked) {
+                    if (isChecked == true) {
+                      showPrivacyPolicyDialog(context, false);
+                    } else {
+                      setState(() {
+                        _isCheckedTermsAndConditions = false;
+                      });
+                    }
                   },
                 ),
               ),
@@ -404,9 +424,80 @@ class _RegistrationPageState extends State<RegistrationPage> {
     return {"name": name, "code": code, "dial_code": dialCode};
   }
 
-  Future<void> _launchUrl(url) async {
-    if (!await launchUrl(url)) {
-      throw 'Could not launch $url';
+  String getPrivacyPolicyFilename() {
+    if (Variables.isUserFromUSA) {
+      return Constants.PRIVACY_POLICY_US;
+    } else {
+      return Constants.PRIVACY_POLICY_AU;
+    }
+  }
+
+  String getTermsAndConditionsFilename() {
+    if (Variables.isUserFromUSA) {
+      return Constants.TERMS_AND_CONDITIONS_US;
+    } else {
+      return Constants.TERMS_AND_CONDITIONS_AU;
+    }
+  }
+
+  void showPrivacyPolicyDialog(BuildContext context, bool isPrivacyPolicy) async {
+    try {
+      final privacyPolicyContent =
+          await rootBundle.loadString(isPrivacyPolicy ? getPrivacyPolicyFilename() : getTermsAndConditionsFilename());
+      if (context.mounted) {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              insetPadding: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginSmall,
+                vertical: MyTheme.marginExtraLarge,
+              ),
+              content: SizedBox(
+                height: MediaQuery.of(context).size.height,
+                width: MediaQuery.of(context).size.width,
+                child: Scrollbar(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    child: Html(
+                      data: privacyPolicyContent,
+                      style: {
+                        "body": htmlTextStyle.copyWith(
+                          color: MyTheme.colorTextDark,
+                        ),
+                      },
+                    ),
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop(); // Close the dialog
+                  },
+                  child: const Text('Decline'),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    setState(() {
+                      if (isPrivacyPolicy) {
+                        _isCheckedPrivacyPolicy = true;
+                      } else {
+                        _isCheckedTermsAndConditions = true;
+                      }
+                    });
+                  },
+                  child: const Text('Accept'),
+                ),
+              ],
+            );
+          },
+        );
+      }
+    } catch (e) {
+      // Handle the error (e.g., show an error message)
+      print('Error: $e');
     }
   }
 }

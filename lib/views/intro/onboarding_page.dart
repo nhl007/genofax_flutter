@@ -205,7 +205,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
       margin: const EdgeInsets.only(right: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: currentIndex == index ? Theme.of(context).primaryColor : MyTheme.colorViewBackground,
+        color: currentIndex == index ? MyTheme.colorPrimary : MyTheme.colorViewBackground,
       ),
     );
   }

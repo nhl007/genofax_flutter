@@ -16,6 +16,12 @@ class Constants {
   static const String delete = 'Delete Account';
   static const String add = 'Add';
 
+  // Assets filename
+  static const PRIVACY_POLICY_AU = "assets/html/privacy_policy_au.html";
+  static const PRIVACY_POLICY_US = "assets/html/privacy_policy_us.html";
+  static const TERMS_AND_CONDITIONS_AU = "assets/html/terms_and_conditions_au.html";
+  static const TERMS_AND_CONDITIONS_US = "assets/html/terms_and_conditions_us.html";
+
   static const countryList = [
     "Australia",
     "Canada",

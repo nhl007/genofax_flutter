@@ -52,6 +52,7 @@ class MyApp extends StatelessWidget {
       title: Constants.APP_NAME,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        primaryColor: MyTheme.colorPrimary,
         appBarTheme: const AppBarTheme(
           iconTheme: IconThemeData(
             color: Colors.white, // Set the color to white or any other light color
