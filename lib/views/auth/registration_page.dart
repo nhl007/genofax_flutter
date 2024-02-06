@@ -26,6 +26,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
   bool _isCheckedPrivacyPolicy = false;
   bool _isCheckedTermsAndConditions = false;
 
+  bool _isPasswordEightCharacters = false;
+  bool _hasPasswordOneNumber = false;
+  bool _hasPasswordOnSpacialChar = false;
+  bool _hasPasswordOneUppercase = false;
+  bool _hasPasswordOneLowercase = false;
+
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
@@ -36,6 +42,41 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
   String countryCode = "+61";
   final privacyPolicyText = 'I have read and agree with <u>terms & conditions</u>';
+
+  onPasswordChanged(String password) {
+    final numericRegex = RegExp(r'[0-9]');
+    final uppercaseRegex = RegExp(r'[A-Z]');
+    final lowercaseRegex = RegExp(r'[a-z]');
+    final specialCharRegex = RegExp(r'[!@#%^&*(),.?":{}|<>]');
+
+    setState(() {
+      _hasPasswordOneNumber = false;
+      if (numericRegex.hasMatch(password)) {
+        _hasPasswordOneNumber = true;
+      }
+
+      _hasPasswordOnSpacialChar = false;
+      if (specialCharRegex.hasMatch(password)) {
+        _hasPasswordOnSpacialChar = true;
+      }
+
+      _hasPasswordOneUppercase = false;
+      if (uppercaseRegex.hasMatch(password)) {
+        _hasPasswordOneUppercase = true;
+      }
+
+      _hasPasswordOneLowercase = false;
+      if (lowercaseRegex.hasMatch(password)) {
+        _hasPasswordOneLowercase = true;
+      }
+
+      _isPasswordEightCharacters = false;
+      if (password.length >= 8) {
+        _isPasswordEightCharacters = true;
+      }
+
+    });
+  }
 
   @override
   void initState() {
