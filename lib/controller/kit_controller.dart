@@ -8,6 +8,8 @@ import '../model/nutrition_page_response.dart';
 
 class KitController extends GetxController {
   var kitList = <KitInfo>[].obs;
+  var myKitList = <KitInfo>[].obs;
+  var otherKitList = <KitInfo>[].obs;
   var individualList = <Individual>[].obs;
   var latestReport = <ReportItem>[].obs;
   var dashboardCards = <CardItem>[].obs;
@@ -22,6 +24,13 @@ class KitController extends GetxController {
   void fetchKitList() async {
     var kitListResponse = await KitRepository().getKitList();
     kitList.value = kitListResponse.data;
+  }
+
+  void fetchKitStatusList() async {
+    var kitListResponse = await KitRepository().getKitStatusList();
+    print(kitListResponse.otherKits);
+    myKitList.value = kitListResponse.myKits ?? [];
+    otherKitList.value = kitListResponse.otherKits ?? [];
   }
 
   void fetchIndividualList() async {
