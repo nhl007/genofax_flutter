@@ -41,6 +41,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   final TextEditingController firstNameEditingController = TextEditingController();
   final TextEditingController middleNameEditingController = TextEditingController();
   final TextEditingController lastNameEditingController = TextEditingController();
+  final TextEditingController feetEditingController = TextEditingController();
+  final TextEditingController inchEditingController = TextEditingController();
   DateTime? _selectedDate;
   var currentQuestionPos = 0;
   var totalQuestions = 0;
@@ -195,7 +197,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
                 Center(
                   child: Padding(
-                    padding: EdgeInsets.all(MyTheme.marginSmall),
+                    padding: EdgeInsets.all(
+                      MyTheme.marginSmall,
+                    ),
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width,
                       child: GetX<QuestionnaireController>(
@@ -906,6 +910,93 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
+  _getHeightLayout() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.max,
+      children: [
+        Container(
+          width: 70,
+          decoration: BoxDecoration(
+            color: MyTheme.colorItemBackground,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(8.0),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(MyTheme.marginSmall),
+            child: TextField(
+              keyboardType: TextInputType.number,
+              obscureText: false,
+              maxLines: 1,
+              textAlign: TextAlign.center,
+              style: textStyleRegular.copyWith(
+                color: MyTheme.colorTextDark,
+              ),
+              controller: feetEditingController,
+              onTap: () => feetEditingController.selection = TextSelection(
+                baseOffset: 0,
+                extentOffset: feetEditingController.value.text.length,
+              ),
+              decoration: const InputDecoration.collapsed(
+                hintText: "1 to 10",
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: MyTheme.marginExtraSmall,
+        ),
+        Text(
+          "Feet",
+          style: textStyleRegular,
+        ),
+        SizedBox(
+          width: MyTheme.marginMedium,
+        ),
+        Container(
+          width: 70,
+          decoration: BoxDecoration(
+            color: MyTheme.colorItemBackground,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(8.0),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(
+              MyTheme.marginSmall,
+            ),
+            child: TextField(
+              keyboardType: TextInputType.number,
+              obscureText: false,
+              maxLines: 1,
+              textAlign: TextAlign.center,
+              style: textStyleRegular.copyWith(
+                color: MyTheme.colorTextDark,
+              ),
+              controller: inchEditingController,
+              onTap: () => inchEditingController.selection = TextSelection(
+                baseOffset: 0,
+                extentOffset: inchEditingController.value.text.length,
+              ),
+              decoration: const InputDecoration.collapsed(
+                hintText: "0 to 11",
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: MyTheme.marginExtraSmall,
+        ),
+        Text(
+          "Inches",
+          style: textStyleRegular,
+        ),
+      ],
+    );
+  }
+
   _getToggleLayout(QuestionItem questionItem, List<String> labels) {
     answerType = labels[0].toLowerCase();
     if (questionItem.answer != null) {
@@ -984,7 +1075,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         padding: EdgeInsets.only(
           left: MyTheme.marginMedium,
           right: MyTheme.marginMedium,
-          bottom: MyTheme.marginMedium,
+          bottom: MyTheme.marginSmall,
           top: MyTheme.marginSmall,
         ),
         child: GestureDetector(
@@ -1257,6 +1348,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       return _getToggleLayout(questionItem, ["KG", "POUND"]);
     } else if (questionItem.type == "length") {
       return _getToggleLayout(questionItem, ["INCH", "CM"]);
+    } else if (questionItem.type == "height") {
+      return _getHeightLayout();
     } else if (questionItem.type == "duration") {
       return _getToggleLayout(questionItem, ["DAYS", "MONTHS", "YEARS"]);
     } else if (questionItem.type == "date") {
