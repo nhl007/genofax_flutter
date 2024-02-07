@@ -8,6 +8,7 @@ class InputFieldLight extends StatefulWidget {
   final TextEditingController? textEditingController;
   final bool isPassword;
   final bool isPhone;
+  final ValueChanged<String>? onTextChanged;
 
   const InputFieldLight({
     Key? key,
@@ -16,6 +17,7 @@ class InputFieldLight extends StatefulWidget {
     this.textEditingController,
     this.isPassword = false,
     this.isPhone = false,
+    this.onTextChanged,
   }) : super(key: key);
 
   @override
@@ -58,6 +60,11 @@ class _InputFieldLightState extends State<InputFieldLight> {
             border: Border.all(color: MyTheme.colorBorder),
           ),
           child: TextFormField(
+            onChanged: (value) {
+              if (widget.onTextChanged != null) {
+                widget.onTextChanged!(value);
+              }
+            },
             autofocus: false,
             obscureText: widget.isPassword && _isObscureText,
             cursorColor: Colors.white,

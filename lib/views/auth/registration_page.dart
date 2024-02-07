@@ -31,6 +31,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
   bool _hasPasswordOnSpacialChar = false;
   bool _hasPasswordOneUppercase = false;
   bool _hasPasswordOneLowercase = false;
+  bool _isPasswordValid = false;
 
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
@@ -47,7 +48,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
     final numericRegex = RegExp(r'[0-9]');
     final uppercaseRegex = RegExp(r'[A-Z]');
     final lowercaseRegex = RegExp(r'[a-z]');
-    final specialCharRegex = RegExp(r'[!@#%^&*(),.?":{}|<>]');
+    final specialCharRegex = RegExp(r'[!@#%^&*()_,.+=|/<>?";:`{}\[\]~-]');
 
     setState(() {
       _hasPasswordOneNumber = false;
@@ -75,6 +76,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
         _isPasswordEightCharacters = true;
       }
 
+      _isPasswordValid = _isPasswordEightCharacters &&
+          _hasPasswordOneLowercase &&
+          _hasPasswordOneUppercase &&
+          _hasPasswordOneNumber &&
+          _hasPasswordOnSpacialChar;
     });
   }
 
@@ -220,6 +226,119 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 hint: "Password",
                 isPassword: true,
                 textEditingController: _passwordController,
+                onTextChanged: onPasswordChanged,
+              ),
+              Visibility(
+                visible: !_isPasswordValid,
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _isPasswordEightCharacters ? Icons.check : Icons.close,
+                          color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "8 characters minimum",
+                          style: textStyleRegular.copyWith(
+                            color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _hasPasswordOneLowercase ? Icons.check : Icons.close,
+                          color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "One lowercase character",
+                          style: textStyleRegular.copyWith(
+                            color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _hasPasswordOneUppercase ? Icons.check : Icons.close,
+                          color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "One uppercase character",
+                          style: textStyleRegular.copyWith(
+                            color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _hasPasswordOneNumber ? Icons.check : Icons.close,
+                          color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "One number",
+                          style: textStyleRegular.copyWith(
+                            color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _hasPasswordOnSpacialChar ? Icons.check : Icons.close,
+                          color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "One special character",
+                          style: textStyleRegular.copyWith(
+                            color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                  ],
+                ),
               ),
               SizedBox(
                 height: MyTheme.marginMedium,
@@ -378,6 +497,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
       _showSnackBar(title: "Password required", message: "Enter password");
     } else if (password.length < 8) {
       _showSnackBar(title: "Password required", message: "Password must be at least 8 characters");
+    } else if (!_isPasswordValid) {
+      _showSnackBar(title: "Valid password required", message: "Please enter valid password");
     } else if (confirmPassword.isEmpty) {
       _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
     } else if (password != confirmPassword) {
