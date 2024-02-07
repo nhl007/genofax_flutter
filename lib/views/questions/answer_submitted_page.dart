@@ -79,7 +79,13 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                           Navigator.of(context).pop({'isSubmitted': true});
                         },
                         style: OutlinedButton.styleFrom(
-                          side: BorderSide(width: 1.0, color: MyTheme.colorTextDark),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          side: BorderSide(
+                            width: 1.0,
+                            color: MyTheme.colorTextDark,
+                          ),
                           minimumSize: const Size.fromHeight(45),
                         ),
                         child: Text(
@@ -109,9 +115,13 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                             );
                           }
                         },
+                        elevation: 0,
+                        hoverElevation: 0,
+                        focusElevation: 0,
+                        highlightElevation: 0,
                         color: MyTheme.colorPrimary,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                         minWidth: double.infinity,
                         height: 45,

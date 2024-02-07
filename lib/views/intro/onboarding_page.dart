@@ -126,7 +126,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                     Get.to(() => const PublicShopPage());
                   },
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   minWidth: double.infinity,
                   height: 45,
@@ -166,7 +166,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   },
                   style: OutlinedButton.styleFrom(
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     side: BorderSide(width: 1.0, color: MyTheme.white),
                     minimumSize: const Size.fromHeight(45),
