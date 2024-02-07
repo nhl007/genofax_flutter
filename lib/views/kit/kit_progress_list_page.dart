@@ -35,6 +35,16 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
               color: Colors.white,
             ),
           ),
+          leading: IconButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            splashRadius: 20,
+            icon: Icon(
+              Icons.arrow_back,
+              color: MyTheme.white,
+            ),
+          ),
           bottom: TabBar(
             tabs: [
               Text(

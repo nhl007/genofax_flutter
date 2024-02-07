@@ -145,12 +145,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           height: MyTheme.marginExtraLarge,
                         ),
                         MaterialButton(
+                          elevation: 0,
+                          hoverElevation: 0,
+                          focusElevation: 0,
+                          highlightElevation: 0,
                           onPressed: () {
                             if (!_isLoading) _getProductPurchaseUrl();
                           },
                           color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(4),
+                            borderRadius: BorderRadius.circular(8),
                           ),
                           minWidth: double.infinity,
                           height: 45,

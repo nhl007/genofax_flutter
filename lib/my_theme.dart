@@ -14,7 +14,7 @@ class MyTheme {
   static Color colorInsightBackground = const Color(0xFFCAFFF4);
   static Color colorViewBackground = const Color(0xFFD9D9D9);
   static Color colorCardBackground = const Color(0xFFF9F9F9);
-  static Color colorItemBackground = const Color(0xFFF4F4F4);
+  static Color colorItemBackground = const Color(0xFFEAE9E9);
   static Color colorHintTextDark = const Color(0xFF606060);
   static Color colorBorder = const Color(0xFF7D7D7D);
 

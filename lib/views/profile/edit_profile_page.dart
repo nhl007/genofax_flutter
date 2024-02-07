@@ -53,6 +53,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
             color: Colors.white,
           ),
         ),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          splashRadius: 20,
+          icon: Icon(
+            Icons.arrow_back,
+            color: MyTheme.white,
+          ),
+        ),
         actions: <Widget>[
           PopupMenuButton<String>(
             onSelected: choiceAction,

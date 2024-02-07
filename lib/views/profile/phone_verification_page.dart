@@ -45,6 +45,16 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
             color: Colors.white,
           ),
         ),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          splashRadius: 20,
+          icon: Icon(
+            Icons.arrow_back,
+            color: MyTheme.white,
+          ),
+        ),
       ),
       body: Container(
         margin: EdgeInsets.all(MyTheme.marginLarge),
