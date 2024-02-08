@@ -298,6 +298,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 answerType = "";
                                                 answerItemList.clear();
                                                 answerEditingController.clear();
+                                                isQuestionsEnd = false;
                                               });
                                             },
                                             icon: Icon(
@@ -386,16 +387,48 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
                                                   if (firstName.isEmpty) {
                                                     _showSnackBar(
-                                                        title: "First name required",
-                                                        message: "Please enter first name");
+                                                      title: "First name required",
+                                                      message: "Please enter first name",
+                                                    );
                                                   } else if (lastName.isEmpty) {
                                                     _showSnackBar(
-                                                        title: "Last name required", message: "Please enter last name");
+                                                      title: "Last name required",
+                                                      message: "Please enter last name",
+                                                    );
                                                   } else {
                                                     questionStack.push(currentQuestionId);
 
                                                     answer =
                                                         "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                    _collectAndSaveAnswer(false);
+                                                    _verifyNextQuestion(selectedOptionPos);
+                                                    selectedOptionPos = null;
+                                                    selectedItem = null;
+                                                    countrySelectedItem = null;
+                                                    tableAnswer.clear();
+                                                  }
+                                                } else if (currentQuestion?.type == "height") {
+                                                  var feet = feetEditingController.text.toString();
+                                                  var inch = inchEditingController.text.toString();
+                                                  if (feet.isEmpty || inch.isEmpty) {
+                                                    _showSnackBar(
+                                                      title: "Answer Required",
+                                                      message: "Please type your answer",
+                                                    );
+                                                  } else if (int.parse(feet) < 1 || int.parse(feet) > 10) {
+                                                    _showSnackBar(
+                                                      title: "Error",
+                                                      message: "Feet value must be less then or equal to 10",
+                                                    );
+                                                  } else if (int.parse(inch) < 0 || int.parse(inch) > 11) {
+                                                    _showSnackBar(
+                                                      title: "Error",
+                                                      message: "Inch value must be less then or equal to 11",
+                                                    );
+                                                  } else {
+                                                    questionStack.push(currentQuestionId);
+
+                                                    answer = "Feet->$feet;Inch->$inch";
                                                     _collectAndSaveAnswer(false);
                                                     _verifyNextQuestion(selectedOptionPos);
                                                     selectedOptionPos = null;
@@ -409,8 +442,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   answer = answerEditingController.text.toString();
                                                   if (answer.isEmpty) {
                                                     _showSnackBar(
-                                                        title: "Answer Required",
-                                                        message: "Please type / or select your answer");
+                                                      title: "Answer Required",
+                                                      message: "Please type / or select your answer",
+                                                    );
                                                   } else {
                                                     questionStack.push(currentQuestionId);
                                                     answer = "$answer ${answerType.toLowerCase()}";
@@ -425,12 +459,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     isOtherChecked &&
                                                     otherValue.isEmpty) {
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please specify in the text box");
+                                                    title: "Answer Required",
+                                                    message: "Please specify in the text box",
+                                                  );
                                                 } else if (answer.isEmpty && answerItemList.isEmpty) {
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please type / or select your answer");
+                                                    title: "Answer Required",
+                                                    message: "Please type / or select your answer",
+                                                  );
                                                 } else {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
@@ -447,8 +483,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 if (answer.isEmpty && answerItemList.isEmpty) {
                                                   isQuestionsEnd = true;
                                                   _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please type / or select your answer");
+                                                    title: "Answer Required",
+                                                    message: "Please type / or select your answer",
+                                                  );
                                                 } else {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(true);
@@ -910,7 +947,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
-  _getHeightLayout() {
+  _getHeightLayout(QuestionItem questionItem) {
+    if (questionItem.answer != null) {
+      var answerMap = HashMap<String, String>();
+      var height = questionItem.answer!.answer.toString().split(";");
+      for (var element in height) {
+        answerMap[element.split("->")[0]] = element.split("->").length < 2 ? "" : element.split("->")[1];
+      }
+
+      feetEditingController.text = answerMap["Feet"] ?? "";
+      inchEditingController.text = answerMap["Inch"] ?? "";
+    }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -1000,6 +1047,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _getToggleLayout(QuestionItem questionItem, List<String> labels) {
     answerType = labels[0].toLowerCase();
     if (questionItem.answer != null) {
+      print(questionItem.answer!.answer);
       answerEditingController.text = questionItem.answer!.answer;
 
       answerEditingController.text = questionItem.answer!.answer.replaceAll(RegExp("[^.0-9]"), "");
@@ -1349,7 +1397,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     } else if (questionItem.type == "length") {
       return _getToggleLayout(questionItem, ["INCH", "CM"]);
     } else if (questionItem.type == "height") {
-      return _getHeightLayout();
+      return _getHeightLayout(questionItem);
     } else if (questionItem.type == "duration") {
       return _getToggleLayout(questionItem, ["DAYS", "MONTHS", "YEARS"]);
     } else if (questionItem.type == "date") {
