@@ -462,6 +462,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     title: "Answer Required",
                                                     message: "Please specify in the text box",
                                                   );
+                                                } else if (currentQuestion?.type == "multiple" &&
+                                                    (currentQuestion?.maxSelect ?? answerItemList.length) !=
+                                                        answerItemList.length) {
+                                                  _showSnackBar(
+                                                    title: "Answer Required",
+                                                    message: "Please select ${currentQuestion?.maxSelect} options",
+                                                  );
                                                 } else if (answer.isEmpty && answerItemList.isEmpty) {
                                                   _showSnackBar(
                                                     title: "Answer Required",
