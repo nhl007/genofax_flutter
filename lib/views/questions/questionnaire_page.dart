@@ -966,7 +966,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   value: optionItem,
                   child: Text(
                     optionItem.title!,
-                    style: textStyleRegular,
+                    style: textStyleRegular.copyWith(
+                      color: MyTheme.colorTextDark,
+                    ),
                   ),
                 );
               }).toList(),
