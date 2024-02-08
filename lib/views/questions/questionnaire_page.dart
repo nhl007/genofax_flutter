@@ -486,6 +486,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     title: "Answer Required",
                                                     message: "Please type / or select your answer",
                                                   );
+                                                } else if (currentQuestion?.type == "length" ||
+                                                    currentQuestion?.type == "mass" ||
+                                                    currentQuestion?.type == "duration") {
+                                                  questionStack.push(currentQuestionId);
+                                                  answer = "$answer ${answerType.toLowerCase()}";
+                                                  _collectAndSaveAnswer(true);
                                                 } else {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(true);
@@ -1047,7 +1053,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _getToggleLayout(QuestionItem questionItem, List<String> labels) {
     answerType = labels[0].toLowerCase();
     if (questionItem.answer != null) {
-      print(questionItem.answer!.answer);
       answerEditingController.text = questionItem.answer!.answer;
 
       answerEditingController.text = questionItem.answer!.answer.replaceAll(RegExp("[^.0-9]"), "");
