@@ -35,6 +35,16 @@ class _IndividualListPageState extends State<IndividualListPage> {
             color: Colors.white,
           ),
         ),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          splashRadius: 20,
+          icon: Icon(
+            Icons.arrow_back,
+            color: MyTheme.white,
+          ),
+        ),
         actions: <Widget>[
           GestureDetector(
             onTap: () {
@@ -203,7 +213,8 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     _isLoading = true;
                     individual == null
                         ? addFamilyMember(name: _nameController.text, relation: selectedRelation!)
-                        : updateFamilyMember(id: individual.id, name: _nameController.text, relation: selectedRelation!);
+                        : updateFamilyMember(
+                            id: individual.id, name: _nameController.text, relation: selectedRelation!);
                   });
                 }
               },
@@ -225,7 +236,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        _showSnackBar(title: "Success", message: "Family member successfully added", isSuccess: true);
+        _showSnackBar(title: "Success", message: "Family member profile has been added", isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
@@ -241,7 +252,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        _showSnackBar(title: "Success", message: "Family member has been updated", isSuccess: true);
+        _showSnackBar(title: "Success", message: "Family member profile has been updated", isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
