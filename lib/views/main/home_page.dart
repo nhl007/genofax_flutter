@@ -1084,7 +1084,11 @@ class _HomePageState extends State<HomePage> {
                     focusElevation: 0,
                     highlightElevation: 0,
                     onPressed: () {
-                      Get.to(() => const QuestionCategoryPage());
+                      Get.to(
+                        () => QuestionCategoryPage(
+                          kitInfo: selectedKit ?? kitController.kitList.last,
+                        ),
+                      );
                     },
                     color: Colors.black,
                     shape: RoundedRectangleBorder(

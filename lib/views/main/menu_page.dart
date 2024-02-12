@@ -192,7 +192,7 @@ class _MenuPageState extends State<MenuPage> {
                       GestureDetector(
                         onTap: () {
                           if (Variables.hasKit) {
-                            Get.to(() => const QuestionCategoryPage());
+                            Get.to(() => QuestionCategoryPage());
                           }
                         },
                         child: Text(

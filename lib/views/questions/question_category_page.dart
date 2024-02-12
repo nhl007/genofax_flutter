@@ -9,7 +9,9 @@ import '../../my_theme.dart';
 import '../../widgets/question_category_item_widget.dart';
 
 class QuestionCategoryPage extends StatefulWidget {
-  const QuestionCategoryPage({Key? key}) : super(key: key);
+  KitInfo? kitInfo;
+
+  QuestionCategoryPage({Key? key, this.kitInfo}) : super(key: key);
 
   @override
   State<QuestionCategoryPage> createState() => _QuestionCategoryPageState();
@@ -30,6 +32,7 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
   void initState() {
     super.initState();
     _loadKitList();
+    selectedKit = widget.kitInfo;
   }
 
   @override
@@ -50,7 +53,9 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                     Stack(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 30),
+                          padding: const EdgeInsets.only(
+                            bottom: 30,
+                          ),
                           child: Card(
                             color: MyTheme.white,
                             child: Container(
@@ -303,7 +308,9 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                       child: Padding(
                                         padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
                                         child: DropdownButton(
-                                          value: selectedKit,
+                                          value: kitList.firstWhere(
+                                            (element) => selectedKit?.id == element.id,
+                                          ),
                                           underline: const SizedBox(),
                                           isExpanded: true,
                                           hint: Text(

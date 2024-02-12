@@ -80,7 +80,9 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
                               kitInfo: controller.myKitList[index],
                               onClicked: () {
                                 if (controller.myKitList[index].resultPublishedAt == null) {
-                                  Get.to(const QuestionCategoryPage());
+                                  Get.to(QuestionCategoryPage(
+                                    kitInfo: controller.myKitList[index],
+                                  ));
                                 } else {
                                   Get.to(const KitReportDownloadPage());
                                 }
@@ -116,7 +118,9 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
                               kitInfo: controller.otherKitList[index],
                               onClicked: () {
                                 if (controller.myKitList[index].resultPublishedAt == null) {
-                                  Get.to(const QuestionCategoryPage());
+                                  Get.to(QuestionCategoryPage(
+                                    kitInfo: controller.myKitList[index],
+                                  ));
                                 } else {
                                   Get.to(const KitReportDownloadPage());
                                 }
