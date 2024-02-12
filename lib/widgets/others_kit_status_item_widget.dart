@@ -85,24 +85,24 @@ class OthersKitStatusItemWidget extends StatelessWidget {
             ),
             SizedBox(
               width: double.infinity,
-              child: MaterialButton(
-                elevation: 0,
-                hoverElevation: 0,
-                focusElevation: 0,
-                highlightElevation: 0,
-                onPressed: (){
-
-                },
-                color: MyTheme.colorPrimary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                height: 40,
-                child: Text(
-                  kitInfo.resultPublishedAt == null ? "Complete Questionnaire" : "Download Report",
-                  style: TextStyle(
-                    color: MyTheme.white,
-                    fontSize: MyTheme.textSizeSmall,
+              child: Center(
+                child: MaterialButton(
+                  elevation: 0,
+                  hoverElevation: 0,
+                  focusElevation: 0,
+                  highlightElevation: 0,
+                  onPressed: onClicked,
+                  color: MyTheme.colorPrimary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  height: 40,
+                  child: Text(
+                    kitInfo.resultPublishedAt == null ? "Complete Questionnaire" : "Download Report",
+                    style: TextStyle(
+                      color: MyTheme.white,
+                      fontSize: MyTheme.textSizeSmall,
+                    ),
                   ),
                 ),
               ),

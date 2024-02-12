@@ -20,6 +20,7 @@ class KitController extends GetxController {
   var bacteriaList = <ProbioticBacterium>[].obs;
   var foodList = <Food>[].obs;
   var gutHealthText = "".obs;
+  var isLoadingKitStatus = true.obs;
 
   void fetchKitList() async {
     var kitListResponse = await KitRepository().getKitList();
@@ -28,9 +29,9 @@ class KitController extends GetxController {
 
   void fetchKitStatusList() async {
     var kitListResponse = await KitRepository().getKitStatusList();
-    print(kitListResponse.otherKits);
     myKitList.value = kitListResponse.myKits ?? [];
     otherKitList.value = kitListResponse.otherKits ?? [];
+    isLoadingKitStatus.value = false;
   }
 
   void fetchIndividualList() async {

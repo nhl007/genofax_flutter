@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
+import 'package:genofax_flutter/views/questions/question_category_page.dart';
 import 'package:get/get.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../my_theme.dart';
-import '../../widgets/kit_progress_item_widget.dart';
 import '../../widgets/others_kit_status_item_widget.dart';
 
 class KitProgressListPage extends StatefulWidget {
@@ -46,19 +47,19 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
             ),
           ),
           bottom: TabBar(
-            tabs: [
-              Text(
-                "Kits In My Journey",
-                style: textStyleLarge.copyWith(
-                  color: Colors.white,
-                ),
+            unselectedLabelColor: MyTheme.textFieldGrey,
+            labelStyle: textStyleLarge.copyWith(
+              color: Colors.white,
+            ),
+            indicatorSize: TabBarIndicatorSize.tab,
+            indicatorColor: MyTheme.white,
+            tabs: const [
+              Tab(
+                text: "Kits In My Journey",
               ),
-              Text(
-                "Kits Given To Others",
-                style: textStyleLarge.copyWith(
-                  color: Colors.white,
-                ),
-              ),
+              Tab(
+                text: "Kits Given To Others",
+              )
             ],
           ),
         ),
@@ -77,18 +78,27 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
                           itemBuilder: (context, index) {
                             return OthersKitStatusItemWidget(
                               kitInfo: controller.myKitList[index],
+                              onClicked: () {
+                                if (controller.myKitList[index].resultPublishedAt == null) {
+                                  Get.to(const QuestionCategoryPage());
+                                } else {
+                                  Get.to(const KitReportDownloadPage());
+                                }
+                              },
                             );
                           },
                         )
-                      : SizedBox(
-                          width: context.width,
-                          height: context.height * 0.7,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: MyTheme.colorPrimary,
-                            ),
-                          ),
-                        );
+                      : controller.isLoadingKitStatus.isTrue
+                          ? SizedBox(
+                              width: context.width,
+                              height: context.height * 0.7,
+                              child: Center(
+                                child: CircularProgressIndicator(
+                                  color: MyTheme.colorPrimary,
+                                ),
+                              ),
+                            )
+                          : _getEmptyLayout();
                 },
               ),
             ),
@@ -104,23 +114,60 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
                           itemBuilder: (context, index) {
                             return OthersKitStatusItemWidget(
                               kitInfo: controller.otherKitList[index],
+                              onClicked: () {
+                                if (controller.myKitList[index].resultPublishedAt == null) {
+                                  Get.to(const QuestionCategoryPage());
+                                } else {
+                                  Get.to(const KitReportDownloadPage());
+                                }
+                              },
                             );
                           },
                         )
-                      : SizedBox(
-                          width: context.width,
-                          height: context.height * 0.7,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: MyTheme.colorPrimary,
-                            ),
-                          ),
-                        );
+                      : controller.isLoadingKitStatus.isTrue
+                          ? SizedBox(
+                              width: context.width,
+                              height: context.height * 0.7,
+                              child: Center(
+                                child: CircularProgressIndicator(
+                                  color: MyTheme.colorPrimary,
+                                ),
+                              ),
+                            )
+                          : _getEmptyLayout();
                 },
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  _getEmptyLayout() {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: Column(
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image.asset(
+            "assets/icons/ic_empty.png",
+            height: 150,
+            width: 150,
+          ),
+          SizedBox(
+            height: MyTheme.marginSmall,
+          ),
+          Text(
+            "Nothing to show",
+            style: textStyleRegular,
+          ),
+          SizedBox(
+            height: MyTheme.marginExtraLarge,
+          ),
+        ],
       ),
     );
   }
