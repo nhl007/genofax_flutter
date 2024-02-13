@@ -7,9 +7,7 @@ class QuestionCategoryItemWidget extends StatelessWidget {
   QuestionModuleItem questionModuleItem;
   VoidCallback onClicked;
 
-  QuestionCategoryItemWidget(
-      {Key? key, required this.questionModuleItem, required this.onClicked})
-      : super(key: key);
+  QuestionCategoryItemWidget({Key? key, required this.questionModuleItem, required this.onClicked}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +19,7 @@ class QuestionCategoryItemWidget extends StatelessWidget {
           horizontal: MyTheme.marginRegular,
         ),
         child: Card(
+          color: MyTheme.white,
           elevation: 3,
           child: Padding(
             padding: EdgeInsets.all(MyTheme.marginMedium),

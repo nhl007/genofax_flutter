@@ -17,6 +17,7 @@ class ProductItemWidget extends StatelessWidget {
         vertical: MyTheme.marginExtraSmall,
       ),
       child: Card(
+        color: MyTheme.white,
         elevation: 5,
         child: InkWell(
           onTap: onClicked,

@@ -125,6 +125,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           height: MyTheme.marginLarge,
                         ),
                         Card(
+                          color: MyTheme.white,
                           elevation: 3,
                           child: Padding(
                             padding: EdgeInsets.all(MyTheme.marginRegular),
@@ -462,6 +463,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                   ),
                 ),
                 Card(
+                  color: MyTheme.white,
                   elevation: 3,
                   child: Padding(
                     padding: EdgeInsets.symmetric(

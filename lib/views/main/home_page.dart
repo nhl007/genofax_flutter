@@ -21,7 +21,7 @@ import '../../widgets/food_item_widget.dart';
 import '../../widgets/report_item_widget.dart';
 import '../../widgets/supplement_item_widget.dart';
 import '../intro/onboarding_page.dart';
-import '../kit/add_kit_page.dart';
+import '../kit/add_kit/add_kit_page.dart';
 import '../kit/food_page.dart';
 import '../kit/kit_report_details_page.dart';
 import '../kit/kit_report_download_page.dart';
@@ -40,7 +40,6 @@ class _HomePageState extends State<HomePage> {
   var navigationController = Get.put(NavigationController());
   var faqController = Get.put(FaqController());
 
-  final _supplementList = [];
   var healthSummery = "";
   var greetingText = "";
   var isProbioticsAvailable = false;
@@ -133,6 +132,7 @@ class _HomePageState extends State<HomePage> {
                                     height: 200,
                                     child: GetX<AuthController>(builder: (controller) {
                                       return Card(
+                                        color: MyTheme.white,
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
@@ -220,6 +220,7 @@ class _HomePageState extends State<HomePage> {
                                       height: 200,
                                       child: GetX<AuthController>(builder: (controller) {
                                         return Card(
+                                          color: MyTheme.white,
                                           elevation: 3,
                                           child: Padding(
                                             padding: const EdgeInsets.only(
@@ -287,6 +288,7 @@ class _HomePageState extends State<HomePage> {
                                     height: 200,
                                     child: GetX<AuthController>(builder: (controller) {
                                       return Card(
+                                        color: MyTheme.white,
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
@@ -372,6 +374,7 @@ class _HomePageState extends State<HomePage> {
                                     height: 200,
                                     child: GetX<AuthController>(builder: (controller) {
                                       return Card(
+                                        color: MyTheme.white,
                                         elevation: 3,
                                         child: Padding(
                                           padding: const EdgeInsets.all(12),
@@ -475,6 +478,7 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginRegular,
                           ),
                           Card(
+                            color: MyTheme.white,
                             elevation: 3,
                             child: Padding(
                               padding: EdgeInsets.only(
@@ -525,6 +529,7 @@ class _HomePageState extends State<HomePage> {
                             height: MyTheme.marginRegular,
                           ),
                           Card(
+                            color: MyTheme.white,
                             elevation: 3,
                             child: Padding(
                               padding: EdgeInsets.symmetric(
@@ -591,6 +596,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                     SliverToBoxAdapter(
                       child: Card(
+                        color: MyTheme.white,
                         elevation: 3,
                         child: Padding(
                           padding: EdgeInsets.symmetric(
@@ -650,7 +656,7 @@ class _HomePageState extends State<HomePage> {
                                 height: MyTheme.marginMedium,
                               ),
                               SizedBox(
-                                height: 130,
+                                height: 140,
                                 child: buildSupplementList(context),
                               ),
                               SizedBox(
@@ -1040,6 +1046,7 @@ class _HomePageState extends State<HomePage> {
             },
           ),
           Card(
+            color: MyTheme.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 MyTheme.cornerRadiusLarge,
@@ -1077,7 +1084,11 @@ class _HomePageState extends State<HomePage> {
                     focusElevation: 0,
                     highlightElevation: 0,
                     onPressed: () {
-                      Get.to(() => const QuestionCategoryPage());
+                      Get.to(
+                        () => QuestionCategoryPage(
+                          kitInfo: selectedKit ?? kitController.kitList.last,
+                        ),
+                      );
                     },
                     color: Colors.black,
                     shape: RoundedRectangleBorder(
@@ -1100,6 +1111,7 @@ class _HomePageState extends State<HomePage> {
             height: MyTheme.marginSmall,
           ),
           Card(
+            color: MyTheme.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 MyTheme.cornerRadiusLarge,
@@ -1208,8 +1220,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   buildSupplementList(context) {
-    if (_supplementList.isEmpty) {
-      _supplementList.add(
+    if (kitController.supplementList.isEmpty) {
+      kitController.supplementList.add(
         Supplement(id: 0, name: "Not Recommended", capsule_count: "", benefits: "", descriptions: ""),
       );
     }
@@ -1218,11 +1230,11 @@ class _HomePageState extends State<HomePage> {
         padding: EdgeInsets.only(bottom: MyTheme.marginSmall),
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
-          itemCount: _supplementList.length,
+          itemCount: kitController.supplementList.length,
           itemExtent: 180,
           itemBuilder: (context, index) {
             return SupplementItemWidget(
-              supplement: _supplementList[index],
+              supplement: kitController.supplementList[index],
             );
           },
         ),

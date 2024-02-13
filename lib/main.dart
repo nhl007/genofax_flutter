@@ -53,6 +53,11 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primaryColor: MyTheme.colorPrimary,
+        appBarTheme: const AppBarTheme(
+          iconTheme: IconThemeData(
+            color: Colors.white, // Set the color to white or any other light color
+          ),
+        ),
       ),
       home: const SplashScreen(),
     );

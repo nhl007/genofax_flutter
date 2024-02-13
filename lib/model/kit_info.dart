@@ -2,6 +2,8 @@ import 'dart:convert';
 
 KitListResponse kitListResponseFromJson(String str) => KitListResponse.fromJson(json.decode(str));
 
+KitStatusListResponse kitStatusListResponseFromJson(String str) => KitStatusListResponse.fromJson(json.decode(str));
+
 String kitListResponseToJson(KitListResponse data) => json.encode(data.toJson());
 
 class KitListResponse {
@@ -21,6 +23,30 @@ class KitListResponse {
   Map<String, dynamic> toJson() => {
         "success": success,
         "data": List<dynamic>.from(data.map((x) => x.toJson())),
+      };
+}
+
+class KitStatusListResponse {
+  KitStatusListResponse({
+    required this.success,
+    required this.myKits,
+    required this.otherKits,
+  });
+
+  bool success;
+  List<KitInfo>? myKits;
+  List<KitInfo>? otherKits;
+
+  factory KitStatusListResponse.fromJson(Map<String, dynamic> json) => KitStatusListResponse(
+        success: json["success"],
+        myKits: json["my_kits"] == null ? null : List<KitInfo>.from(json["my_kits"].map((x) => KitInfo.fromJson(x))),
+        otherKits: json["other_kits"] == null ? null : List<KitInfo>.from(json["other_kits"].map((x) => KitInfo.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "my_kits": myKits == null ? null : List<dynamic>.from(myKits!.map((x) => x.toJson())),
+        "other_kits": otherKits == null ? null : List<dynamic>.from(otherKits!.map((x) => x.toJson())),
       };
 }
 
@@ -137,6 +163,28 @@ class ProductType {
         "id": id,
         "name": name,
         "sample_source": sampleSource,
+      };
+}
+
+IndividualListResponse individualListResponseFromJson(String str) => IndividualListResponse.fromJson(json.decode(str));
+
+class IndividualListResponse {
+  IndividualListResponse({
+    required this.success,
+    required this.data,
+  });
+
+  bool success;
+  List<Individual> data;
+
+  factory IndividualListResponse.fromJson(Map<String, dynamic> json) => IndividualListResponse(
+        success: json["success"],
+        data: List<Individual>.from(json["data"].map((x) => Individual.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "data": List<dynamic>.from(data.map((x) => x.toJson())),
       };
 }
 

@@ -2,11 +2,13 @@ import 'dart:convert';
 
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
+import 'package:genofax_flutter/utils/constants.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/login_page.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/user.dart';
 import '../../my_theme.dart';
@@ -22,6 +24,14 @@ class RegistrationPage extends StatefulWidget {
 class _RegistrationPageState extends State<RegistrationPage> {
   bool _isLoading = false;
   bool _isCheckedPrivacyPolicy = false;
+  bool _isCheckedTermsAndConditions = false;
+
+  bool _isPasswordEightCharacters = false;
+  bool _hasPasswordOneNumber = false;
+  bool _hasPasswordOnSpacialChar = false;
+  bool _hasPasswordOneUppercase = false;
+  bool _hasPasswordOneLowercase = false;
+  bool _isPasswordValid = false;
 
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
@@ -33,6 +43,46 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
   String countryCode = "+61";
   final privacyPolicyText = 'I have read and agree with <u>terms & conditions</u>';
+
+  onPasswordChanged(String password) {
+    final numericRegex = RegExp(r'[0-9]');
+    final uppercaseRegex = RegExp(r'[A-Z]');
+    final lowercaseRegex = RegExp(r'[a-z]');
+    final specialCharRegex = RegExp(r'[!@#%^&*()_,.+=|/<>?";:`{}\[\]~-]');
+
+    setState(() {
+      _hasPasswordOneNumber = false;
+      if (numericRegex.hasMatch(password)) {
+        _hasPasswordOneNumber = true;
+      }
+
+      _hasPasswordOnSpacialChar = false;
+      if (specialCharRegex.hasMatch(password)) {
+        _hasPasswordOnSpacialChar = true;
+      }
+
+      _hasPasswordOneUppercase = false;
+      if (uppercaseRegex.hasMatch(password)) {
+        _hasPasswordOneUppercase = true;
+      }
+
+      _hasPasswordOneLowercase = false;
+      if (lowercaseRegex.hasMatch(password)) {
+        _hasPasswordOneLowercase = true;
+      }
+
+      _isPasswordEightCharacters = false;
+      if (password.length >= 8) {
+        _isPasswordEightCharacters = true;
+      }
+
+      _isPasswordValid = _isPasswordEightCharacters &&
+          _hasPasswordOneLowercase &&
+          _hasPasswordOneUppercase &&
+          _hasPasswordOneNumber &&
+          _hasPasswordOnSpacialChar;
+    });
+  }
 
   @override
   void initState() {
@@ -135,7 +185,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       border: Border.all(color: MyTheme.colorBorder),
                     ),
                     height: 45,
-                    width: MediaQuery.of(context).size.width * 0.28,
+                    width: MediaQuery.of(context).size.width * 0.30,
                     child: CountryCodePicker(
                       onChanged: (code) {
                         countryCode = code.toString();
@@ -176,6 +226,119 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 hint: "Password",
                 isPassword: true,
                 textEditingController: _passwordController,
+                onTextChanged: onPasswordChanged,
+              ),
+              Visibility(
+                visible: !_isPasswordValid,
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _isPasswordEightCharacters ? Icons.check : Icons.close,
+                          color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "8 characters minimum",
+                          style: textStyleRegular.copyWith(
+                            color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _hasPasswordOneLowercase ? Icons.check : Icons.close,
+                          color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "One lowercase character",
+                          style: textStyleRegular.copyWith(
+                            color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _hasPasswordOneUppercase ? Icons.check : Icons.close,
+                          color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "One uppercase character",
+                          style: textStyleRegular.copyWith(
+                            color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _hasPasswordOneNumber ? Icons.check : Icons.close,
+                          color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "One number",
+                          style: textStyleRegular.copyWith(
+                            color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginSmall,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          _hasPasswordOnSpacialChar ? Icons.check : Icons.close,
+                          color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          size: 22,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "One special character",
+                          style: textStyleRegular.copyWith(
+                            color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                          ),
+                        )
+                      ],
+                    ),
+                  ],
+                ),
               ),
               SizedBox(
                 height: MyTheme.marginMedium,
@@ -196,25 +359,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 child: CheckboxListTile(
                   contentPadding: EdgeInsets.zero,
                   controlAffinity: ListTileControlAffinity.leading,
-                  title: GestureDetector(
-                    onTap: () {
-                      _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
-                    },
-                    child: Html(
-                      data: privacyPolicyText,
-                      style: {
-                        "body": htmlTextStyle.copyWith(
-                          color: MyTheme.white,
-                          fontSize: FontSize(
-                            MyTheme.textSizeRegular,
-                          ),
-                        ),
-                      },
-                      onLinkTap: (url, _, __) {
-                        if (url != null) {
-                          _launchUrl(Uri.parse(url));
-                        }
-                      },
+                  title: Text(
+                    "I have read and agree to the Privacy Policy",
+                    style: textStyleRegular.copyWith(
+                      color: Colors.white,
                     ),
                   ),
                   dense: true,
@@ -222,9 +370,41 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   activeColor: MyTheme.colorPrimary,
                   checkColor: MyTheme.white,
                   onChanged: (isChecked) {
-                    setState(() {
-                      _isCheckedPrivacyPolicy = isChecked!;
-                    });
+                    if (isChecked == true) {
+                      showPrivacyPolicyDialog(context, true);
+                    } else {
+                      setState(() {
+                        _isCheckedPrivacyPolicy = false;
+                      });
+                    }
+                  },
+                ),
+              ),
+              Theme(
+                data: ThemeData(
+                  unselectedWidgetColor: MyTheme.colorBorder,
+                ),
+                child: CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(
+                    "I have read and agree to the Terms and Conditions",
+                    style: textStyleRegular.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                  dense: true,
+                  value: _isCheckedTermsAndConditions,
+                  activeColor: MyTheme.colorPrimary,
+                  checkColor: MyTheme.white,
+                  onChanged: (isChecked) {
+                    if (isChecked == true) {
+                      showPrivacyPolicyDialog(context, false);
+                    } else {
+                      setState(() {
+                        _isCheckedTermsAndConditions = false;
+                      });
+                    }
                   },
                 ),
               ),
@@ -317,11 +497,15 @@ class _RegistrationPageState extends State<RegistrationPage> {
       _showSnackBar(title: "Password required", message: "Enter password");
     } else if (password.length < 8) {
       _showSnackBar(title: "Password required", message: "Password must be at least 8 characters");
+    } else if (!_isPasswordValid) {
+      _showSnackBar(title: "Valid password required", message: "Please enter valid password");
     } else if (confirmPassword.isEmpty) {
       _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
     } else if (password != confirmPassword) {
       _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with password");
     } else if (!_isCheckedPrivacyPolicy) {
+      _showSnackBar(title: "Attention required", message: "You have to accept our privacy policy");
+    } else if (!_isCheckedTermsAndConditions) {
       _showSnackBar(title: "Attention required", message: "You have to accept our terms & conditions");
     } else {
       setState(() {
@@ -404,9 +588,80 @@ class _RegistrationPageState extends State<RegistrationPage> {
     return {"name": name, "code": code, "dial_code": dialCode};
   }
 
-  Future<void> _launchUrl(url) async {
-    if (!await launchUrl(url)) {
-      throw 'Could not launch $url';
+  String getPrivacyPolicyFilename() {
+    if (Variables.isUserFromUSA) {
+      return Constants.PRIVACY_POLICY_US;
+    } else {
+      return Constants.PRIVACY_POLICY_AU;
+    }
+  }
+
+  String getTermsAndConditionsFilename() {
+    if (Variables.isUserFromUSA) {
+      return Constants.TERMS_AND_CONDITIONS_US;
+    } else {
+      return Constants.TERMS_AND_CONDITIONS_AU;
+    }
+  }
+
+  void showPrivacyPolicyDialog(BuildContext context, bool isPrivacyPolicy) async {
+    try {
+      final privacyPolicyContent =
+          await rootBundle.loadString(isPrivacyPolicy ? getPrivacyPolicyFilename() : getTermsAndConditionsFilename());
+      if (context.mounted) {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              insetPadding: EdgeInsets.symmetric(
+                horizontal: MyTheme.marginSmall,
+                vertical: MyTheme.marginExtraLarge,
+              ),
+              content: SizedBox(
+                height: MediaQuery.of(context).size.height,
+                width: MediaQuery.of(context).size.width,
+                child: Scrollbar(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    child: Html(
+                      data: privacyPolicyContent,
+                      style: {
+                        "body": htmlTextStyle.copyWith(
+                          color: MyTheme.colorTextDark,
+                        ),
+                      },
+                    ),
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop(); // Close the dialog
+                  },
+                  child: const Text('Decline'),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    setState(() {
+                      if (isPrivacyPolicy) {
+                        _isCheckedPrivacyPolicy = true;
+                      } else {
+                        _isCheckedTermsAndConditions = true;
+                      }
+                    });
+                  },
+                  child: const Text('Accept'),
+                ),
+              ],
+            );
+          },
+        );
+      }
+    } catch (e) {
+      // Handle the error (e.g., show an error message)
+      print('Error: $e');
     }
   }
 }

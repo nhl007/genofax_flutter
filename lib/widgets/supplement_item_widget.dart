@@ -10,14 +10,18 @@ class SupplementItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(MyTheme.marginExtraSmall),
+      padding: EdgeInsets.all(
+        MyTheme.marginExtraSmall,
+      ),
       child: Container(
         decoration: BoxDecoration(
           border: Border.all(
             color: MyTheme.colorViewBackground,
             width: 1.5,
           ),
-          borderRadius: const BorderRadius.all(Radius.circular(4)),
+          borderRadius: const BorderRadius.all(
+            Radius.circular(4),
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(12),

@@ -8,6 +8,9 @@ import '../model/nutrition_page_response.dart';
 
 class KitController extends GetxController {
   var kitList = <KitInfo>[].obs;
+  var myKitList = <KitInfo>[].obs;
+  var otherKitList = <KitInfo>[].obs;
+  var individualList = <Individual>[].obs;
   var latestReport = <ReportItem>[].obs;
   var dashboardCards = <CardItem>[].obs;
   var microbiomeReport = <ReportItem>[].obs;
@@ -17,10 +20,23 @@ class KitController extends GetxController {
   var bacteriaList = <ProbioticBacterium>[].obs;
   var foodList = <Food>[].obs;
   var gutHealthText = "".obs;
+  var isLoadingKitStatus = true.obs;
 
   void fetchKitList() async {
-    var userProfileResponse = await KitRepository().getKitList();
-    kitList.value = userProfileResponse.data;
+    var kitListResponse = await KitRepository().getKitList();
+    kitList.value = kitListResponse.data;
+  }
+
+  void fetchKitStatusList() async {
+    var kitListResponse = await KitRepository().getKitStatusList();
+    myKitList.value = kitListResponse.myKits ?? [];
+    otherKitList.value = kitListResponse.otherKits ?? [];
+    isLoadingKitStatus.value = false;
+  }
+
+  void fetchIndividualList() async {
+    var individualListResponse = await KitRepository().getIndividualList();
+    individualList.value = individualListResponse.data;
   }
 
   void fetchLatestReport() async {
@@ -45,7 +61,6 @@ class KitController extends GetxController {
   void fetchDashboardReport() async {
     var dashboardResponse = await KitRepository().getHomePageInfoResponse();
     dashboardCards.value = dashboardResponse.cards;
-    gutHealthText.value =
-        dashboardResponse.additionalReport.scoreSummaryText ?? "";
+    gutHealthText.value = dashboardResponse.additionalReport.scoreSummaryText ?? "";
   }
 }

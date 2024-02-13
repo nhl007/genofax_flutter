@@ -105,6 +105,7 @@ class _FoodPageState extends State<FoodPage> {
           ),
           SliverToBoxAdapter(
             child: Card(
+              color: MyTheme.white,
               elevation: 3,
               child: Padding(
                 padding: EdgeInsets.symmetric(

@@ -23,6 +23,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
         vertical: 2,
       ),
       child: Card(
+        color: MyTheme.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(MyTheme.cornerRadiusLarge),
         ),

@@ -325,6 +325,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                   ),
                 ),
                 Card(
+                  color: MyTheme.white,
                   elevation: 3,
                   child: Padding(
                     padding: EdgeInsets.symmetric(
