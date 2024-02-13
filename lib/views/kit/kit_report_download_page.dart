@@ -99,7 +99,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                     textEditingController: _emailInputController,
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: MyTheme.marginRegular,
                   ),
                   MaterialButton(
                     onPressed: () {
@@ -116,6 +116,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                       }
                     },
                     color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+                    elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4),
                     ),

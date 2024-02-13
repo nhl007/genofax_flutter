@@ -6,6 +6,6 @@ class CountryDetector {
     var timeZone = await FlutterNativeTimezone.getLocalTimezone();
     var country = timeZone.split("/")[0];
     Variables.isUserFromUSA =
-        country.toString().toLowerCase() == "us" || country.toString().toLowerCase().contains("america") || country.toString().toLowerCase().contains("pacific");
+        country.toString().toLowerCase() != "australia" || !country.toString().toLowerCase().contains("australia");
   }
 }

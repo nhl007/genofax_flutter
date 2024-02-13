@@ -308,9 +308,11 @@ class _QuestionCategoryPageState extends State<QuestionCategoryPage> {
                                       child: Padding(
                                         padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
                                         child: DropdownButton(
-                                          value: kitList.firstWhere(
-                                            (element) => selectedKit?.id == element.id,
-                                          ),
+                                          value: selectedKit == null
+                                              ? null
+                                              : kitList.firstWhere(
+                                                  (element) => selectedKit?.code == element.code,
+                                                ),
                                           underline: const SizedBox(),
                                           isExpanded: true,
                                           hint: Text(
