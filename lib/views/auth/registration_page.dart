@@ -41,7 +41,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
   final TextEditingController _confirmPasswordController = TextEditingController();
   final List<Map<String, String>> countryList = [];
 
-  String countryCode = "+61";
+  String countryCode = "+1";
   final privacyPolicyText = 'I have read and agree with <u>terms & conditions</u>';
 
   onPasswordChanged(String password) {
@@ -115,7 +115,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
             fit: BoxFit.cover,
           ),
         ),
-        padding: const EdgeInsets.all(25),
         child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -123,219 +122,308 @@ class _RegistrationPageState extends State<RegistrationPage> {
             mainAxisSize: MainAxisSize.max,
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: MyTheme.marginExtraLarge,
               ),
-              Image.asset(
-                "assets/images/ic_genofax_horizontal.png",
-                width: 250,
-              ),
-              SizedBox(
-                height: MyTheme.marginRegular,
-              ),
-              Row(
-                children: [
-                  Flexible(
-                    child: InputFieldLight(
-                      title: "First name",
-                      hint: "First name",
-                      textEditingController: _firstNameController,
-                    ),
-                  ),
-                  SizedBox(
-                    width: MyTheme.marginSmall,
-                  ),
-                  Flexible(
-                    child: InputFieldLight(
-                      title: "Last name",
-                      hint: "Last name",
-                      textEditingController: _lastNameController,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: MyTheme.marginMedium,
-              ),
-              InputFieldLight(
-                title: "Email",
-                hint: "Email",
-                textEditingController: _emailController,
-              ),
-              SizedBox(
-                height: MyTheme.marginMedium,
-              ),
-              SizedBox(
-                width: double.infinity,
-                child: Text(
-                  "Phone number",
-                  style: textStyleRegular.copyWith(
-                    color: MyTheme.white,
-                  ),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: MyTheme.marginLarge,
                 ),
-              ),
-              SizedBox(
-                height: MyTheme.marginSmall,
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: MyTheme.colorBorder),
-                    ),
-                    height: 45,
-                    width: MediaQuery.of(context).size.width * 0.30,
-                    child: CountryCodePicker(
-                      onChanged: (code) {
-                        countryCode = code.toString();
-                      },
-                      hideSearch: true,
-                      dialogSize: Size(
-                        MediaQuery.sizeOf(context).width * 0.2,
-                        MediaQuery.sizeOf(context).height * 0.22,
-                      ),
-                      padding: EdgeInsets.zero,
-                      initialSelection: 'AU',
-                      showCountryOnly: false,
-                      showOnlyCountryWhenClosed: false,
-                      alignLeft: true,
-                      countryList: countryList,
-                      showDropDownButton: false,
-                      textStyle: textStyleRegular.copyWith(color: MyTheme.white),
-                      dialogBackgroundColor: MyTheme.colorBackground,
-                    ),
-                  ),
-                  SizedBox(
-                    width: MyTheme.marginSmall,
-                  ),
-                  Expanded(
-                    child: InputFieldLight(
-                      hint: "Phone number",
-                      isPhone: true,
-                      textEditingController: _phoneNumberController,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: MyTheme.marginMedium,
-              ),
-              InputFieldLight(
-                title: "Password",
-                hint: "Password",
-                isPassword: true,
-                textEditingController: _passwordController,
-                onTextChanged: onPasswordChanged,
-              ),
-              Visibility(
-                visible: !_isPasswordValid,
                 child: Column(
                   children: [
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: MyTheme.marginRegular,
+                    ),
+                    Image.asset(
+                      "assets/images/ic_genofax_horizontal.png",
+                      width: 250,
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginRegular,
                     ),
                     Row(
                       children: [
-                        Icon(
-                          _isPasswordEightCharacters ? Icons.check : Icons.close,
-                          color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
-                          size: 22,
+                        Flexible(
+                          child: InputFieldLight(
+                            title: "First name",
+                            hint: "First name",
+                            textEditingController: _firstNameController,
+                          ),
                         ),
                         SizedBox(
                           width: MyTheme.marginSmall,
                         ),
-                        Text(
-                          "8 characters minimum",
-                          style: textStyleRegular.copyWith(
-                            color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                        Flexible(
+                          child: InputFieldLight(
+                            title: "Last name",
+                            hint: "Last name",
+                            textEditingController: _lastNameController,
                           ),
-                        )
+                        ),
                       ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),
+                    InputFieldLight(
+                      title: "Email",
+                      hint: "Email",
+                      textEditingController: _emailController,
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: Text(
+                        "Phone number",
+                        style: textStyleRegular.copyWith(
+                          color: MyTheme.white,
+                        ),
+                      ),
                     ),
                     SizedBox(
                       height: MyTheme.marginSmall,
                     ),
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Icon(
-                          _hasPasswordOneLowercase ? Icons.check : Icons.close,
-                          color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
-                          size: 22,
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(4),
+                            border: Border.all(color: MyTheme.colorBorder),
+                          ),
+                          height: 45,
+                          width: MediaQuery.of(context).size.width * 0.30,
+                          child: CountryCodePicker(
+                            onChanged: (code) {
+                              countryCode = code.toString();
+                            },
+                            hideSearch: true,
+                            dialogSize: Size(
+                              MediaQuery.sizeOf(context).width * 0.2,
+                              MediaQuery.sizeOf(context).height * 0.22,
+                            ),
+                            padding: EdgeInsets.zero,
+                            initialSelection: 'US',
+                            showCountryOnly: false,
+                            showOnlyCountryWhenClosed: false,
+                            alignLeft: true,
+                            countryList: countryList,
+                            showDropDownButton: false,
+                            textStyle: textStyleRegular.copyWith(color: MyTheme.white),
+                            dialogBackgroundColor: MyTheme.colorBackground,
+                          ),
                         ),
                         SizedBox(
                           width: MyTheme.marginSmall,
                         ),
-                        Text(
-                          "One lowercase character",
-                          style: textStyleRegular.copyWith(
-                            color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                        Expanded(
+                          child: InputFieldLight(
+                            hint: "Phone number",
+                            isPhone: true,
+                            textEditingController: _phoneNumberController,
                           ),
-                        )
+                        ),
                       ],
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),
+                    InputFieldLight(
+                      title: "Password",
+                      hint: "Password",
+                      isPassword: true,
+                      textEditingController: _passwordController,
+                      onTextChanged: onPasswordChanged,
+                    ),
+                    Visibility(
+                      visible: !_isPasswordValid,
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: MyTheme.marginSmall,
+                          ),
+                          Row(
+                            children: [
+                              Icon(
+                                _isPasswordEightCharacters ? Icons.check : Icons.close,
+                                color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                size: 22,
+                              ),
+                              SizedBox(
+                                width: MyTheme.marginSmall,
+                              ),
+                              Text(
+                                "8 characters minimum",
+                                style: textStyleRegular.copyWith(
+                                  color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                ),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginSmall,
+                          ),
+                          Row(
+                            children: [
+                              Icon(
+                                _hasPasswordOneLowercase ? Icons.check : Icons.close,
+                                color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                size: 22,
+                              ),
+                              SizedBox(
+                                width: MyTheme.marginSmall,
+                              ),
+                              Text(
+                                "One lowercase character",
+                                style: textStyleRegular.copyWith(
+                                  color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                ),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginSmall,
+                          ),
+                          Row(
+                            children: [
+                              Icon(
+                                _hasPasswordOneUppercase ? Icons.check : Icons.close,
+                                color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                size: 22,
+                              ),
+                              SizedBox(
+                                width: MyTheme.marginSmall,
+                              ),
+                              Text(
+                                "One uppercase character",
+                                style: textStyleRegular.copyWith(
+                                  color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                ),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginSmall,
+                          ),
+                          Row(
+                            children: [
+                              Icon(
+                                _hasPasswordOneNumber ? Icons.check : Icons.close,
+                                color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                size: 22,
+                              ),
+                              SizedBox(
+                                width: MyTheme.marginSmall,
+                              ),
+                              Text(
+                                "One number",
+                                style: textStyleRegular.copyWith(
+                                  color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                ),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            height: MyTheme.marginSmall,
+                          ),
+                          Row(
+                            children: [
+                              Icon(
+                                _hasPasswordOnSpacialChar ? Icons.check : Icons.close,
+                                color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                size: 22,
+                              ),
+                              SizedBox(
+                                width: MyTheme.marginSmall,
+                              ),
+                              Text(
+                                "One special character",
+                                style: textStyleRegular.copyWith(
+                                  color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                ),
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),
+                    InputFieldLight(
+                      title: "Password Confirmation",
+                      hint: "Password Confirmation",
+                      isPassword: true,
+                      textEditingController: _confirmPasswordController,
                     ),
                     SizedBox(
                       height: MyTheme.marginSmall,
                     ),
-                    Row(
-                      children: [
-                        Icon(
-                          _hasPasswordOneUppercase ? Icons.check : Icons.close,
-                          color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
-                          size: 22,
-                        ),
-                        SizedBox(
-                          width: MyTheme.marginSmall,
-                        ),
-                        Text(
-                          "One uppercase character",
-                          style: textStyleRegular.copyWith(
-                            color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                  ],
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(
+                  horizontal: MyTheme.marginMedium,
+                ),
+                child: Column(
+                  children: [
+                    Theme(
+                      data: ThemeData(
+                        unselectedWidgetColor: MyTheme.colorBorder,
+                      ),
+                      child: CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(
+                          "I have read and agree to the Privacy Policy",
+                          style: textStyleSmall.copyWith(
+                            color: Colors.white,
                           ),
-                        )
-                      ],
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginSmall,
-                    ),
-                    Row(
-                      children: [
-                        Icon(
-                          _hasPasswordOneNumber ? Icons.check : Icons.close,
-                          color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
-                          size: 22,
                         ),
-                        SizedBox(
-                          width: MyTheme.marginSmall,
-                        ),
-                        Text(
-                          "One number",
-                          style: textStyleRegular.copyWith(
-                            color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                        dense: true,
+                        value: _isCheckedPrivacyPolicy,
+                        activeColor: MyTheme.colorPrimary,
+                        checkColor: MyTheme.white,
+                        onChanged: (isChecked) {
+                          if (isChecked == true) {
+                            showPrivacyPolicyDialog(context, true);
+                          } else {
+                            setState(() {
+                              _isCheckedPrivacyPolicy = false;
+                            });
+                          }
+                        },
+                      ),
+                    ),
+                    Theme(
+                      data: ThemeData(
+                        unselectedWidgetColor: MyTheme.colorBorder,
+                      ),
+                      child: CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(
+                          "I have read and agree to the Terms and Conditions",
+                          style: textStyleSmall.copyWith(
+                            color: Colors.white,
                           ),
-                        )
-                      ],
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginSmall,
-                    ),
-                    Row(
-                      children: [
-                        Icon(
-                          _hasPasswordOnSpacialChar ? Icons.check : Icons.close,
-                          color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
-                          size: 22,
                         ),
-                        SizedBox(
-                          width: MyTheme.marginSmall,
-                        ),
-                        Text(
-                          "One special character",
-                          style: textStyleRegular.copyWith(
-                            color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
-                          ),
-                        )
-                      ],
+                        dense: true,
+                        value: _isCheckedTermsAndConditions,
+                        activeColor: MyTheme.colorPrimary,
+                        checkColor: MyTheme.white,
+                        onChanged: (isChecked) {
+                          if (isChecked == true) {
+                            showPrivacyPolicyDialog(context, false);
+                          } else {
+                            setState(() {
+                              _isCheckedTermsAndConditions = false;
+                            });
+                          }
+                        },
+                      ),
                     ),
                   ],
                 ),
@@ -343,129 +431,70 @@ class _RegistrationPageState extends State<RegistrationPage> {
               SizedBox(
                 height: MyTheme.marginMedium,
               ),
-              InputFieldLight(
-                title: "Password Confirmation",
-                hint: "Password Confirmation",
-                isPassword: true,
-                textEditingController: _confirmPasswordController,
-              ),
-              SizedBox(
-                height: MyTheme.marginSmall,
-              ),
-              Theme(
-                data: ThemeData(
-                  unselectedWidgetColor: MyTheme.colorBorder,
+              Container(
+                margin: EdgeInsets.symmetric(
+                  horizontal: MyTheme.marginLarge,
                 ),
-                child: CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: Text(
-                    "I have read and agree to the Privacy Policy",
-                    style: textStyleRegular.copyWith(
-                      color: Colors.white,
+                child: Column(
+                  children: [
+                    MaterialButton(
+                      onPressed: () {
+                        if (!_isLoading) _registerUser();
+                      },
+                      color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      disabledColor: MyTheme.darkGrey,
+                      minWidth: double.infinity,
+                      height: 45,
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                backgroundColor: Colors.white,
+                                strokeWidth: 3,
+                                color: Colors.black,
+                              ),
+                            )
+                          : Text(
+                              "Create Account".toUpperCase(),
+                              style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                            ),
                     ),
-                  ),
-                  dense: true,
-                  value: _isCheckedPrivacyPolicy,
-                  activeColor: MyTheme.colorPrimary,
-                  checkColor: MyTheme.white,
-                  onChanged: (isChecked) {
-                    if (isChecked == true) {
-                      showPrivacyPolicyDialog(context, true);
-                    } else {
-                      setState(() {
-                        _isCheckedPrivacyPolicy = false;
-                      });
-                    }
-                  },
-                ),
-              ),
-              Theme(
-                data: ThemeData(
-                  unselectedWidgetColor: MyTheme.colorBorder,
-                ),
-                child: CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: Text(
-                    "I have read and agree to the Terms and Conditions",
-                    style: textStyleRegular.copyWith(
-                      color: Colors.white,
+                    SizedBox(
+                      height: MyTheme.marginRegular,
                     ),
-                  ),
-                  dense: true,
-                  value: _isCheckedTermsAndConditions,
-                  activeColor: MyTheme.colorPrimary,
-                  checkColor: MyTheme.white,
-                  onChanged: (isChecked) {
-                    if (isChecked == true) {
-                      showPrivacyPolicyDialog(context, false);
-                    } else {
-                      setState(() {
-                        _isCheckedTermsAndConditions = false;
-                      });
-                    }
-                  },
-                ),
-              ),
-              SizedBox(
-                height: MyTheme.marginMedium,
-              ),
-              MaterialButton(
-                onPressed: () {
-                  if (!_isLoading) _registerUser();
-                },
-                color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                disabledColor: MyTheme.darkGrey,
-                minWidth: double.infinity,
-                height: 45,
-                child: _isLoading
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          backgroundColor: Colors.white,
-                          strokeWidth: 3,
-                          color: Colors.black,
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Already have an account?",
+                          style: textStyleRegular.copyWith(color: MyTheme.white),
                         ),
-                      )
-                    : Text(
-                        "Create Account".toUpperCase(),
-                        style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
-                      ),
-              ),
-              SizedBox(
-                height: MyTheme.marginRegular,
-              ),
-              Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Already have an account?",
-                    style: textStyleRegular.copyWith(color: MyTheme.white),
-                  ),
-                  SizedBox(
-                    width: MyTheme.marginExtraSmall,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.pop(context);
-                      Get.to(() => LoginPage());
-                    },
-                    child: Text(
-                      "Log in",
-                      style: textStyleRegular.copyWith(
-                        color: MyTheme.white,
-                        fontWeight: FontWeight.bold,
-                      ),
+                        SizedBox(
+                          width: MyTheme.marginExtraSmall,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pop(context);
+                            Get.to(() => LoginPage());
+                          },
+                          child: Text(
+                            "Log in",
+                            style: textStyleRegular.copyWith(
+                              color: MyTheme.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               SizedBox(
                 height: MyTheme.marginRegular,
@@ -579,9 +608,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
   }
 
   void prepareCountryPicker() {
+    countryList.add(countryMap("United States", "US", "+1"));
     countryList.add(countryMap("Australia", "AU", "+61"));
     //countryList.add(countryMap("Bangladesh", "BD", "+880"));
-    countryList.add(countryMap("United States", "US", "+1"));
   }
 
   Map<String, String> countryMap(String name, String code, String dialCode) {
