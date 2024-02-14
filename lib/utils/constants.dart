@@ -23,6 +23,7 @@ class Constants {
   static const TERMS_AND_CONDITIONS_US = "assets/html/terms_and_conditions_us.html";
 
   static const countryList = [
+    "United States",
     "Australia",
     "Canada",
     "Bangladesh",
@@ -260,7 +261,6 @@ class Constants {
     "Ukraine",
     "United Arab Emirates",
     "United Kingdom",
-    "United States",
     "United States Minor Outlying Islands",
     "Uruguay",
     "Uzbekistan",

@@ -112,6 +112,7 @@ class _AddKitPageState extends State<AddKitPage> {
                                   underline: const SizedBox(),
                                   isExpanded: true,
                                   value: selectedIndividual,
+                                  dropdownColor: MyTheme.colorMenuBackground,
                                   hint: Text(
                                     "${controller.individualList.first.name} ${controller.individualList.first.relation == "own" ? "(You)" : ""}",
                                     style: textStyleRegular.copyWith(
@@ -123,11 +124,9 @@ class _AddKitPageState extends State<AddKitPage> {
                                       value: individual,
                                       child: Text(
                                         "${individual.name} ${individual.relation == "own" ? "(You)" : ""}",
-                                        style: individual == selectedIndividual
-                                            ? textStyleRegular.copyWith(
-                                                color: Colors.white,
-                                              )
-                                            : textStyleRegular,
+                                        style: textStyleRegular.copyWith(
+                                          color: MyTheme.white,
+                                        ),
                                       ),
                                     );
                                   }).toList(),
@@ -188,7 +187,10 @@ class _AddKitPageState extends State<AddKitPage> {
                       if (!_isLoading) {
                         var kitCode = _kitCodeController.text.toString();
                         if (kitCode == "") {
-                          _showSnackBar(title: "Kit code required", message: "Please enter your kit code");
+                          _showSnackBar(
+                            title: "Kit code required",
+                            message: "Please enter your kit code",
+                          );
                         } else {
                           if (selectedIndividual == null && kitController.individualList.isNotEmpty) {
                             selectedIndividual = kitController.individualList.first;
