@@ -227,6 +227,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   onPressed: () {
                     if (!_isLoading) _updateUserProfile();
                   },
+                  elevation: 0,
                   color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4),

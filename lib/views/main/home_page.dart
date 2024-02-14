@@ -864,9 +864,10 @@ class _HomePageState extends State<HomePage> {
                   ),
                 );
               },
+              elevation: 0,
               color: MyTheme.colorPrimary,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(8),
               ),
               minWidth: double.infinity,
               height: 45,
@@ -888,6 +889,16 @@ class _HomePageState extends State<HomePage> {
                 onPressed: () {
                   Get.to(() => AddKitPage());
                 },
+                style: OutlinedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  side: BorderSide(
+                    width: 1.0,
+                    color: MyTheme.colorBorder,
+                  ),
+                  minimumSize: const Size.fromHeight(45),
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
