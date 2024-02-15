@@ -8,7 +8,6 @@ import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/kit/kit_progress_list_page.dart';
 import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
-import 'package:genofax_flutter/views/kit/track_kit_progress_page.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/profile/password_update_page.dart';
@@ -379,14 +378,17 @@ class _MenuPageState extends State<MenuPage> {
                       SizedBox(
                         height: MyTheme.marginExtraSmall,
                       ),
-                      GestureDetector(
-                        onTap: () {
-                          _launchUrl(Uri.parse("https://www.genofax.com/blog"));
-                        },
-                        child: Text(
-                          "Blogs",
-                          style: textStyleLarge.copyWith(
-                            color: MyTheme.colorSecondary,
+                      Visibility(
+                        visible: !Variables.isUserFromUSA,
+                        child: GestureDetector(
+                          onTap: () {
+                            _launchUrl(Uri.parse("https://www.genofax.com/blog"));
+                          },
+                          child: Text(
+                            "Blogs",
+                            style: textStyleLarge.copyWith(
+                              color: MyTheme.colorSecondary,
+                            ),
                           ),
                         ),
                       ),

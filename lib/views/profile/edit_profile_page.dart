@@ -32,7 +32,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final TextEditingController _passwordController = TextEditingController();
 
   final List<Map<String, String>> countryList = [];
-  String countryCode = "+61";
+  String countryCode = "+1";
 
   @override
   void initState() {
@@ -184,7 +184,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           border: Border.all(color: MyTheme.colorLightGray.withOpacity(.8)),
                         ),
                         height: 45,
-                        width: MediaQuery.of(context).size.width * 0.28,
+                        width: MediaQuery.of(context).size.width * 0.30,
                         child: CountryCodePicker(
                           onChanged: (code) {
                             countryCode = code.toString();
@@ -195,7 +195,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             MediaQuery.sizeOf(context).height * 0.22,
                           ),
                           padding: EdgeInsets.zero,
-                          initialSelection: 'AU',
+                          initialSelection: 'US',
                           showCountryOnly: false,
                           showOnlyCountryWhenClosed: false,
                           alignLeft: true,
@@ -227,6 +227,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   onPressed: () {
                     if (!_isLoading) _updateUserProfile();
                   },
+                  elevation: 0,
                   color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4),
@@ -426,9 +427,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
       );
 
   void prepareCountryPicker() {
+    countryList.add(countryMap("United States", "US", "+1"));
     countryList.add(countryMap("Australia", "AU", "+61"));
     //countryList.add(countryMap("Bangladesh", "BD", "+880"));
-    countryList.add(countryMap("United States", "US", "+1"));
   }
 
   Map<String, String> countryMap(String name, String code, String dialCode) {

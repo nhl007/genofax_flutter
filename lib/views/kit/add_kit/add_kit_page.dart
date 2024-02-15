@@ -25,7 +25,6 @@ class _AddKitPageState extends State<AddKitPage> {
   final authController = Get.put(AuthController());
   final kitController = Get.put(KitController());
   bool _isLoading = false;
-  bool _isScannerLoading = false;
 
   Individual? selectedIndividual;
 
@@ -67,7 +66,6 @@ class _AddKitPageState extends State<AddKitPage> {
                   final String code = barcode.rawValue!;
                   if (code.length > 9 && code.length < 20) {
                     setState(() {
-                      _isScannerLoading = true;
                       _kitCodeController.text = code;
                       //_addKit(code.trim());
                     });
@@ -112,6 +110,7 @@ class _AddKitPageState extends State<AddKitPage> {
                                   underline: const SizedBox(),
                                   isExpanded: true,
                                   value: selectedIndividual,
+                                  dropdownColor: MyTheme.colorMenuBackground,
                                   hint: Text(
                                     "${controller.individualList.first.name} ${controller.individualList.first.relation == "own" ? "(You)" : ""}",
                                     style: textStyleRegular.copyWith(
@@ -123,11 +122,9 @@ class _AddKitPageState extends State<AddKitPage> {
                                       value: individual,
                                       child: Text(
                                         "${individual.name} ${individual.relation == "own" ? "(You)" : ""}",
-                                        style: individual == selectedIndividual
-                                            ? textStyleRegular.copyWith(
-                                                color: Colors.white,
-                                              )
-                                            : textStyleRegular,
+                                        style: textStyleRegular.copyWith(
+                                          color: MyTheme.white,
+                                        ),
                                       ),
                                     );
                                   }).toList(),
@@ -188,7 +185,10 @@ class _AddKitPageState extends State<AddKitPage> {
                       if (!_isLoading) {
                         var kitCode = _kitCodeController.text.toString();
                         if (kitCode == "") {
-                          _showSnackBar(title: "Kit code required", message: "Please enter your kit code");
+                          _showSnackBar(
+                            title: "Kit code required",
+                            message: "Please enter your kit code",
+                          );
                         } else {
                           if (selectedIndividual == null && kitController.individualList.isNotEmpty) {
                             selectedIndividual = kitController.individualList.first;
@@ -229,11 +229,9 @@ class _AddKitPageState extends State<AddKitPage> {
                   ),
                   MaterialButton(
                     onPressed: () {
-                      if (!_isScannerLoading) {
-                        setState(() {
-                          widget.isScanning = true;
-                        });
-                      }
+                      setState(() {
+                        widget.isScanning = true;
+                      });
                     },
                     color: MyTheme.colorBackground,
                     shape: RoundedRectangleBorder(
@@ -241,31 +239,21 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                     minWidth: double.infinity,
                     height: 45,
-                    child: _isScannerLoading
-                        ? SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              backgroundColor: MyTheme.colorPrimary,
-                              strokeWidth: 3,
-                              color: Colors.black,
-                            ),
-                          )
-                        : Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(
-                                Icons.qr_code_scanner,
-                              ),
-                              SizedBox(
-                                width: MyTheme.marginSmall,
-                              ),
-                              Text(
-                                "Scan Kit Code".toUpperCase(),
-                                style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
-                              ),
-                            ],
-                          ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.qr_code_scanner,
+                        ),
+                        SizedBox(
+                          width: MyTheme.marginSmall,
+                        ),
+                        Text(
+                          "Scan Kit Code".toUpperCase(),
+                          style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
+                        ),
+                      ],
+                    ),
                   ),
                   SizedBox(
                     height: MyTheme.marginLarge,
@@ -291,7 +279,6 @@ class _AddKitPageState extends State<AddKitPage> {
     } else {
       setState(() {
         _isLoading = false;
-        _isScannerLoading = false;
       });
       var responseBody = jsonDecode(response.body);
       var message = "";

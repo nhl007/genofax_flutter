@@ -1380,9 +1380,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           MyTheme.colorItemBackground,
         ),
         border: TableBorder.all(
-          /*borderRadius: BorderRadius.circular(
+          borderRadius: BorderRadius.circular(
             MyTheme.cornerRadiusLarge,
-          ),*/
+          ),
           color: MyTheme.colorItemBackground,
         ),
         columns: [
@@ -1410,7 +1410,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   ),
                   width: double.infinity,
                   height: double.infinity,
-                  color: MyTheme.colorItemBackground,
+                  color: MyTheme.colorCardBackground,
                   child: Text(
                     rowHeadingList[rowIndex],
                     style: textStyleRegular,
