@@ -924,49 +924,55 @@ class _HomePageState extends State<HomePage> {
             SizedBox(
               height: MyTheme.marginRegular,
             ),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginSmall,
-              ),
-              child: Text(
-                "FAQ Section",
-                style: textStyleExtraLarge.copyWith(
-                  color: MyTheme.colorTextDark,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginSmall,
-              ),
-              child: Text(
-                "Got Questions? We've Got Answers! Browse through our FAQs for insights into our process, your report, and more.",
-                style: textStyleSmall,
-              ),
-            ),
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            GetX<FaqController>(
-              builder: (controller) {
-                return ListView.builder(
-                  padding: EdgeInsets.zero,
-                  shrinkWrap: true,
-                  physics: const ScrollPhysics(),
-                  itemCount: faqController.faqList.length,
-                  itemBuilder: (context, index) {
-                    return FaqItemWidget(
-                      faqItem: faqController.faqList[index],
-                      isExpanded: index == 0,
-                    );
-                  },
-                );
-              },
-            )
+            Visibility(
+                visible: false,
+                child: Column(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: MyTheme.marginSmall,
+                      ),
+                      child: Text(
+                        "FAQ Section",
+                        style: textStyleExtraLarge.copyWith(
+                          color: MyTheme.colorTextDark,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginExtraSmall,
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: MyTheme.marginSmall,
+                      ),
+                      child: Text(
+                        "Got Questions? We've Got Answers! Browse through our FAQs for insights into our process, your report, and more.",
+                        style: textStyleSmall,
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginRegular,
+                    ),
+                    GetX<FaqController>(
+                      builder: (controller) {
+                        return ListView.builder(
+                          padding: EdgeInsets.zero,
+                          shrinkWrap: true,
+                          physics: const ScrollPhysics(),
+                          itemCount: faqController.faqList.length,
+                          itemBuilder: (context, index) {
+                            return FaqItemWidget(
+                              faqItem: faqController.faqList[index],
+                              isExpanded: index == 0,
+                            );
+                          },
+                        );
+                      },
+                    )
+                  ],
+                ))
           ],
         ),
       ),
@@ -1007,7 +1013,6 @@ class _HomePageState extends State<HomePage> {
                 return Column(
                   children: [
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.9,
                       decoration: BoxDecoration(
                         color: MyTheme.colorItemBackground,
                         borderRadius: const BorderRadius.all(
