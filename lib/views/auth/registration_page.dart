@@ -193,7 +193,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             border: Border.all(color: MyTheme.colorBorder),
                           ),
                           height: 45,
-                          width: MediaQuery.of(context).size.width * 0.30,
+                          width: MediaQuery.of(context).size.width * 0.31,
                           child: CountryCodePicker(
                             onChanged: (code) {
                               countryCode = code.toString();
@@ -610,7 +610,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
   void prepareCountryPicker() {
     countryList.add(countryMap("United States", "US", "+1"));
     countryList.add(countryMap("Australia", "AU", "+61"));
-    //countryList.add(countryMap("Bangladesh", "BD", "+880"));
+    countryList.add(countryMap("Bangladesh", "BD", "+880"));
   }
 
   Map<String, String> countryMap(String name, String code, String dialCode) {
