@@ -194,7 +194,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(4),
-                              border: Border.all(color: MyTheme.colorLightGray.withOpacity(.8)),
+                              border: Border.all(
+                                color: MyTheme.colorLightGray.withOpacity(.8),
+                              ),
                             ),
                             height: 45,
                             width: 100,

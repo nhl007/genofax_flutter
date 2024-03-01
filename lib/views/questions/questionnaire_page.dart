@@ -831,7 +831,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               isExpanded: true,
               value: selectedItem,
               hint: Text(
-                "Select an Option",
+                "Please select an option",
                 style: textStyleRegular,
               ),
               items: questionItem.options.map((optionItem) {
@@ -958,7 +958,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               underline: const SizedBox(),
               isExpanded: true,
               hint: Text(
-                "Select an Option",
+                "Please select an option",
                 style: textStyleRegular,
               ),
               items: questionItem.options.map((optionItem) {
@@ -1011,7 +1011,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           underline: const SizedBox(),
           isExpanded: true,
           hint: Text(
-            "Select an Option",
+            "Please select an option",
             style: textStyleRegular,
           ),
           items: Constants.countryList.map((optionItem) {
