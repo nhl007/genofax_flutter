@@ -458,7 +458,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   }
                                                 } else if (currentQuestion?.type == "select" &&
                                                     selectedItem?.extraInfo == "text box") {
-                                                  if (otherEditingController.text.toString().isEmpty) {
+                                                  answer = "$answer->${otherEditingController.text.toString()}";
+                                                  questionStack.push(currentQuestionId);
+                                                  _collectAndSaveAnswer(false);
+                                                  _verifyNextQuestion(selectedOptionPos);
+                                                  selectedOptionPos = null;
+                                                  selectedItem = null;
+                                                  countrySelectedItem = null;
+                                                  tableAnswer.clear();
+                                                  /*if (otherEditingController.text.toString().isEmpty) {
                                                     _showSnackBar(
                                                       title: "Answer Required",
                                                       message: "Please specify in the text box",
@@ -472,15 +480,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
-                                                  }
-                                                } else if (currentQuestion?.type == "multiple" &&
+                                                  }*/
+                                                } /*else if (currentQuestion?.type == "multiple" &&
                                                     isOtherChecked &&
                                                     otherValue.isEmpty) {
                                                   _showSnackBar(
                                                     title: "Answer Required",
                                                     message: "Please specify in the text box",
                                                   );
-                                                } else if (currentQuestion?.type == "multiple" &&
+                                                } */else if (currentQuestion?.type == "multiple" &&
                                                     (currentQuestion?.maxSelect ?? answerItemList.length) !=
                                                         answerItemList.length) {
                                                   _showSnackBar(
