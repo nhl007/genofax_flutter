@@ -28,7 +28,9 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            padding: EdgeInsets.only(left: MyTheme.marginRegular),
+            padding: EdgeInsets.only(
+              left: MyTheme.marginRegular,
+            ),
             icon: Image.asset(
               "assets/icons/ic_back_arrow.png",
               height: 40,
@@ -44,7 +46,9 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
             fit: BoxFit.cover,
           ),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 25),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 25,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

@@ -39,9 +39,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
   final TextEditingController _phoneNumberController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
-  final List<Map<String, String>> countryList = [];
 
-  String countryCode = "+1";
+  final _countryList = <Country>[];
+  late Country _selectedCountry;
   final privacyPolicyText = 'I have read and agree with <u>terms & conditions</u>';
 
   onPasswordChanged(String password) {
@@ -187,31 +187,27 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(color: MyTheme.colorBorder),
-                          ),
-                          height: 45,
-                          width: MediaQuery.of(context).size.width * 0.30,
-                          child: CountryCodePicker(
-                            onChanged: (code) {
-                              countryCode = code.toString();
-                            },
-                            hideSearch: true,
-                            dialogSize: Size(
-                              MediaQuery.sizeOf(context).width * 0.2,
-                              MediaQuery.sizeOf(context).height * 0.22,
+                        GestureDetector(
+                          onTap: () {
+                            _showCountryPickerDialog(context);
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(4),
+                              border: Border.all(
+                                color: MyTheme.colorLightGray.withOpacity(.8),
+                              ),
                             ),
-                            padding: EdgeInsets.zero,
-                            initialSelection: 'US',
-                            showCountryOnly: false,
-                            showOnlyCountryWhenClosed: false,
-                            alignLeft: true,
-                            countryList: countryList,
-                            showDropDownButton: false,
-                            textStyle: textStyleRegular.copyWith(color: MyTheme.white),
-                            dialogBackgroundColor: MyTheme.colorBackground,
+                            height: 45,
+                            width: 100,
+                            child: Center(
+                              child: Text(
+                                '${_selectedCountry.countryFlag}  ${_selectedCountry.dialCode}',
+                                style: textStyleRegular.copyWith(
+                                  color: MyTheme.white,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                         SizedBox(
@@ -545,7 +541,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
         email: email,
         password: password,
         passwordConfirmation: confirmPassword,
-        phone: "$countryCode$phone",
+        phone: "${_selectedCountry.dialCode}$phone",
       );
       if (response.statusCode == 200) {
         var authResponse = authResponseFromJson(response.body);
@@ -608,13 +604,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
   }
 
   void prepareCountryPicker() {
-    countryList.add(countryMap("United States", "US", "+1"));
-    countryList.add(countryMap("Australia", "AU", "+61"));
-    //countryList.add(countryMap("Bangladesh", "BD", "+880"));
-  }
+    _countryList.add(Country(name: "United States", countryCode: "US", dialCode: "+1", countryFlag: "🇺🇸"));
+    _countryList.add(Country(name: "Australia", countryCode: "AU", dialCode: "+61", countryFlag: "🇦🇺"));
+    _countryList.add(Country(name: "Bangladesh", countryCode: "BD", dialCode: "+880", countryFlag: "🇧🇩"));
 
-  Map<String, String> countryMap(String name, String code, String dialCode) {
-    return {"name": name, "code": code, "dial_code": dialCode};
+    _selectedCountry = _countryList.first;
   }
 
   String getPrivacyPolicyFilename() {
@@ -693,4 +687,71 @@ class _RegistrationPageState extends State<RegistrationPage> {
       print('Error: $e');
     }
   }
+
+  void _showCountryPickerDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: MyTheme.marginSmall,
+            vertical: MyTheme.marginExtraLarge,
+          ),
+          title: Text(
+            "Select a Country",
+            style: textStyleLarge,
+          ),
+          content: SizedBox(
+            width: MediaQuery.of(context).size.width * 0.7,
+            child: SingleChildScrollView(
+              child: ListBody(
+                children: _countryList.map((Country country) {
+                  return ListTile(
+                    leading: Text(
+                      country.countryFlag,
+                      style: textStyleExtraLarge,
+                    ), // Display country flag emoji
+                    title: Expanded(
+                      child: Row(
+                        children: [
+                          Text(
+                            "${country.name} (${country.countryCode})",
+                            style: textStyleRegular.copyWith(
+                              color: MyTheme.colorTextDark,
+                            ),
+                          ),
+                          const Spacer(),
+                          Text(
+                            country.dialCode,
+                            style: textStyleRegular.copyWith(
+                              color: MyTheme.colorTextDark,
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    onTap: () {
+                      setState(() {
+                        _selectedCountry = country;
+                      });
+                      Navigator.of(context).pop(); // Close the dialog
+                    },
+                  );
+                }).toList(),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class Country {
+  final String name;
+  final String dialCode;
+  final String countryCode;
+  final String countryFlag;
+
+  Country({required this.name, required this.dialCode, required this.countryCode, required this.countryFlag});
 }
