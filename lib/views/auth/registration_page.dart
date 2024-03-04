@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -8,8 +7,10 @@ import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/login_page.dart';
+import 'package:genofax_flutter/widgets/country_item_widget.dart';
 import 'package:get/get.dart';
 
+import '../../model/country.dart';
 import '../../model/user.dart';
 import '../../my_theme.dart';
 import '../../widgets/input_field.dart';
@@ -704,31 +705,31 @@ class _RegistrationPageState extends State<RegistrationPage> {
           content: SizedBox(
             width: MediaQuery.of(context).size.width * 0.7,
             child: SingleChildScrollView(
-              child: ListBody(
+              child: Column(
+                // Wrap ListBody with Column
+                mainAxisSize: MainAxisSize.min, // Ensure the Column takes minimum vertical space
                 children: _countryList.map((Country country) {
                   return ListTile(
                     leading: Text(
                       country.countryFlag,
                       style: textStyleExtraLarge,
                     ), // Display country flag emoji
-                    title: Expanded(
-                      child: Row(
-                        children: [
-                          Text(
-                            "${country.name} (${country.countryCode})",
-                            style: textStyleRegular.copyWith(
-                              color: MyTheme.colorTextDark,
-                            ),
+                    title: Row(
+                      children: [
+                        Text(
+                          "${country.name} (${country.countryCode})",
+                          style: textStyleRegular.copyWith(
+                            color: MyTheme.colorTextDark,
                           ),
-                          const Spacer(),
-                          Text(
-                            country.dialCode,
-                            style: textStyleRegular.copyWith(
-                              color: MyTheme.colorTextDark,
-                            ),
-                          )
-                        ],
-                      ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          country.dialCode,
+                          style: textStyleRegular.copyWith(
+                            color: MyTheme.colorTextDark,
+                          ),
+                        )
+                      ],
                     ),
                     onTap: () {
                       setState(() {
@@ -745,13 +746,4 @@ class _RegistrationPageState extends State<RegistrationPage> {
       },
     );
   }
-}
-
-class Country {
-  final String name;
-  final String dialCode;
-  final String countryCode;
-  final String countryFlag;
-
-  Country({required this.name, required this.dialCode, required this.countryCode, required this.countryFlag});
 }

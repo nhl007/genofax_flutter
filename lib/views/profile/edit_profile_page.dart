@@ -6,10 +6,10 @@ import 'package:genofax_flutter/widgets/input_field_with_title.dart';
 import 'package:get/get.dart';
 
 import '../../controller/auth_controller.dart';
+import '../../model/country.dart';
 import '../../my_theme.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
-import '../auth/registration_page.dart';
 
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({Key? key}) : super(key: key);
@@ -455,24 +455,22 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       country.countryFlag,
                       style: textStyleExtraLarge,
                     ), // Display country flag emoji
-                    title: Expanded(
-                      child: Row(
-                        children: [
-                          Text(
-                            "${country.name} (${country.countryCode})",
-                            style: textStyleRegular.copyWith(
-                              color: MyTheme.colorTextDark,
-                            ),
+                    title: Row(
+                      children: [
+                        Text(
+                          "${country.name} (${country.countryCode})",
+                          style: textStyleRegular.copyWith(
+                            color: MyTheme.colorTextDark,
                           ),
-                          const Spacer(),
-                          Text(
-                            country.dialCode,
-                            style: textStyleRegular.copyWith(
-                              color: MyTheme.colorTextDark,
-                            ),
-                          )
-                        ],
-                      ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          country.dialCode,
+                          style: textStyleRegular.copyWith(
+                            color: MyTheme.colorTextDark,
+                          ),
+                        )
+                      ],
                     ),
                     onTap: () {
                       setState(() {
