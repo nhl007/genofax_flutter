@@ -1,11 +1,8 @@
 import 'dart:convert';
-import 'dart:ffi';
 
-HomePageInfoResponse homePageInfoResponseFromJson(String str) =>
-    HomePageInfoResponse.fromJson(json.decode(str));
+HomePageInfoResponse homePageInfoResponseFromJson(String str) => HomePageInfoResponse.fromJson(json.decode(str));
 
-String homePageInfoResponseToJson(HomePageInfoResponse data) =>
-    json.encode(data.toJson());
+String homePageInfoResponseToJson(HomePageInfoResponse data) => json.encode(data.toJson());
 
 class HomePageInfoResponse {
   HomePageInfoResponse({
@@ -20,12 +17,10 @@ class HomePageInfoResponse {
   List<CardItem> healthScores;
   AdditionalReport additionalReport;
 
-  factory HomePageInfoResponse.fromJson(Map<String, dynamic> json) =>
-      HomePageInfoResponse(
+  factory HomePageInfoResponse.fromJson(Map<String, dynamic> json) => HomePageInfoResponse(
         success: json["success"],
         cards: List<CardItem>.from(json["cards"].map((x) => CardItem.fromJson(x))),
-        healthScores:
-            List<CardItem>.from(json["healthScores"].map((x) => CardItem.fromJson(x))),
+        healthScores: List<CardItem>.from(json["healthScores"].map((x) => CardItem.fromJson(x))),
         additionalReport: AdditionalReport.fromJson(json["additionalReport"]),
       );
 
@@ -38,14 +33,13 @@ class HomePageInfoResponse {
 }
 
 class AdditionalReport {
-  AdditionalReport({
-    required this.id,
-    required this.reportId,
-    required this.topBacteriaList,
-    required this.topPathwaysList,
-    required this.probioticFoodRecommendations,
-    required this.scoreSummaryText
-  });
+  AdditionalReport(
+      {required this.id,
+      required this.reportId,
+      required this.topBacteriaList,
+      required this.topPathwaysList,
+      required this.probioticFoodRecommendations,
+      required this.scoreSummaryText});
 
   int? id;
   int? reportId;
@@ -54,8 +48,7 @@ class AdditionalReport {
   String? probioticFoodRecommendations;
   String? scoreSummaryText;
 
-  factory AdditionalReport.fromJson(Map<String, dynamic> json) =>
-      AdditionalReport(
+  factory AdditionalReport.fromJson(Map<String, dynamic> json) => AdditionalReport(
         id: json["id"],
         reportId: json["report_id"],
         topBacteriaList: json["top_bacteria_list"],

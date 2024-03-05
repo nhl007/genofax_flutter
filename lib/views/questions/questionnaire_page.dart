@@ -481,14 +481,16 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
                                                   }*/
-                                                } /*else if (currentQuestion?.type == "multiple" &&
+                                                }
+                                                /*else if (currentQuestion?.type == "multiple" &&
                                                     isOtherChecked &&
                                                     otherValue.isEmpty) {
                                                   _showSnackBar(
                                                     title: "Answer Required",
                                                     message: "Please specify in the text box",
                                                   );
-                                                } */else if (currentQuestion?.type == "multiple" &&
+                                                } */
+                                                else if (currentQuestion?.type == "multiple" &&
                                                     (currentQuestion?.maxSelect ?? answerItemList.length) !=
                                                         answerItemList.length) {
                                                   _showSnackBar(
@@ -1253,13 +1255,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null && optionMap.isEmpty) {
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
-        if (element.contains("->")) {
-          answerItemList.add(element.split("->")[0].trim());
-          optionMap[element.split("->")[0].trim()] = true;
-          othersMap[element.split("->")[0].trim()] = element.split("->")[1].trim();
-        } else {
-          optionMap[element.trim()] = true;
-          answerItemList.add(element);
+        if (element.trim().isNotEmpty) {
+          if (element.contains("->")) {
+            answerItemList.add(element.split("->")[0].trim());
+            optionMap[element.split("->")[0].trim()] = true;
+            othersMap[element.split("->")[0].trim()] = element.split("->")[1].trim();
+          } else {
+            optionMap[element.trim()] = true;
+            answerItemList.add(element);
+          }
         }
       }
     }
