@@ -44,6 +44,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   final TextEditingController feetEditingController = TextEditingController();
   final TextEditingController inchEditingController = TextEditingController();
   final TextEditingController otherEditingController = TextEditingController();
+  final List<TextEditingController> _multipleLineControllers = [];
+  bool _showPlusButton = true;
   DateTime? _selectedDate;
   var currentQuestionPos = 0;
   var totalQuestions = 0;
@@ -497,6 +499,23 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     title: "Answer Required",
                                                     message: "Please select ${currentQuestion?.maxSelect} options",
                                                   );
+                                                } else if (currentQuestion?.type == "multiple-line") {
+                                                  if (_isRowTextValueEmpty()) {
+                                                    _showSnackBar(
+                                                      title: "Answer Required",
+                                                      message: "All fields are required",
+                                                    );
+                                                  } else {
+                                                    answerItemList.addAll(_getTextFieldValues());
+                                                    questionStack.push(currentQuestionId);
+                                                    _collectAndSaveAnswer(false);
+                                                    _verifyNextQuestion(selectedOptionPos);
+                                                    selectedOptionPos = null;
+                                                    selectedItem = null;
+                                                    countrySelectedItem = null;
+                                                    tableAnswer.clear();
+                                                    _multipleLineControllers.clear();
+                                                  }
                                                 } else if (answer.isEmpty && answerItemList.isEmpty) {
                                                   _showSnackBar(
                                                     title: "Answer Required",
@@ -514,6 +533,23 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                               } else {
                                                 if (answer.isEmpty) {
                                                   answer = answerEditingController.text.toString();
+                                                }
+
+                                                if (currentQuestion?.type == "multiple-line") {
+                                                  if (_isRowTextValueEmpty()) {
+                                                    _showSnackBar(
+                                                      title: "Answer Required",
+                                                      message: "All fields are required",
+                                                    );
+                                                  } else {
+                                                    answerItemList.addAll(_getTextFieldValues());
+                                                    _collectAndSaveAnswer(true);
+                                                    selectedOptionPos = null;
+                                                    selectedItem = null;
+                                                    countrySelectedItem = null;
+                                                    tableAnswer.clear();
+                                                    _multipleLineControllers.clear();
+                                                  }
                                                 }
                                                 if (answer.isEmpty && answerItemList.isEmpty) {
                                                   isQuestionsEnd = true;
@@ -1349,6 +1385,108 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     );
   }
 
+  _getMultipleLineQuestion(QuestionItem questionItem) {
+    if (questionItem.answer != null && _multipleLineControllers.isEmpty) {
+      var answerList = questionItem.answer!.answer.toString().split(";");
+      for (var element in answerList) {
+        if (element.trim().isNotEmpty) {
+          var textEditingCon = TextEditingController();
+          textEditingCon.text = element.trim();
+          _multipleLineControllers.add(textEditingCon);
+        }
+      }
+    } else if (_multipleLineControllers.isEmpty) {
+      _multipleLineControllers.add(TextEditingController());
+    }
+
+    return Column(
+      children: [
+        Column(
+          children: _multipleLineControllers.asMap().entries.map((entry) {
+            final index = entry.key;
+            final controller = entry.value;
+            return Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: MyTheme.colorItemBackground,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(8.0),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.all(
+                          MyTheme.marginSmall,
+                        ),
+                        child: TextField(
+                          obscureText: false,
+                          maxLines: 1,
+                          style: textStyleRegular,
+                          controller: controller,
+                          decoration: const InputDecoration.collapsed(
+                            hintText: "Type here",
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (index == _multipleLineControllers.length - 1 && _showPlusButton)
+                  IconButton(
+                    icon: Icon(
+                      Icons.add_circle_outline,
+                      color: MyTheme.colorPrimary,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        if (_multipleLineControllers.length < 10) {
+                          _multipleLineControllers.add(TextEditingController());
+                          _showPlusButton = _multipleLineControllers.length < 10;
+                        }
+                      });
+                    },
+                  ),
+                if (index != 0)
+                  IconButton(
+                    icon: Icon(
+                      Icons.close,
+                      color: MyTheme.colorDanger,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _multipleLineControllers.removeAt(index);
+                        _showPlusButton = _multipleLineControllers.length < 10;
+                      });
+                    },
+                  ),
+              ],
+            );
+          }).toList(),
+        ),
+      ],
+    );
+  }
+
+  List<String> _getTextFieldValues() {
+    List<String> values = [];
+    for (var controller in _multipleLineControllers) {
+      values.add(controller.text);
+    }
+    return values;
+  }
+
+  bool _isRowTextValueEmpty() {
+    for (var controller in _multipleLineControllers) {
+      if (controller.text.isEmpty) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   _getTableTypeInput(QuestionItem questionItem) {
     final colHeadingList = <String>[];
     final rowHeadingList = <String>[];
@@ -1510,6 +1648,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       return _getNumberTypeInputField(questionItem);
     } else if (questionItem.type == "table") {
       return _getTableTypeInput(questionItem);
+    } else if (questionItem.type == "multiple-line") {
+      return _getMultipleLineQuestion(questionItem);
     } else {
       return _getInputField(questionItem);
     }
