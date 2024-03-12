@@ -222,6 +222,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               ),
                             );
                           } else {
+                            if (!isQuestionsEnd) {
+                              isFinished = !_hasNextQuestionById(questionList[currentQuestionPos].nextQuestionId);
+                              isQuestionsEnd = isFinished;
+                            }
                             return Card(
                               color: MyTheme.white,
                               elevation: 3,
@@ -237,6 +241,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                     Row(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
+                                        Visibility(
+                                          visible: questionList[currentQuestionPos].isOptional ? false : true,
+                                          child: Text(
+                                            questionList.isNotEmpty ? "* " : "",
+                                            style: textStyleTitle.copyWith(
+                                              color: MyTheme.colorDanger,
+                                            ),
+                                          ),
+                                        ),
                                         Expanded(
                                           child: Text(
                                             questionList.isNotEmpty ? questionList[currentQuestionPos].title : "",
@@ -325,7 +338,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         ),
                                         const Spacer(),
                                         Visibility(
-                                          visible: currentQuestion?.isOptional ?? false,
+                                          visible: false,
                                           child: OutlinedButton.icon(
                                             onPressed: () {
                                               setState(() {
@@ -383,7 +396,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 if (answer.isEmpty) {
                                                   answer = answerEditingController.text.toString();
                                                 }
-                                                if (answer.isEmpty && currentQuestion?.type == "name") {
+                                                if (questionList[currentQuestionPos].isOptional) {
+                                                  _collectAndSaveAnswer(false);
+                                                  selectedOptionPos = null;
+                                                  selectedItem = null;
+                                                  countrySelectedItem = null;
+                                                  tableAnswer.clear();
+                                                  _skipQuestion(currentQuestion?.nextQuestionId);
+                                                } else if (answer.isEmpty && currentQuestion?.type == "name") {
                                                   var firstName = firstNameEditingController.text.toString().trim();
                                                   var middleName = middleNameEditingController.text.toString().trim();
                                                   var lastName = lastNameEditingController.text.toString().trim();
@@ -535,7 +555,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   answer = answerEditingController.text.toString();
                                                 }
 
-                                                if (currentQuestion?.type == "multiple-line") {
+                                                if (questionList[currentQuestionPos].isOptional) {
+                                                  _collectAndSaveAnswer(true);
+                                                  selectedOptionPos = null;
+                                                  selectedItem = null;
+                                                  countrySelectedItem = null;
+                                                  tableAnswer.clear();
+                                                  _multipleLineControllers.clear();
+                                                } else if (currentQuestion?.type == "multiple-line") {
                                                   if (_isRowTextValueEmpty()) {
                                                     _showSnackBar(
                                                       title: "Answer Required",
@@ -1703,6 +1730,21 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     } else {
       return false;
+    }
+  }
+
+  _hasNextQuestionById(int? questionId) {
+    var hasNext = false;
+    if (questionId != null) {
+      for (var element in questionnaireController.questionnaireList) {
+        if (element.id == questionId) {
+          hasNext = true;
+          break;
+        }
+      }
+      return hasNext;
+    } else {
+      return hasNext;
     }
   }
 
