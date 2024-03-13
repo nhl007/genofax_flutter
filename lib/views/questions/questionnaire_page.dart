@@ -343,7 +343,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           child: OutlinedButton.icon(
                                             onPressed: () {
                                               setState(() {
-                                                _verifyNextQuestion(currentQuestion?.nextQuestionId);
+                                                _verifyNextQuestion(nextQuestionId);
                                                 nextQuestionId = null;
                                                 selectedItem = null;
                                                 countrySelectedItem = null;
@@ -400,7 +400,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 if (questionList[currentQuestionPos].isOptional) {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
-                                                  _verifyNextQuestion(currentQuestion?.nextQuestionId);
+                                                  _verifyNextQuestion(nextQuestionId);
                                                   nextQuestionId = null;
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
@@ -1328,6 +1328,20 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           } else {
             optionMap[element.trim()] = true;
             answerItemList.add(element);
+
+            // For next followup question
+            var optionItem = questionnaireController.questionnaireList[currentQuestionPos].options
+                .firstWhere((optionElement) => optionElement.title == element);
+            if (optionItem.nextQuestionId != null) {
+              if (nextQuestionId == null) {
+                nextQuestionId = optionItem.nextQuestionId;
+                jumpToQuestionId = optionItem.nextQuestionId;
+              } else if (nextQuestionId! > optionItem.nextQuestionId!) {
+                nextQuestionId = optionItem.nextQuestionId;
+              } else {
+                jumpToQuestionId = optionItem.nextQuestionId;
+              }
+            }
           }
         }
       }
@@ -1404,16 +1418,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   }
                   answerItemList.add(option.title!.trim());
                   // For next followup question
-                  print("Next Question Id 1: $nextQuestionId");
                   if (option.nextQuestionId != null) {
-                    print("Next Question Id 2: $nextQuestionId");
                     if (nextQuestionId == null) {
                       nextQuestionId = option.nextQuestionId;
                       jumpToQuestionId = option.nextQuestionId;
-                      print("Next Question Id 3: $nextQuestionId");
                     } else if (nextQuestionId! > option.nextQuestionId!) {
                       nextQuestionId = option.nextQuestionId;
-                      print("Next Question Id 4: $nextQuestionId");
                     } else {
                       jumpToQuestionId = option.nextQuestionId;
                     }
@@ -1679,9 +1689,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _showOptionsOrInput(QuestionItem questionItem) {
     currentQuestion = questionItem;
     currentQuestionId = questionItem.id;
-    print("Pre: $nextQuestionId");
     nextQuestionId ??= questionItem.nextQuestionId;
-    print("Post: $nextQuestionId");
+    jumpToQuestionId ??= questionItem.nextQuestionId;
 
     if (isOtherChecked) {
       isOtherChecked = questionItem.type == "multiple";
@@ -1722,7 +1731,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _verifyNextQuestion(int? nextQuestionId) {
-    print(nextQuestionId);
     if (nextQuestionId != null) {
       for (var element in questionnaireController.questionnaireList) {
         if (element.id == nextQuestionId) {
@@ -1793,8 +1801,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     questionnaireController.questionnaireList[currentQuestionPos].answer =
         Answer(questionId: currentQuestionId, answer: answer);
 
-    answerList.removeWhere((item) => item.questionId == currentQuestionId);
-    answerList.add(AnswerItem(questionId: currentQuestionId, answer: answer));
+    if (answer.isNotEmpty) {
+      answerList.removeWhere((item) => item.questionId == currentQuestionId);
+      answerList.add(AnswerItem(questionId: currentQuestionId, answer: answer));
+    }
 
     answer = "";
     answerType = "";
