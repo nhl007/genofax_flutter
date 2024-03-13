@@ -44,7 +44,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   final TextEditingController feetEditingController = TextEditingController();
   final TextEditingController inchEditingController = TextEditingController();
   final TextEditingController otherEditingController = TextEditingController();
-  final List<TextEditingController> _multipleLineControllers = [];
+  List<TextEditingController> _multipleLineControllers = [];
   bool _showPlusButton = true;
   DateTime? _selectedDate;
   var currentQuestionPos = 0;
@@ -1818,6 +1818,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       controller.dispose();
     }
     _controllers.clear();
+
+    for (var controller in _multipleLineControllers) {
+      controller.dispose();
+    }
+    _multipleLineControllers.clear();
 
     if (isEnd) {
       questionnaireController.questionnaireList.value = [];
