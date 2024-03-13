@@ -44,15 +44,16 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   final TextEditingController feetEditingController = TextEditingController();
   final TextEditingController inchEditingController = TextEditingController();
   final TextEditingController otherEditingController = TextEditingController();
-  final List<TextEditingController> _multipleLineControllers = [];
+  List<TextEditingController> _multipleLineControllers = [];
   bool _showPlusButton = true;
   DateTime? _selectedDate;
   var currentQuestionPos = 0;
+  int? nextQuestionId;
+  int? jumpToQuestionId;
   var totalQuestions = 0;
   var isQuestionsEnd = false;
   var isFinished = false;
   var isOtherChecked = false;
-  int? selectedOptionPos;
   Option? selectedItem;
   String? countrySelectedItem;
   String otherValue = "Please specify";
@@ -307,7 +308,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     .where((e) => e.id == questionId);
                                                 currentQuestionPos =
                                                     questionnaireController.questionnaireList.indexOf(question.first);
-                                                selectedOptionPos = null;
+                                                nextQuestionId = null;
                                                 selectedItem = null;
                                                 countrySelectedItem = null;
                                                 answer = "";
@@ -342,8 +343,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           child: OutlinedButton.icon(
                                             onPressed: () {
                                               setState(() {
-                                                _skipQuestion(currentQuestion?.nextQuestionId);
-                                                selectedOptionPos = null;
+                                                _verifyNextQuestion(nextQuestionId);
+                                                nextQuestionId = null;
                                                 selectedItem = null;
                                                 countrySelectedItem = null;
                                                 answer = "";
@@ -397,12 +398,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   answer = answerEditingController.text.toString();
                                                 }
                                                 if (questionList[currentQuestionPos].isOptional) {
+                                                  questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
-                                                  selectedOptionPos = null;
+                                                  _verifyNextQuestion(nextQuestionId);
+                                                  nextQuestionId = null;
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
-                                                  _skipQuestion(currentQuestion?.nextQuestionId);
                                                 } else if (answer.isEmpty && currentQuestion?.type == "name") {
                                                   var firstName = firstNameEditingController.text.toString().trim();
                                                   var middleName = middleNameEditingController.text.toString().trim();
@@ -424,8 +426,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     answer =
                                                         "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
                                                     _collectAndSaveAnswer(false);
-                                                    _verifyNextQuestion(selectedOptionPos);
-                                                    selectedOptionPos = null;
+                                                    _verifyNextQuestion(nextQuestionId);
+                                                    nextQuestionId = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
@@ -453,8 +455,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
                                                     answer = "Feet->$feet;Inch->$inch";
                                                     _collectAndSaveAnswer(false);
-                                                    _verifyNextQuestion(selectedOptionPos);
-                                                    selectedOptionPos = null;
+                                                    _verifyNextQuestion(nextQuestionId);
+                                                    nextQuestionId = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
@@ -472,8 +474,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     questionStack.push(currentQuestionId);
                                                     answer = "$answer ${answerType.toLowerCase()}";
                                                     _collectAndSaveAnswer(false);
-                                                    _verifyNextQuestion(selectedOptionPos);
-                                                    selectedOptionPos = null;
+                                                    _verifyNextQuestion(nextQuestionId);
+                                                    nextQuestionId = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
@@ -483,8 +485,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   answer = "$answer->${otherEditingController.text.toString()}";
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
-                                                  _verifyNextQuestion(selectedOptionPos);
-                                                  selectedOptionPos = null;
+                                                  _verifyNextQuestion(nextQuestionId);
+                                                  nextQuestionId = null;
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
@@ -529,8 +531,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     answerItemList.addAll(_getTextFieldValues());
                                                     questionStack.push(currentQuestionId);
                                                     _collectAndSaveAnswer(false);
-                                                    _verifyNextQuestion(selectedOptionPos);
-                                                    selectedOptionPos = null;
+                                                    _verifyNextQuestion(nextQuestionId);
+                                                    nextQuestionId = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
@@ -544,8 +546,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 } else {
                                                   questionStack.push(currentQuestionId);
                                                   _collectAndSaveAnswer(false);
-                                                  _verifyNextQuestion(selectedOptionPos);
-                                                  selectedOptionPos = null;
+                                                  _verifyNextQuestion(nextQuestionId);
+                                                  nextQuestionId = null;
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
@@ -557,7 +559,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
                                                 if (questionList[currentQuestionPos].isOptional) {
                                                   _collectAndSaveAnswer(true);
-                                                  selectedOptionPos = null;
+                                                  nextQuestionId = null;
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
@@ -571,7 +573,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   } else {
                                                     answerItemList.addAll(_getTextFieldValues());
                                                     _collectAndSaveAnswer(true);
-                                                    selectedOptionPos = null;
+                                                    nextQuestionId = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
@@ -878,8 +880,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       var answerPos = optionTextList.indexOf(answer);
       if (!answerPos.isNegative) {
         selectedItem = optionList[answerPos];
-        selectedOptionPos = optionList.indexOf(selectedItem!);
-        isFinished = !_hasNextQuestion(selectedOptionPos);
+        nextQuestionId = selectedItem?.nextQuestionId;
+        isFinished = !_hasNextQuestion(optionList.indexOf(selectedItem!));
       }
     } else {
       selectedItem.isBlank ?? questionItem.options[0];
@@ -921,7 +923,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               onChanged: (optionItem) {
                 setState(() {
                   selectedItem = optionItem!;
-                  selectedOptionPos = optionList.indexOf(optionItem);
+                  nextQuestionId = optionItem.nextQuestionId;
                   answer = selectedItem!.title!;
                   isFinished = !_hasNextQuestion(optionList.indexOf(selectedItem!));
                   isQuestionsEnd = isFinished;
@@ -979,7 +981,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       var answerPos = optionTextList.indexOf(answer);
       if (!answerPos.isNegative) {
         selectedItem = optionList[answerPos];
-        selectedOptionPos = optionList.indexOf(selectedItem!);
+        nextQuestionId = selectedItem?.nextQuestionId;
       }
     } else {
       selectedItem.isBlank ?? questionItem.options[0];
@@ -1048,7 +1050,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               onChanged: (optionItem) {
                 setState(() {
                   selectedItem = optionItem!;
-                  selectedOptionPos = optionList.indexOf(optionItem);
+                  nextQuestionId = optionItem.nextQuestionId;
                   answer = selectedItem!.title!;
                 });
               },
@@ -1326,6 +1328,20 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           } else {
             optionMap[element.trim()] = true;
             answerItemList.add(element);
+
+            // For next followup question
+            var optionItem = questionnaireController.questionnaireList[currentQuestionPos].options
+                .firstWhere((optionElement) => optionElement.title == element);
+            if (optionItem.nextQuestionId != null) {
+              if (nextQuestionId == null) {
+                nextQuestionId = optionItem.nextQuestionId;
+                jumpToQuestionId = optionItem.nextQuestionId;
+              } else if (nextQuestionId! > optionItem.nextQuestionId!) {
+                nextQuestionId = optionItem.nextQuestionId;
+              } else {
+                jumpToQuestionId = optionItem.nextQuestionId;
+              }
+            }
           }
         }
       }
@@ -1374,10 +1390,25 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     othersMap.remove(option.title!.trim());
                     answerItemList.remove(option.title!.trim());
                   }
+                  // For next followup question
+                  if (option.nextQuestionId != null) {
+                    if (nextQuestionId == null) {
+                      nextQuestionId = option.nextQuestionId;
+                      jumpToQuestionId = option.nextQuestionId;
+                    } else if (nextQuestionId! > option.nextQuestionId!) {
+                      nextQuestionId = option.nextQuestionId;
+                    } else {
+                      jumpToQuestionId = option.nextQuestionId;
+                    }
+                  }
                 } else if (!isChecked!) {
                   optionMap[option.title!.trim()] = false;
                   othersMap.remove(option.title!.trim());
                   answerItemList.remove(option.title!.trim());
+                  // For next followup question
+                  if (nextQuestionId == option.nextQuestionId) {
+                    nextQuestionId = jumpToQuestionId;
+                  }
                 }
               } else {
                 optionMap[option.title!.trim()] = isChecked!;
@@ -1386,9 +1417,24 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     othersMap[option.title!.trim()] = null;
                   }
                   answerItemList.add(option.title!.trim());
+                  // For next followup question
+                  if (option.nextQuestionId != null) {
+                    if (nextQuestionId == null) {
+                      nextQuestionId = option.nextQuestionId;
+                      jumpToQuestionId = option.nextQuestionId;
+                    } else if (nextQuestionId! > option.nextQuestionId!) {
+                      nextQuestionId = option.nextQuestionId;
+                    } else {
+                      jumpToQuestionId = option.nextQuestionId;
+                    }
+                  }
                 } else {
                   othersMap.remove(option.title!.trim());
                   answerItemList.remove(option.title!.trim());
+                  // For next followup question
+                  if (nextQuestionId == option.nextQuestionId) {
+                    nextQuestionId = jumpToQuestionId;
+                  }
                 }
               }
             });
@@ -1643,6 +1689,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _showOptionsOrInput(QuestionItem questionItem) {
     currentQuestion = questionItem;
     currentQuestionId = questionItem.id;
+    nextQuestionId ??= questionItem.nextQuestionId;
+    jumpToQuestionId ??= questionItem.nextQuestionId;
 
     if (isOtherChecked) {
       isOtherChecked = questionItem.type == "multiple";
@@ -1682,25 +1730,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     }
   }
 
-  _verifyNextQuestion(int? position) {
-    if (position != null) {
-      var optionItem = optionList[position];
-      if (optionItem.nextQuestionId != null) {
-        for (var element in questionnaireController.questionnaireList) {
-          if (element.id == optionItem.nextQuestionId) {
-            currentQuestionPos = questionnaireController.questionnaireList.indexOf(element);
-            break;
-          }
-        }
-      } else {
-        currentQuestionPos++;
-      }
-    } else {
-      currentQuestionPos++;
-    }
-  }
-
-  _skipQuestion(int? nextQuestionId) {
+  _verifyNextQuestion(int? nextQuestionId) {
     if (nextQuestionId != null) {
       for (var element in questionnaireController.questionnaireList) {
         if (element.id == nextQuestionId) {
@@ -1771,8 +1801,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     questionnaireController.questionnaireList[currentQuestionPos].answer =
         Answer(questionId: currentQuestionId, answer: answer);
 
-    answerList.removeWhere((item) => item.questionId == currentQuestionId);
-    answerList.add(AnswerItem(questionId: currentQuestionId, answer: answer));
+    if (answer.isNotEmpty) {
+      answerList.removeWhere((item) => item.questionId == currentQuestionId);
+      answerList.add(AnswerItem(questionId: currentQuestionId, answer: answer));
+    }
 
     answer = "";
     answerType = "";
@@ -1786,6 +1818,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       controller.dispose();
     }
     _controllers.clear();
+
+    for (var controller in _multipleLineControllers) {
+      controller.dispose();
+    }
+    _multipleLineControllers.clear();
 
     if (isEnd) {
       questionnaireController.questionnaireList.value = [];
