@@ -1435,6 +1435,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   if (nextQuestionId == option.nextQuestionId) {
                     nextQuestionId = jumpToQuestionId;
                   }
+                  if (answerItemList.isEmpty) {
+                    nextQuestionId = null;
+                  }
                 }
               }
             });
