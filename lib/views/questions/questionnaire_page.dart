@@ -44,7 +44,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   final TextEditingController feetEditingController = TextEditingController();
   final TextEditingController inchEditingController = TextEditingController();
   final TextEditingController otherEditingController = TextEditingController();
-  List<TextEditingController> _multipleLineControllers = [];
+  final List<TextEditingController> _multipleLineControllers = [];
   bool _showPlusButton = true;
   DateTime? _selectedDate;
   var currentQuestionPos = 0;
