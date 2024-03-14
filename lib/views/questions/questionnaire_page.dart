@@ -304,8 +304,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             onPressed: () {
                                               setState(() {
                                                 var questionId = questionStack.pop();
-                                                var question = questionnaireController.questionnaireList
-                                                    .where((e) => e.id == questionId);
+                                                var question =
+                                                    questionnaireController.questionnaireList.where((e) => e.id == questionId);
                                                 currentQuestionPos =
                                                     questionnaireController.questionnaireList.indexOf(question.first);
                                                 nextQuestionId = null;
@@ -423,8 +423,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   } else {
                                                     questionStack.push(currentQuestionId);
 
-                                                    answer =
-                                                        "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                    answer = "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
                                                     _collectAndSaveAnswer(false);
                                                     _verifyNextQuestion(nextQuestionId);
                                                     nextQuestionId = null;
@@ -521,6 +520,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     title: "Answer Required",
                                                     message: "Please select ${currentQuestion?.maxSelect} options",
                                                   );
+                                                } else if (currentQuestion?.type == "table" &&
+                                                    currentQuestion?.maxSelect != null &&
+                                                    !isAtLeastOneCheckedInAllRows(tableAnswer)) {
+                                                  _showSnackBar(
+                                                    title: "Answer Required",
+                                                    message: "Please select any of the options from each row.",
+                                                  );
                                                 } else if (currentQuestion?.type == "multiple-line") {
                                                   if (_isRowTextValueEmpty()) {
                                                     _showSnackBar(
@@ -569,6 +575,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     _showSnackBar(
                                                       title: "Answer Required",
                                                       message: "All fields are required",
+                                                    );
+                                                  } else if (currentQuestion?.type == "table" &&
+                                                      currentQuestion?.maxSelect != null &&
+                                                      !isAtLeastOneCheckedInAllRows(tableAnswer)) {
+                                                    _showSnackBar(
+                                                      title: "Answer Required",
+                                                      message: "Please select any of the options from each row.",
                                                     );
                                                   } else {
                                                     answerItemList.addAll(_getTextFieldValues());
@@ -1689,6 +1702,22 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return isTruePresent;
   }
 
+  bool isAtLeastOneCheckedInAllRows(List<List<bool>> matrix) {
+    for (var row in matrix) {
+      bool rowHasChecked = false;
+      for (var isChecked in row) {
+        if (isChecked) {
+          rowHasChecked = true;
+          break;
+        }
+      }
+      if (!rowHasChecked) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   _showOptionsOrInput(QuestionItem questionItem) {
     currentQuestion = questionItem;
     currentQuestionId = questionItem.id;
@@ -1801,8 +1830,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     }
 
-    questionnaireController.questionnaireList[currentQuestionPos].answer =
-        Answer(questionId: currentQuestionId, answer: answer);
+    questionnaireController.questionnaireList[currentQuestionPos].answer = Answer(questionId: currentQuestionId, answer: answer);
 
     if (answer.isNotEmpty) {
       answerList.removeWhere((item) => item.questionId == currentQuestionId);
