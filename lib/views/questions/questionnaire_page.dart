@@ -236,7 +236,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               child: Padding(
-                                padding: EdgeInsets.all(MyTheme.marginRegular),
+                                padding: EdgeInsets.all(
+                                  MyTheme.marginRegular,
+                                ),
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -398,7 +400,16 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
                                               isQuestionsEnd = currentQuestionPos == totalQuestions - 2;
                                               if (isFinished) {
-                                                _collectAndSaveAnswer(true);
+                                                if (currentQuestion?.type == "table" &&
+                                                    currentQuestion?.maxSelect != null &&
+                                                    !isAtLeastOneCheckedInAllRows(tableAnswer)) {
+                                                  _showSnackBar(
+                                                    title: "Answer Required",
+                                                    message: "Please select any of the options from each row.",
+                                                  );
+                                                } else {
+                                                  _collectAndSaveAnswer(true);
+                                                }
                                               } else if (currentQuestionPos < totalQuestions - 1) {
                                                 if (answer.isEmpty) {
                                                   answer = answerEditingController.text.toString();
