@@ -92,7 +92,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/images/image_page_background.png"),
+            image: AssetImage(
+              "assets/images/image_page_background.png",
+            ),
             fit: BoxFit.cover,
           ),
         ),
@@ -283,7 +285,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             ? questionList[currentQuestionPos].optionalSubtitle.toString()
                                             : "",
                                         textAlign: TextAlign.start,
-                                        style: textStyleRegular.copyWith(fontStyle: FontStyle.italic),
+                                        style: textStyleRegular.copyWith(
+                                          fontStyle: FontStyle.italic,
+                                        ),
                                       ),
                                     ),
                                     SizedBox(
@@ -587,13 +591,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                       title: "Answer Required",
                                                       message: "All fields are required",
                                                     );
-                                                  } else if (currentQuestion?.type == "table" &&
-                                                      currentQuestion?.maxSelect != null &&
-                                                      !isAtLeastOneCheckedInAllRows(tableAnswer)) {
-                                                    _showSnackBar(
-                                                      title: "Answer Required",
-                                                      message: "Please select any of the options from each row.",
-                                                    );
                                                   } else {
                                                     answerItemList.addAll(_getTextFieldValues());
                                                     _collectAndSaveAnswer(true);
@@ -604,8 +601,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     optionTextList.clear();
                                                     _multipleLineControllers.clear();
                                                   }
-                                                }
-                                                if (answer.isEmpty && answerItemList.isEmpty) {
+                                                } else if (currentQuestion?.type == "table" &&
+                                                    currentQuestion?.maxSelect != null &&
+                                                    !isAtLeastOneCheckedInAllRows(tableAnswer)) {
+                                                  _showSnackBar(
+                                                    title: "Answer Required",
+                                                    message: "Please select any of the options from each row.",
+                                                  );
+                                                } else if (answer.isEmpty && answerItemList.isEmpty) {
                                                   isQuestionsEnd = true;
                                                   _showSnackBar(
                                                     title: "Answer Required",
