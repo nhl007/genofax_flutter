@@ -304,8 +304,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             onPressed: () {
                                               setState(() {
                                                 var questionId = questionStack.pop();
-                                                var question =
-                                                    questionnaireController.questionnaireList.where((e) => e.id == questionId);
+                                                var question = questionnaireController.questionnaireList
+                                                    .where((e) => e.id == questionId);
                                                 currentQuestionPos =
                                                     questionnaireController.questionnaireList.indexOf(question.first);
                                                 nextQuestionId = null;
@@ -315,6 +315,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 answerType = "";
                                                 answerItemList.clear();
                                                 answerEditingController.clear();
+                                                tableAnswer.clear();
+                                                optionTextList.clear();
                                                 isQuestionsEnd = false;
                                               });
                                             },
@@ -405,6 +407,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
+                                                  optionTextList.clear();
                                                 } else if (answer.isEmpty && currentQuestion?.type == "name") {
                                                   var firstName = firstNameEditingController.text.toString().trim();
                                                   var middleName = middleNameEditingController.text.toString().trim();
@@ -423,13 +426,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   } else {
                                                     questionStack.push(currentQuestionId);
 
-                                                    answer = "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                    answer =
+                                                        "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
                                                     _collectAndSaveAnswer(false);
                                                     _verifyNextQuestion(nextQuestionId);
                                                     nextQuestionId = null;
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
+                                                    optionTextList.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "height") {
                                                   var feet = feetEditingController.text.toString();
@@ -459,6 +464,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
+                                                    optionTextList.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "length" ||
                                                     currentQuestion?.type == "mass" ||
@@ -478,6 +484,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
+                                                    optionTextList.clear();
                                                   }
                                                 } else if (currentQuestion?.type == "select" &&
                                                     selectedItem?.extraInfo == "text box") {
@@ -489,6 +496,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
+                                                  optionTextList.clear();
                                                   /*if (otherEditingController.text.toString().isEmpty) {
                                                     _showSnackBar(
                                                       title: "Answer Required",
@@ -542,6 +550,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
+                                                    optionTextList.clear();
                                                     _multipleLineControllers.clear();
                                                   }
                                                 } else if (answer.isEmpty && answerItemList.isEmpty) {
@@ -557,6 +566,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
+                                                  optionTextList.clear();
                                                 }
                                               } else {
                                                 if (answer.isEmpty) {
@@ -569,6 +579,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   selectedItem = null;
                                                   countrySelectedItem = null;
                                                   tableAnswer.clear();
+                                                  optionTextList.clear();
                                                   _multipleLineControllers.clear();
                                                 } else if (currentQuestion?.type == "multiple-line") {
                                                   if (_isRowTextValueEmpty()) {
@@ -590,6 +601,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     selectedItem = null;
                                                     countrySelectedItem = null;
                                                     tableAnswer.clear();
+                                                    optionTextList.clear();
                                                     _multipleLineControllers.clear();
                                                   }
                                                 }
@@ -1830,7 +1842,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     }
 
-    questionnaireController.questionnaireList[currentQuestionPos].answer = Answer(questionId: currentQuestionId, answer: answer);
+    questionnaireController.questionnaireList[currentQuestionPos].answer =
+        Answer(questionId: currentQuestionId, answer: answer);
 
     if (answer.isNotEmpty) {
       answerList.removeWhere((item) => item.questionId == currentQuestionId);
