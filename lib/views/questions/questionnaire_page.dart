@@ -1510,7 +1510,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           _multipleLineControllers.add(textEditingCon);
         }
       }
-    } else if (_multipleLineControllers.isEmpty) {
+    }
+    if (_multipleLineControllers.isEmpty) {
       _multipleLineControllers.add(TextEditingController());
     }
 
@@ -1614,6 +1615,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       } else if (element.extraInfo == "row") {
         rowHeadingList.add(element.title.toString());
       }
+    }
+
+    if (questionItem.answer != null && questionItem.answer!.answer.isEmpty) {
+      questionItem.answer = null;
     }
 
     if (currentQuestionId != questionItem.id) {
