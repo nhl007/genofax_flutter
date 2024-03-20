@@ -61,6 +61,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   var optionList = <Option>[];
   var optionTextList = <String>[];
   var optionMap = HashMap<String, bool>();
+  int selectedItemIndex = -1;
 
   //for table type question
   List<List<bool>> tableAnswer = [];
@@ -310,8 +311,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             onPressed: () {
                                               setState(() {
                                                 var questionId = questionStack.pop();
-                                                var question = questionnaireController.questionnaireList
-                                                    .where((e) => e.id == questionId);
+                                                var question =
+                                                    questionnaireController.questionnaireList.where((e) => e.id == questionId);
                                                 currentQuestionPos =
                                                     questionnaireController.questionnaireList.indexOf(question.first);
                                                 nextQuestionId = null;
@@ -441,8 +442,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   } else {
                                                     questionStack.push(currentQuestionId);
 
-                                                    answer =
-                                                        "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                                    answer = "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
                                                     _collectAndSaveAnswer(false);
                                                     _verifyNextQuestion(nextQuestionId);
                                                     nextQuestionId = null;
@@ -1410,8 +1410,20 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           value: optionMap[option.title!.trim()] ?? false,
           activeColor: MyTheme.colorPrimary,
           dense: true,
+          enabled: selectedItem?.extraInfo != "deselector" || selectedItemIndex == index,
           onChanged: (bool? isChecked) {
             setState(() {
+              if (isChecked! && option.extraInfo == "deselector") {
+                answerItemList.clear();
+                answerItemList.add(option.title!);
+                optionMap.clear();
+                optionMap[option.title!] = isChecked;
+                selectedItem = option;
+                selectedItemIndex = -1;
+                nextQuestionId = null;
+                return;
+              }
+              selectedItemIndex = index;
               if (othersMap.isNotEmpty) {
                 othersMap.forEach((key, value) {
                   othersMap[key] = _controllers[key]?.text;
@@ -1419,15 +1431,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               }
               if (questionItem.maxSelect != null) {
                 if (questionItem.maxSelect! > answerItemList.length) {
-                  optionMap[option.title!.trim()] = isChecked!;
+                  optionMap[option.title!.trim()] = isChecked;
                   if (isChecked) {
                     if (option.extraInfo == "text box") {
                       othersMap[option.title!.trim()] = null;
                     }
                     answerItemList.add(option.title!.trim());
+                    selectedItem = option;
                   } else {
                     othersMap.remove(option.title!.trim());
                     answerItemList.remove(option.title!.trim());
+                    selectedItem = null;
                   }
                   // For next followup question
                   if (option.nextQuestionId != null) {
@@ -1444,6 +1458,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   optionMap[option.title!.trim()] = false;
                   othersMap.remove(option.title!.trim());
                   answerItemList.remove(option.title!.trim());
+                  selectedItem = null;
                   // For next followup question
                   if (nextQuestionId == option.nextQuestionId) {
                     nextQuestionId = jumpToQuestionId;
@@ -1456,6 +1471,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     othersMap[option.title!.trim()] = null;
                   }
                   answerItemList.add(option.title!.trim());
+                  selectedItem = option;
                   // For next followup question
                   if (option.nextQuestionId != null) {
                     if (nextQuestionId == null) {
@@ -1470,6 +1486,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 } else {
                   othersMap.remove(option.title!.trim());
                   answerItemList.remove(option.title!.trim());
+                  selectedItem = null;
                   // For next followup question
                   if (nextQuestionId == option.nextQuestionId) {
                     nextQuestionId = jumpToQuestionId;
@@ -1861,8 +1878,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       }
     }
 
-    questionnaireController.questionnaireList[currentQuestionPos].answer =
-        Answer(questionId: currentQuestionId, answer: answer);
+    questionnaireController.questionnaireList[currentQuestionPos].answer = Answer(questionId: currentQuestionId, answer: answer);
 
     if (answer.isNotEmpty) {
       answerList.removeWhere((item) => item.questionId == currentQuestionId);
