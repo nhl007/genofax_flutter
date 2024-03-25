@@ -1423,7 +1423,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 optionMap[option.title!] = isChecked;
                 selectedItem = option;
                 selectedItemIndex = -1;
-                nextQuestionId = null;
+                nextQuestionId = option.nextQuestionId;
+                _updateButtonText(nextQuestionId);
                 return;
               } else if (!isChecked && option.extraInfo == "deselector") {
                 selectedItem = null;
@@ -1506,6 +1507,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   }
                 }
               }
+              _updateButtonText(nextQuestionId ?? currentQuestion?.nextQuestionId);
             });
           },
           title: Text(
@@ -1527,6 +1529,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         );
       },
     );
+  }
+
+  _updateButtonText(questionId) {
+    isFinished = !_hasNextQuestionById(questionId);
+    isQuestionsEnd = isFinished;
   }
 
   _getMultipleLineQuestion(QuestionItem questionItem) {
