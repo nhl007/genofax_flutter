@@ -1385,6 +1385,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 jumpToQuestionId = optionItem.nextQuestionId;
               }
             }
+            _updateButtonText(nextQuestionId);
           }
         }
       }
