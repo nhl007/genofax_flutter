@@ -58,17 +58,24 @@ class NutritionReportItemWidget extends StatelessWidget {
             SizedBox(
               height: MyTheme.marginRegular,
             ),
-            Text(
-              reportItem.scores[0].name,
-              style: textStyleTitle,
+            Html(
+              data: reportItem.scores[0].name,
+              style: {
+                "body": htmlTextStyle.copyWith(
+                  maxLines: 4,
+                  fontSize: FontSize(
+                    MyTheme.textSizeExtraLarge,
+                  ),
+                  color: MyTheme.colorTextDark,
+                ),
+              },
             ),
             SizedBox(
               height: MyTheme.marginExtraSmall,
             ),
             Container(
               decoration: BoxDecoration(
-                  color: MyTheme.colorTextHeading,
-                  borderRadius: const BorderRadius.all(Radius.circular(4))),
+                  color: MyTheme.colorTextHeading, borderRadius: const BorderRadius.all(Radius.circular(4))),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 child: Text(
@@ -95,17 +102,24 @@ class NutritionReportItemWidget extends StatelessWidget {
             SizedBox(
               height: MyTheme.marginRegular,
             ),
-            Text(
-              reportItem.scores[1].name,
-              style: textStyleTitle,
+            Html(
+              data: reportItem.scores[1].name,
+              style: {
+                "body": htmlTextStyle.copyWith(
+                  maxLines: 4,
+                  fontSize: FontSize(
+                    MyTheme.textSizeExtraLarge,
+                  ),
+                  color: MyTheme.colorTextDark,
+                ),
+              },
             ),
             SizedBox(
               height: MyTheme.marginExtraSmall,
             ),
             Container(
               decoration: BoxDecoration(
-                  color: MyTheme.colorTextHeading,
-                  borderRadius: const BorderRadius.all(Radius.circular(4))),
+                  color: MyTheme.colorTextHeading, borderRadius: const BorderRadius.all(Radius.circular(4))),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 child: Text(
@@ -137,9 +151,17 @@ class NutritionReportItemWidget extends StatelessWidget {
             ),
             Visibility(
               visible: reportItem.scores.length == 3,
-              child: Text(
-                reportItem.scores.length == 3 ? reportItem.scores[2].name : "",
-                style: textStyleTitle,
+              child: Html(
+                data: reportItem.scores.length == 3 ? reportItem.scores[2].name : "",
+                style: {
+                  "body": htmlTextStyle.copyWith(
+                    maxLines: 4,
+                    fontSize: FontSize(
+                      MyTheme.textSizeExtraLarge,
+                    ),
+                    color: MyTheme.colorTextDark,
+                  ),
+                },
               ),
             ),
             Visibility(
@@ -152,11 +174,9 @@ class NutritionReportItemWidget extends StatelessWidget {
               visible: reportItem.scores.length == 3,
               child: Container(
                 decoration: BoxDecoration(
-                    color: MyTheme.colorTextHeading,
-                    borderRadius: const BorderRadius.all(Radius.circular(4))),
+                    color: MyTheme.colorTextHeading, borderRadius: const BorderRadius.all(Radius.circular(4))),
                 child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                   child: Text(
                     "${reportItem.scores.length == 3 ? reportItem.scores[2].position : 0}%",
                     style: TextStyle(
@@ -181,9 +201,7 @@ class NutritionReportItemWidget extends StatelessWidget {
                 animation: true,
                 lineHeight: 10.0,
                 barRadius: const Radius.circular(8),
-                percent: reportItem.scores.length == 3
-                    ? reportItem.scores[2].position / 100
-                    : 0.2,
+                percent: reportItem.scores.length == 3 ? reportItem.scores[2].position / 100 : 0.2,
                 progressColor: Colors.black,
               ),
             ),
