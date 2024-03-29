@@ -134,9 +134,17 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                                     width: MyTheme.marginSmall,
                                   ),
                                   Expanded(
-                                    child: Text(
-                                      widget.reportItem.scores[0].name,
-                                      style: textStyleTitle,
+                                    child: Html(
+                                      data: widget.reportItem.scores[0].name,
+                                      style: {
+                                        "body": htmlTextStyle.copyWith(
+                                          maxLines: 4,
+                                          fontSize: FontSize(
+                                            MyTheme.textSizeExtraLarge,
+                                          ),
+                                          color: MyTheme.colorTextDark,
+                                        ),
+                                      },
                                     ),
                                   ),
                                 ],
@@ -192,9 +200,17 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                                     width: MyTheme.marginSmall,
                                   ),
                                   Expanded(
-                                    child: Text(
-                                      widget.reportItem.scores[1].name,
-                                      style: textStyleTitle,
+                                    child: Html(
+                                      data: widget.reportItem.scores[1].name,
+                                      style: {
+                                        "body": htmlTextStyle.copyWith(
+                                          maxLines: 4,
+                                          fontSize: FontSize(
+                                            MyTheme.textSizeExtraLarge,
+                                          ),
+                                          color: MyTheme.colorTextDark,
+                                        ),
+                                      },
                                     ),
                                   ),
                                 ],
@@ -255,9 +271,19 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                                       width: MyTheme.marginSmall,
                                     ),
                                     Expanded(
-                                      child: Text(
-                                        widget.reportItem.scores.length == 3 ? widget.reportItem.scores[2].name : "",
-                                        style: textStyleTitle,
+                                      child: Html(
+                                        data: widget.reportItem.scores.length == 3
+                                            ? widget.reportItem.scores[2].name
+                                            : "",
+                                        style: {
+                                          "body": htmlTextStyle.copyWith(
+                                            maxLines: 4,
+                                            fontSize: FontSize(
+                                              MyTheme.textSizeExtraLarge,
+                                            ),
+                                            color: MyTheme.colorTextDark,
+                                          ),
+                                        },
                                       ),
                                     ),
                                   ],
