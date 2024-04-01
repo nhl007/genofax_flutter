@@ -399,7 +399,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                 }
                                               });
 
-                                              isQuestionsEnd = currentQuestionPos == totalQuestions - 2;
+                                              isQuestionsEnd = currentQuestionPos == totalQuestions - 1;
                                               if (isFinished) {
                                                 if (currentQuestion?.type == "table" &&
                                                     currentQuestion?.maxSelect != null &&
