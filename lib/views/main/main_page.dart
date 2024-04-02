@@ -129,8 +129,9 @@ class _MainPageState extends State<MainPage> {
           top: MyTheme.marginExtraSmall,
           bottom: MyTheme.marginExtraSmall,
         ),
-        child: const ImageIcon(
-          AssetImage("assets/icons/ic_scores.png"),
+        child: ImageIcon(
+          const AssetImage("assets/icons/ic_scores.png"),
+          color: Variables.hasReport != true ? MyTheme.textFieldGrey : MyTheme.white,
         ),
       ),
       label: "Health",
@@ -141,8 +142,9 @@ class _MainPageState extends State<MainPage> {
           top: MyTheme.marginExtraSmall,
           bottom: MyTheme.marginExtraSmall,
         ),
-        child: const ImageIcon(
-          AssetImage("assets/icons/ic_nutrition.png"),
+        child: ImageIcon(
+          const AssetImage("assets/icons/ic_nutrition.png"),
+          color: Variables.hasReport != true ? MyTheme.textFieldGrey : MyTheme.white,
         ),
       ),
       label: "Nutrition",
