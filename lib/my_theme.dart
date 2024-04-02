@@ -17,6 +17,7 @@ class MyTheme {
   static Color colorItemBackground = const Color(0xFFEAE9E9);
   static Color colorHintTextDark = const Color(0xFF606060);
   static Color colorBorder = const Color(0xFF7D7D7D);
+  static Color colorItemDisabled = const Color(0xFFAFBDB8);
 
   static Color colorTextHeading = const Color(0xFF000000);
   static Color colorTextDark = const Color(0xFF0C171B);
@@ -39,7 +40,7 @@ class MyTheme {
   static Color fontGrey = const Color.fromRGBO(73, 73, 73, 1);
   static Color textFieldGrey = const Color.fromRGBO(209, 209, 209, 1);
 
-// Text size
+  // Text size
   static double textSizeExtraSmall = 12.0;
   static double textSizeSmall = 14.0;
   static double textSizeRegular = 16.0;
@@ -53,8 +54,7 @@ class MyTheme {
   static double textSizeHeading = 30.0;
   static double textSizeHeadingLarge = 35.0;
 
-// Margin
-
+  // Margin
   static double marginExtraSmall = 5.0;
   static double marginSmall = 10.0;
   static double marginMedium = 15.0;
@@ -62,13 +62,9 @@ class MyTheme {
   static double marginLarge = 25.0;
   static double marginExtraLarge = 35.0;
 
-// Corner Radius
-
+  // Corner Radius
   static double cornerRadiusRegular = 4.0;
   static double cornerRadiusLarge = 8.0;
-//testing shimmer
-/*static Color shimmer_base = Colors.redAccent;
-  static Color shimmer_highlighted = Colors.yellow;*/
 }
 
 TextStyle get textStyleHeading {

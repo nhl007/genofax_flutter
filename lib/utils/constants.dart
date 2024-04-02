@@ -9,7 +9,7 @@ class Constants {
   static const String BASE_URL = kReleaseMode ? BASE_URL_RELEASED : BASE_URL_DEBUG;
   static const String BASE_URL_SHOP = "https://genofax.com/api";
 
-  // shared pref
+  // Shared pref
   static const KEY_AUTH_TOKEN = "auth_token";
 
   // Menu

@@ -111,70 +111,88 @@ class _MainPageState extends State<MainPage> {
 
   _getBottomNavigationItems() {
     var navigationItems = <BottomNavigationBarItem>[];
-    navigationItems.add(BottomNavigationBarItem(
-      icon: Padding(
-        padding: EdgeInsets.only(
-          top: MyTheme.marginExtraSmall,
-          bottom: MyTheme.marginExtraSmall,
-        ),
-        child: const ImageIcon(
-          AssetImage("assets/icons/ic_home.png"),
-        ),
-      ),
-      label: "Home",
-    ));
-    navigationItems.add(BottomNavigationBarItem(
-      icon: Padding(
-        padding: EdgeInsets.only(
-          top: MyTheme.marginExtraSmall,
-          bottom: MyTheme.marginExtraSmall,
-        ),
-        child: ImageIcon(
-          const AssetImage("assets/icons/ic_scores.png"),
-          color: Variables.hasReport != true ? MyTheme.textFieldGrey : MyTheme.white,
-        ),
-      ),
-      label: "Health",
-    ));
-    navigationItems.add(BottomNavigationBarItem(
-      icon: Padding(
-        padding: EdgeInsets.only(
-          top: MyTheme.marginExtraSmall,
-          bottom: MyTheme.marginExtraSmall,
-        ),
-        child: ImageIcon(
-          const AssetImage("assets/icons/ic_nutrition.png"),
-          color: Variables.hasReport != true ? MyTheme.textFieldGrey : MyTheme.white,
-        ),
-      ),
-      label: "Nutrition",
-    ));
-    if (!Variables.isUserFromUSA) {
-      navigationItems.add(BottomNavigationBarItem(
+    navigationItems.add(
+      BottomNavigationBarItem(
         icon: Padding(
           padding: EdgeInsets.only(
             top: MyTheme.marginExtraSmall,
             bottom: MyTheme.marginExtraSmall,
           ),
           child: const ImageIcon(
-            AssetImage("assets/icons/ic_shopping_basket.png"),
+            AssetImage("assets/icons/ic_home.png"),
           ),
         ),
-        label: "Shop",
-      ));
-    }
-    navigationItems.add(BottomNavigationBarItem(
-      icon: Padding(
-        padding: EdgeInsets.only(
-          top: MyTheme.marginExtraSmall,
-          bottom: MyTheme.marginExtraSmall,
-        ),
-        child: const ImageIcon(
-          AssetImage("assets/icons/ic_menu.png"),
-        ),
+        label: "Home",
       ),
-      label: "Menu",
-    ));
+    );
+    navigationItems.add(
+      BottomNavigationBarItem(
+        icon: Padding(
+          padding: EdgeInsets.only(
+            top: MyTheme.marginExtraSmall,
+            bottom: MyTheme.marginExtraSmall,
+          ),
+          child: ImageIcon(
+            const AssetImage("assets/icons/ic_scores.png"),
+            color: navigationController.selectedNavigation.value == 1
+                ? MyTheme.colorAccent
+                : Variables.hasReport != true
+                    ? MyTheme.colorItemDisabled
+                    : MyTheme.white,
+          ),
+        ),
+        label: "Health",
+      ),
+    );
+    navigationItems.add(
+      BottomNavigationBarItem(
+        icon: Padding(
+          padding: EdgeInsets.only(
+            top: MyTheme.marginExtraSmall,
+            bottom: MyTheme.marginExtraSmall,
+          ),
+          child: ImageIcon(
+            const AssetImage("assets/icons/ic_nutrition.png"),
+            color: navigationController.selectedNavigation.value == 2
+                ? MyTheme.colorAccent
+                : Variables.hasReport != true
+                    ? MyTheme.colorItemDisabled
+                    : MyTheme.white,
+          ),
+        ),
+        label: "Nutrition",
+      ),
+    );
+    if (!Variables.isUserFromUSA) {
+      navigationItems.add(
+        BottomNavigationBarItem(
+          icon: Padding(
+            padding: EdgeInsets.only(
+              top: MyTheme.marginExtraSmall,
+              bottom: MyTheme.marginExtraSmall,
+            ),
+            child: const ImageIcon(
+              AssetImage("assets/icons/ic_shopping_basket.png"),
+            ),
+          ),
+          label: "Shop",
+        ),
+      );
+    }
+    navigationItems.add(
+      BottomNavigationBarItem(
+        icon: Padding(
+          padding: EdgeInsets.only(
+            top: MyTheme.marginExtraSmall,
+            bottom: MyTheme.marginExtraSmall,
+          ),
+          child: const ImageIcon(
+            AssetImage("assets/icons/ic_menu.png"),
+          ),
+        ),
+        label: "Menu",
+      ),
+    );
     return navigationItems;
   }
 }
