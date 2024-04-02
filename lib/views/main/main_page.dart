@@ -58,11 +58,19 @@ class _MainPageState extends State<MainPage> {
           automaticallyImplyLeading: false,
           systemOverlayStyle: const SystemUiOverlayStyle(
             statusBarIconBrightness: Brightness.dark,
-            // For Android (dark icons)
-            statusBarBrightness: Brightness.light, // For iOS (dark icons)
+            statusBarBrightness: Brightness.light,
           ),
         ),
-        body: _pages[navigationController.selectedNavigation.value],
+        body: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          child: _pages[navigationController.selectedNavigation.value],
+          transitionBuilder: (child, animation) {
+            return FadeTransition(
+              opacity: animation,
+              child: child,
+            );
+          },
+        ),
         bottomNavigationBar: BottomNavigationBar(
           currentIndex: navigationController.selectedNavigation.value,
           selectedItemColor: MyTheme.colorAccent,
