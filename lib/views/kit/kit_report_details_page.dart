@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
@@ -59,7 +58,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                             Navigator.pop(context);
                           },
                           child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: MyTheme.marginRegular,
+                            ),
                             child: Row(
                               children: [
                                 const Icon(Icons.keyboard_arrow_left),
@@ -252,7 +253,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.firstLabel!,
-                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(
+                                            color: MyTheme.colorTextDark,
+                                          ),
                                         )
                                       ],
                                     ),
@@ -268,7 +271,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.secondLabel!,
-                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(
+                                            color: MyTheme.colorTextDark,
+                                          ),
                                         )
                                       ],
                                     ),
@@ -286,7 +291,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.thirdLabel!,
-                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(
+                                            color: MyTheme.colorTextDark,
+                                          ),
                                         )
                                       ],
                                     ),
@@ -342,7 +349,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         Text(
                                           "Insight and recommendation",
                                           style: textStyleRegular.copyWith(
-                                              fontWeight: FontWeight.bold, color: MyTheme.colorTextDark),
+                                            fontWeight: FontWeight.bold,
+                                            color: MyTheme.colorTextDark,
+                                          ),
                                         ),
                                         SizedBox(
                                           height: MyTheme.marginExtraSmall,
@@ -453,7 +462,10 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   ),
                                   Text(
                                     "${widget.reportItem.thirdLabel}: ${widget.reportItem.averageMax!.toInt() + 1} - ${widget.reportItem.maxValue!.toInt()}",
-                                    style: TextStyle(fontSize: MyTheme.textSizeLarge, color: MyTheme.colorTextDark),
+                                    style: TextStyle(
+                                      fontSize: MyTheme.textSizeLarge,
+                                      color: MyTheme.colorTextDark,
+                                    ),
                                   ),
                                 ],
                               ),
