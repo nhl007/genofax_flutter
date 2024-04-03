@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
@@ -21,6 +22,17 @@ class ReportDetailsPage extends StatefulWidget {
 
 class _ReportDetailsPageState extends State<ReportDetailsPage> {
   ScreenshotController screenshotController = ScreenshotController();
+  var _isAnimated = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(milliseconds: 50), () {
+      setState(() {
+        _isAnimated = true;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -176,11 +188,14 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                           ),
                                         ),
                                       ),
-                                      Positioned(
-                                        left: (MediaQuery.of(context).size.width -
-                                                (widget.reportItem.position == 100 ? 76 : 68)) *
-                                            widget.reportItem.position! /
-                                            100,
+                                      AnimatedPositioned(
+                                        duration: const Duration(milliseconds: 500),
+                                        left: _isAnimated
+                                            ? (MediaQuery.of(context).size.width -
+                                                    (widget.reportItem.position == 100 ? 76 : 68)) *
+                                                widget.reportItem.position! /
+                                                100
+                                            : 0,
                                         top: 0,
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.end,
