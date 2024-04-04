@@ -408,6 +408,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                     title: "Answer Required",
                                                     message: "Please select any of the options from each row.",
                                                   );
+                                                } else if (currentQuestion?.type == "multiple" &&
+                                                    (currentQuestion?.maxSelect ?? answerItemList.length) >
+                                                        answerItemList.length) {
+                                                  _showSnackBar(
+                                                    title: "Answer Required",
+                                                    message:
+                                                        "Please select at least ${currentQuestion?.maxSelect} options",
+                                                  );
                                                 } else {
                                                   _collectAndSaveAnswer(true);
                                                 }
@@ -538,11 +546,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                                   );
                                                 } */
                                                 else if (currentQuestion?.type == "multiple" &&
-                                                    (currentQuestion?.maxSelect ?? answerItemList.length) !=
+                                                    (currentQuestion?.maxSelect ?? answerItemList.length) >
                                                         answerItemList.length) {
                                                   _showSnackBar(
                                                     title: "Answer Required",
-                                                    message: "Please select ${currentQuestion?.maxSelect} options",
+                                                    message:
+                                                        "Please select at least ${currentQuestion?.maxSelect} options",
                                                   );
                                                 } else if (currentQuestion?.type == "table" &&
                                                     currentQuestion?.maxSelect != null &&
@@ -1360,7 +1369,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     if (questionItem.answer != null && optionMap.isEmpty) {
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
-        if (element.trim().isNotEmpty) {
+        if (element.trim().isNotEmpty && element.trim() != "_") {
           if (element.contains("->")) {
             answerItemList.add(element.split("->")[0].trim());
             optionMap[element.split("->")[0].trim()] = true;
@@ -1441,7 +1450,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   othersMap[key] = _controllers[key]?.text;
                 });
               }
-              if (questionItem.maxSelect != null) {
+              /*if (questionItem.maxSelect != null) {
                 if (questionItem.maxSelect! > answerItemList.length) {
                   optionMap[option.title!.trim()] = isChecked;
                   if (isChecked) {
@@ -1476,38 +1485,38 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     nextQuestionId = jumpToQuestionId;
                   }
                 }
-              } else {
-                optionMap[option.title!.trim()] = isChecked;
-                if (isChecked) {
-                  if (option.extraInfo == "text box") {
-                    othersMap[option.title!.trim()] = null;
-                  }
-                  answerItemList.add(option.title!.trim());
-                  selectedItem = option;
-                  // For next followup question
-                  if (option.nextQuestionId != null) {
-                    if (nextQuestionId == null) {
-                      nextQuestionId = option.nextQuestionId;
-                      jumpToQuestionId = option.nextQuestionId;
-                    } else if (nextQuestionId! > option.nextQuestionId!) {
-                      nextQuestionId = option.nextQuestionId;
-                    } else {
-                      jumpToQuestionId = option.nextQuestionId;
-                    }
-                  }
-                } else {
-                  othersMap.remove(option.title!.trim());
-                  answerItemList.remove(option.title!.trim());
-                  selectedItem = null;
-                  // For next followup question
-                  if (nextQuestionId == option.nextQuestionId) {
-                    nextQuestionId = jumpToQuestionId;
-                  }
-                  if (answerItemList.isEmpty) {
-                    nextQuestionId = null;
+              } else {}*/
+              optionMap[option.title!.trim()] = isChecked;
+              if (isChecked) {
+                if (option.extraInfo == "text box") {
+                  othersMap[option.title!.trim()] = null;
+                }
+                answerItemList.add(option.title!.trim());
+                selectedItem = option;
+                // For next followup question
+                if (option.nextQuestionId != null) {
+                  if (nextQuestionId == null) {
+                    nextQuestionId = option.nextQuestionId;
+                    jumpToQuestionId = option.nextQuestionId;
+                  } else if (nextQuestionId! > option.nextQuestionId!) {
+                    nextQuestionId = option.nextQuestionId;
+                  } else {
+                    jumpToQuestionId = option.nextQuestionId;
                   }
                 }
+              } else {
+                othersMap.remove(option.title!.trim());
+                answerItemList.remove(option.title!.trim());
+                selectedItem = null;
+                // For next followup question
+                if (nextQuestionId == option.nextQuestionId) {
+                  nextQuestionId = jumpToQuestionId;
+                }
+                if (answerItemList.isEmpty) {
+                  nextQuestionId = null;
+                }
               }
+
               _updateButtonText(nextQuestionId ?? currentQuestion?.nextQuestionId);
             });
           },
