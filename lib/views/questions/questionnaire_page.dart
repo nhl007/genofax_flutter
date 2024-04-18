@@ -186,9 +186,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                             Navigator.pop(context);
                           },
                           child: Container(
-                            decoration: BoxDecoration(color: MyTheme.colorAccent, shape: BoxShape.circle),
+                            decoration: BoxDecoration(
+                              color: MyTheme.colorAccent,
+                              shape: BoxShape.circle,
+                            ),
                             child: Padding(
-                              padding: EdgeInsets.all(MyTheme.marginExtraSmall),
+                              padding: EdgeInsets.all(
+                                MyTheme.marginExtraSmall,
+                              ),
                               child: const Icon(
                                 Icons.arrow_back,
                                 size: 25,
@@ -770,7 +775,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               keyboardType: TextInputType.text,
               obscureText: false,
               maxLines: 1,
-              style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
+              style: textStyleRegular.copyWith(
+                color: MyTheme.colorTextDark,
+              ),
               controller: firstNameEditingController,
               onTap: () => firstNameEditingController.selection = TextSelection(
                 baseOffset: 0,
