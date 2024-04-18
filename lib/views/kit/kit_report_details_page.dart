@@ -21,6 +21,17 @@ class ReportDetailsPage extends StatefulWidget {
 
 class _ReportDetailsPageState extends State<ReportDetailsPage> {
   ScreenshotController screenshotController = ScreenshotController();
+  var _isAnimated = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(milliseconds: 50), () {
+      setState(() {
+        _isAnimated = true;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +58,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                             Navigator.pop(context);
                           },
                           child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: MyTheme.marginRegular,
+                            ),
                             child: Row(
                               children: [
                                 const Icon(Icons.keyboard_arrow_left),
@@ -176,11 +189,14 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                           ),
                                         ),
                                       ),
-                                      Positioned(
-                                        left: (MediaQuery.of(context).size.width -
-                                                (widget.reportItem.position == 100 ? 76 : 68)) *
-                                            widget.reportItem.position! /
-                                            100,
+                                      AnimatedPositioned(
+                                        duration: const Duration(milliseconds: 500),
+                                        left: _isAnimated
+                                            ? (MediaQuery.of(context).size.width -
+                                                    (widget.reportItem.position == 100 ? 76 : 68)) *
+                                                widget.reportItem.position! /
+                                                100
+                                            : 0,
                                         top: 0,
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.end,
@@ -237,7 +253,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.firstLabel!,
-                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(
+                                            color: MyTheme.colorTextDark,
+                                          ),
                                         )
                                       ],
                                     ),
@@ -253,7 +271,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.secondLabel!,
-                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(
+                                            color: MyTheme.colorTextDark,
+                                          ),
                                         )
                                       ],
                                     ),
@@ -271,7 +291,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         ),
                                         Text(
                                           widget.reportItem.thirdLabel!,
-                                          style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
+                                          style: textStyleRegular.copyWith(
+                                            color: MyTheme.colorTextDark,
+                                          ),
                                         )
                                       ],
                                     ),
@@ -327,7 +349,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         Text(
                                           "Insight and recommendation",
                                           style: textStyleRegular.copyWith(
-                                              fontWeight: FontWeight.bold, color: MyTheme.colorTextDark),
+                                            fontWeight: FontWeight.bold,
+                                            color: MyTheme.colorTextDark,
+                                          ),
                                         ),
                                         SizedBox(
                                           height: MyTheme.marginExtraSmall,
@@ -438,7 +462,10 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   ),
                                   Text(
                                     "${widget.reportItem.thirdLabel}: ${widget.reportItem.averageMax!.toInt() + 1} - ${widget.reportItem.maxValue!.toInt()}",
-                                    style: TextStyle(fontSize: MyTheme.textSizeLarge, color: MyTheme.colorTextDark),
+                                    style: TextStyle(
+                                      fontSize: MyTheme.textSizeLarge,
+                                      color: MyTheme.colorTextDark,
+                                    ),
                                   ),
                                 ],
                               ),
