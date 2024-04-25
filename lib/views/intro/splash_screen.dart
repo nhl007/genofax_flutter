@@ -103,10 +103,10 @@ class _SplashScreenState extends State<SplashScreen> {
   void _loadVersionInfo() async {
     var versionInfo = await FaqRepository().getVersionInfo();
 
-    if (versionInfo.data?.version == _packageInfo.version) {
+    if (versionInfo.data!.versionCode <= int.parse(_packageInfo.buildNumber)) {
       _checkAuthAndNext();
     } else {
-      if (versionInfo.data?.is_mandatory == true && context.mounted) {
+      if (versionInfo.data?.isMandatory == true && context.mounted) {
         showDialog<String>(
           context: context,
           barrierDismissible: false,
