@@ -37,7 +37,9 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/images/background_auth_screen.png"),
+            image: AssetImage(
+              "assets/images/background_auth_screen.png",
+            ),
             fit: BoxFit.cover,
           ),
         ),
@@ -82,9 +84,14 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             contents[i].title,
                             textAlign: TextAlign.center,
                             style: textStyleHeadingSmall.copyWith(
-                                color: Colors.white, fontFamily: 'Wulkan', fontWeight: FontWeight.bold),
+                              color: Colors.white,
+                              fontFamily: 'Wulkan',
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                          SizedBox(height: MyTheme.marginSmall),
+                          SizedBox(
+                            height: MyTheme.marginSmall,
+                          ),
                           Text(
                             contents[i].description,
                             textAlign: TextAlign.center,
@@ -144,7 +151,10 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                       ),
                       Text(
                         "Shop genofax® products".toUpperCase(),
-                        style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                        style: TextStyle(
+                          color: MyTheme.white,
+                          fontSize: MyTheme.textSizeSmall,
+                        ),
                       ),
                     ],
                   ),
@@ -172,7 +182,10 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   ),
                   child: Text(
                     "Login".toUpperCase(),
-                    style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                    style: TextStyle(
+                      color: MyTheme.white,
+                      fontSize: MyTheme.textSizeSmall,
+                    ),
                   ),
                 ),
               ),

@@ -69,7 +69,9 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
                 Text(
                   "No Internet Connection",
-                  style: textStyleExtraLarge.copyWith(color: MyTheme.white),
+                  style: textStyleExtraLarge.copyWith(
+                    color: MyTheme.white,
+                  ),
                 ),
                 SizedBox(
                   height: MyTheme.marginRegular,
@@ -85,10 +87,15 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                   height: 45,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: MyTheme.marginSmall,
+                    ),
                     child: Text(
                       "Tap to Retry",
-                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                      style: TextStyle(
+                        color: MyTheme.white,
+                        fontSize: MyTheme.textSizeSmall,
+                      ),
                     ),
                   ),
                 )
