@@ -56,7 +56,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ),
         title: Text(
           "Product Details",
-          style: textStyleTitle.copyWith(color: MyTheme.white),
+          style: textStyleTitle.copyWith(
+            color: MyTheme.white,
+          ),
         ),
       ),
       body: SingleChildScrollView(
@@ -77,7 +79,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     decoration: BoxDecoration(
                       color: MyTheme.colorPrimary,
                       borderRadius: BorderRadius.vertical(
-                        bottom: Radius.circular(MyTheme.cornerRadiusLarge),
+                        bottom: Radius.circular(
+                          MyTheme.cornerRadiusLarge,
+                        ),
                       ),
                     ),
                     child: Center(
@@ -98,7 +102,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           _productTitle,
                           style: textStyleExtraLarge,
                         ),
-                        SizedBox(height: MyTheme.marginExtraSmall),
+                        SizedBox(
+                          height: MyTheme.marginExtraSmall,
+                        ),
                         Text(
                           _productTag,
                           style: textStyleRegular.copyWith(
@@ -229,7 +235,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             reverse: false,
             autoPlay: false,
             autoPlayInterval: const Duration(seconds: 5),
-            autoPlayAnimationDuration: const Duration(milliseconds: 1000),
+            autoPlayAnimationDuration: const Duration(
+              milliseconds: 1000,
+            ),
             autoPlayCurve: Curves.easeInCubic,
             enlargeCenterPage: true,
             scrollDirection: Axis.horizontal,
@@ -246,9 +254,13 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   Container(
                     height: MediaQuery.of(context).size.height,
                     width: double.infinity,
-                    margin: const EdgeInsets.symmetric(horizontal: 5.0),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 5.0,
+                    ),
                     child: ClipRRect(
-                      borderRadius: const BorderRadius.all(Radius.circular(8)),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(8),
+                      ),
                       child: FadeInImage.assetNetwork(
                         placeholder: 'assets/images/ic_genofax_horizontal.png',
                         image: i,
@@ -266,7 +278,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           return Container(
                             width: 7.0,
                             height: 7.0,
-                            margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 4.0),
+                            margin: const EdgeInsets.symmetric(
+                              vertical: 10.0,
+                              horizontal: 4.0,
+                            ),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: _currentSlider == index ? MyTheme.white : const Color.fromRGBO(112, 112, 112, .3),
