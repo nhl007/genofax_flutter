@@ -33,39 +33,49 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
             ),
             icon: Image.asset(
               "assets/icons/ic_back_arrow.png",
-              height: 40,
-              width: 40,
-              color: MyTheme.colorBackground,
+              height: 25,
+              width: 25,
             ),
             onPressed: () => Navigator.of(context).pop(),
           )),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/background_auth_screen.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
+        color: MyTheme.colorBackground,
         padding: const EdgeInsets.symmetric(
           horizontal: 25,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
+            ),
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
+            ),
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
+              color: MyTheme.colorMenuBackground,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: MyTheme.marginExtraLarge,
+            ),
+            Text(
+              "Forgot Password",
+              style: textStyleRegular.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
             ),
             Text(
               "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
-              style: textStyleRegularLight,
+              style: textStyleSmall,
               textAlign: TextAlign.center,
             ),
             SizedBox(
-              height: MyTheme.marginLarge,
+              height: MyTheme.marginExtraLarge,
             ),
             InputField(
               title: "Email",
@@ -74,33 +84,37 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginLarge,
+              height: MyTheme.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
                 if (!_isLoading) _sendPasswordResetLink();
               },
-              color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(5),
               ),
-              minWidth: double.infinity,
-              height: 45,
+              color: MyTheme.colorButtonBackground,
+              elevation: 1,
+              minWidth: 150,
+              height: 50,
               child: _isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: Colors.white,
+                        backgroundColor: MyTheme.colorBackground,
                         strokeWidth: 3,
-                        color: Colors.black,
+                        color: MyTheme.colorTextDark,
                       ),
                     )
                   : Text(
-                      "Send password reset link".toUpperCase(),
-                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                      "Reset Password",
+                      style: textStyleSmall.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-            )
+            ),
+            const Spacer(),
           ],
         ),
       ),

@@ -137,7 +137,7 @@ class _LoginPageState extends State<LoginPage> {
               },
               color: MyTheme.colorButtonBackground,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(5),
               ),
               elevation: 1,
               minWidth: 150,
