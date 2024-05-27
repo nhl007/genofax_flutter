@@ -47,7 +47,7 @@ class VersionInfo {
       id: json['id'],
       name: json['name'],
       version: json['version'],
-      versionCode: json['version_code'],
+      versionCode: json['version_code']??26,
       isMandatory: json['is_mandatory'],
       platform: json['platform'],
     );

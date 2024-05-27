@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/utils/variables.dart';
@@ -35,14 +36,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              "assets/images/background_auth_screen.png",
-            ),
-            fit: BoxFit.cover,
-          ),
-        ),
+        color: MyTheme.colorBackground,
         padding: EdgeInsets.symmetric(
           horizontal: MyTheme.marginRegular,
         ),
@@ -83,9 +77,8 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                           Text(
                             contents[i].title,
                             textAlign: TextAlign.center,
-                            style: textStyleHeadingSmall.copyWith(
-                              color: Colors.white,
-                              fontFamily: 'Wulkan',
+                            style: textStyleSubHeading.copyWith(
+                              color: MyTheme.colorTextDark,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -95,8 +88,8 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                           Text(
                             contents[i].description,
                             textAlign: TextAlign.center,
-                            style: textStyleRegular.copyWith(
-                              color: Colors.white,
+                            style: textStyleSmall.copyWith(
+                              color: MyTheme.colorTextDark,
                             ),
                           ),
                           SizedBox(
@@ -109,18 +102,21 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 },
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                contents.length,
-                (index) => buildDot(index, context),
+            Visibility(
+              visible: false,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  contents.length,
+                  (index) => buildDot(index, context),
+                ),
               ),
             ),
             SizedBox(
               height: MyTheme.marginRegular,
             ),
             Visibility(
-              visible: !Variables.isUserFromUSA,
+              visible: false,
               child: Padding(
                 padding: EdgeInsets.only(
                   left: MyTheme.marginSmall,
@@ -166,43 +162,54 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 horizontal: MyTheme.marginSmall,
                 vertical: MyTheme.marginSmall,
               ),
-              child: ButtonTheme(
-                height: 45,
-                minWidth: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () {
-                    Get.to(() => LoginPage());
-                  },
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    side: BorderSide(width: 1.0, color: MyTheme.white),
-                    minimumSize: const Size.fromHeight(45),
-                  ),
-                  child: Text(
-                    "Login".toUpperCase(),
-                    style: TextStyle(
-                      color: MyTheme.white,
-                      fontSize: MyTheme.textSizeSmall,
-                    ),
+              child: MaterialButton(
+                onPressed: () {
+                  Get.to(() => LoginPage());
+                },
+                elevation: 1,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                minWidth: 150,
+                height: 50,
+                color: MyTheme.colorButtonBackground,
+                child: Text(
+                  "Log In",
+                  style: textStyleSmall.copyWith(
+                    color: MyTheme.colorTextDark,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
             ),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => const RegistrationPage());
-              },
-              child: Text(
-                "New to Genofax®?  Register",
-                style: textStyleLarge.copyWith(
-                  color: Colors.white,
+            SizedBox(
+              height: MyTheme.marginLarge,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "New to Genofax®?",
+                  style: textStyleSmall.copyWith(
+                    color: MyTheme.colorTextDark,
+                  ),
                 ),
-              ),
+                GestureDetector(
+                  onTap: () {
+                    Get.to(() => const RegistrationPage());
+                  },
+                  child: Text(
+                    " Register",
+                    style: textStyleRegular.copyWith(
+                      color: MyTheme.colorTextDark,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(
-              height: 50,
+              height: 60,
             ),
           ],
         ),

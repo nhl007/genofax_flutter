@@ -8,7 +8,8 @@ class MyTheme {
   static Color colorPrimaryDark = const Color(0xFF025A48);
   static Color colorSecondary = const Color(0xFF115D59);
   static Color colorAccent = const Color(0xFF00DBB8);
-  static Color colorBackground = const Color(0xFFF7FBFB);
+  static Color colorBackground = const Color(0xFFF6FBFB);
+  static Color colorButtonBackground = const Color(0xFFF0FCFF);
   static Color colorLightGray = const Color(0xFFC1C1C1);
   static Color colorMenuBackground = const Color(0xFF15282E);
   static Color colorInsightBackground = const Color(0xFFCAFFF4);
@@ -20,7 +21,7 @@ class MyTheme {
   static Color colorItemDisabled = const Color(0xFFAFBDB8);
 
   static Color colorTextHeading = const Color(0xFF000000);
-  static Color colorTextDark = const Color(0xFF0C171B);
+  static Color colorTextDark = const Color(0xFF000000);
   static Color colorTextLight = const Color(0xFF585858);
   static Color colorHintText = const Color(0xFF8AB3C0);
 
