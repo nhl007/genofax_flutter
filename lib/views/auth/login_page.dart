@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
@@ -33,6 +34,8 @@ class _LoginPageState extends State<LoginPage> {
   //controllers
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+
+  String errorMessage = "";
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +130,53 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 )
               ],
+            ),
+            Visibility(
+              visible: errorMessage.isNotEmpty,
+              child: SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+            ),
+            Visibility(
+              visible: errorMessage.isNotEmpty,
+              child: Container(
+                padding: EdgeInsets.all(
+                  MyTheme.marginExtraSmall,
+                ),
+                decoration: BoxDecoration(
+                  color: MyTheme.colorDangerBackground,
+                  borderRadius: BorderRadius.circular(5),
+                  border: Border.all(
+                    width: 0.5,
+                    color: MyTheme.colorDanger,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          errorMessage = "";
+                        });
+                      },
+                      child: Image.asset(
+                        "assets/icons/ic_close.png",
+                        height: 18,
+                        width: 18,
+                      ),
+                    ),
+                    SizedBox(
+                      width: MyTheme.marginSmall,
+                    ),
+                    Text(
+                      "Credential does not match",
+                      style: textStyleSmall.copyWith(
+                        color: MyTheme.colorDanger,
+                      ),
+                    )
+                  ],
+                ),
+              ),
             ),
             SizedBox(
               height: MyTheme.marginExtraLarge,
@@ -236,9 +286,6 @@ class _LoginPageState extends State<LoginPage> {
           }), (route) => false);
         }
       } else {
-        setState(() {
-          _isLoading = false;
-        });
         var responseBody = jsonDecode(response.body);
         var message = "";
         if (responseBody['message'] != null) {
@@ -261,7 +308,11 @@ class _LoginPageState extends State<LoginPage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        setState(() {
+          _isLoading = false;
+          errorMessage = message;
+        });
+        //_showSnackBar(title: "Error", message: message);
       }
     }
   }

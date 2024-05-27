@@ -25,6 +25,8 @@ class MyTheme {
   static Color colorTextLight = const Color(0xFF000000);
   static Color colorHintText = const Color(0xFFAAAAAA);
 
+  static Color colorDangerBackground = const Color(0xFFFFEDE9);
+
   static Color colorDanger = const Color(0xFFF00D3A);
   static Color colorSafe = const Color(0xFFEC9706);
   static Color colorExcellent = const Color(0xFF00DBB8);
