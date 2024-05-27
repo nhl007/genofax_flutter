@@ -7,7 +7,9 @@ import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/password_reset_page.dart';
+import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/views/main/main_page.dart';
+import 'package:genofax_flutter/widgets/custom_switch.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -43,64 +45,37 @@ class _LoginPageState extends State<LoginPage> {
             padding: EdgeInsets.only(left: MyTheme.marginRegular),
             icon: Image.asset(
               "assets/icons/ic_back_arrow.png",
-              height: 40,
-              width: 40,
-              color: MyTheme.colorBackground,
+              height: 25,
+              width: 25,
             ),
             onPressed: () => Navigator.of(context).pop(),
           )),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/background_auth_screen.png"),
-            fit: BoxFit.cover,
-          ),
+        color: MyTheme.colorBackground,
+        padding: EdgeInsets.symmetric(
+          horizontal: MyTheme.marginLarge,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 25),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Spacer(),
-            const Spacer(),
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
+              color: MyTheme.colorMenuBackground,
             ),
-            Visibility(
-              visible: widget.message.isNotEmpty,
-              child: SizedBox(
-                height: MyTheme.marginRegular,
-              ),
-            ),
-            Visibility(
-              visible: widget.message.isNotEmpty,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: MyTheme.colorPrimary.withOpacity(0.80),
-                  shape: BoxShape.rectangle,
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(
-                      MyTheme.cornerRadiusRegular,
-                    ),
-                  ),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(
-                    MyTheme.marginSmall,
-                  ),
-                  child: Text(
-                    widget.message,
-                    style: textStyleRegular.copyWith(
-                      color: MyTheme.white,
-                    ),
-                  ),
-                ),
+            const Spacer(),
+            Text(
+              "Gut Status Test Login",
+              style: textStyleRegular.copyWith(
+                color: MyTheme.colorTextDark,
+                fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(
               height: MyTheme.marginRegular,
             ),
-            InputFieldLight(
+            InputField(
               title: "Email",
               hint: "Email",
               textEditingController: _emailController,
@@ -108,7 +83,7 @@ class _LoginPageState extends State<LoginPage> {
             SizedBox(
               height: MyTheme.marginMedium,
             ),
-            InputFieldLight(
+            InputField(
               title: "Password",
               hint: "Password",
               isPassword: true,
@@ -122,7 +97,7 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 Row(
                   children: [
-                    CupertinoSwitch(
+                    CustomSwitch(
                       value: _switchValue,
                       onChanged: (value) {
                         setState(() {
@@ -135,7 +110,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     Text(
                       "Remember me",
-                      style: textStyleRegularLight,
+                      style: textStyleSmall,
                     ),
                   ],
                 ),
@@ -146,9 +121,7 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     child: Text(
                       "Forgot your password?",
-                      style: textStyleRegularLight.copyWith(
-                        decoration: TextDecoration.underline,
-                      ),
+                      style: textStyleSmall,
                       textAlign: TextAlign.end,
                     ),
                   ),
@@ -156,32 +129,59 @@ class _LoginPageState extends State<LoginPage> {
               ],
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: MyTheme.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
                 if (!_isLoading) _loginUser();
               },
-              color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+              color: MyTheme.colorButtonBackground,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
-              minWidth: double.infinity,
-              height: 45,
+              elevation: 1,
+              minWidth: 150,
+              height: 50,
               child: _isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: Colors.white,
+                        backgroundColor: MyTheme.colorBackground,
                         strokeWidth: 3,
-                        color: Colors.black,
+                        color: MyTheme.colorTextDark,
                       ),
                     )
                   : Text(
-                      "Login".toUpperCase(),
-                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                      "Log In",
+                      style: textStyleSmall.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
+            ),
+            const Spacer(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Don’t have any account?",
+                  style: textStyleSmall.copyWith(
+                    color: MyTheme.colorTextDark,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Get.to(() => const RegistrationPage());
+                  },
+                  child: Text(
+                    " Create Here",
+                    style: textStyleRegular.copyWith(
+                      color: MyTheme.colorTextDark,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
             ),
             const Spacer(),
             GestureDetector(
@@ -189,10 +189,10 @@ class _LoginPageState extends State<LoginPage> {
                 _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
               },
               child: Html(
-                data: "By logging into genofax®, you agree <br> to our <u>terms of service</u>".toUpperCase(),
+                data: "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
                 style: {
                   "body": htmlTextStyle.copyWith(
-                    color: MyTheme.white,
+                    color: MyTheme.colorTextDark,
                     fontSize: FontSize(
                       MyTheme.textSizeSmall,
                     ),
@@ -201,7 +201,9 @@ class _LoginPageState extends State<LoginPage> {
                 },
               ),
             ),
-            const Spacer()
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
+            )
           ],
         ),
       ),

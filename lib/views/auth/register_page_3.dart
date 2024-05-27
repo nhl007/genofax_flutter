@@ -108,7 +108,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                     visible: _isTyping,
                     child: Column(
                       children: [
-                        InputFieldLight(
+                        InputField(
                           hint: 'Enter Kit Code',
                           isPassword: false,
                           textEditingController: _kitCodeController,

@@ -172,7 +172,7 @@ class _AddKitPageState extends State<AddKitPage> {
                   SizedBox(
                     height: MyTheme.marginMedium,
                   ),
-                  InputFieldLight(
+                  InputField(
                     hint: 'Enter Kit Code',
                     isPassword: false,
                     textEditingController: _kitCodeController,

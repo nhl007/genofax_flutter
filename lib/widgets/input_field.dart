@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../my_theme.dart';
 
-class InputFieldLight extends StatefulWidget {
+class InputField extends StatefulWidget {
   final String? title;
   final String hint;
   final TextEditingController? textEditingController;
@@ -10,7 +10,7 @@ class InputFieldLight extends StatefulWidget {
   final bool isPhone;
   final ValueChanged<String>? onTextChanged;
 
-  const InputFieldLight({
+  const InputField({
     Key? key,
     this.title,
     required this.hint,
@@ -21,10 +21,10 @@ class InputFieldLight extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<InputFieldLight> createState() => _InputFieldLightState();
+  State<InputField> createState() => _InputFieldState();
 }
 
-class _InputFieldLightState extends State<InputFieldLight> {
+class _InputFieldState extends State<InputField> {
   final textFieldFocusNode = FocusNode();
   bool _isObscureText = true;
 
@@ -46,18 +46,26 @@ class _InputFieldLightState extends State<InputFieldLight> {
                 ),
                 child: Text(
                   widget.title!,
-                  style: textStyleRegular.copyWith(color: MyTheme.white),
+                  style: textStyleSmall.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               )
             : Container(),
         Container(
-          margin: widget.title != null ? EdgeInsets.only(top: MyTheme.marginSmall) : EdgeInsets.zero,
+          margin: widget.title != null
+              ? EdgeInsets.only(
+                  top: MyTheme.marginExtraSmall,
+                )
+              : EdgeInsets.zero,
           padding: const EdgeInsets.only(left: 12),
-          height: 45,
+          height: 40,
           width: double.infinity,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
-            border: Border.all(color: MyTheme.colorBorder),
+            borderRadius: BorderRadius.circular(5),
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+            ),
           ),
           child: TextFormField(
             onChanged: (value) {
@@ -67,13 +75,15 @@ class _InputFieldLightState extends State<InputFieldLight> {
             },
             autofocus: false,
             obscureText: widget.isPassword && _isObscureText,
-            cursorColor: Colors.white,
+            cursorColor: MyTheme.colorTextDark,
             keyboardType: widget.isPhone ? TextInputType.number : TextInputType.text,
             controller: widget.textEditingController,
-            style: textStyleRegularLight,
+            style: textStyleSmall.copyWith(
+              color: MyTheme.colorTextDark,
+            ),
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: hintTextStyle.copyWith(color: MyTheme.colorHintTextDark),
+              hintStyle: hintTextStyle,
               border: InputBorder.none,
               suffixIcon: widget.isPassword
                   ? Padding(
@@ -83,7 +93,7 @@ class _InputFieldLightState extends State<InputFieldLight> {
                         child: Icon(
                           _isObscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
                           size: 24,
-                          color: MyTheme.colorHintTextDark,
+                          color: MyTheme.colorHintText,
                         ),
                       ),
                     )

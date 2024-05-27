@@ -144,7 +144,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     Row(
                       children: [
                         Flexible(
-                          child: InputFieldLight(
+                          child: InputField(
                             title: "First name",
                             hint: "First name",
                             textEditingController: _firstNameController,
@@ -154,7 +154,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           width: MyTheme.marginSmall,
                         ),
                         Flexible(
-                          child: InputFieldLight(
+                          child: InputField(
                             title: "Last name",
                             hint: "Last name",
                             textEditingController: _lastNameController,
@@ -165,7 +165,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     SizedBox(
                       height: MyTheme.marginMedium,
                     ),
-                    InputFieldLight(
+                    InputField(
                       title: "Email",
                       hint: "Email",
                       textEditingController: _emailController,
@@ -215,7 +215,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           width: MyTheme.marginSmall,
                         ),
                         Expanded(
-                          child: InputFieldLight(
+                          child: InputField(
                             hint: "Phone number",
                             isPhone: true,
                             textEditingController: _phoneNumberController,
@@ -226,7 +226,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     SizedBox(
                       height: MyTheme.marginMedium,
                     ),
-                    InputFieldLight(
+                    InputField(
                       title: "Password",
                       hint: "Password",
                       isPassword: true,
@@ -348,7 +348,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     SizedBox(
                       height: MyTheme.marginMedium,
                     ),
-                    InputFieldLight(
+                    InputField(
                       title: "Password Confirmation",
                       hint: "Password Confirmation",
                       isPassword: true,

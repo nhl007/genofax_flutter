@@ -67,7 +67,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
             SizedBox(
               height: MyTheme.marginLarge,
             ),
-            InputFieldLight(
+            InputField(
               title: "Email",
               hint: "Email",
               isPassword: false,

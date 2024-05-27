@@ -18,12 +18,12 @@ class MyTheme {
   static Color colorItemBackground = const Color(0xFFEAE9E9);
   static Color colorHintTextDark = const Color(0xFF606060);
   static Color colorBorder = const Color(0xFF7D7D7D);
-  static Color colorItemDisabled = const Color(0xFFAFBDB8);
+  static Color colorItemDisabled = const Color(0xFFAAAAAA);
 
   static Color colorTextHeading = const Color(0xFF000000);
   static Color colorTextDark = const Color(0xFF000000);
-  static Color colorTextLight = const Color(0xFF585858);
-  static Color colorHintText = const Color(0xFF8AB3C0);
+  static Color colorTextLight = const Color(0xFF000000);
+  static Color colorHintText = const Color(0xFFAAAAAA);
 
   static Color colorDanger = const Color(0xFFF00D3A);
   static Color colorSafe = const Color(0xFFEC9706);
@@ -136,9 +136,9 @@ TextStyle get textStyleSubtitle {
 TextStyle get hintTextStyle {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeRegular,
+      fontSize: MyTheme.textSizeSmall,
       fontWeight: FontWeight.w400,
-      color: Colors.grey[500],
+      color: MyTheme.colorHintText,
       height: 1.5,
     ),
   );
