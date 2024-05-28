@@ -6,6 +6,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/main/microbiome_page.dart';
 import 'package:genofax_flutter/views/main/my_kist_page.dart';
+import 'package:genofax_flutter/views/main/progress_page.dart';
 import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
@@ -91,7 +92,7 @@ class _MainPageState extends State<MainPage> {
   }
 
   _buildPages() {
-    _pages.add(const HomePage());
+    _pages.add(const ProgressPage());
     _pages.add(const ScorePage());
     _pages.add(const MyKitsPage());
     _pages.add(const MicrobiomePage());
