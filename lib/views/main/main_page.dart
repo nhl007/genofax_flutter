@@ -4,7 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/utils/variables.dart';
-import 'package:genofax_flutter/views/main/nutrition_page.dart';
+import 'package:genofax_flutter/views/main/microbiome_page.dart';
+import 'package:genofax_flutter/views/main/my_kist_page.dart';
 import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
@@ -75,7 +76,7 @@ class _MainPageState extends State<MainPage> {
           currentIndex: navigationController.selectedNavigation.value,
           selectedItemColor: MyTheme.colorAccent,
           unselectedItemColor: MyTheme.white,
-          backgroundColor: MyTheme.colorPrimaryDark,
+          backgroundColor: MyTheme.colorMenuBackground,
           selectedFontSize: MyTheme.textSizeExtraSmall,
           unselectedFontSize: MyTheme.textSizeExtraSmall,
           type: BottomNavigationBarType.fixed,
@@ -89,7 +90,7 @@ class _MainPageState extends State<MainPage> {
   }
 
   void changeTab(int index) {
-    if (!Variables.hasReport && index > 0 && index < 3) {
+    if (!Variables.hasReport && (index == 1 || index == 3)) {
     } else {
       navigationController.selectedNavigation.value = index;
     }
@@ -102,10 +103,8 @@ class _MainPageState extends State<MainPage> {
   _buildPages() {
     _pages.add(const HomePage());
     _pages.add(const ScorePage());
-    _pages.add(const NutritionPage());
-    if (!Variables.isUserFromUSA) {
-      _pages.add(const ShopPage());
-    }
+    _pages.add(const MyKitsPage());
+    _pages.add(const MicrobiomePage());
     _pages.add(const MenuPage());
   }
 
@@ -141,7 +140,21 @@ class _MainPageState extends State<MainPage> {
                     : MyTheme.white,
           ),
         ),
-        label: "Health",
+        label: "Scores",
+      ),
+    );
+    navigationItems.add(
+      BottomNavigationBarItem(
+        icon: Padding(
+          padding: EdgeInsets.only(
+            top: MyTheme.marginExtraSmall,
+            bottom: MyTheme.marginExtraSmall,
+          ),
+          child: const ImageIcon(
+            AssetImage("assets/icons/ic_kits.png"),
+          ),
+        ),
+        label: "My Kits",
       ),
     );
     navigationItems.add(
@@ -152,33 +165,17 @@ class _MainPageState extends State<MainPage> {
             bottom: MyTheme.marginExtraSmall,
           ),
           child: ImageIcon(
-            const AssetImage("assets/icons/ic_nutrition.png"),
-            color: navigationController.selectedNavigation.value == 2
+            const AssetImage("assets/icons/ic_microbiome.png"),
+            color: navigationController.selectedNavigation.value == 3
                 ? MyTheme.colorAccent
                 : Variables.hasReport != true
                     ? MyTheme.colorItemDisabled
                     : MyTheme.white,
           ),
         ),
-        label: "Nutrition",
+        label: "Microbiome",
       ),
     );
-    if (!Variables.isUserFromUSA) {
-      navigationItems.add(
-        BottomNavigationBarItem(
-          icon: Padding(
-            padding: EdgeInsets.only(
-              top: MyTheme.marginExtraSmall,
-              bottom: MyTheme.marginExtraSmall,
-            ),
-            child: const ImageIcon(
-              AssetImage("assets/icons/ic_shopping_basket.png"),
-            ),
-          ),
-          label: "Shop",
-        ),
-      );
-    }
     navigationItems.add(
       BottomNavigationBarItem(
         icon: Padding(
@@ -187,7 +184,7 @@ class _MainPageState extends State<MainPage> {
             bottom: MyTheme.marginExtraSmall,
           ),
           child: const ImageIcon(
-            AssetImage("assets/icons/ic_menu.png"),
+            AssetImage("assets/icons/ic_more.png"),
           ),
         ),
         label: "Menu",

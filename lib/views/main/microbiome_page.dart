@@ -14,14 +14,14 @@ import '../../controller/kit_controller.dart';
 import '../../model/nutrition_page_response.dart';
 import '../../repository/kit_repository.dart';
 
-class NutritionPage extends StatefulWidget {
-  const NutritionPage({Key? key}) : super(key: key);
+class MicrobiomePage extends StatefulWidget {
+  const MicrobiomePage({Key? key}) : super(key: key);
 
   @override
-  State<NutritionPage> createState() => _NutritionPageState();
+  State<MicrobiomePage> createState() => _MicrobiomePageState();
 }
 
-class _NutritionPageState extends State<NutritionPage> {
+class _MicrobiomePageState extends State<MicrobiomePage> {
   var kitController = Get.put(KitController());
 
   var _foodList = [];
