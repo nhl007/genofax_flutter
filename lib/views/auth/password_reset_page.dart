@@ -121,6 +121,59 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
     );
   }
 
+  void showSuccessDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5),
+          ),
+          backgroundColor: MyTheme.colorDialogBackground, // Use your desired background color
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.check_circle,
+                  color: MyTheme.colorSuccess,
+                  size: 50,
+                ),
+                SizedBox(height: MyTheme.marginRegular),
+                Text(
+                  'An email has been sent with password reset link to reset your password. Please follow up the email to continue.',
+                  textAlign: TextAlign.center,
+                  style: textStyleSmall,
+                ),
+                SizedBox(height: MyTheme.marginLarge),
+                MaterialButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).pop();
+                  },
+                  color: MyTheme.colorButtonBackground,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  elevation: 1,
+                  minWidth: 150,
+                  height: 50,
+                  child: Text(
+                    "Close",
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   void _sendPasswordResetLink() async {
     var email = _emailController.text.toString();
     if (email.isEmpty) {
@@ -132,12 +185,8 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
       var response = await AuthRepository().sendPasswordResetEmail(email: email);
 
       if (response.statusCode == 200) {
-        _showSnackBar(
-            title: "Email send successfully",
-            message: "We have sent an email to your given email address",
-            isSuccess: true);
         if (context.mounted) {
-          Navigator.pop(context);
+          showSuccessDialog(context);
         }
       } else {
         setState(() {
