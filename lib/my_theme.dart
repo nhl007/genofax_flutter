@@ -14,7 +14,7 @@ class MyTheme {
   static Color colorMenuBackground = const Color(0xFF15282E);
   static Color colorInsightBackground = const Color(0xFFCAFFF4);
   static Color colorViewBackground = const Color(0xFFD9D9D9);
-  static Color colorCardBackground = const Color(0xFFF9F9F9);
+  static Color colorCardBackground = const Color(0xFFFAFAFA);
   static Color colorItemBackground = const Color(0xFFEAE9E9);
   static Color colorHintTextDark = const Color(0xFF606060);
   static Color colorBorder = const Color(0xFF7D7D7D);
@@ -69,7 +69,7 @@ class MyTheme {
   static double marginExtraLarge = 35.0;
 
   // Corner Radius
-  static double cornerRadiusRegular = 4.0;
+  static double cornerRadiusRegular = 5.0;
   static double cornerRadiusLarge = 8.0;
 }
 

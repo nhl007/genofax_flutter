@@ -8,6 +8,7 @@ import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/kit/kit_progress_list_page.dart';
 import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
+import 'package:genofax_flutter/views/main/my_kist_page.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/profile/password_update_page.dart';
@@ -397,7 +398,7 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Get.to(() => const FaqListPage());
+                          Get.to(() => const MyKitsPage());
                         },
                         child: Text(
                           "Frequently Asked Questions",

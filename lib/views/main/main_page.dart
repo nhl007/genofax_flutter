@@ -52,16 +52,6 @@ class _MainPageState extends State<MainPage> {
   Widget build(BuildContext context) {
     return GetX<NavigationController>(builder: (controller) {
       return Scaffold(
-        extendBodyBehindAppBar: true,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          systemOverlayStyle: const SystemUiOverlayStyle(
-            statusBarIconBrightness: Brightness.dark,
-            statusBarBrightness: Brightness.light,
-          ),
-        ),
         body: AnimatedSwitcher(
           duration: const Duration(milliseconds: 250),
           child: _pages[navigationController.selectedNavigation.value],

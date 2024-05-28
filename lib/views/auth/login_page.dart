@@ -145,7 +145,9 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 decoration: BoxDecoration(
                   color: MyTheme.colorDangerBackground,
-                  borderRadius: BorderRadius.circular(5),
+                  borderRadius: BorderRadius.circular(
+                    MyTheme.cornerRadiusRegular,
+                  ),
                   border: Border.all(
                     width: 0.5,
                     color: MyTheme.colorDanger,
