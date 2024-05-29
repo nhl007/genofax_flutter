@@ -60,7 +60,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: 24,
+            size: 25,
             Icons.arrow_back_ios,
             color: MyTheme.colorSecondary,
           ),

@@ -88,9 +88,7 @@ class _InputFieldState extends State<InputField> {
             cursorColor: MyTheme.colorTextDark,
             keyboardType: widget.isPhone ? TextInputType.number : TextInputType.text,
             controller: widget.textEditingController,
-            style: textStyleSmall.copyWith(
-              color: MyTheme.colorTextDark,
-            ),
+            style: textStyleSmall,
             decoration: InputDecoration(
               hintText: widget.hint,
               hintStyle: hintTextStyle,
