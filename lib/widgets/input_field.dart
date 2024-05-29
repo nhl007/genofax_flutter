@@ -9,6 +9,8 @@ class InputField extends StatefulWidget {
   final bool isPassword;
   final bool isPhone;
   final ValueChanged<String>? onTextChanged;
+  final Widget? widget;
+  final bool isEnabled;
 
   const InputField({
     Key? key,
@@ -17,7 +19,9 @@ class InputField extends StatefulWidget {
     this.textEditingController,
     this.isPassword = false,
     this.isPhone = false,
+    this.isEnabled = true,
     this.onTextChanged,
+    this.widget,
   }) : super(key: key);
 
   @override
@@ -58,14 +62,19 @@ class _InputFieldState extends State<InputField> {
                   top: MyTheme.marginExtraSmall,
                 )
               : EdgeInsets.zero,
-          padding: const EdgeInsets.only(left: 12),
-          height: 40,
+          padding: const EdgeInsets.only(
+            left: 12,
+          ),
           width: double.infinity,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
             border: Border.all(
               color: MyTheme.colorSecondary,
+              width: 0.5,
             ),
+            color: widget.isEnabled ? MyTheme.white : MyTheme.colorDisabledBackground,
           ),
           child: TextFormField(
             onChanged: (value) {
@@ -73,6 +82,7 @@ class _InputFieldState extends State<InputField> {
                 widget.onTextChanged!(value);
               }
             },
+            enabled: widget.isEnabled,
             autofocus: false,
             obscureText: widget.isPassword && _isObscureText,
             cursorColor: MyTheme.colorTextDark,

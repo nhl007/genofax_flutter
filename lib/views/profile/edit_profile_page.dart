@@ -10,6 +10,7 @@ import '../../model/country.dart';
 import '../../my_theme.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
+import '../../widgets/input_field.dart';
 
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({Key? key}) : super(key: key);
@@ -44,13 +45,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
       appBar: AppBar(
-        backgroundColor: MyTheme.colorPrimary,
-        title: const Text(
-          "Update Profile",
-          style: TextStyle(
-            color: Colors.white,
+        backgroundColor: MyTheme.colorBackground,
+        title: Text(
+          "Profile",
+          style: textStyleRegular.copyWith(
+            color: MyTheme.colorSecondary,
+            fontWeight: FontWeight.bold,
           ),
         ),
         leading: IconButton(
@@ -59,196 +60,74 @@ class _EditProfilePageState extends State<EditProfilePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            Icons.arrow_back,
-            color: MyTheme.white,
+            size: 24,
+            Icons.arrow_back_ios,
+            color: MyTheme.colorSecondary,
           ),
         ),
-        actions: <Widget>[
-          PopupMenuButton<String>(
-            onSelected: choiceAction,
-            itemBuilder: (BuildContext context) {
-              return choices.map((String choice) {
-                return PopupMenuItem<String>(
-                  value: choice,
-                  child: Text(choice),
-                );
-              }).toList();
-            },
-          )
-        ],
       ),
+      backgroundColor: MyTheme.colorBackground,
       body: GetX<AuthController>(
         builder: (controller) {
           _nameController.text = authController.userName;
           _emailController.text = authController.userEmail;
           _phoneController.text = authController.userPhone;
-
           return SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+            padding: EdgeInsets.symmetric(
+              horizontal: MyTheme.marginRegular,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SizedBox(
                   height: MyTheme.marginRegular,
                 ),
-                Image.asset(
-                  "assets/icons/ic_user.png",
-                  height: 120,
-                  width: 120,
+                _headingCard("Profile Information"),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                _profileUpdateSection(),
+                SizedBox(
+                  height: MyTheme.marginLarge,
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: MyTheme.marginRegular,
                 ),
-                InputFieldWithTitle(
-                  title: "Name",
-                  hint: "Enter your name",
-                  textEditingController: _nameController,
-                  isPassword: false,
-                  isEnabled: true,
-                ),
+                _headingCard("Change Password"),
                 SizedBox(
-                  height: MyTheme.marginMedium,
+                  height: MyTheme.marginRegular,
                 ),
-                InputFieldWithTitle(
-                  title: "Email",
-                  hint: "Enter your email address",
-                  textEditingController: _emailController,
-                  isPassword: false,
-                  isEnabled: false,
-                  widget: authController.isEmailVerified
-                      ? Image.asset(
-                          "assets/icons/ic_check_badge.png",
-                          height: 24,
-                          width: 24,
-                          color: MyTheme.colorPrimary,
-                        )
-                      : null,
-                ),
+                _passwordChangeSection(),
                 SizedBox(
-                  height: MyTheme.marginMedium,
-                ),
-                Visibility(
-                  visible: authController.userPhone.isNotEmpty,
-                  child: InputFieldWithTitle(
-                    title: "Phone",
-                    hint: "Enter your phone number",
-                    textEditingController: _phoneController,
-                    isPassword: false,
-                    isEnabled: false,
-                    widget: authController.isPhoneVerified
-                        ? Image.asset(
-                            "assets/icons/ic_check_badge.png",
-                            height: 24,
-                            width: 24,
-                            color: MyTheme.colorPrimary,
-                          )
-                        : GestureDetector(
-                            onTap: () {
-                              _requestOTP();
-                            },
-                            child: Text(
-                              "Verify ",
-                              style: textStyleSmall.copyWith(
-                                color: MyTheme.colorSafe,
-                              ),
-                            ),
-                          ),
-                  ),
-                ),
-                Visibility(
-                  visible: authController.userPhone.isEmpty,
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      "Phone number",
-                      style: textStyleRegular.copyWith(
-                        color: MyTheme.colorTextDark,
-                      ),
-                    ),
-                  ),
-                ),
-                Visibility(
-                  visible: authController.userPhone.isEmpty,
-                  child: SizedBox(
-                    height: MyTheme.marginSmall,
-                  ),
-                ),
-                Visibility(
-                  visible: authController.userPhone.isEmpty,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          _showCountryPickerDialog(context);
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(
-                              color: MyTheme.colorLightGray.withOpacity(.8),
-                            ),
-                            color: MyTheme.colorItemBackground,
-                          ),
-                          height: 45,
-                          width: 100,
-                          child: Center(
-                            child: Text(
-                              '${_selectedCountry.countryFlag}  ${_selectedCountry.dialCode}',
-                              style: textStyleRegular.copyWith(
-                                color: MyTheme.colorTextDark,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        width: MyTheme.marginSmall,
-                      ),
-                      Expanded(
-                        child: InputFieldWithTitle(
-                          hint: "Phone number",
-                          isPhone: true,
-                          isEnabled: true,
-                          textEditingController: _newPhoneController,
-                          isPassword: false,
-                        ),
-                      ),
-                    ],
-                  ),
+                  height: MyTheme.marginLarge,
                 ),
                 SizedBox(
                   height: MyTheme.marginRegular,
                 ),
                 MaterialButton(
                   onPressed: () {
-                    if (!_isLoading) _updateUserProfile();
+                    showDeleteDialog();
                   },
-                  elevation: 0,
-                  color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+                  color: MyTheme.colorError,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(
+                      MyTheme.cornerRadiusRegular,
+                    ),
                   ),
+                  elevation: 1,
                   minWidth: double.infinity,
-                  height: 45,
-                  child: _isLoading
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            backgroundColor: Colors.white,
-                            strokeWidth: 3,
-                            color: Colors.black,
-                          ),
-                        )
-                      : Text(
-                          "Update Profile",
-                          style: TextStyle(
-                            color: MyTheme.white,
-                            fontSize: MyTheme.textSizeRegular,
-                          ),
-                        ),
-                )
+                  height: 40,
+                  child: Text(
+                    "Delete Account",
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: MyTheme.white,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: MyTheme.marginExtraLarge,
+                ),
               ],
             ),
           );
@@ -537,5 +416,257 @@ class _EditProfilePageState extends State<EditProfilePage> {
         _showSnackBar(title: "Error", message: message);
       }
     }
+  }
+
+  _headingCard(String title) {
+    return Card(
+      color: MyTheme.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          MyTheme.cornerRadiusRegular,
+        ),
+      ),
+      elevation: MyTheme.cardElevationRegular,
+      child: Container(
+        decoration: BoxDecoration(
+          color: MyTheme.colorCardBackground,
+          borderRadius: BorderRadius.circular(
+            MyTheme.cornerRadiusRegular,
+          ),
+        ),
+        width: double.infinity,
+        padding: EdgeInsets.all(
+          MyTheme.marginMedium,
+        ),
+        child: Text(
+          title,
+          style: textStyleRegular.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+
+  _profileUpdateSection() {
+    return Column(
+      children: [
+        InputField(
+          title: "Name",
+          hint: "Enter your name",
+          textEditingController: _nameController,
+        ),
+        SizedBox(
+          height: MyTheme.marginRegular,
+        ),
+        InputField(
+          title: "Email",
+          hint: "Enter your email address",
+          textEditingController: _emailController,
+          isEnabled: false,
+          widget: authController.isEmailVerified
+              ? Image.asset(
+                  "assets/icons/ic_check_badge.png",
+                  height: 24,
+                  width: 24,
+                  color: MyTheme.colorPrimary,
+                )
+              : null,
+        ),
+        SizedBox(
+          height: MyTheme.marginRegular,
+        ),
+        Visibility(
+          visible: authController.userPhone.isNotEmpty,
+          child: InputField(
+            title: "Phone",
+            hint: "Enter your phone number",
+            isEnabled: false,
+            textEditingController: _phoneController,
+            widget: authController.isPhoneVerified
+                ? Image.asset(
+                    "assets/icons/ic_check_badge.png",
+                    height: 24,
+                    width: 24,
+                    color: MyTheme.colorPrimary,
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      _requestOTP();
+                    },
+                    child: Text(
+                      "Verify ",
+                      style: textStyleSmall.copyWith(
+                        color: MyTheme.colorSafe,
+                      ),
+                    ),
+                  ),
+          ),
+        ),
+        Visibility(
+          visible: authController.userPhone.isEmpty,
+          child: SizedBox(
+            width: double.infinity,
+            child: Text(
+              "Phone number",
+              style: textStyleRegular.copyWith(
+                color: MyTheme.colorTextDark,
+              ),
+            ),
+          ),
+        ),
+        Visibility(
+          visible: authController.userPhone.isEmpty,
+          child: SizedBox(
+            height: MyTheme.marginRegular,
+          ),
+        ),
+        Visibility(
+          visible: authController.userPhone.isEmpty,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  _showCountryPickerDialog(context);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(
+                      color: MyTheme.colorLightGray.withOpacity(.8),
+                    ),
+                    color: MyTheme.colorItemBackground,
+                  ),
+                  height: 45,
+                  width: 100,
+                  child: Center(
+                    child: Text(
+                      '${_selectedCountry.countryFlag}  ${_selectedCountry.dialCode}',
+                      style: textStyleRegular.copyWith(
+                        color: MyTheme.colorTextDark,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: MyTheme.marginRegular,
+              ),
+              Expanded(
+                child: InputField(
+                  hint: "Phone number",
+                  isPhone: true,
+                  textEditingController: _newPhoneController,
+                  isPassword: false,
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: MyTheme.marginRegular,
+        ),
+        MaterialButton(
+          onPressed: () {
+            if (!_isLoading) _updateUserProfile();
+          },
+          color: MyTheme.colorMenuBackground,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
+          ),
+          elevation: 1,
+          minWidth: 150,
+          height: 50,
+          child: _isLoading
+              ? SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    backgroundColor: MyTheme.colorMenuBackground,
+                    strokeWidth: 3,
+                    color: Colors.white,
+                  ),
+                )
+              : Text(
+                  "Save",
+                  style: textStyleSmall.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: MyTheme.white,
+                  ),
+                ),
+        )
+      ],
+    );
+  }
+
+  _passwordChangeSection() {
+    return Column(
+      children: [
+        InputField(
+          title: "Current Password",
+          hint: "Current Password",
+          isPassword: true,
+        ),
+        SizedBox(
+          height: MyTheme.marginRegular,
+        ),
+        InputField(
+          title: "New Password",
+          hint: "New Password",
+          isPassword: true,
+        ),
+        SizedBox(
+          height: MyTheme.marginRegular,
+        ),
+        InputField(
+          title: "Password Confirmation",
+          hint: "Password Confirmation",
+          isPassword: true,
+        ),
+        SizedBox(
+          height: MyTheme.marginRegular,
+        ),
+        MaterialButton(
+          onPressed: () {
+            if (!_isLoading) _updateUserProfile();
+          },
+          color: MyTheme.colorMenuBackground,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
+          ),
+          elevation: 1,
+          minWidth: 150,
+          height: 50,
+          child: _isLoading
+              ? SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    backgroundColor: MyTheme.colorMenuBackground,
+                    strokeWidth: 3,
+                    color: Colors.white,
+                  ),
+                )
+              : Text(
+                  "Change Password",
+                  style: textStyleSmall.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: MyTheme.white,
+                  ),
+                ),
+        ),
+        SizedBox(
+          height: MyTheme.marginLarge,
+        ),
+        SizedBox(
+          height: MyTheme.marginRegular,
+        ),
+      ],
+    );
   }
 }

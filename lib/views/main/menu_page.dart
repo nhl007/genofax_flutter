@@ -1,14 +1,11 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/kit/kit_progress_list_page.dart';
-import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
-import 'package:genofax_flutter/views/main/my_kist_page.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/profile/password_update_page.dart';
@@ -16,7 +13,6 @@ import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../controller/auth_controller.dart';
 import '../../utils/constants.dart';
 import '../../utils/variables.dart';
 import '../questions/question_category_page.dart';
@@ -551,6 +547,7 @@ class _MenuPageState extends State<MenuPage> {
                     text: TextSpan(
                       style: textStyleExtraSmall.copyWith(
                         color: MyTheme.colorWarning,
+                        fontWeight: FontWeight.bold,
                       ),
                       children: [
                         const TextSpan(

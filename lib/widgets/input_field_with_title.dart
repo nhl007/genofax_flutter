@@ -48,7 +48,7 @@ class InputFieldWithTitle extends StatelessWidget {
           padding: const EdgeInsets.only(
             left: 12,
           ),
-          height: 45,
+          height: 40,
           width: double.infinity,
           decoration: BoxDecoration(
             color: MyTheme.colorItemBackground,
