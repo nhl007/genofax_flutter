@@ -52,7 +52,7 @@ class _MyKitsPageState extends State<MyKitsPage> {
                   MyTheme.cornerRadiusRegular,
                 ),
               ),
-              elevation: 3,
+              elevation: MyTheme.cardElevationRegular,
               child: Container(
                 decoration: BoxDecoration(
                   color: MyTheme.colorCardBackground,
