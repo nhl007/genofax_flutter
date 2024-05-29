@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -148,6 +149,12 @@ class _ProgressPageState extends State<ProgressPage> {
               height: MyTheme.marginRegular,
             ),
             _buildAddKitCard(),
+            SizedBox(
+              height: MyTheme.marginMedium,
+            ),
+            ContactUsCard(
+              onTap: () {},
+            ),
             SizedBox(
               height: MyTheme.marginMedium,
             ),
