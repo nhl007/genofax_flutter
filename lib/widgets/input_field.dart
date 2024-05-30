@@ -48,9 +48,7 @@ class _InputFieldState extends State<InputField> {
                 ),
                 child: Text(
                   widget.title!,
-                  style: textStyleSmall.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: textStyleSmall,
                 ),
               )
             : Container(),

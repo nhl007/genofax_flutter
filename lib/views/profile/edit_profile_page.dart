@@ -527,16 +527,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
             width: double.infinity,
             child: Text(
               "Phone number",
-              style: textStyleRegular.copyWith(
-                color: MyTheme.colorTextDark,
-              ),
+              style: textStyleSmall,
             ),
           ),
         ),
         Visibility(
           visible: authController.userPhone.isEmpty,
           child: SizedBox(
-            height: MyTheme.marginRegular,
+            height: MyTheme.marginExtraSmall,
           ),
         ),
         Visibility(
@@ -552,24 +550,23 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4),
                     border: Border.all(
-                      color: MyTheme.colorLightGray.withOpacity(.8),
+                      color: MyTheme.colorSecondary,
+                      width: 0.5,
                     ),
-                    color: MyTheme.colorItemBackground,
+                    color: MyTheme.white,
                   ),
-                  height: 45,
+                  height: 50,
                   width: 100,
                   child: Center(
                     child: Text(
                       '${_selectedCountry.countryFlag}  ${_selectedCountry.dialCode}',
-                      style: textStyleRegular.copyWith(
-                        color: MyTheme.colorTextDark,
-                      ),
+                      style: textStyleSmall,
                     ),
                   ),
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginRegular,
+                width: MyTheme.marginSmall,
               ),
               Expanded(
                 child: InputField(

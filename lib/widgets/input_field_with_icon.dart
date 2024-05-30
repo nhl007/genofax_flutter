@@ -32,17 +32,14 @@ class InputFieldWithIcon extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 2),
                 child: Text(
                   title!,
-                  style: TextStyle(
-                    color: MyTheme.colorTextDark,
-                    fontSize: MyTheme.textSizeRegular,
-                  ),
+                  style: textStyleSmall,
                 ),
               )
             : Container(),
         Container(
           margin: title != null
               ? EdgeInsets.only(
-                  top: MyTheme.marginSmall,
+                  top: MyTheme.marginExtraSmall,
                 )
               : EdgeInsets.zero,
           padding: const EdgeInsets.only(
