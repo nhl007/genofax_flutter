@@ -14,48 +14,37 @@ class IndividualItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginSmall,
-        vertical: MyTheme.marginExtraSmall,
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(
-          MyTheme.marginSmall,
-        ),
-        child: Row(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Name: ${individual.name}",
-                  style: TextStyle(fontSize: MyTheme.textSizeLarge, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(
-                  height: 2,
-                ),
-                Text(
-                  "Relation: ${individual.relation}",
-                  style: textStyleRegular.apply(color: MyTheme.colorTextLight),
-                )
-              ],
+            Text(
+              "Name: ${individual.name}",
+              style: TextStyle(fontSize: MyTheme.textSizeLarge, fontWeight: FontWeight.bold),
             ),
-            const Spacer(),
-            GestureDetector(
-              onTap: onClicked,
-              child: individual.relation != "own"
-                  ? Icon(
-                      Icons.edit,
-                      color: MyTheme.colorTextDark,
-                      size: 24,
-                    )
-                  : Container(),
+            const SizedBox(
+              height: 2,
             ),
+            Text(
+              "Relation: ${individual.relation}",
+              style: textStyleRegular.apply(color: MyTheme.colorTextLight),
+            )
           ],
         ),
-      ),
+        const Spacer(),
+        GestureDetector(
+          onTap: onClicked,
+          child: individual.relation != "own"
+              ? Icon(
+                  Icons.edit,
+                  color: MyTheme.colorTextDark,
+                  size: 24,
+                )
+              : Container(),
+        ),
+      ],
     );
   }
 }

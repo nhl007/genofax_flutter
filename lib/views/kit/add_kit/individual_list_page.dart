@@ -27,11 +27,12 @@ class _IndividualListPageState extends State<IndividualListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorPrimary,
-        title: const Text(
-          "Family Members",
-          style: TextStyle(
-            color: Colors.white,
+        backgroundColor: MyTheme.colorBackground,
+        title: Text(
+          "Add Member",
+          style: textStyleRegular.copyWith(
+            color: MyTheme.colorSecondary,
+            fontWeight: FontWeight.bold,
           ),
         ),
         leading: IconButton(
@@ -40,62 +41,111 @@ class _IndividualListPageState extends State<IndividualListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            Icons.arrow_back,
-            color: MyTheme.white,
+            size: 25,
+            Icons.arrow_back_ios,
+            color: MyTheme.colorSecondary,
           ),
         ),
-        actions: <Widget>[
-          GestureDetector(
-            onTap: () {
-              _nameController.text = "";
-              selectedRelation = null;
-              showAddIndividualDialog();
-            },
-            child: Text(
-              "Add   ",
-              style: textStyleLarge.copyWith(
-                color: Colors.white,
+      ),
+      backgroundColor: MyTheme.colorBackground,
+      body: Container(
+        padding: EdgeInsets.all(
+          MyTheme.marginRegular,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Family Members",
+              style: textStyleSubHeading.copyWith(
+                color: MyTheme.colorMenuBackground,
                 fontWeight: FontWeight.bold,
               ),
             ),
-          ),
-        ],
-      ),
-      backgroundColor: MyTheme.colorBackground,
-      body: Column(
-        children: [
-          Expanded(
-            child: GetX<KitController>(
-              builder: (controller) {
-                return _isLoading
-                    ? SizedBox(
-                        width: MediaQuery.of(context).size.width,
-                        child: Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.colorPrimary,
-                            backgroundColor: Colors.white,
-                          ),
-                        ),
-                      )
-                    : ListView.builder(
-                        padding: EdgeInsets.zero,
-                        itemCount: controller.individualList.length,
-                        itemBuilder: (context, index) {
-                          //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
-                          return IndividualItemWidget(
-                            individual: controller.individualList[index],
-                            onClicked: () {
-                              showAddIndividualDialog(
-                                individual: controller.individualList[index],
-                              );
-                            },
-                          );
-                        },
-                      );
-              },
+            SizedBox(
+              height: MyTheme.marginRegular,
             ),
-          ),
-        ],
+            SizedBox(
+              width: double.infinity,
+              height: 40,
+              child: Center(
+                child: MaterialButton(
+                  onPressed: () {},
+                  color: MyTheme.colorMenuBackground,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      MyTheme.cornerRadiusRegular,
+                    ),
+                  ),
+                  minWidth: 150,
+                  height: 40,
+                  child: Text(
+                    "Add Member",
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: MyTheme.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(
+              height: MyTheme.marginRegular,
+            ),
+            Expanded(
+              child: GetX<KitController>(
+                builder: (controller) {
+                  return _isLoading
+                      ? SizedBox(
+                          width: MediaQuery.of(context).size.width,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: MyTheme.colorPrimary,
+                              backgroundColor: Colors.white,
+                            ),
+                          ),
+                        )
+                      : Card(
+                          color: MyTheme.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              MyTheme.cornerRadiusRegular,
+                            ),
+                          ),
+                          elevation: MyTheme.cardElevationRegular,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: MyTheme.colorCardBackground,
+                              borderRadius: BorderRadius.circular(
+                                MyTheme.cornerRadiusRegular,
+                              ),
+                            ),
+                            width: double.infinity,
+                            padding: EdgeInsets.all(
+                              MyTheme.marginMedium,
+                            ),
+                            child: ListView.builder(
+                              padding: EdgeInsets.zero,
+                              itemCount: controller.individualList.length,
+                              itemBuilder: (context, index) {
+                                //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
+                                return IndividualItemWidget(
+                                  individual: controller.individualList[index],
+                                  onClicked: () {
+                                    showAddIndividualDialog(
+                                      individual: controller.individualList[index],
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                        );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
