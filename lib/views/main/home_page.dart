@@ -5,7 +5,7 @@ import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/faq_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/views/questions/question_category_page.dart';
+import 'package:genofax_flutter/views/questions/question_module_page.dart';
 import 'package:genofax_flutter/widgets/kit_progress_item_widget.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
@@ -1101,7 +1101,7 @@ class _HomePageState extends State<HomePage> {
                     highlightElevation: 0,
                     onPressed: () {
                       Get.to(
-                        () => QuestionCategoryPage(
+                        () => QuestionModulePage(
                           kitInfo: selectedKit ?? kitController.kitList.last,
                         ),
                       );

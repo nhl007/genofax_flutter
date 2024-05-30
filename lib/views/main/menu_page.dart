@@ -15,7 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../utils/constants.dart';
 import '../../utils/variables.dart';
-import '../questions/question_category_page.dart';
+import '../questions/question_module_page.dart';
 
 class MenuPage extends StatefulWidget {
   const MenuPage({Key? key}) : super(key: key);
@@ -214,7 +214,7 @@ class _MenuPageState extends State<MenuPage> {
             GestureDetector(
               onTap: () {
                 if (Variables.hasKit) {
-                  Get.to(() => QuestionCategoryPage());
+                  Get.to(() => QuestionModulePage());
                 }
               },
               child: Text(

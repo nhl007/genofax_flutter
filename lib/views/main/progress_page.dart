@@ -9,7 +9,7 @@ import '../../controller/kit_controller.dart';
 import '../../model/kit_info.dart';
 import '../../widgets/kit_progress_item_widget.dart';
 import '../kit/add_kit/add_kit_page.dart';
-import '../questions/question_category_page.dart';
+import '../questions/question_module_page.dart';
 
 class ProgressPage extends StatefulWidget {
   const ProgressPage({super.key});
@@ -317,7 +317,7 @@ class _ProgressPageState extends State<ProgressPage> {
               highlightElevation: 0,
               onPressed: () {
                 Get.to(
-                  () => QuestionCategoryPage(
+                  () => QuestionModulePage(
                     kitInfo: selectedKit ?? kitController.kitList.last,
                   ),
                 );

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
-import 'package:genofax_flutter/views/questions/question_category_page.dart';
+import 'package:genofax_flutter/views/questions/question_module_page.dart';
 import 'package:get/get.dart';
 
 import '../../controller/kit_controller.dart';
@@ -80,9 +80,11 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
                               kitInfo: controller.myKitList[index],
                               onClicked: () {
                                 if (controller.myKitList[index].resultPublishedAt == null) {
-                                  Get.to(QuestionCategoryPage(
-                                    kitInfo: controller.myKitList[index],
-                                  ));
+                                  Get.to(
+                                    QuestionModulePage(
+                                      kitInfo: controller.myKitList[index],
+                                    ),
+                                  );
                                 } else {
                                   Get.to(const KitReportDownloadPage());
                                 }
@@ -118,9 +120,11 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
                               kitInfo: controller.otherKitList[index],
                               onClicked: () {
                                 if (controller.myKitList[index].resultPublishedAt == null) {
-                                  Get.to(QuestionCategoryPage(
-                                    kitInfo: controller.myKitList[index],
-                                  ));
+                                  Get.to(
+                                    QuestionModulePage(
+                                      kitInfo: controller.myKitList[index],
+                                    ),
+                                  );
                                 } else {
                                   Get.to(const KitReportDownloadPage());
                                 }

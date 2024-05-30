@@ -170,7 +170,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     height: MyTheme.marginRegular,
                   ),
                   Card(
-                    color: MyTheme.white,
+                    color: MyTheme.colorCardBackground,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
                         MyTheme.cornerRadiusRegular,
@@ -367,7 +367,11 @@ class _AddKitPageState extends State<AddKitPage> {
     }
   }
 
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+  void _showSnackBar({
+    required String title,
+    required String message,
+    bool isSuccess = false,
+  }) {
     Get.snackbar(
       title,
       message,
