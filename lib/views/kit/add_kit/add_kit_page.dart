@@ -7,6 +7,7 @@ import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/views/kit/add_kit/individual_list_page.dart';
+import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -82,10 +83,7 @@ class _AddKitPageState extends State<AddKitPage> {
                   }
                 }
               })
-          : Container(
-              decoration: BoxDecoration(
-                color: MyTheme.colorBackground,
-              ),
+          : SingleChildScrollView(
               padding: EdgeInsets.symmetric(
                 horizontal: MyTheme.marginRegular,
               ),
@@ -304,8 +302,20 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginLarge,
-                  )
+                    height: MyTheme.marginExtraLarge,
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginExtraLarge,
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginExtraLarge,
+                  ),
+                  ContactUsCard(
+                    onTap: () {},
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginExtraLarge,
+                  ),
                 ],
               ),
             ),
@@ -313,7 +323,10 @@ class _AddKitPageState extends State<AddKitPage> {
   }
 
   Future<void> _addKit(kitCode) async {
-    var response = await KitRepository().addKit(kitCode: kitCode, individualId: selectedIndividual!.id);
+    var response = await KitRepository().addKit(
+      kitCode: kitCode,
+      individualId: selectedIndividual!.id,
+    );
     if (response.statusCode == 200) {
       _showSnackBar(
         title: "Success",
