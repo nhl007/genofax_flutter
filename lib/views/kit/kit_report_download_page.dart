@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/widgets/input_field_with_title.dart';
 import 'package:get/get.dart';
 
 import '../../repository/kit_repository.dart';
+import '../../widgets/input_field.dart';
 
 class KitReportDownloadPage extends StatefulWidget {
   const KitReportDownloadPage({Key? key}) : super(key: key);
@@ -92,7 +92,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                   SizedBox(
                     height: MyTheme.marginExtraLarge,
                   ),
-                  InputFieldWithTitle(
+                  InputField(
                     hint: "Your Email Address",
                     isPassword: false,
                     isEnabled: true,

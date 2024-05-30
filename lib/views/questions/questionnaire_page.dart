@@ -15,7 +15,7 @@ import 'package:intl/intl.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 
 import '../../controller/questionnaire_controller.dart';
-import '../../widgets/input_field_with_title.dart';
+import '../../widgets/input_field.dart';
 
 class QuestionnairePage extends StatefulWidget {
   final int moduleId;
@@ -1536,7 +1536,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           subtitle: (option.extraInfo == "text box" && optionMap.containsKey(option.title!.trim())
                   ? optionMap[option.title!.trim()]!
                   : false)
-              ? InputFieldWithTitle(
+              ? InputField(
                   hint: "Please specify",
                   isPassword: false,
                   isEnabled: true,

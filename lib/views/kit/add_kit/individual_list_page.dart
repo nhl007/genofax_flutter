@@ -8,8 +8,7 @@ import 'package:genofax_flutter/widgets/individual_item_widget.dart';
 import 'package:get/get.dart';
 
 import '../../../controller/kit_controller.dart';
-import '../../../utils/constants.dart';
-import '../../../widgets/input_field_with_title.dart';
+import '../../../widgets/input_field.dart';
 
 class IndividualListPage extends StatefulWidget {
   const IndividualListPage({super.key});
@@ -182,7 +181,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
               SizedBox(
                 height: MyTheme.marginMedium,
               ),
-              InputFieldWithTitle(
+              InputField(
                 title: "Name",
                 hint: "Enter name",
                 textEditingController: _nameController,

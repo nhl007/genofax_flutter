@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/views/profile/phone_verification_page.dart';
-import 'package:genofax_flutter/widgets/input_field_with_title.dart';
+import 'package:genofax_flutter/widgets/input_field_with_icon.dart';
 import 'package:get/get.dart';
 
 import '../../controller/auth_controller.dart';
@@ -21,7 +21,7 @@ class EditProfilePage extends StatefulWidget {
 
 class _EditProfilePageState extends State<EditProfilePage> {
   bool _isLoading = false;
-  static const List<String> choices = <String>[Constants.delete];
+  bool _isPasswordUpdating = false;
 
   var authController = Get.put(AuthController());
 
@@ -31,6 +31,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _newPhoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+
+  // for password fields
+  final TextEditingController _currentPasswordController = TextEditingController();
+  final TextEditingController _newPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   final _countryList = <Country>[];
   late Country _selectedCountry;
@@ -273,7 +278,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               SizedBox(
                 height: MyTheme.marginMedium,
               ),
-              InputFieldWithTitle(
+              InputField(
                 hint: 'Enter your password',
                 isPassword: true,
                 isEnabled: true,
@@ -459,17 +464,30 @@ class _EditProfilePageState extends State<EditProfilePage> {
         SizedBox(
           height: MyTheme.marginRegular,
         ),
-        InputField(
+        InputFieldWithIcon(
           title: "Email",
           hint: "Enter your email address",
           textEditingController: _emailController,
           isEnabled: false,
           widget: authController.isEmailVerified
-              ? Image.asset(
-                  "assets/icons/ic_check_badge.png",
-                  height: 24,
-                  width: 24,
-                  color: MyTheme.colorPrimary,
+              ? Row(
+                  children: [
+                    Text(
+                      "Verified",
+                      style: textStyleSmall.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: MyTheme.colorSuccess,
+                      ),
+                    ),
+                    SizedBox(
+                      width: MyTheme.marginExtraSmall,
+                    ),
+                    Icon(
+                      Icons.check_circle,
+                      size: 18,
+                      color: MyTheme.colorSuccess,
+                    )
+                  ],
                 )
               : null,
         ),
@@ -478,7 +496,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         ),
         Visibility(
           visible: authController.userPhone.isNotEmpty,
-          child: InputField(
+          child: InputFieldWithIcon(
             title: "Phone",
             hint: "Enter your phone number",
             isEnabled: false,
@@ -495,9 +513,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       _requestOTP();
                     },
                     child: Text(
-                      "Verify ",
+                      "Verify",
                       style: textStyleSmall.copyWith(
-                        color: MyTheme.colorSafe,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
@@ -606,6 +624,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     return Column(
       children: [
         InputField(
+          textEditingController: _currentPasswordController,
           title: "Current Password",
           hint: "Current Password",
           isPassword: true,
@@ -614,6 +633,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           height: MyTheme.marginRegular,
         ),
         InputField(
+          textEditingController: _newPasswordController,
           title: "New Password",
           hint: "New Password",
           isPassword: true,
@@ -622,6 +642,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           height: MyTheme.marginRegular,
         ),
         InputField(
+          textEditingController: _confirmPasswordController,
           title: "Password Confirmation",
           hint: "Password Confirmation",
           isPassword: true,
@@ -631,7 +652,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         ),
         MaterialButton(
           onPressed: () {
-            if (!_isLoading) _updateUserProfile();
+            if (!_isPasswordUpdating) _updatePassword();
           },
           color: MyTheme.colorMenuBackground,
           shape: RoundedRectangleBorder(
@@ -642,7 +663,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           elevation: 1,
           minWidth: 150,
           height: 50,
-          child: _isLoading
+          child: _isPasswordUpdating
               ? SizedBox(
                   width: 20,
                   height: 20,
@@ -668,5 +689,70 @@ class _EditProfilePageState extends State<EditProfilePage> {
         ),
       ],
     );
+  }
+
+  Future<void> _updatePassword() async {
+    var currentPassword = _currentPasswordController.text.toString();
+    var newPassword = _newPasswordController.text.toString();
+    var confirmPassword = _confirmPasswordController.text.toString();
+    if (currentPassword.isEmpty) {
+      _showSnackBar(title: "Current Password required", message: "Enter your current password");
+    } else if (currentPassword.length < 7) {
+      _showSnackBar(title: "Current Password required", message: "Current password must be at least 8 characters");
+    } else if (newPassword.isEmpty) {
+      _showSnackBar(title: "New Password required", message: "Enter new password");
+    } else if (newPassword.length < 7) {
+      _showSnackBar(title: "New Password required", message: "New password must be at least 8 characters");
+    } else if (confirmPassword.isEmpty) {
+      _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
+    } else if (newPassword != confirmPassword) {
+      _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with new password");
+    } else {
+      setState(() {
+        _isPasswordUpdating = true;
+      });
+      var response = await AuthRepository().updatePassword(
+        currentPassword: currentPassword,
+        newPassword: newPassword,
+        passwordConfirmation: confirmPassword,
+      );
+      if (response.statusCode == 200) {
+        _showSnackBar(
+          title: "Success",
+          message: "Password changed successfully",
+          isSuccess: true,
+        );
+        if (context.mounted) {
+          Navigator.pop(context);
+        }
+      } else {
+        setState(() {
+          _isPasswordUpdating = false;
+        });
+        var responseBody = jsonDecode(response.body);
+        var message = "";
+        if (responseBody['message'] != null) {
+          message = responseBody['message'].toString();
+        } else {
+          var errorMessage = responseBody['data'];
+          try {
+            var errorMap = responseBody['data'] as Map<String, dynamic>;
+            errorMap.forEach((key, value) {
+              if (value is Iterable) {
+                for (var data in value) {
+                  message += "$data\n";
+                }
+              } else {
+                message += "$value\n";
+              }
+            });
+            message = message.substring(0, message.length - 1);
+          } catch (e) {
+            message = errorMessage.toString();
+          }
+        }
+        _showSnackBar(title: "Error", message: message);
+      }
+    }
   }
 }

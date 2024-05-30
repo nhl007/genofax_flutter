@@ -9,7 +9,6 @@ class InputField extends StatefulWidget {
   final bool isPassword;
   final bool isPhone;
   final ValueChanged<String>? onTextChanged;
-  final Widget? widget;
   final bool isEnabled;
 
   const InputField({
@@ -21,7 +20,6 @@ class InputField extends StatefulWidget {
     this.isPhone = false,
     this.isEnabled = true,
     this.onTextChanged,
-    this.widget,
   }) : super(key: key);
 
   @override

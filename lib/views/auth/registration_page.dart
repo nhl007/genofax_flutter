@@ -7,7 +7,6 @@ import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/login_page.dart';
-import 'package:genofax_flutter/widgets/country_item_widget.dart';
 import 'package:get/get.dart';
 
 import '../../model/country.dart';

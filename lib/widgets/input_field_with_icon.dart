@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../my_theme.dart';
 
-class InputFieldWithTitle extends StatelessWidget {
+class InputFieldWithIcon extends StatelessWidget {
   final String? title;
   final String hint;
   final TextEditingController? textEditingController;
@@ -11,13 +11,13 @@ class InputFieldWithTitle extends StatelessWidget {
   final bool isEnabled;
   final bool isPhone;
 
-  const InputFieldWithTitle({
+  const InputFieldWithIcon({
     Key? key,
     this.title,
     required this.hint,
     this.textEditingController,
     this.widget,
-    required this.isEnabled,
+    this.isEnabled = true,
     this.isPassword = false,
     this.isPhone = false,
   }) : super(key: key);
@@ -48,12 +48,16 @@ class InputFieldWithTitle extends StatelessWidget {
           padding: const EdgeInsets.only(
             left: 12,
           ),
-          height: 40,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: MyTheme.colorItemBackground,
-            borderRadius: BorderRadius.circular(4),
-            border: Border.all(color: MyTheme.colorLightGray.withOpacity(.8)),
+            color: isEnabled ? MyTheme.white : MyTheme.colorDisabledBackground,
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.5,
+            ),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -67,10 +71,7 @@ class InputFieldWithTitle extends StatelessWidget {
                   cursorColor: MyTheme.colorTextDark,
                   controller: textEditingController,
                   keyboardType: isPhone ? TextInputType.number : TextInputType.text,
-                  style: TextStyle(
-                    fontSize: MyTheme.textSizeRegular,
-                    color: isEnabled ? MyTheme.colorTextDark : MyTheme.colorHintTextDark,
-                  ),
+                  style: textStyleSmall,
                   decoration: InputDecoration(
                     hintText: hint,
                     border: InputBorder.none,
@@ -81,7 +82,7 @@ class InputFieldWithTitle extends StatelessWidget {
               widget != null
                   ? Container(
                       margin: EdgeInsets.only(
-                        right: MyTheme.marginExtraSmall,
+                        right: MyTheme.marginSmall,
                       ),
                       child: widget,
                     )

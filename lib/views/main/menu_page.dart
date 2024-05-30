@@ -198,7 +198,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
             GestureDetector(
               onTap: () {
-                Get.to(() => const PasswordUpdatePage());
+                Get.to(() => const EditProfilePage());
               },
               child: Text(
                 "Change Password",

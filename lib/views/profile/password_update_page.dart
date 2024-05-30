@@ -5,7 +5,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:get/get.dart';
 
 import '../../repository/auth_repository.dart';
-import '../../widgets/input_field_with_title.dart';
+import '../../widgets/input_field.dart';
 
 class PasswordUpdatePage extends StatefulWidget {
   const PasswordUpdatePage({Key? key}) : super(key: key);
@@ -52,7 +52,7 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
               SizedBox(
                 height: MyTheme.marginExtraLarge,
               ),
-              InputFieldWithTitle(
+              InputField(
                 title: "Current Password",
                 hint: "Enter current password",
                 textEditingController: _currentPasswordController,
@@ -62,7 +62,7 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
               SizedBox(
                 height: MyTheme.marginMedium,
               ),
-              InputFieldWithTitle(
+              InputField(
                 title: "New Password",
                 hint: "Enter new password",
                 textEditingController: _newPasswordController,
@@ -72,7 +72,7 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
               SizedBox(
                 height: MyTheme.marginMedium,
               ),
-              InputFieldWithTitle(
+              InputField(
                 title: "Password Confirmation",
                 hint: "Password Confirmation",
                 textEditingController: _confirmPasswordController,
