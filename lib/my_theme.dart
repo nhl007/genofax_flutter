@@ -29,10 +29,10 @@ class MyTheme {
   static Color colorDangerBackground = const Color(0xFFFFEDE9);
   static Color colorDialogBackground = const Color(0xFFEEF8F2);
   static Color colorDisabledBackground = const Color(0xFFE2E2E2);
+  static Color colorWarningBackground = const Color(0xFFFEF7EF);
+  static Color colorFocusBackground = const Color(0xFFC5F5FF);
 
   static Color colorWarning = const Color(0xFFF2AA52);
-  static Color colorWarningBackground = const Color(0xFFFEF7EF);
-
   static Color colorSuccess = const Color(0xFF47B881);
   static Color colorError = const Color(0xFFFF0000);
 

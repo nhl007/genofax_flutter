@@ -234,9 +234,8 @@ class _ProgressPageState extends State<ProgressPage> {
           ),
         ),
         width: double.infinity,
-        padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginSmall,
-          vertical: MyTheme.marginMedium,
+        padding: EdgeInsets.all(
+          MyTheme.marginMedium,
         ),
         child: Row(
           children: [
