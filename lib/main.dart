@@ -5,7 +5,6 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:genofax_flutter/firebase_options.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/utils/constants.dart';
@@ -54,6 +53,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primaryColor: MyTheme.colorPrimary,
+        canvasColor: MyTheme.colorBackground,
         appBarTheme: const AppBarTheme(
           iconTheme: IconThemeData(
             color: Colors.white, // Set the color to white or any other light color
