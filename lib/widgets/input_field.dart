@@ -61,6 +61,7 @@ class _InputFieldState extends State<InputField> {
           padding: const EdgeInsets.only(
             left: 12,
           ),
+          height: 45,
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(

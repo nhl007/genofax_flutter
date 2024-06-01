@@ -45,6 +45,7 @@ class InputFieldWithIcon extends StatelessWidget {
           padding: const EdgeInsets.only(
             left: 12,
           ),
+          height: 45,
           width: double.infinity,
           decoration: BoxDecoration(
             color: isEnabled ? MyTheme.white : MyTheme.colorDisabledBackground,
