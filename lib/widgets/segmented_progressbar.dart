@@ -7,12 +7,14 @@ class SegmentedProgressbar extends StatelessWidget {
   final num averageMax;
   final int segments;
   final int borders;
+  final bool isReversed;
 
   const SegmentedProgressbar({
     super.key,
     required this.progress,
     required this.lowMax,
     required this.averageMax,
+    this.isReversed = false,
     this.segments = 10,
     this.borders = 10,
   });
@@ -72,7 +74,7 @@ class SegmentedProgressbar extends StatelessWidget {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: MyTheme.colorSecondary.withOpacity(0.60),
+          color: _getColor().withOpacity(0.60),
           shape: BoxShape.circle,
         ),
         child: Center(
@@ -83,7 +85,7 @@ class SegmentedProgressbar extends StatelessWidget {
               color: MyTheme.white,
               shape: BoxShape.circle,
               border: Border.all(
-                color: MyTheme.colorSecondary,
+                color: _getColor(),
                 width: 2.5,
               ),
             ),
@@ -106,15 +108,25 @@ class SegmentedProgressbar extends StatelessWidget {
     double greenThreshold = (averageMax / 100) * segments;
 
     if (index < redThreshold) {
-      return MyTheme.colorDanger;
+      return !isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
     } else if (index < greenThreshold) {
       return MyTheme.colorSafe;
     } else {
-      return MyTheme.colorExcellent;
+      return !isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
     }
   }
 
-  _buildBorderList() {
+  Color _getColor() {
+    if (progress <= lowMax) {
+      return !isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
+    } else if (lowMax < progress && progress <= averageMax) {
+      return MyTheme.colorSafe;
+    } else {
+      return !isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+    }
+  }
+
+  Widget _buildBorderList() {
     return Positioned.fill(
       child: Row(
         children: List.generate(borders, (index) {

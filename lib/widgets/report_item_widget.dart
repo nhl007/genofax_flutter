@@ -62,6 +62,7 @@ class ReportItemWidget extends StatelessWidget {
               progress: reportItem.position!,
               lowMax: reportItem.lowMax!,
               averageMax: reportItem.averageMax!,
+              isReversed: reportItem.isReversed!,
             ),
           ],
         ),
