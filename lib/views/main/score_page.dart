@@ -49,8 +49,8 @@ class _ScorePageState extends State<ScorePage> {
       ),
       backgroundColor: MyTheme.colorBackground,
       body: Container(
-        padding: EdgeInsets.all(
-          MyTheme.marginRegular,
+        padding: EdgeInsets.symmetric(
+          horizontal: MyTheme.marginRegular,
         ),
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(
@@ -60,6 +60,9 @@ class _ScorePageState extends State<ScorePage> {
             SliverList(
               delegate: SliverChildListDelegate(
                 [
+                  SizedBox(
+                    height: MyTheme.marginRegular,
+                  ),
                   _gutStatusScoreCard(),
                   SizedBox(
                     height: MyTheme.marginRegular,
@@ -168,9 +171,14 @@ class _ScorePageState extends State<ScorePage> {
             GetX<KitController>(
               builder: (controller) {
                 if (kitController.latestReport.isEmpty) {
-                  return Center(
-                    child: CircularProgressIndicator(
-                      color: MyTheme.colorPrimary,
+                  return Container(
+                    margin: EdgeInsets.all(
+                      MyTheme.marginRegular,
+                    ),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: MyTheme.colorPrimary,
+                      ),
                     ),
                   );
                 } else {
@@ -245,9 +253,14 @@ class _ScorePageState extends State<ScorePage> {
             GetX<KitController>(
               builder: (controller) {
                 if (kitController.microbiomeReport.isEmpty) {
-                  return Center(
-                    child: CircularProgressIndicator(
-                      color: MyTheme.colorPrimary,
+                  return Container(
+                    margin: EdgeInsets.all(
+                      MyTheme.marginRegular,
+                    ),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: MyTheme.colorPrimary,
+                      ),
                     ),
                   );
                 } else {

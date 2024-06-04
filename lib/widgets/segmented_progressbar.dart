@@ -27,7 +27,7 @@ class SegmentedProgressbar extends StatelessWidget {
         children: [
           _buildSegmentedBar(),
           _buildBorderList(),
-          _buildCircularIndicator(),
+          _buildCircularIndicator(context),
         ],
       ),
     );
@@ -67,9 +67,9 @@ class SegmentedProgressbar extends StatelessWidget {
     }
   }
 
-  Widget _buildCircularIndicator() {
+  Widget _buildCircularIndicator(BuildContext context) {
     return Positioned(
-      left: (progress / 100) * (segments * 30),
+      left: (MediaQuery.of(context).size.width - 118) * (progress / 100),
       child: Container(
         width: 40,
         height: 40,
