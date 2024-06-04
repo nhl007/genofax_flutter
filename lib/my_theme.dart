@@ -36,9 +36,9 @@ class MyTheme {
   static Color colorSuccess = const Color(0xFF47B881);
   static Color colorError = const Color(0xFFFF0000);
 
-  static Color colorDanger = const Color(0xFFF00D3A);
-  static Color colorSafe = const Color(0xFFEC9706);
-  static Color colorExcellent = const Color(0xFF00DBB8);
+  static Color colorDanger = const Color(0xFFFF0000);
+  static Color colorSafe = const Color(0xFFC5F5FF);
+  static Color colorExcellent = const Color(0xFF115D59);
 
   /*If you are not a developer, do not change the bottom colors*/
   static Color shimmerBase = Colors.grey.shade50;

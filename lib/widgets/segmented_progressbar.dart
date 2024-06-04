@@ -1,0 +1,140 @@
+import 'package:flutter/material.dart';
+import 'package:genofax_flutter/my_theme.dart';
+
+class SegmentedProgressbar extends StatelessWidget {
+  final num progress;
+  final num lowMax;
+  final num averageMax;
+  final int segments;
+  final int borders;
+
+  const SegmentedProgressbar({
+    super.key,
+    required this.progress,
+    required this.lowMax,
+    required this.averageMax,
+    this.segments = 10,
+    this.borders = 10,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 40,
+      child: Stack(
+        children: [
+          _buildSegmentedBar(),
+          _buildBorderList(),
+          _buildCircularIndicator(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSegmentedBar() {
+    return Row(
+      children: List.generate(segments, (index) {
+        return Expanded(
+          child: Center(
+            child: Container(
+              height: 14,
+              decoration: BoxDecoration(
+                color: _getSegmentColor(index),
+                borderRadius: _getBorderRadius(index),
+              ),
+            ),
+          ),
+        );
+      }),
+    );
+  }
+
+  BorderRadius _getBorderRadius(int index) {
+    if (index == 0) {
+      return const BorderRadius.only(
+        topLeft: Radius.circular(30.0),
+        bottomLeft: Radius.circular(30.0),
+      );
+    } else if (index == segments - 1) {
+      return const BorderRadius.only(
+        topRight: Radius.circular(30.0),
+        bottomRight: Radius.circular(30.0),
+      );
+    } else {
+      return BorderRadius.zero;
+    }
+  }
+
+  Widget _buildCircularIndicator() {
+    return Positioned(
+      left: (progress / 100) * (segments * 30),
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: MyTheme.colorSecondary.withOpacity(0.60),
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: MyTheme.white,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: MyTheme.colorSecondary,
+                width: 2.5,
+              ),
+            ),
+            child: Center(
+              child: Text(
+                progress.toString(),
+                style: textStyleExtraSmall.copyWith(
+                  color: MyTheme.colorAccent,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Color _getSegmentColor(int index) {
+    double redThreshold = (lowMax / 100) * segments;
+    double greenThreshold = (averageMax / 100) * segments;
+
+    if (index < redThreshold) {
+      return MyTheme.colorDanger;
+    } else if (index < greenThreshold) {
+      return MyTheme.colorSafe;
+    } else {
+      return MyTheme.colorExcellent;
+    }
+  }
+
+  _buildBorderList() {
+    return Positioned.fill(
+      child: Row(
+        children: List.generate(borders, (index) {
+          return Expanded(
+            child: Container(
+              height: 14,
+              decoration: BoxDecoration(
+                border: index != 0
+                    ? const Border(
+                        left: BorderSide(
+                          color: Colors.white,
+                          width: 1.0,
+                        ),
+                      )
+                    : null,
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+}
