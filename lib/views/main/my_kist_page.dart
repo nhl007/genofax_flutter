@@ -24,15 +24,6 @@ class _MyKitsPageState extends State<MyKitsPage> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        leading: IconButton(
-          onPressed: () {},
-          splashRadius: 20,
-          icon: Icon(
-            size: 24,
-            Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
-          ),
-        ),
       ),
       backgroundColor: MyTheme.colorBackground,
       body: SingleChildScrollView(

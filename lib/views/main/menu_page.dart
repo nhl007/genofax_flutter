@@ -38,15 +38,6 @@ class _MenuPageState extends State<MenuPage> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        leading: IconButton(
-          onPressed: () {},
-          splashRadius: 20,
-          icon: Icon(
-            size: 24,
-            Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
-          ),
-        ),
       ),
       backgroundColor: MyTheme.colorBackground,
       body: SingleChildScrollView(

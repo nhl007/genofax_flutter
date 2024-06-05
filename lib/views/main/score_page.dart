@@ -3,9 +3,7 @@ import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/views/kit/nutrition_report_details_page.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_item_widget.dart';
 import 'package:get/get.dart';
-
 import '../../my_theme.dart';
-import '../../widgets/segmented_progressbar.dart';
 import '../../widgets/report_item_widget.dart';
 import '../kit/kit_report_details_page.dart';
 
@@ -35,15 +33,6 @@ class _ScorePageState extends State<ScorePage> {
           style: textStyleRegular.copyWith(
             color: MyTheme.colorSecondary,
             fontWeight: FontWeight.bold,
-          ),
-        ),
-        leading: IconButton(
-          onPressed: () {},
-          splashRadius: 20,
-          icon: Icon(
-            size: 24,
-            Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
           ),
         ),
       ),
@@ -76,6 +65,10 @@ class _ScorePageState extends State<ScorePage> {
                     height: MyTheme.marginRegular,
                   ),
                   _nutritionAndFoodReport(),
+                  SizedBox(
+                    height: MyTheme.marginRegular,
+                  ),
+                  _referenceCard(),
                   SizedBox(
                     height: MyTheme.marginRegular,
                   ),
@@ -366,6 +359,52 @@ class _ScorePageState extends State<ScorePage> {
           style: textStyleSmall,
         ),
       ],
+    );
+  }
+
+  _referenceCard() {
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          MyTheme.cornerRadiusRegular,
+        ),
+      ),
+      color: MyTheme.colorCardBackground,
+      elevation: MyTheme.cardElevationRegular,
+      child: Container(
+        decoration: BoxDecoration(
+          color: MyTheme.colorCardBackground,
+          borderRadius: BorderRadius.circular(
+            MyTheme.cornerRadiusRegular,
+          ),
+          border: Border.all(
+            color: MyTheme.colorSecondary,
+            width: 0.5,
+          ),
+        ),
+        width: double.infinity,
+        padding: EdgeInsets.all(
+          MyTheme.marginMedium,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                "Reference",
+                style: textStyleRegular.copyWith(
+                  color: MyTheme.colorAccent,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 16,
+              color: MyTheme.colorAccent,
+            )
+          ],
+        ),
+      ),
     );
   }
 }
