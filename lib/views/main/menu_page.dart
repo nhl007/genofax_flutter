@@ -12,6 +12,7 @@ import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../controller/auth_controller.dart';
 import '../../utils/constants.dart';
 import '../../utils/variables.dart';
 import '../questions/question_module_page.dart';
@@ -25,6 +26,13 @@ class MenuPage extends StatefulWidget {
 
 class _MenuPageState extends State<MenuPage> {
   var navigationController = Get.put(NavigationController());
+  var authController = Get.put(AuthController());
+
+  @override
+  void initState() {
+    super.initState();
+    authController.fetchUserProfile();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +56,10 @@ class _MenuPageState extends State<MenuPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            SizedBox(
+              height: MyTheme.marginRegular,
+            ),
+            _userInfoSectionCard(),
             SizedBox(
               height: MyTheme.marginRegular,
             ),
@@ -130,7 +142,9 @@ class _MenuPageState extends State<MenuPage> {
     if (Platform.isAndroid || Platform.isIOS) {
       final appId = Platform.isAndroid ? 'com.genofax.app' : '1582401116';
       final url = Uri.parse(
-        Platform.isAndroid ? "market://details?id=$appId" : "https://apps.apple.com/au/app/genofax/id1659824945",
+        Platform.isAndroid
+            ? "market://details?id=$appId"
+            : "https://apps.apple.com/au/app/genofax/id1659824945",
       );
       launchUrl(
         url,
@@ -166,21 +180,6 @@ class _MenuPageState extends State<MenuPage> {
               "Your Account",
               style: textStyleRegular.copyWith(
                 fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => const EditProfilePage());
-              },
-              child: Text(
-                "Edit Profile",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
               ),
             ),
             SizedBox(
@@ -402,7 +401,8 @@ class _MenuPageState extends State<MenuPage> {
             ),
             GestureDetector(
               onTap: () {
-                _launchUrl(Uri.parse("https://genofax.com/terms-and-conditions"));
+                _launchUrl(
+                    Uri.parse("https://genofax.com/terms-and-conditions"));
               },
               child: Text(
                 "Terms of Services",
@@ -494,7 +494,7 @@ class _MenuPageState extends State<MenuPage> {
     );
   }
 
-  _contactUsCard() {
+  Widget _contactUsCard() {
     return Card(
       color: MyTheme.white,
       shape: RoundedRectangleBorder(
@@ -575,6 +575,66 @@ class _MenuPageState extends State<MenuPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _userInfoSectionCard() {
+    return Card(
+      color: MyTheme.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          MyTheme.cornerRadiusRegular,
+        ),
+      ),
+      elevation: MyTheme.cardElevationRegular,
+      child: GetX<AuthController>(builder: (controller) {
+        return Container(
+          decoration: BoxDecoration(
+            color: MyTheme.colorCardBackground,
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
+          ),
+          width: double.infinity,
+          padding: EdgeInsets.all(
+            MyTheme.marginMedium,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      authController.userName,
+                      style: textStyleRegular.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: MyTheme.colorMenuBackground,
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Get.to(() => const EditProfilePage());
+                    },
+                    child: Image.asset(
+                      "assets/icons/ic_profile_update.png",
+                      height: 20,
+                      width: 20,
+                    ),
+                  )
+                ],
+              ),
+              Text(
+                authController.userEmail,
+                style: textStyleSmall.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        );
+      }),
     );
   }
 }
