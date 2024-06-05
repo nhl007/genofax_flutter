@@ -32,6 +32,10 @@ class MyTheme {
   static Color colorWarningBackground = const Color(0xFFFEF7EF);
   static Color colorFocusBackground = const Color(0xFFC5F5FF);
 
+  static Color colorLow = const Color(0xFF00DBB8);
+  static Color colorAverage = const Color(0xFF199E83);
+  static Color colorHigh = const Color(0xFF115D59);
+
   static Color colorWarning = const Color(0xFFF2AA52);
   static Color colorSuccess = const Color(0xFF47B881);
   static Color colorError = const Color(0xFFFF0000);

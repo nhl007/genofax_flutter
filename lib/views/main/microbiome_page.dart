@@ -2,17 +2,18 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/views/kit/food_page.dart';
-import 'package:genofax_flutter/views/kit/probitic_bacteria_page.dart';
-import 'package:genofax_flutter/views/kit/supplement_page.dart';
 import 'package:genofax_flutter/widgets/bacteria_item_widget.dart';
+import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/food_item_widget.dart';
 import 'package:genofax_flutter/widgets/supplement_item_widget.dart';
 import 'package:get/get.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../model/nutrition_page_response.dart';
 import '../../repository/kit_repository.dart';
+import '../../widgets/tree_diagram.dart';
+import '../../widgets/tree_node.dart';
 
 class MicrobiomePage extends StatefulWidget {
   const MicrobiomePage({Key? key}) : super(key: key);
@@ -28,6 +29,39 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   var _supplementList = [];
   var _bacteriaList = [];
 
+  final List<ChartData> chartData = [
+    ChartData(
+      x: 'Bacteroidetes',
+      y: 86,
+      text: "86%",
+      pointColor: Color(0xFF115D59),
+    ),
+    ChartData(
+      x: 'Firmicutes',
+      y: 14,
+      text: "14%",
+      pointColor: Color(0xFF118173),
+    ),
+    ChartData(
+      x: 'Proteobacteria',
+      y: 75,
+      text: "85%",
+      pointColor: Color(0xFF118173),
+    ),
+    ChartData(
+      x: 'Actinobacteria',
+      y: 55,
+      text: "55%",
+      pointColor: Color(0xFF118173),
+    ),
+    ChartData(
+      x: 'Verrucomicrobia',
+      y: 5,
+      text: "5%",
+      pointColor: Color(0xFF118173),
+    ),
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -38,6 +72,16 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: MyTheme.colorBackground,
+        title: Text(
+          "Microbiome",
+          style: textStyleRegular.copyWith(
+            color: MyTheme.colorSecondary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
       backgroundColor: MyTheme.colorBackground,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(
@@ -52,204 +96,191 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(
-                      height: 80,
+                    SizedBox(
+                      height: MyTheme.marginRegular,
                     ),
-                    Text(
-                      "Filling the Gut for Better Health",
-                      style: textStyleHeadingSmall,
+                    _overviewCard(),
+                    SizedBox(
+                      height: MyTheme.marginRegular,
+                    ),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      physics: const BouncingScrollPhysics(
+                        parent: AlwaysScrollableScrollPhysics(),
+                      ),
+                      child: Image.asset(
+                        "assets/images/phylum.png",
+                        height: 25,
+                      ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      width: double.infinity,
+                      child: SfCircularChart(
+                        series: <CircularSeries>[
+                          RadialBarSeries<ChartData, String>(
+                            dataSource: chartData,
+                            gap: "0%",
+                            trackColor: const Color(0xFFE3F6F9),
+                            xValueMapper: (ChartData data, _) => data.x,
+                            yValueMapper: (ChartData data, _) => data.y,
+                            trackBorderColor: MyTheme.white,
+                            trackBorderWidth: 3,
+                            maximumValue: 100,
+                            dataLabelSettings: DataLabelSettings(
+                              isVisible: true,
+                              textStyle: textStyleExtraSmall,
+                            ),
+                            pointColorMapper: (ChartData data, _) =>
+                                data.pointColor,
+                            dataLabelMapper: (ChartData data, _) =>
+                                "${data.x} : ${data.text}",
+                          )
+                        ],
+                      ),
                     ),
-                    const Divider(
-                      thickness: 1.5,
+                    Card(
+                      color: MyTheme.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          MyTheme.cornerRadiusRegular,
+                        ),
+                      ),
+                      elevation: MyTheme.cardElevationRegular,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: MyTheme.colorCardBackground,
+                          borderRadius: BorderRadius.circular(
+                            MyTheme.cornerRadiusRegular,
+                          ),
+                        ),
+                        width: double.infinity,
+                        padding: EdgeInsets.all(
+                          MyTheme.marginMedium,
+                        ),
+                        child: Text(
+                          "A phylum is a higher taxonomic rank that represents the high-level composition of the microbiome of your gut. These are the top five most abundant phyla in your gut. Each phylum is represented in percentiles relative to the reference database.",
+                          style: textStyleSmall,
+                        ),
+                      ),
                     ),
                     SizedBox(
                       height: MyTheme.marginRegular,
                     ),
-                    SizedBox(
-                      width: double.infinity,
-                      child: Image.asset(
-                        "assets/images/image_nutrition_page.png",
-                        height: 200,
+                    Card(
+                      color: MyTheme.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          MyTheme.cornerRadiusRegular,
+                        ),
+                      ),
+                      elevation: MyTheme.cardElevationRegular,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: MyTheme.colorCardBackground,
+                          borderRadius: BorderRadius.circular(
+                            MyTheme.cornerRadiusRegular,
+                          ),
+                        ),
+                        width: double.infinity,
+                        padding: EdgeInsets.all(
+                          MyTheme.marginMedium,
+                        ),
+                        child: Text(
+                          "A genus is ranked between family and species. Microbial genera have different levels of abundance depending on an individuals’ age, health, and nutritional status. Here we present three key genera per phyla with their relative abundances.",
+                          style: textStyleSmall,
+                        ),
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginExtraLarge,
+                      height: MyTheme.marginRegular,
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Image.asset("assets/icons/ic_bacteria.png"),
-                        SizedBox(
-                          width: MyTheme.marginSmall,
+                    Card(
+                      color: MyTheme.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          MyTheme.cornerRadiusRegular,
                         ),
-                        Expanded(
-                          child: Text(
-                            "Beneficial bacteria in your gut",
-                            style: textStyleTitle,
+                      ),
+                      elevation: MyTheme.cardElevationRegular,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: MyTheme.colorCardBackground,
+                          borderRadius: BorderRadius.circular(
+                            MyTheme.cornerRadiusRegular,
                           ),
                         ),
-                        GestureDetector(
-                          onTap: () {
-                            Get.to(() => const ProbioticBacteriaPage());
-                          },
-                          child: Text(
-                            "See all",
-                            style: textStyleRegular.copyWith(
-                                color: MyTheme.colorSecondary),
-                          ),
+                        width: double.infinity,
+                        padding: EdgeInsets.all(
+                          MyTheme.marginMedium,
                         ),
-                      ],
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "Bacterial Abundance",
+                                style: textStyleExtraSmall,
+                              ),
+                            ),
+                            _bacterialLevel("Low"),
+                            SizedBox(
+                              width: MyTheme.marginSmall,
+                            ),
+                            _bacterialLevel("Average"),
+                            SizedBox(
+                              width: MyTheme.marginSmall,
+                            ),
+                            _bacterialLevel("High"),
+                          ],
+                        ),
+                      ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: MyTheme.marginRegular,
                     ),
-                    Text(
-                      "Learn about the beneficial bacteria living in your gut, get indications on their abundances as Low, Average or High.",
-                      style: textStyleRegular,
+                    const SizedBox(
+                      height: 170,
+                      child: TreeDiagram(
+                        parentText: "Bacteroidetes",
+                        child1Text: "Prevotella",
+                        child2Text: "Bacteroides",
+                        child3Text: "Flavobacterium",
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginRegular,
+                    ),
+                    const SizedBox(
+                      height: 170,
+                      child: TreeDiagram(
+                        parentText: "Firmicutes",
+                        child1Text: "Ruminococcus",
+                        child2Text: "Blautia",
+                        child3Text: "Clostridium",
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginRegular,
+                    ),
+                    const SizedBox(
+                      height: 170,
+                      child: TreeDiagram(
+                        parentText: "Proteobacteria",
+                        child1Text: "Pseudomonas",
+                        child2Text: "Rhodospirillaceae_Group",
+                        child3Text: "Syntrophobacteraceae_Group",
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginRegular,
+                    ),
+                    ContactUsCard(onTap: () {}),
+                    SizedBox(
+                      height: MyTheme.marginRegular,
                     ),
                   ],
                 ),
               ),
             ]),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginRegular,
-                vertical: MyTheme.marginSmall,
-              ),
-              child: SizedBox(
-                height: 120,
-                child: buildBacteriaList(context),
-              ),
-            ),
-          ),
-          SliverList(
-            delegate: SliverChildListDelegate([
-              Padding(
-                padding:
-                    EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: MyTheme.marginLarge,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Image.asset("assets/icons/ic_supplement_bottle.png"),
-                        SizedBox(
-                          width: MyTheme.marginSmall,
-                        ),
-                        Expanded(
-                          child: Text(
-                            "Personalised probiotics & prebiotics",
-                            style: textStyleTitle,
-                          ),
-                        ),
-                        SizedBox(
-                          width: MyTheme.marginExtraSmall,
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Get.to(() => const SupplementPage());
-                          },
-                          child: Text(
-                            "See all",
-                            style: textStyleRegular.copyWith(
-                                color: MyTheme.colorSecondary),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginSmall,
-                    ),
-                    Text(
-                      "Based on the assessment of your gut health, we might recommend specific probiotic strains formulated for you.",
-                      style: textStyleRegular,
-                    ),
-                  ],
-                ),
-              ),
-            ]),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: MyTheme.marginRegular,
-                right: MyTheme.marginRegular,
-                top: MyTheme.marginMedium,
-              ),
-              child: SizedBox(
-                height: 140,
-                child: buildSupplementList(context),
-              ),
-            ),
-          ),
-          SliverList(
-            delegate: SliverChildListDelegate([
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginRegular,
-                ),
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: MyTheme.marginLarge,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Image.asset("assets/icons/ic_food.png"),
-                        SizedBox(
-                          width: MyTheme.marginSmall,
-                        ),
-                        Expanded(
-                          child: Text(
-                            "Particularized Foods",
-                            style: textStyleTitle,
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Get.to(() => const FoodPage());
-                          },
-                          child: Text(
-                            "See all",
-                            style: textStyleRegular.copyWith(
-                                color: MyTheme.colorSecondary),
-                          ),
-                        )
-                      ],
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginSmall,
-                    ),
-                    Text(
-                      "Specific foods promote the growth of beneficial bacteria in your gut. We recommend foods to boost your gut health.",
-                      style: textStyleRegular,
-                    ),
-                  ],
-                ),
-              ),
-            ]),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginRegular,
-                vertical: MyTheme.marginSmall,
-              ),
-              child: SizedBox(
-                height: 165,
-                child: buildFoodList(context),
-              ),
-            ),
           ),
         ],
       ),
@@ -417,4 +448,96 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
       },
     );
   }
+
+  _overviewCard() {
+    return Card(
+      color: MyTheme.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          MyTheme.cornerRadiusRegular,
+        ),
+      ),
+      elevation: MyTheme.cardElevationRegular,
+      child: Container(
+        decoration: BoxDecoration(
+          color: MyTheme.colorCardBackground,
+          borderRadius: BorderRadius.circular(
+            MyTheme.cornerRadiusRegular,
+          ),
+        ),
+        width: double.infinity,
+        padding: EdgeInsets.all(
+          MyTheme.marginMedium,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Overview of Your Gut Microbiome",
+              style: textStyleRegular.copyWith(
+                fontWeight: FontWeight.bold,
+                color: MyTheme.colorMenuBackground,
+              ),
+            ),
+            SizedBox(
+              height: MyTheme.marginSmall,
+            ),
+            Text(
+              "Taxonomic classification is the grouping of organisms based on shared characteristics or evolutionary relatedness. Organisms are ranked by hierarchical grouping of decreasing similarity. The common ranks in the bacterial taxonomy are shown here in descending order.",
+              style: textStyleSmall,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  _bacterialLevel(String level) {
+    return Row(
+      children: [
+        Container(
+          width: 20.0,
+          height: 20.0,
+          decoration: BoxDecoration(
+            color: getColorByLevel(level),
+            shape: BoxShape.circle,
+          ),
+        ),
+        SizedBox(
+          width: MyTheme.marginExtraSmall,
+        ),
+        Text(
+          level,
+          style: textStyleExtraSmall,
+        ),
+      ],
+    );
+  }
+
+  Color getColorByLevel(String level) {
+    switch (level) {
+      case 'Low':
+        return MyTheme.colorLow;
+      case 'Average':
+        return MyTheme.colorAverage;
+      case 'High':
+        return MyTheme.colorHigh;
+      default:
+        return MyTheme.colorAverage;
+    }
+  }
+}
+
+class ChartData {
+  ChartData({
+    required this.x,
+    required this.y,
+    required this.text,
+    required this.pointColor,
+  });
+
+  final String x;
+  final double y;
+  final String text;
+  final Color pointColor;
 }
