@@ -373,7 +373,7 @@ class _ScorePageState extends State<ScorePage> {
       elevation: MyTheme.cardElevationRegular,
       child: Container(
         decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
+          color: MyTheme.colorTagBackground,
           borderRadius: BorderRadius.circular(
             MyTheme.cornerRadiusRegular,
           ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/widgets/tree_node.dart';
+import 'package:genofax_flutter/widgets/tree/tree_node.dart';
 
-import '../my_theme.dart';
+import '../../my_theme.dart';
 
 class TreeDiagram extends StatelessWidget {
   final String parentText;

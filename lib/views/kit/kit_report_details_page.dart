@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/views/others/faq_list_page.dart';
-import 'package:get/get.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
+
+import '../../widgets/progressbar/segmented_progressbar_labeled.dart';
 
 class ReportDetailsPage extends StatefulWidget {
   final ReportItem reportItem;
 
-  const ReportDetailsPage({Key? key, required this.reportItem}) : super(key: key);
+  const ReportDetailsPage({Key? key, required this.reportItem})
+      : super(key: key);
 
   @override
   State<ReportDetailsPage> createState() => _ReportDetailsPageState();
@@ -30,6 +32,27 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: MyTheme.colorBackground,
+        title: Text(
+          "Score Details",
+          style: textStyleRegular.copyWith(
+            color: MyTheme.colorSecondary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          splashRadius: 20,
+          icon: Icon(
+            size: MyTheme.backArrowSize,
+            Icons.arrow_back_ios,
+            color: MyTheme.colorSecondary,
+          ),
+        ),
+      ),
       backgroundColor: MyTheme.colorBackground,
       body: CustomScrollView(
         scrollDirection: Axis.vertical,
@@ -38,482 +61,264 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
             delegate: SliverChildListDelegate(
               [
                 Container(
+                  margin: EdgeInsets.symmetric(
+                    horizontal: MyTheme.marginRegular,
+                  ),
                   color: MyTheme.colorBackground,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(
-                        height: 70,
+                      SizedBox(
+                        height: MyTheme.marginRegular,
                       ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.pop(context);
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: MyTheme.marginRegular,
-                          ),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.keyboard_arrow_left),
-                              Text(
-                                "Scores",
-                                style: TextStyle(
-                                  fontSize: MyTheme.textSizeExtraLarge,
-                                  color: MyTheme.colorTextDark,
-                                ),
-                              )
-                            ],
+                      CustomCard(
+                        child: Text(
+                          widget.reportItem.name!,
+                          style: textStyleRegular.copyWith(
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
                       SizedBox(
                         height: MyTheme.marginRegular,
                       ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: MyTheme.marginRegular,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              color: MyTheme.colorPrimary,
-                              width: 8,
-                              height: 60,
-                            ),
-                            SizedBox(
-                              width: MyTheme.marginSmall,
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    widget.reportItem.name!,
-                                    style: TextStyle(
-                                      color: MyTheme.colorTextDark,
-                                      fontSize: MyTheme.textSizeHeadingSmall,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    height: 2,
-                                  ),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                        color: _getColor(
-                                          widget.reportItem.position!,
-                                          widget.reportItem.lowMax!,
-                                          widget.reportItem.averageMax!,
-                                        ),
-                                        borderRadius: const BorderRadius.all(Radius.circular(4))),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(3),
-                                      child: Text(
-                                        widget.reportItem.group!,
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: MyTheme.textSizeRegular,
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginLarge,
-                      ),
-                      Card(
-                        color: MyTheme.white,
-                        elevation: 3,
-                        child: Padding(
-                          padding: EdgeInsets.all(MyTheme.marginRegular),
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                width: double.infinity,
-                                height: 40,
-                                child: Stack(
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 25),
-                                      child: Container(
-                                        width: double.infinity,
-                                        height: 8,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(4),
-                                          gradient: LinearGradient(
-                                            colors: !widget.reportItem.isReversed!
-                                                ? <Color>[
-                                                    MyTheme.colorDanger,
-                                                    MyTheme.colorDanger,
-                                                    MyTheme.colorSafe,
-                                                    MyTheme.colorSafe,
-                                                    MyTheme.colorExcellent,
-                                                    MyTheme.colorExcellent,
-                                                  ]
-                                                : <Color>[
-                                                    MyTheme.colorExcellent,
-                                                    MyTheme.colorExcellent,
-                                                    MyTheme.colorSafe,
-                                                    MyTheme.colorSafe,
-                                                    MyTheme.colorDanger,
-                                                    MyTheme.colorDanger,
-                                                  ],
-                                            begin: const FractionalOffset(0.0, 0.0),
-                                            end: const FractionalOffset(1.0, 0.0),
-                                            stops: [
-                                              0.0,
-                                              widget.reportItem.lowMax! / 100 - 0.07,
-                                              widget.reportItem.lowMax! / 100 + 0.07,
-                                              widget.reportItem.averageMax! / 100 - 0.07,
-                                              widget.reportItem.averageMax! / 100 + 0.07,
-                                              1.0
-                                            ],
-                                            tileMode: TileMode.clamp,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    AnimatedPositioned(
-                                      duration: const Duration(milliseconds: 500),
-                                      left: _isAnimated
-                                          ? (MediaQuery.of(context).size.width - (widget.reportItem.position == 100 ? 76 : 68)) *
-                                              widget.reportItem.position! /
-                                              100
-                                          : 0,
-                                      top: 0,
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.end,
-                                        children: [
-                                          Text(
-                                            widget.reportItem.position!.toString(),
-                                            style: textStyleRegular.copyWith(
-                                              color: _getColor(
-                                                widget.reportItem.position!,
-                                                widget.reportItem.lowMax!,
-                                                widget.reportItem.averageMax!,
-                                              ),
-                                              height: 1.1,
-                                            ),
-                                          ),
-                                          Container(
-                                            height: 21,
-                                            width: 21,
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              shape: BoxShape.circle,
-                                              border: Border.all(
-                                                  color: _getColor(
-                                                    widget.reportItem.position!,
-                                                    widget.reportItem.lowMax!,
-                                                    widget.reportItem.averageMax!,
-                                                  ),
-                                                  width: 2),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                              SizedBox(
-                                height: MyTheme.marginMedium,
-                              ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(
-                                        height: 5,
-                                        width: 30,
-                                        color: !widget.reportItem.isReversed! ? MyTheme.colorDanger : MyTheme.colorExcellent,
-                                      ),
-                                      SizedBox(
-                                        height: MyTheme.marginExtraSmall,
-                                      ),
-                                      Text(
-                                        widget.reportItem.firstLabel!,
-                                        style: textStyleRegular.copyWith(
-                                          color: MyTheme.colorTextDark,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                  Column(
-                                    children: [
-                                      Container(
-                                        height: 5,
-                                        width: 30,
-                                        color: MyTheme.colorSafe,
-                                      ),
-                                      SizedBox(
-                                        height: MyTheme.marginExtraSmall,
-                                      ),
-                                      Text(
-                                        widget.reportItem.secondLabel!,
-                                        style: textStyleRegular.copyWith(
-                                          color: MyTheme.colorTextDark,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                  Column(
-                                    children: [
-                                      Container(
-                                        height: 5,
-                                        width: 30,
-                                        color: !widget.reportItem.isReversed! ? MyTheme.colorExcellent : MyTheme.colorDanger,
-                                      ),
-                                      SizedBox(
-                                        height: MyTheme.marginExtraSmall,
-                                      ),
-                                      Text(
-                                        widget.reportItem.thirdLabel!,
-                                        style: textStyleRegular.copyWith(
-                                          color: MyTheme.colorTextDark,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                      CustomCard(
+                        child: SegmentedProgressBarLabeled(
+                          progress: widget.reportItem.position!,
+                          lowMax: widget.reportItem.lowMax!,
+                          averageMax: widget.reportItem.averageMax!,
+                          label1: widget.reportItem.firstLabel!,
+                          label2: widget.reportItem.secondLabel!,
+                          label3: widget.reportItem.thirdLabel!,
+                          isReversed: widget.reportItem.isReversed!,
                         ),
                       ),
                       SizedBox(
                         height: MyTheme.marginRegular,
                       ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: MyTheme.marginRegular,
+                      CustomCard(
+                        backgroundColor: MyTheme.colorSecondary,
+                        child: Text(
+                          widget.reportItem.footer ?? "",
+                          style: textStyleSmall.copyWith(
+                            color: MyTheme.white,
+                          ),
+                          textAlign: TextAlign.center,
                         ),
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginRegular,
+                      ),
+                      CustomCard(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            Text(
+                              "Insight and Recommendation",
+                              style: textStyleRegular.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            SizedBox(
+                              height: MyTheme.marginExtraSmall,
+                            ),
                             Html(
-                              data: widget.reportItem.description!,
+                              data: widget.reportItem.insights ?? "",
                               style: {
                                 "body": htmlTextStyle.copyWith(
+                                  fontSize: FontSize(
+                                    MyTheme.textSizeSmall,
+                                  ),
                                   color: MyTheme.colorTextDark,
                                 ),
                               },
                             ),
-                            Visibility(
-                              visible: widget.reportItem.insights != null,
-                              child: SizedBox(
-                                height: MyTheme.marginRegular,
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginRegular,
+                      ),
+                      CustomCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Interpretation",
+                              style: textStyleRegular.copyWith(
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
-                            Visibility(
-                              visible: widget.reportItem.insights != null,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: MyTheme.colorInsightBackground,
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(
-                                      MyTheme.cornerRadiusLarge,
-                                    ),
+                            SizedBox(
+                              height: MyTheme.marginExtraSmall,
+                            ),
+                            Html(
+                              data: widget.reportItem.interpretation!,
+                              style: {
+                                "body": htmlTextStyle.copyWith(
+                                  fontSize: FontSize(
+                                    MyTheme.textSizeSmall,
                                   ),
+                                  color: MyTheme.colorTextDark,
                                 ),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: MyTheme.marginSmall,
-                                    horizontal: MyTheme.marginMedium,
-                                  ),
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginRegular,
+                      ),
+                      CustomCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Score Distribution",
+                              style: textStyleRegular.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            SizedBox(
+                              height: MyTheme.marginExtraSmall,
+                            ),
+                            Text(
+                              "Approximately 27% of our clients are in the Suboptimal range, 36% are in the Normal range, and the remaining 28% are in the Ideal range.",
+                              style: textStyleSmall,
+                            ),
+                            SizedBox(
+                              height: MyTheme.marginSmall,
+                            ),
+                            Text(
+                              "Score Ranges",
+                              style: textStyleSmall.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            SizedBox(
+                              height: MyTheme.marginSmall,
+                            ),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  width: 5,
+                                  height: 50,
+                                  color: !widget.reportItem.isReversed!
+                                      ? MyTheme.colorDanger
+                                      : MyTheme.colorExcellent,
+                                ),
+                                SizedBox(
+                                  width: MyTheme.marginSmall,
+                                ),
+                                Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "Insight and recommendation",
-                                        style: textStyleRegular.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: MyTheme.colorTextDark,
+                                        "${widget.reportItem.firstLabel}: ${widget.reportItem.minValue!.toInt()} - ${widget.reportItem.lowMax!.toInt()}",
+                                        style: textStyleExtraSmall.copyWith(
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
-                                      SizedBox(
-                                        height: MyTheme.marginExtraSmall,
-                                      ),
-                                      Html(
-                                        data: widget.reportItem.insights ?? "",
-                                        style: {
-                                          "body": htmlTextStyle.copyWith(
-                                            color: MyTheme.colorTextDark,
-                                          ),
-                                        },
+                                      Text(
+                                        "Nearly ${widget.reportItem.lowPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
+                                        style: textStyleExtraSmall.copyWith(
+                                          fontWeight: FontWeight.w400,
+                                        ),
                                       ),
                                     ],
                                   ),
                                 ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginLarge,
-                            ),
-                            Text(
-                              "Score Ranges",
-                              style: TextStyle(
-                                fontSize: MyTheme.textSizeExtraLarge,
-                                color: MyTheme.colorTextDark,
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 2,
-                            ),
-                            Container(
-                              width: 65,
-                              height: 1,
-                              color: MyTheme.colorSecondary,
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginRegular,
-                            ),
-                            Row(
-                              children: [
-                                Container(
-                                  width: 4,
-                                  height: 20,
-                                  color: !widget.reportItem.isReversed! ? MyTheme.colorDanger : MyTheme.colorExcellent,
-                                ),
-                                SizedBox(
-                                  width: MyTheme.marginExtraSmall,
-                                ),
-                                Text(
-                                  "${widget.reportItem.firstLabel}: ${widget.reportItem.minValue!.toInt()} - ${widget.reportItem.lowMax!.toInt()}",
-                                  style: TextStyle(fontSize: MyTheme.textSizeLarge, color: MyTheme.colorTextDark),
-                                ),
                               ],
                             ),
-                            const SizedBox(
-                              height: 3,
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: MyTheme.marginSmall),
-                              child: Text(
-                                "Nearly ${widget.reportItem.lowPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                style: textStyleRegular,
-                              ),
-                            ),
                             SizedBox(
-                              height: MyTheme.marginMedium,
+                              height: MyTheme.marginSmall,
                             ),
                             Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Container(
-                                  width: 4,
-                                  height: 20,
-                                  color: MyTheme.colorSafe,
+                                  width: 5,
+                                  height: 50,
+                                  color: MyTheme.colorLow,
                                 ),
                                 SizedBox(
-                                  width: MyTheme.marginExtraSmall,
+                                  width: MyTheme.marginSmall,
                                 ),
-                                Text(
-                                  "${widget.reportItem.secondLabel}: ${widget.reportItem.lowMax!.toInt() + 1} - ${widget.reportItem.averageMax!.toInt()}",
-                                  style: TextStyle(fontSize: MyTheme.textSizeLarge, color: MyTheme.colorTextDark),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(
-                              height: 3,
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: MyTheme.marginSmall),
-                              child: Text(
-                                "Nearly ${widget.reportItem.avgPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                style: textStyleRegular,
-                              ),
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginMedium,
-                            ),
-                            Row(
-                              children: [
-                                Container(
-                                  width: 4,
-                                  height: 20,
-                                  color: !widget.reportItem.isReversed! ? MyTheme.colorExcellent : MyTheme.colorDanger,
-                                ),
-                                SizedBox(
-                                  width: MyTheme.marginExtraSmall,
-                                ),
-                                Text(
-                                  "${widget.reportItem.thirdLabel}: ${widget.reportItem.averageMax!.toInt() + 1} - ${widget.reportItem.maxValue!.toInt()}",
-                                  style: TextStyle(
-                                    fontSize: MyTheme.textSizeLarge,
-                                    color: MyTheme.colorTextDark,
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "${widget.reportItem.secondLabel}: ${widget.reportItem.lowMax!.toInt() + 1} - ${widget.reportItem.averageMax!.toInt()}",
+                                        style: textStyleExtraSmall.copyWith(
+                                            fontWeight: FontWeight.w700),
+                                      ),
+                                      Text(
+                                        "Nearly ${widget.reportItem.avgPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
+                                        style: textStyleExtraSmall.copyWith(
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(
-                              height: 3,
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: MyTheme.marginSmall),
-                              child: Text(
-                                "Nearly ${widget.reportItem.highPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                style: textStyleRegular,
-                              ),
-                            ),
                             SizedBox(
-                              height: MyTheme.marginLarge,
+                              height: MyTheme.marginSmall,
+                            ),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  width: 5,
+                                  height: 50,
+                                  color: !widget.reportItem.isReversed!
+                                      ? MyTheme.colorExcellent
+                                      : MyTheme.colorDanger,
+                                ),
+                                SizedBox(
+                                  width: MyTheme.marginSmall,
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "${widget.reportItem.thirdLabel}: ${widget.reportItem.averageMax!.toInt() + 1} - ${widget.reportItem.maxValue!.toInt()}",
+                                        style: textStyleExtraSmall.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      Text(
+                                        "Nearly ${widget.reportItem.highPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
+                                        style: textStyleExtraSmall.copyWith(
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      )
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginRegular,
+                      ),
+                      _referenceCard(),
+                      SizedBox(
+                        height: MyTheme.marginExtraLarge,
+                      ),
                     ],
                   ),
                 ),
-                Card(
-                  color: MyTheme.white,
-                  elevation: 3,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: MyTheme.marginRegular,
-                      vertical: MyTheme.marginMedium,
-                    ),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          GestureDetector(
-                            onTap: () {},
-                            child: Text(
-                              "Share My Results",
-                              style: textStyleLarge.copyWith(
-                                color: MyTheme.colorAccent,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginMedium,
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Get.to(() => const FaqListPage());
-                            },
-                            child: Text(
-                              "Learn more",
-                              style: textStyleLarge.copyWith(
-                                color: MyTheme.colorAccent,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                )
               ],
             ),
           )
@@ -522,13 +327,49 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
     );
   }
 
-  _getColor(num position, num lowMax, num highMax) {
-    if (position <= lowMax) {
-      return !widget.reportItem.isReversed! ? MyTheme.colorDanger : MyTheme.colorExcellent;
-    } else if (lowMax < position && position <= highMax) {
-      return MyTheme.colorSafe;
-    } else {
-      return !widget.reportItem.isReversed! ? MyTheme.colorExcellent : MyTheme.colorDanger;
-    }
+  _referenceCard() {
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          MyTheme.cornerRadiusRegular,
+        ),
+      ),
+      color: MyTheme.colorCardBackground,
+      elevation: MyTheme.cardElevationRegular,
+      child: Container(
+        decoration: BoxDecoration(
+          color: MyTheme.colorTagBackground,
+          borderRadius: BorderRadius.circular(
+            MyTheme.cornerRadiusRegular,
+          ),
+          border: Border.all(
+            color: MyTheme.colorSecondary,
+            width: 0.5,
+          ),
+        ),
+        width: double.infinity,
+        padding: EdgeInsets.all(
+          MyTheme.marginMedium,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                "Reference",
+                style: textStyleRegular.copyWith(
+                  color: MyTheme.colorAccent,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 16,
+              color: MyTheme.colorAccent,
+            )
+          ],
+        ),
+      ),
+    );
   }
 }

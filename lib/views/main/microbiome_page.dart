@@ -12,8 +12,7 @@ import 'package:syncfusion_flutter_charts/charts.dart';
 import '../../controller/kit_controller.dart';
 import '../../model/nutrition_page_response.dart';
 import '../../repository/kit_repository.dart';
-import '../../widgets/tree_diagram.dart';
-import '../../widgets/tree_node.dart';
+import '../../widgets/tree/tree_diagram.dart';
 
 class MicrobiomePage extends StatefulWidget {
   const MicrobiomePage({Key? key}) : super(key: key);

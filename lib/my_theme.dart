@@ -84,6 +84,8 @@ class MyTheme {
 
   // Elevation
   static double cardElevationRegular = 1.0;
+
+  static double backArrowSize = 20.0;
 }
 
 TextStyle get textStyleHeading {
@@ -248,7 +250,9 @@ Style get htmlTextStyle {
       right: Margin.zero(),
     ),
     padding: HtmlPaddings.zero,
-    fontSize: FontSize(MyTheme.textSizeRegular),
+    fontSize: FontSize(
+      MyTheme.textSizeRegular,
+    ),
     color: MyTheme.colorTextLight,
     lineHeight: const LineHeight(1.5),
   );

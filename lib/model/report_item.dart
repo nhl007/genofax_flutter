@@ -1,8 +1,10 @@
 import 'dart:convert';
 
-ReportListResponse reportListResponseFromJson(String str) => ReportListResponse.fromJson(json.decode(str));
+ReportListResponse reportListResponseFromJson(String str) =>
+    ReportListResponse.fromJson(json.decode(str));
 
-String reportListResponseToJson(ReportListResponse data) => json.encode(data.toJson());
+String reportListResponseToJson(ReportListResponse data) =>
+    json.encode(data.toJson());
 
 class ReportListResponse {
   ReportListResponse({
@@ -17,19 +19,24 @@ class ReportListResponse {
   List<ReportItem> functionalScores;
   List<FoodAndNutrition> foodAndNutrition;
 
-  factory ReportListResponse.fromJson(Map<String, dynamic> json) => ReportListResponse(
+  factory ReportListResponse.fromJson(Map<String, dynamic> json) =>
+      ReportListResponse(
         success: json["success"],
-        healthScores: List<ReportItem>.from(json["healthScores"].map((x) => ReportItem.fromJson(x))),
-        functionalScores: List<ReportItem>.from(json["functionalScores"].map((x) => ReportItem.fromJson(x))),
-        foodAndNutrition:
-            List<FoodAndNutrition>.from(json["foodAndNutrition"].map((x) => FoodAndNutrition.fromJson(x))),
+        healthScores: List<ReportItem>.from(
+            json["healthScores"].map((x) => ReportItem.fromJson(x))),
+        functionalScores: List<ReportItem>.from(
+            json["functionalScores"].map((x) => ReportItem.fromJson(x))),
+        foodAndNutrition: List<FoodAndNutrition>.from(
+            json["foodAndNutrition"].map((x) => FoodAndNutrition.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
         "healthScores": List<dynamic>.from(healthScores.map((x) => x.toJson())),
-        "functionalScores": List<dynamic>.from(healthScores.map((x) => x.toJson())),
-        "foodAndNutrition": List<dynamic>.from(foodAndNutrition.map((x) => x.toJson())),
+        "functionalScores":
+            List<dynamic>.from(healthScores.map((x) => x.toJson())),
+        "foodAndNutrition":
+            List<dynamic>.from(foodAndNutrition.map((x) => x.toJson())),
       };
 }
 
@@ -58,6 +65,8 @@ class ReportItem {
     this.createdAt,
     this.updatedAt,
     this.tableName,
+    this.footer,
+    this.interpretation,
   });
 
   int? id;
@@ -83,6 +92,8 @@ class ReportItem {
   DateTime? createdAt;
   DateTime? updatedAt;
   String? tableName;
+  String? footer;
+  String? interpretation;
 
   factory ReportItem.fromJson(Map<String, dynamic> json) => ReportItem(
         id: json["id"],
@@ -108,6 +119,8 @@ class ReportItem {
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
         tableName: json["table_name"],
+        footer: json["footer"],
+        interpretation: json["interpretation"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -134,6 +147,8 @@ class ReportItem {
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
         "table_name": tableName,
+        "footer": footer,
+        "interpretation": interpretation,
       };
 }
 
@@ -162,7 +177,8 @@ class FoodAndNutrition {
   List<Score> scores;
   String tableName;
 
-  factory FoodAndNutrition.fromJson(Map<String, dynamic> json) => FoodAndNutrition(
+  factory FoodAndNutrition.fromJson(Map<String, dynamic> json) =>
+      FoodAndNutrition(
         id: json["id"],
         reportId: json["report_id"],
         name: json["name"],
