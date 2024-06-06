@@ -494,10 +494,11 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
 
   _bacterialLevel(String level) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          width: 20.0,
-          height: 20.0,
+          width: 15.0,
+          height: 15.0,
           decoration: BoxDecoration(
             color: getColorByLevel(level),
             shape: BoxShape.circle,

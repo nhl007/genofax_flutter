@@ -51,10 +51,15 @@ class TreeDiagram extends StatelessWidget {
             ),
             Positioned(
               left: 0,
-              top: 50,
-              child: TreeNode(
-                text: parentText,
-                color: MyTheme.colorHigh,
+              top: 53,
+              child: Container(
+                constraints: const BoxConstraints(
+                  minWidth: 110.0,
+                ),
+                child: TreeNode(
+                  text: parentText,
+                  color: MyTheme.colorHigh,
+                ),
               ),
             ),
             Positioned(
