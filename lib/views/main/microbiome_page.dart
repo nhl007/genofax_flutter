@@ -45,19 +45,19 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
       x: 'Proteobacteria',
       y: 75,
       text: "85%",
-      pointColor: Color(0xFF118173),
+      pointColor: Color(0xFF199E83),
     ),
     ChartData(
       x: 'Actinobacteria',
       y: 55,
       text: "55%",
-      pointColor: Color(0xFF118173),
+      pointColor: Color(0xFF47B19C),
     ),
     ChartData(
       x: 'Verrucomicrobia',
       y: 5,
       text: "5%",
-      pointColor: Color(0xFF118173),
+      pointColor: Color(0xFF75C5B5),
     ),
   ];
 
