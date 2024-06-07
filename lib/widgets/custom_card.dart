@@ -31,7 +31,7 @@ class CustomCard extends StatelessWidget {
         ),
         width: double.infinity,
         padding: EdgeInsets.all(
-          MyTheme.marginSmall,
+          MyTheme.marginMedium,
         ),
         child: child,
       ),
