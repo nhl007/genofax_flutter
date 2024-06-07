@@ -183,7 +183,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               height: MyTheme.marginExtraSmall,
                             ),
                             Text(
-                              "Approximately 27% of our clients are in the Suboptimal range, 36% are in the Normal range, and the remaining 28% are in the Ideal range.",
+                              "Approximately ${widget.reportItem.lowPopText}% of our clients are in the Suboptimal range, ${widget.reportItem.avgPopText}% are in the Normal range, and the remaining ${widget.reportItem.highPopText}% are in the Ideal range.",
                               style: textStyleSmall,
                             ),
                             SizedBox(

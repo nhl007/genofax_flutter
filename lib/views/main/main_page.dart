@@ -5,8 +5,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/main/home_page.dart';
 import 'package:genofax_flutter/views/main/microbiome_page.dart';
-import 'package:genofax_flutter/views/main/my_kist_page.dart';
-import 'package:genofax_flutter/views/main/progress_page.dart';
+import 'package:genofax_flutter/views/main/my_kits_page.dart';
 import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:get/get.dart';
 
