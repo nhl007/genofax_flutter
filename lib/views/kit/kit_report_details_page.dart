@@ -97,11 +97,19 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         height: MyTheme.marginRegular,
                       ),
                       CustomCard(
-                        backgroundColor: MyTheme.colorSecondary,
+                        backgroundColor: _getColor(
+                          widget.reportItem.position!,
+                          widget.reportItem.lowMax!,
+                          widget.reportItem.averageMax!,
+                        ),
                         child: Text(
                           widget.reportItem.footer ?? "",
                           style: textStyleSmall.copyWith(
-                            color: MyTheme.white,
+                            color: _getTextColor(
+                              widget.reportItem.position!,
+                              widget.reportItem.lowMax!,
+                              widget.reportItem.averageMax!,
+                            ),
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -371,5 +379,29 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
         ),
       ),
     );
+  }
+
+  Color _getColor(num position, num lowMax, num averageMax) {
+    if (position <= lowMax) {
+      return !widget.reportItem.isReversed!
+          ? MyTheme.colorDanger
+          : MyTheme.colorExcellent;
+    } else if (lowMax < position && position <= averageMax) {
+      return MyTheme.colorSafe;
+    } else {
+      return !widget.reportItem.isReversed!
+          ? MyTheme.colorExcellent
+          : MyTheme.colorDanger;
+    }
+  }
+
+  Color _getTextColor(num position, num lowMax, num averageMax) {
+    if (position <= lowMax) {
+      return MyTheme.white;
+    } else if (lowMax < position && position <= averageMax) {
+      return MyTheme.colorTextDark;
+    } else {
+      return MyTheme.white;
+    }
   }
 }
