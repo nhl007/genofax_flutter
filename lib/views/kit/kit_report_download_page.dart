@@ -48,95 +48,99 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
         margin: EdgeInsets.symmetric(
           horizontal: MyTheme.marginRegular,
         ),
-        child: Column(
-          children: [
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            CustomCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Send My Reports",
-                    style: textStyleRegular.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginMedium,
-                  ),
-                  InputField(
-                    hint: "Your Email Address",
-                    isPassword: false,
-                    isEnabled: true,
-                    textEditingController: _emailInputController,
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginMedium,
-                  ),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Center(
-                      child: MaterialButton(
-                        onPressed: () {
-                          if (!_isLoading) {
-                            var email = _emailInputController.text.toString();
-                            if (email == "") {
-                              _showSnackBar(
-                                  title: "Email required",
-                                  message: "Please enter email address");
-                            } else {
-                              setState(() {
-                                _isLoading = true;
-                                _downloadReport(email);
-                              });
-                            }
-                          }
-                        },
-                        color: MyTheme.colorMenuBackground,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
-                          ),
-                        ),
-                        elevation: 1,
-                        minWidth: 150,
-                        child: _isLoading
-                            ? SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  backgroundColor: MyTheme.colorMenuBackground,
-                                  strokeWidth: 3,
-                                  color: Colors.white,
-                                ),
-                              )
-                            : Text(
-                                "Send Report",
-                                style: textStyleSmall.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: MyTheme.white,
-                                ),
-                              ),
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            children: [
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+              CustomCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Send My Reports",
+                      style: textStyleRegular.copyWith(
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            CustomCard(
-              child: Text(
-                "By choosing to make your Genofax® report public, you are actively deciding to expose your private health records and data and take full accountability for it. Our app ensures the protection of your personal data by storing it in a secure environment. Your personal information comprises your registration details, sample data, self-reported information, and any other form of personally identifiable information that falls under the Genofax® Privacy Policy.",
-                style: textStyleSmall.copyWith(
-                  fontWeight: FontWeight.w400,
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),
+                    InputField(
+                      hint: "Your Email Address",
+                      isPassword: false,
+                      isEnabled: true,
+                      textEditingController: _emailInputController,
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginMedium,
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: Center(
+                        child: MaterialButton(
+                          onPressed: () {
+                            if (!_isLoading) {
+                              var email = _emailInputController.text.toString();
+                              if (email == "") {
+                                _showSnackBar(
+                                    title: "Email required",
+                                    message: "Please enter email address");
+                              } else {
+                                setState(() {
+                                  _isLoading = true;
+                                  _downloadReport(email);
+                                });
+                              }
+                            }
+                          },
+                          color: MyTheme.colorMenuBackground,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              MyTheme.cornerRadiusRegular,
+                            ),
+                          ),
+                          elevation: 1,
+                          minWidth: 150,
+                          child: _isLoading
+                              ? SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    backgroundColor:
+                                        MyTheme.colorMenuBackground,
+                                    strokeWidth: 3,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : Text(
+                                  "Send Report",
+                                  style: textStyleSmall.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: MyTheme.white,
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ],
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+              CustomCard(
+                child: Text(
+                  "By choosing to make your Genofax® report public, you are actively deciding to expose your private health records and data and take full accountability for it. Our app ensures the protection of your personal data by storing it in a secure environment. Your personal information comprises your registration details, sample data, self-reported information, and any other form of personally identifiable information that falls under the Genofax® Privacy Policy.",
+                  style: textStyleSmall.copyWith(
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
