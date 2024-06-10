@@ -4,6 +4,7 @@ import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/faq_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
@@ -793,37 +794,42 @@ class _HomePageState extends State<HomePage> {
       ),
       color: MyTheme.colorCardBackground,
       elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorTagBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+      child: GestureDetector(
+        onTap: () {
+          Get.to(() => const KitReportDownloadPage());
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            color: MyTheme.colorTagBackground,
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.5,
+            ),
           ),
-          border: Border.all(
-            color: MyTheme.colorSecondary,
-            width: 0.5,
+          width: double.infinity,
+          padding: EdgeInsets.all(
+            MyTheme.marginMedium,
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                "Download your report in PDF",
-                style: textStyleRegular.copyWith(
-                  fontWeight: FontWeight.w700,
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  "Download your report in PDF",
+                  style: textStyleRegular.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-            ),
-            Image.asset(
-              "assets/icons/ic_download.png",
-              height: 30,
-              width: 30,
-            ),
-          ],
+              Image.asset(
+                "assets/icons/ic_download.png",
+                height: 30,
+                width: 30,
+              ),
+            ],
+          ),
         ),
       ),
     );
