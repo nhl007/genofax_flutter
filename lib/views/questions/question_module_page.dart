@@ -3,9 +3,12 @@ import 'package:genofax_flutter/controller/questionnaire_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/views/questions/questionnaire_page.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../my_theme.dart';
+import '../../widgets/bullet_point_text.dart';
 import '../../widgets/question_module_item_widget.dart';
 
 class QuestionModulePage extends StatefulWidget {
@@ -75,85 +78,61 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Card(
-                        color: MyTheme.colorCardBackground,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
-                          ),
-                        ),
-                        elevation: MyTheme.cardElevationRegular,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: MyTheme.colorCardBackground,
-                            borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
+                      CustomCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "My Sampling Kits",
+                              style: textStyleRegular.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          width: double.infinity,
-                          padding: EdgeInsets.all(
-                            MyTheme.marginMedium,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "My Sampling Kits",
-                                style: textStyleRegular.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(
-                                height: MyTheme.marginSmall,
-                              ),
-                              Text(
-                                "Track your Genofax kit and complete our tailored questionnaire for personalized health insights. Find kit details, status updates, and helpful FAQs all in one convenient place.",
-                                style: textStyleSmall,
-                              ),
-                            ],
-                          ),
+                            SizedBox(
+                              height: MyTheme.marginSmall,
+                            ),
+                            Text(
+                              "Track your Genofax kit and complete our tailored questionnaire for personalized health insights. Find kit details, status updates, and helpful FAQs all in one convenient place.",
+                              style: textStyleSmall,
+                            ),
+                          ],
                         ),
                       ),
                       SizedBox(
                         height: MyTheme.marginRegular,
                       ),
-                      Card(
-                        color: MyTheme.colorCardBackground,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
-                          ),
-                        ),
-                        elevation: MyTheme.cardElevationRegular,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: MyTheme.colorCardBackground,
-                            borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
+                      _kitSelectionDropdown(),
+                      SizedBox(
+                        height: MyTheme.marginRegular,
+                      ),
+                      CustomCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Digestive Wellness Questionnaire",
+                              style: textStyleRegular.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          width: double.infinity,
-                          padding: EdgeInsets.all(
-                            MyTheme.marginMedium,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Digestive Wellness Questionnaire",
-                                style: textStyleRegular.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(
-                                height: MyTheme.marginSmall,
-                              ),
-                              Text(
-                                "Your personal and health data are important for us to provide you with a detailed personal Gut Status report. We employ cutting-edge data security protocols to guarantee that your data is safe with us.",
-                                style: textStyleSmall,
-                              ),
-                            ],
-                          ),
+                            SizedBox(
+                              height: MyTheme.marginSmall,
+                            ),
+                            Text(
+                              "Your personal and health data are important for us to provide you with a detailed personal Gut Status report. We employ cutting-edge data security protocols to guarantee that your data is safe with us.",
+                              style: textStyleSmall,
+                            ),
+                            BulletPointText(
+                              textStyle: textStyleSmall,
+                              text:
+                                  'The more questions you answer, the more data we will get to make detailed personal recommendations for you',
+                            ),
+                            BulletPointText(
+                              textStyle: textStyleSmall,
+                              text:
+                                  'There are some questions we really need to know, these are marked with an asterisk (*).',
+                            ),
+                          ],
                         ),
                       ),
                       SizedBox(
@@ -172,17 +151,23 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           padding: EdgeInsets.zero,
-                          itemCount: questionnaireController.mainModuleList.length,
+                          itemCount:
+                              questionnaireController.mainModuleList.length,
                           itemBuilder: (context, index) {
                             return QuestionModuleItemWidget(
-                              questionModuleItem: questionnaireController.mainModuleList[index],
+                              questionModuleItem:
+                                  questionnaireController.mainModuleList[index],
                               onClicked: () async {
-                                if (selectedKitId != 0 && selectedKitCode.isNotEmpty) {
-                                  Map results = await Navigator.of(context).push(MaterialPageRoute<dynamic>(
+                                if (selectedKitId != 0 &&
+                                    selectedKitCode.isNotEmpty) {
+                                  Map results = await Navigator.of(context)
+                                      .push(MaterialPageRoute<dynamic>(
                                     builder: (BuildContext context) {
                                       return QuestionnairePage(
-                                        moduleId: questionnaireController.mainModuleList[index].id,
-                                        moduleName: questionnaireController.mainModuleList[index].name,
+                                        moduleId: questionnaireController
+                                            .mainModuleList[index].id,
+                                        moduleName: questionnaireController
+                                            .mainModuleList[index].name,
                                         kitId: selectedKitId,
                                         kitCode: selectedKitCode,
                                       );
@@ -219,7 +204,8 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: MyTheme.marginRegular),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -248,16 +234,21 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
                               padding: EdgeInsets.zero,
-                              itemCount: questionnaireController.mainModuleList.length,
+                              itemCount:
+                                  questionnaireController.mainModuleList.length,
                               itemBuilder: (context, index) {
                                 return QuestionModuleItemWidget(
-                                  questionModuleItem: questionnaireController.mainModuleList[index],
+                                  questionModuleItem: questionnaireController
+                                      .mainModuleList[index],
                                   onClicked: () {
-                                    if (selectedKitId != 0 && selectedKitCode.isNotEmpty) {
+                                    if (selectedKitId != 0 &&
+                                        selectedKitCode.isNotEmpty) {
                                       Get.to(
                                         () => QuestionnairePage(
-                                          moduleId: questionnaireController.mainModuleList[index].id,
-                                          moduleName: questionnaireController.mainModuleList[index].name,
+                                          moduleId: questionnaireController
+                                              .mainModuleList[index].id,
+                                          moduleName: questionnaireController
+                                              .mainModuleList[index].name,
                                           kitId: selectedKitId,
                                           kitCode: selectedKitCode,
                                         ),
@@ -279,12 +270,76 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
     );
   }
 
+  Widget _kitSelectionDropdown() {
+    return Container(
+      decoration: BoxDecoration(
+        color: MyTheme.colorTagBackground,
+        borderRadius: BorderRadius.all(
+          Radius.circular(
+            MyTheme.cornerRadiusRegular,
+          ),
+        ),
+        border: Border.all(
+          color: MyTheme.colorSecondary,
+          width: 0.5,
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: MyTheme.marginMedium,
+        ),
+        child: DropdownButton(
+          icon: Icon(
+            Icons.keyboard_arrow_down_outlined,
+            size: 25,
+            color: MyTheme.colorSecondary,
+          ),
+          dropdownColor: MyTheme.colorTagBackground,
+          value: selectedKit,
+          underline: const SizedBox(),
+          isExpanded: true,
+          hint: Text(
+            dropDownHint,
+            style: textStyleSmall,
+          ),
+          items: kitList.map((kitItem) {
+            return DropdownMenuItem(
+              value: kitItem,
+              child: Text(
+                "${kitItem.individual.name} (${DateFormat("MMM/y").format(
+                  kitItem.userRegisteredAt!,
+                )})",
+                style: textStyleSmall,
+              ),
+            );
+          }).toList(),
+          onChanged: (kitItem) {
+            if (selectedKit?.id != kitItem?.id) {
+              setState(() {
+                selectedKit = kitItem!;
+                selectedKitId = kitItem.id;
+                selectedKitCode = kitItem.code;
+                isQuestionnaireCompleted = kitItem.isQuestionnaireCompleted;
+                completingMessage = kitItem.completingMessage ?? "";
+                questionnaireController.fetchQuestionModuleList(
+                    kitId: selectedKitId);
+              });
+            }
+          },
+        ),
+      ),
+    );
+  }
+
   void _loadKitList() async {
     var kitListResponse = await KitRepository().getKitList();
     setState(() {
       kitList = kitListResponse.data;
       if (dropDownHint.isEmpty && kitList.isNotEmpty) {
-        dropDownHint = "${kitList[0].individual.name} - ${kitList[0].code}";
+        dropDownHint =
+            "${kitList[0].individual.name} (${DateFormat("MMM/y").format(
+          kitList[0].userRegisteredAt!,
+        )})";
         selectedKitId = kitList[0].id;
         selectedKitCode = kitList[0].code;
         isQuestionnaireCompleted = kitList[0].isQuestionnaireCompleted;
