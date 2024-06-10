@@ -5,6 +5,10 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/gradient_progressbar.dart';
+import 'package:get/get.dart';
+
+import '../../controller/kit_controller.dart';
+import '../../widgets/food_item_vertical_widget.dart';
 
 class NutritionReportDetailsPage extends StatefulWidget {
   final FoodAndNutrition reportItem;
@@ -19,6 +23,14 @@ class NutritionReportDetailsPage extends StatefulWidget {
 
 class _NutritionReportDetailsPageState
     extends State<NutritionReportDetailsPage> {
+  var kitController = Get.put(KitController());
+
+  @override
+  void initState() {
+    super.initState();
+    kitController.fetchNutritionPageInfo();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -173,7 +185,28 @@ class _NutritionReportDetailsPageState
           Text(
             "List of beneficial 1ouds based an the results of your Genofax® test. Adding them to your die can reduce your disease risks, strengthen your immune system and immure well-being",
             style: textStyleSmall,
-          )
+          ),
+          SizedBox(
+            height: MyTheme.marginSmall,
+          ),
+          SizedBox(
+            height: 320,
+            child: GetX<KitController>(
+              builder: (controller) {
+                return ListView.builder(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  itemCount: kitController.foodList.length,
+                  itemBuilder: (context, index) {
+                    return FoodItemVerticalWidget(
+                      food: kitController.foodList[index],
+                    );
+                  },
+                );
+              },
+            ),
+          ),
         ],
       ),
     );

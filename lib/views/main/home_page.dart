@@ -15,9 +15,7 @@ import '../../model/kit_info.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
 import '../../utils/variables.dart';
-import '../../widgets/report_item_widget.dart';
 import '../intro/onboarding_page.dart';
-import '../kit/kit_report_details_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
