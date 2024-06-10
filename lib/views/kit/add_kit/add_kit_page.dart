@@ -55,7 +55,7 @@ class _AddKitPageState extends State<AddKitPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: 25,
+            size: MyTheme.backArrowSize,
             Icons.arrow_back_ios,
             color: MyTheme.colorSecondary,
           ),
