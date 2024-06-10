@@ -6,6 +6,7 @@ import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
+import 'package:genofax_flutter/widgets/report_status_item.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
@@ -159,6 +160,9 @@ class _HomePageState extends State<HomePage> {
                                 )
                               ],
                             ),
+                            SizedBox(
+                              height: MyTheme.marginSmall,
+                            ),
                             GetX<KitController>(
                               builder: (controller) {
                                 return ListView.builder(
@@ -170,17 +174,9 @@ class _HomePageState extends State<HomePage> {
                                           ? 3
                                           : kitController.latestReport.length,
                                   itemBuilder: (context, index) {
-                                    return ReportItemWidget(
+                                    return ReportStatusItem(
                                       reportItem:
                                           kitController.latestReport[index],
-                                      paddingExtra: 8,
-                                      onClicked: () {
-                                        Get.to(
-                                          () => ReportDetailsPage(
-                                              reportItem: kitController
-                                                  .latestReport[index]),
-                                        );
-                                      },
                                     );
                                   },
                                 );
@@ -219,6 +215,9 @@ class _HomePageState extends State<HomePage> {
                                 )
                               ],
                             ),
+                            SizedBox(
+                              height: MyTheme.marginSmall,
+                            ),
                             GetX<KitController>(
                               builder: (controller) {
                                 return ListView.builder(
@@ -231,17 +230,9 @@ class _HomePageState extends State<HomePage> {
                                           : kitController
                                               .microbiomeReport.length,
                                   itemBuilder: (context, index) {
-                                    return ReportItemWidget(
+                                    return ReportStatusItem(
                                       reportItem:
                                           kitController.microbiomeReport[index],
-                                      paddingExtra: 8,
-                                      onClicked: () {
-                                        Get.to(
-                                          () => ReportDetailsPage(
-                                              reportItem: kitController
-                                                  .microbiomeReport[index]),
-                                        );
-                                      },
                                     );
                                   },
                                 );
