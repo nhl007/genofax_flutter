@@ -4,6 +4,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/bacteria_item_widget.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/food_item_widget.dart';
 import 'package:genofax_flutter/widgets/supplement_item_widget.dart';
 import 'package:get/get.dart';
@@ -137,107 +138,50 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                         ],
                       ),
                     ),
-                    Card(
-                      color: MyTheme.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
-                        ),
-                      ),
-                      elevation: MyTheme.cardElevationRegular,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: MyTheme.colorCardBackground,
-                          borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
-                          ),
-                        ),
-                        width: double.infinity,
-                        padding: EdgeInsets.all(
-                          MyTheme.marginMedium,
-                        ),
-                        child: Text(
-                          "A phylum is a higher taxonomic rank that represents the high-level composition of the microbiome of your gut. These are the top five most abundant phyla in your gut. Each phylum is represented in percentiles relative to the reference database.",
-                          style: textStyleSmall,
-                        ),
+                    CustomCard(
+                      child: Text(
+                        "A phylum is a higher taxonomic rank that represents the high-level composition of the microbiome of your gut. These are the top five most abundant phyla in your gut. Each phylum is represented in percentiles relative to the reference database.",
+                        style: textStyleSmall,
                       ),
                     ),
                     SizedBox(
                       height: MyTheme.marginRegular,
                     ),
-                    Card(
-                      color: MyTheme.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
-                        ),
-                      ),
-                      elevation: MyTheme.cardElevationRegular,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: MyTheme.colorCardBackground,
-                          borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
-                          ),
-                        ),
-                        width: double.infinity,
-                        padding: EdgeInsets.all(
-                          MyTheme.marginMedium,
-                        ),
-                        child: Text(
-                          "A genus is ranked between family and species. Microbial genera have different levels of abundance depending on an individuals’ age, health, and nutritional status. Here we present three key genera per phyla with their relative abundances.",
-                          style: textStyleSmall,
-                        ),
+                    CustomCard(
+                      child: Text(
+                        "A genus is ranked between family and species. Microbial genera have different levels of abundance depending on an individuals’ age, health, and nutritional status. Here we present three key genera per phyla with their relative abundances.",
+                        style: textStyleSmall,
                       ),
                     ),
                     SizedBox(
                       height: MyTheme.marginRegular,
                     ),
-                    Card(
-                      color: MyTheme.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
-                        ),
-                      ),
-                      elevation: MyTheme.cardElevationRegular,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: MyTheme.colorCardBackground,
-                          borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
+                    CustomCard(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "Bacterial Abundance",
+                              style: textStyleExtraSmall,
+                            ),
                           ),
-                        ),
-                        width: double.infinity,
-                        padding: EdgeInsets.all(
-                          MyTheme.marginMedium,
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                "Bacterial Abundance",
-                                style: textStyleExtraSmall,
-                              ),
-                            ),
-                            _bacterialLevel("Low"),
-                            SizedBox(
-                              width: MyTheme.marginSmall,
-                            ),
-                            _bacterialLevel("Average"),
-                            SizedBox(
-                              width: MyTheme.marginSmall,
-                            ),
-                            _bacterialLevel("High"),
-                          ],
-                        ),
+                          _bacterialLevel("Low"),
+                          SizedBox(
+                            width: MyTheme.marginSmall,
+                          ),
+                          _bacterialLevel("Average"),
+                          SizedBox(
+                            width: MyTheme.marginSmall,
+                          ),
+                          _bacterialLevel("High"),
+                        ],
                       ),
                     ),
                     SizedBox(
                       height: MyTheme.marginRegular,
                     ),
                     const SizedBox(
-                      height: 170,
+                      height: 190,
                       child: TreeDiagram(
                         parentText: "Bacteroidetes",
                         child1Text: "Prevotella",
@@ -249,7 +193,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       height: MyTheme.marginRegular,
                     ),
                     const SizedBox(
-                      height: 170,
+                      height: 190,
                       child: TreeDiagram(
                         parentText: "Firmicutes",
                         child1Text: "Ruminococcus",
@@ -261,7 +205,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       height: MyTheme.marginRegular,
                     ),
                     const SizedBox(
-                      height: 170,
+                      height: 190,
                       child: TreeDiagram(
                         parentText: "Proteobacteria",
                         child1Text: "Pseudomonas",
@@ -449,44 +393,25 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   }
 
   _overviewCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Overview of Your Gut Microbiome",
+            style: textStyleRegular.copyWith(
+              fontWeight: FontWeight.bold,
+              color: MyTheme.colorMenuBackground,
+            ),
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Overview of Your Gut Microbiome",
-              style: textStyleRegular.copyWith(
-                fontWeight: FontWeight.bold,
-                color: MyTheme.colorMenuBackground,
-              ),
-            ),
-            SizedBox(
-              height: MyTheme.marginSmall,
-            ),
-            Text(
-              "Taxonomic classification is the grouping of organisms based on shared characteristics or evolutionary relatedness. Organisms are ranked by hierarchical grouping of decreasing similarity. The common ranks in the bacterial taxonomy are shown here in descending order.",
-              style: textStyleSmall,
-            ),
-          ],
-        ),
+          SizedBox(
+            height: MyTheme.marginSmall,
+          ),
+          Text(
+            "Taxonomic classification is the grouping of organisms based on shared characteristics or evolutionary relatedness. Organisms are ranked by hierarchical grouping of decreasing similarity. The common ranks in the bacterial taxonomy are shown here in descending order.",
+            style: textStyleSmall,
+          ),
+        ],
       ),
     );
   }

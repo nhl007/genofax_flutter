@@ -155,7 +155,7 @@ class _ScorePageState extends State<ScorePage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: MyTheme.marginExtraSmall,
             ),
             Text(
               "This set of scores represents a holistic evaluation of your gut microbial health and composition. Your scores are compared with the healthy and unhealthy individuals in our database.",
