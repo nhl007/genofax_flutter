@@ -9,6 +9,7 @@ import 'package:genofax_flutter/views/kit/kit_progress_list_page.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -154,281 +155,205 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   _accountSectionCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Your Account",
+            style: textStyleRegular.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Your Account",
-              style: textStyleRegular.copyWith(
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              Get.to(() => const EditProfilePage());
+            },
+            child: Text(
+              "Change Password",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => const EditProfilePage());
-              },
-              child: Text(
-                "Change Password",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
+          ),
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              if (Variables.hasKit) {
+                Get.to(() => QuestionModulePage());
+              }
+            },
+            child: Text(
+              "Questionnaires",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
+                fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                if (Variables.hasKit) {
-                  Get.to(() => QuestionModulePage());
-                }
-              },
-              child: Text(
-                "Questionnaires",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   _testAndSupplementSectionCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Tests & Supplements",
+            style: textStyleRegular.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Tests & Supplements",
-              style: textStyleRegular.copyWith(
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              Get.to(() => AddKitPage());
+            },
+            child: Text(
+              "Register a Kit",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => AddKitPage());
-              },
-              child: Text(
-                "Register a Kit",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
+          ),
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              Get.to(() => const KitProgressListPage());
+            },
+            child: Text(
+              "Track Your Sample",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
+                fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => const KitProgressListPage());
-              },
-              child: Text(
-                "Track Your Sample",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
+          ),
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              if (Variables.hasKit) {
+                Get.to(() => const ShopPage());
+              }
+            },
+            child: Text(
+              "Shop Tests, Plans & Supplements",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
+                fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                if (Variables.hasKit) {
-                  Get.to(() => const ShopPage());
-                }
-              },
-              child: Text(
-                "Shop Tests, Plans & Supplements",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   _helpSectionCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Help",
+            style: textStyleRegular.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Help",
-              style: textStyleRegular.copyWith(
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              _launchUrl(Uri.parse("https://www.genofax.com/blog"));
+            },
+            child: Text(
+              "Blogs",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                _launchUrl(Uri.parse("https://www.genofax.com/blog"));
-              },
-              child: Text(
-                "Blogs",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
+          ),
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+            },
+            child: Text(
+              "Contact Support",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
+                fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                _launchUrl(Uri.parse("https://genofax.com/contact-us"));
-              },
-              child: Text(
-                "Contact Support",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   _legalSectionCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Legal",
+            style: textStyleRegular.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Legal",
-              style: textStyleRegular.copyWith(
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              _launchUrl(
+                  Uri.parse("https://genofax.com/terms-and-conditions"));
+            },
+            child: Text(
+              "Terms of Services",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                _launchUrl(
-                    Uri.parse("https://genofax.com/terms-and-conditions"));
-              },
-              child: Text(
-                "Terms of Services",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
+          ),
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              _launchUrl(Uri.parse("https://genofax.com/privacy-policy"));
+            },
+            child: Text(
+              "Privacy Policy",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
+                fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                _launchUrl(Uri.parse("https://genofax.com/privacy-policy"));
-              },
-              child: Text(
-                "Privacy Policy",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -579,27 +504,10 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   Widget _userInfoSectionCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: GetX<AuthController>(builder: (controller) {
-        return Container(
-          decoration: BoxDecoration(
-            color: MyTheme.colorCardBackground,
-            borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
-            ),
-          ),
-          width: double.infinity,
-          padding: EdgeInsets.all(
-            MyTheme.marginMedium,
-          ),
-          child: Column(
+    return CustomCard(
+      child: GetX<AuthController>(
+        builder: (controller) {
+          return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
@@ -632,9 +540,9 @@ class _MenuPageState extends State<MenuPage> {
                 ),
               ),
             ],
-          ),
-        );
-      }),
+          );
+        },
+      ),
     );
   }
 }

@@ -45,12 +45,14 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
       ),
       backgroundColor: MyTheme.colorBackground,
       body: Container(
+        height: double.infinity,
         margin: EdgeInsets.symmetric(
           horizontal: MyTheme.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
+            mainAxisSize: MainAxisSize.max,
             children: [
               SizedBox(
                 height: MyTheme.marginRegular,
