@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 import '../../controller/kit_controller.dart';
+import '../../model/chart_data.dart';
 import '../../model/nutrition_page_response.dart';
 import '../../repository/kit_repository.dart';
 import '../../widgets/tree/tree_diagram.dart';
@@ -29,44 +30,10 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   var _supplementList = [];
   var _bacteriaList = [];
 
-  final List<ChartData> chartData = [
-    ChartData(
-      x: 'Bacteroidetes',
-      y: 86,
-      text: "86%",
-      pointColor: Color(0xFF115D59),
-    ),
-    ChartData(
-      x: 'Firmicutes',
-      y: 14,
-      text: "14%",
-      pointColor: Color(0xFF118173),
-    ),
-    ChartData(
-      x: 'Proteobacteria',
-      y: 75,
-      text: "85%",
-      pointColor: Color(0xFF199E83),
-    ),
-    ChartData(
-      x: 'Actinobacteria',
-      y: 55,
-      text: "55%",
-      pointColor: Color(0xFF47B19C),
-    ),
-    ChartData(
-      x: 'Verrucomicrobia',
-      y: 5,
-      text: "5%",
-      pointColor: Color(0xFF75C5B5),
-    ),
-  ];
-
   @override
   void initState() {
     super.initState();
-    //kitController.fetchNutritionPageInfo();
-    fetchNutritionPageInfo();
+    kitController.fetchPhylumList();
   }
 
   @override
@@ -113,31 +80,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                         height: 25,
                       ),
                     ),
-                    SizedBox(
-                      width: double.infinity,
-                      child: SfCircularChart(
-                        series: <CircularSeries>[
-                          RadialBarSeries<ChartData, String>(
-                            dataSource: chartData,
-                            gap: "0%",
-                            trackColor: const Color(0xFFE3F6F9),
-                            xValueMapper: (ChartData data, _) => data.x,
-                            yValueMapper: (ChartData data, _) => data.y,
-                            trackBorderColor: MyTheme.white,
-                            trackBorderWidth: 3,
-                            maximumValue: 100,
-                            dataLabelSettings: DataLabelSettings(
-                              isVisible: true,
-                              textStyle: textStyleExtraSmall,
-                            ),
-                            pointColorMapper: (ChartData data, _) =>
-                                data.pointColor,
-                            dataLabelMapper: (ChartData data, _) =>
-                                "${data.x} : ${data.text}",
-                          )
-                        ],
-                      ),
-                    ),
+                    _phylumListChart(),
                     CustomCard(
                       child: Text(
                         "A phylum is a higher taxonomic rank that represents the high-level composition of the microbiome of your gut. These are the top five most abundant phyla in your gut. Each phylum is represented in percentiles relative to the reference database.",
@@ -180,42 +123,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                     SizedBox(
                       height: MyTheme.marginRegular,
                     ),
-                    const SizedBox(
-                      height: 190,
-                      child: TreeDiagram(
-                        parentText: "Bacteroidetes",
-                        child1Text: "Prevotella",
-                        child2Text: "Bacteroides",
-                        child3Text: "Flavobacterium",
-                      ),
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginRegular,
-                    ),
-                    const SizedBox(
-                      height: 190,
-                      child: TreeDiagram(
-                        parentText: "Firmicutes",
-                        child1Text: "Ruminococcus",
-                        child2Text: "Blautia",
-                        child3Text: "Clostridium",
-                      ),
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginRegular,
-                    ),
-                    const SizedBox(
-                      height: 190,
-                      child: TreeDiagram(
-                        parentText: "Proteobacteria",
-                        child1Text: "Pseudomonas",
-                        child2Text: "Rhodospirillaceae_Group",
-                        child3Text: "Syntrophobacteraceae_Group",
-                      ),
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginRegular,
-                    ),
+                    _phylumListWithGenera(),
                     ContactUsCard(onTap: () {}),
                     SizedBox(
                       height: MyTheme.marginRegular,
@@ -451,18 +359,88 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         return MyTheme.colorAverage;
     }
   }
-}
 
-class ChartData {
-  ChartData({
-    required this.x,
-    required this.y,
-    required this.text,
-    required this.pointColor,
-  });
+  Widget _phylumListWithGenera() {
+    return GetX<KitController>(
+      builder: (controller) {
+        if (kitController.phylumList.isEmpty) {
+          return Container(
+            margin: EdgeInsets.all(
+              MyTheme.marginRegular,
+            ),
+            child: Center(
+              child: CircularProgressIndicator(
+                color: MyTheme.colorPrimary,
+              ),
+            ),
+          );
+        } else {
+          return ListView.builder(
+            padding: EdgeInsets.zero,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: kitController.phylumList.length,
+            itemBuilder: (context, index) {
+              return Container(
+                margin: EdgeInsets.only(
+                  bottom: MyTheme.marginRegular,
+                ),
+                height: 190,
+                child: TreeDiagram(
+                  parentText: kitController.phylumList[index].name!,
+                  child1Text: kitController.phylumList[index].genera![0].name!,
+                  child2Text: kitController.phylumList[index].genera![1].name!,
+                  child3Text: kitController.phylumList[index].genera![2].name!,
+                ),
+              );
+            },
+          );
+        }
+      },
+    );
+  }
 
-  final String x;
-  final double y;
-  final String text;
-  final Color pointColor;
+  Widget _phylumListChart() {
+    return GetX<KitController>(
+      builder: (controller) {
+        if (kitController.phylumList.isEmpty) {
+          return Container(
+            margin: EdgeInsets.all(
+              MyTheme.marginRegular,
+            ),
+            child: Center(
+              child: CircularProgressIndicator(
+                color: MyTheme.colorPrimary,
+              ),
+            ),
+          );
+        } else {
+          return SizedBox(
+            width: double.infinity,
+            child: SfCircularChart(
+              series: <CircularSeries>[
+                RadialBarSeries<ChartData, String>(
+                  dataSource: kitController.chartList,
+                  gap: "0%",
+                  trackColor: const Color(0xFFE3F6F9),
+                  xValueMapper: (ChartData data, _) => data.x,
+                  yValueMapper: (ChartData data, _) => data.y,
+                  trackBorderColor: MyTheme.white,
+                  trackBorderWidth: 3,
+                  maximumValue: 100,
+                  dataLabelSettings: DataLabelSettings(
+                    isVisible: true,
+                    textStyle: textStyleExtraSmall,
+                  ),
+                  pointColorMapper: (ChartData data, _) => data.pointColor,
+                  dataLabelMapper: (ChartData data, _) =>
+                      "${data.x} : ${data.text}",
+                )
+              ],
+            ),
+          );
+        }
+      },
+    );
+  }
 }

@@ -44,6 +44,20 @@ class MyTheme {
   static Color colorSafe = const Color(0xFFC5F5FF);
   static Color colorExcellent = const Color(0xFF115D59);
 
+  static var phylumChartColors = [
+    const Color(0xFF115D59),
+    const Color(0xFF118173),
+    const Color(0xFF199E83),
+    const Color(0xFF47B19C),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+  ];
+
   /*If you are not a developer, do not change the bottom colors*/
   static Color shimmerBase = Colors.grey.shade50;
   static Color shimmerHighlighted = Colors.grey.shade200;

@@ -41,7 +41,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: 25,
+            size: MyTheme.backArrowSize,
             Icons.arrow_back_ios,
             color: MyTheme.colorSecondary,
           ),
@@ -133,7 +133,8 @@ class _IndividualListPageState extends State<IndividualListPage> {
                                   individual: controller.individualList[index],
                                   onClicked: () {
                                     showAddIndividualDialog(
-                                      individual: controller.individualList[index],
+                                      individual:
+                                          controller.individualList[index],
                                     );
                                   },
                                 );
@@ -207,7 +208,15 @@ class _IndividualListPageState extends State<IndividualListPage> {
                         color: MyTheme.colorTextDark,
                       ),
                     ),
-                    items: ["Spouse", "Son", "Daughter", "Father", "Mother", "Brother", "Sister"].map((relation) {
+                    items: [
+                      "Spouse",
+                      "Son",
+                      "Daughter",
+                      "Father",
+                      "Mother",
+                      "Brother",
+                      "Sister"
+                    ].map((relation) {
                       return DropdownMenuItem(
                         value: relation,
                         child: Text(
@@ -261,14 +270,20 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   setState(() {
                     _isLoading = true;
                     individual == null
-                        ? addFamilyMember(name: _nameController.text, relation: selectedRelation!)
+                        ? addFamilyMember(
+                            name: _nameController.text,
+                            relation: selectedRelation!)
                         : updateFamilyMember(
-                            id: individual.id, name: _nameController.text, relation: selectedRelation!);
+                            id: individual.id,
+                            name: _nameController.text,
+                            relation: selectedRelation!);
                   });
                 }
               },
               child: Text(
-                individual == null ? "Add".toUpperCase() : "Update".toUpperCase(),
+                individual == null
+                    ? "Add".toUpperCase()
+                    : "Update".toUpperCase(),
                 style: textStyleSmall.copyWith(
                   color: MyTheme.colorPrimary,
                 ),
@@ -281,11 +296,15 @@ class _IndividualListPageState extends State<IndividualListPage> {
   }
 
   void addFamilyMember({required String name, required String relation}) async {
-    var response = await KitRepository().storeIndividual(name: name, relation: relation);
+    var response =
+        await KitRepository().storeIndividual(name: name, relation: relation);
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        _showSnackBar(title: "Success", message: "Family member profile has been added", isSuccess: true);
+        _showSnackBar(
+            title: "Success",
+            message: "Family member profile has been added",
+            isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
@@ -296,12 +315,17 @@ class _IndividualListPageState extends State<IndividualListPage> {
     }
   }
 
-  void updateFamilyMember({required int id, required String name, required String relation}) async {
-    var response = await KitRepository().updateIndividual(id: id, name: name, relation: relation);
+  void updateFamilyMember(
+      {required int id, required String name, required String relation}) async {
+    var response = await KitRepository()
+        .updateIndividual(id: id, name: name, relation: relation);
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        _showSnackBar(title: "Success", message: "Family member profile has been updated", isSuccess: true);
+        _showSnackBar(
+            title: "Success",
+            message: "Family member profile has been updated",
+            isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
@@ -338,7 +362,10 @@ class _IndividualListPageState extends State<IndividualListPage> {
     _showSnackBar(title: "Error", message: message);
   }
 
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+  void _showSnackBar(
+      {required String title,
+      required String message,
+      bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
