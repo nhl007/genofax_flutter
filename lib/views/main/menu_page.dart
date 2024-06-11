@@ -6,6 +6,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/kit/kit_progress_list_page.dart';
+import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
@@ -170,10 +171,10 @@ class _MenuPageState extends State<MenuPage> {
           ),
           GestureDetector(
             onTap: () {
-              Get.to(() => const EditProfilePage());
+              Get.to(() => QuestionModulePage());
             },
             child: Text(
-              "Change Password",
+              "Your Questionnaires",
               style: textStyleSmall.copyWith(
                 color: MyTheme.colorSecondary,
                 fontWeight: FontWeight.bold,
@@ -186,11 +187,11 @@ class _MenuPageState extends State<MenuPage> {
           GestureDetector(
             onTap: () {
               if (Variables.hasKit) {
-                Get.to(() => QuestionModulePage());
+                Get.to(() => const KitReportDownloadPage());
               }
             },
             child: Text(
-              "Questionnaires",
+              "Download Your Report",
               style: textStyleSmall.copyWith(
                 color: MyTheme.colorSecondary,
                 fontWeight: FontWeight.bold,
@@ -327,8 +328,7 @@ class _MenuPageState extends State<MenuPage> {
           ),
           GestureDetector(
             onTap: () {
-              _launchUrl(
-                  Uri.parse("https://genofax.com/terms-and-conditions"));
+              _launchUrl(Uri.parse("https://genofax.com/terms-and-conditions"));
             },
             child: Text(
               "Terms of Services",
