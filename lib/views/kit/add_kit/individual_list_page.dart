@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/individual_item_widget.dart';
 import 'package:get/get.dart';
 
@@ -49,103 +50,101 @@ class _IndividualListPageState extends State<IndividualListPage> {
       ),
       backgroundColor: MyTheme.colorBackground,
       body: Container(
-        padding: EdgeInsets.all(
-          MyTheme.marginRegular,
+        height: double.infinity,
+        padding: EdgeInsets.symmetric(
+          horizontal: MyTheme.marginRegular,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Family Members",
-              style: textStyleSubHeading.copyWith(
-                color: MyTheme.colorMenuBackground,
-                fontWeight: FontWeight.bold,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: MyTheme.marginRegular,
               ),
-            ),
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            SizedBox(
-              width: double.infinity,
-              height: 40,
-              child: Center(
-                child: MaterialButton(
-                  onPressed: () {},
+              Text(
+                "Family Members",
+                style: textStyleSubHeading.copyWith(
                   color: MyTheme.colorMenuBackground,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(
-                      MyTheme.cornerRadiusRegular,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+              SizedBox(
+                width: double.infinity,
+                height: 40,
+                child: Center(
+                  child: MaterialButton(
+                    onPressed: () {
+                      showAddIndividualDialog(
+                        individual: null,
+                      );
+                    },
+                    color: MyTheme.colorMenuBackground,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        MyTheme.cornerRadiusRegular,
+                      ),
                     ),
-                  ),
-                  minWidth: 150,
-                  height: 40,
-                  child: Text(
-                    "Add Member",
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: MyTheme.white,
+                    minWidth: 150,
+                    height: 40,
+                    child: Text(
+                      "Add Member",
+                      style: textStyleSmall.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: MyTheme.white,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            Expanded(
-              child: GetX<KitController>(
-                builder: (controller) {
-                  return _isLoading
-                      ? SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: MyTheme.colorPrimary,
-                              backgroundColor: Colors.white,
-                            ),
-                          ),
-                        )
-                      : Card(
-                          color: MyTheme.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
-                            ),
-                          ),
-                          elevation: MyTheme.cardElevationRegular,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: MyTheme.colorCardBackground,
-                              borderRadius: BorderRadius.circular(
-                                MyTheme.cornerRadiusRegular,
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+              Container(
+                constraints: BoxConstraints(
+                  minHeight: MediaQuery.of(context).size.height * 0.58,
+                ),
+                child: GetX<KitController>(
+                  builder: (controller) {
+                    return _isLoading
+                        ? SizedBox(
+                            width: MediaQuery.of(context).size.width,
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: MyTheme.colorPrimary,
+                                backgroundColor: Colors.white,
                               ),
                             ),
-                            width: double.infinity,
-                            padding: EdgeInsets.all(
-                              MyTheme.marginMedium,
-                            ),
-                            child: ListView.builder(
-                              padding: EdgeInsets.zero,
-                              itemCount: controller.individualList.length,
-                              itemBuilder: (context, index) {
-                                //print(shopController.productList[index].node.images.edges[0].node.originalSrc);
-                                return IndividualItemWidget(
-                                  individual: controller.individualList[index],
-                                  onClicked: () {
-                                    showAddIndividualDialog(
-                                      individual:
-                                          controller.individualList[index],
-                                    );
-                                  },
-                                );
-                              },
-                            ),
-                          ),
-                        );
-                },
+                          )
+                        : ListView.builder(
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            padding: EdgeInsets.zero,
+                            itemCount: controller.individualList.length,
+                            itemBuilder: (context, index) {
+                              return IndividualItemWidget(
+                                individual: controller.individualList[index],
+                                onClicked: () {
+                                  showAddIndividualDialog(
+                                    individual:
+                                        controller.individualList[index],
+                                  );
+                                },
+                              );
+                            },
+                          );
+                  },
+                ),
               ),
-            ),
-          ],
+              ContactUsCard(onTap: () {}),
+              SizedBox(
+                height: MyTheme.marginRegular,
+              ),
+            ],
+          ),
         ),
       ),
     );

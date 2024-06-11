@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class IndividualItemWidget extends StatelessWidget {
   final Individual individual;
@@ -14,37 +16,48 @@ class IndividualItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Column(
+    return Container(
+      margin: EdgeInsets.only(
+        bottom: MyTheme.marginMedium,
+      ),
+      child: CustomCard(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Name: ${individual.name}",
-              style: TextStyle(fontSize: MyTheme.textSizeLarge, fontWeight: FontWeight.bold),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    individual.name,
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: onClicked,
+                  child: individual.relation != "own"
+                      ? Image.asset(
+                          "assets/icons/ic_edit.png",
+                          width: 20,
+                          height: 20,
+                        )
+                      : Container(),
+                ),
+              ],
             ),
-            const SizedBox(
-              height: 2,
+            SizedBox(
+              height: MyTheme.marginExtraSmall,
             ),
             Text(
-              "Relation: ${individual.relation}",
-              style: textStyleRegular.apply(color: MyTheme.colorTextLight),
+              individual.relation.capitalized,
+              style: textStyleSmall.apply(
+                color: MyTheme.colorAverage,
+              ),
             )
           ],
         ),
-        const Spacer(),
-        GestureDetector(
-          onTap: onClicked,
-          child: individual.relation != "own"
-              ? Icon(
-                  Icons.edit,
-                  color: MyTheme.colorTextDark,
-                  size: 24,
-                )
-              : Container(),
-        ),
-      ],
+      ),
     );
   }
 }
