@@ -78,6 +78,7 @@ class KitController extends GetxController {
   }
 
   void processPhylumData() {
+    chartList.clear();
     for (int index = 0; index < phylumList.length; index++) {
       chartList.add(
         ChartData(
