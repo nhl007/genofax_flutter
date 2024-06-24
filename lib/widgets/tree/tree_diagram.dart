@@ -45,7 +45,7 @@ class TreeDiagram extends StatelessWidget {
             top: 41,
             child: TreeNode(
               text: child1Text,
-              color: MyTheme.colorLow,
+              color: MyTheme.colorAverage,
             ),
           ),
           Positioned(
@@ -61,7 +61,7 @@ class TreeDiagram extends StatelessWidget {
             top: 125,
             child: TreeNode(
               text: child3Text,
-              color: MyTheme.colorHigh,
+              color: MyTheme.colorAverage,
             ),
           ),
         ],

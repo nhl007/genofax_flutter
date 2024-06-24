@@ -108,7 +108,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                               style: textStyleExtraSmall,
                             ),
                           ),
-                          _bacterialLevel("Low"),
+                          /*_bacterialLevel("Low"),
                           SizedBox(
                             width: MyTheme.marginSmall,
                           ),
@@ -116,7 +116,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                           SizedBox(
                             width: MyTheme.marginSmall,
                           ),
-                          _bacterialLevel("High"),
+                          _bacterialLevel("High"),*/
                         ],
                       ),
                     ),
@@ -385,7 +385,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                 margin: EdgeInsets.only(
                   bottom: MyTheme.marginRegular,
                 ),
-                height: 190,
+                height: 195,
                 child: TreeDiagram(
                   parentText: kitController.phylumList[index].name!,
                   child1Text: kitController.phylumList[index].genera![0].name!,
