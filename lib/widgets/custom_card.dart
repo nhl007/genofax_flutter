@@ -5,11 +5,13 @@ import '../my_theme.dart';
 class CustomCard extends StatelessWidget {
   final Widget child;
   Color backgroundColor;
+  Color borderColor;
 
   CustomCard({
     super.key,
     required this.child,
     this.backgroundColor = const Color(0xFFFAFAFA),
+    this.borderColor = Colors.transparent,
   });
 
   @override
@@ -28,6 +30,10 @@ class CustomCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(
             MyTheme.cornerRadiusRegular,
           ),
+          border: Border.all(
+            color: borderColor,
+            width: 0.5
+          )
         ),
         width: double.infinity,
         padding: EdgeInsets.all(
