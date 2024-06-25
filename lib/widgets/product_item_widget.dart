@@ -67,7 +67,7 @@ class ProductItemWidget extends StatelessWidget {
                 ),
                 Text(
                   "\$${product.node.compareAtPriceRange.minVariantPrice.amount}",
-                  style: textStyleSmall.copyWith(
+                  style: textStyleExtraSmall.copyWith(
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
@@ -75,7 +75,35 @@ class ProductItemWidget extends StatelessWidget {
             ),
             Text(
               "(plus tax, if applicable)",
-              style: textStyleSmall,
+              style: textStyleExtraSmall,
+            ),
+            SizedBox(
+              height: MyTheme.marginSmall,
+            ),
+            SizedBox(
+              width: double.infinity,
+              child: Center(
+                child: MaterialButton(
+                  elevation: 0,
+                  hoverElevation: 0,
+                  focusElevation: 0,
+                  highlightElevation: 0,
+                  minWidth: 150,
+                  onPressed: onClicked,
+                  color: Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  height: 40,
+                  child: Text(
+                    "Order Now",
+                    style: TextStyle(
+                      color: MyTheme.white,
+                      fontSize: MyTheme.textSizeSmall,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),

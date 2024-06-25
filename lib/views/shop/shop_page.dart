@@ -138,6 +138,9 @@ class _ShopPageState extends State<ShopPage> {
                             ),
                           ),
               ),
+              SizedBox(
+                height: MyTheme.marginExtraLarge,
+              ),
             ],
           ),
         ),

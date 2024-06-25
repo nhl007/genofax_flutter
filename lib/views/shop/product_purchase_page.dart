@@ -25,25 +25,28 @@ class _ProductPurchasePageState extends State<ProductPurchasePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
       appBar: AppBar(
-        elevation: 0,
-        backgroundColor: MyTheme.colorPrimary,
+        backgroundColor: MyTheme.colorBackground,
+        title: Text(
+          "Purchase",
+          style: textStyleRegular.copyWith(
+            color: MyTheme.colorSecondary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
           },
           splashRadius: 20,
           icon: Icon(
-            Icons.arrow_back,
-            color: MyTheme.white,
+            size: MyTheme.backArrowSize,
+            Icons.arrow_back_ios,
+            color: MyTheme.colorSecondary,
           ),
         ),
-        title: Text(
-          "Purchase",
-          style: textStyleTitle.copyWith(color: MyTheme.white),
-        ),
       ),
+      backgroundColor: MyTheme.colorBackground,
       body: WebView(
         javascriptMode: JavascriptMode.unrestricted,
         initialUrl: widget.purchaseUrl,
