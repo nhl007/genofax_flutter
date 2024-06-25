@@ -148,17 +148,67 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
     );
   }
 
+  void showSuccessDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5),
+          ),
+          backgroundColor: MyTheme.colorDialogBackground,
+          // Use your desired background color
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.check_circle,
+                  color: MyTheme.colorSuccess,
+                  size: 50,
+                ),
+                SizedBox(height: MyTheme.marginRegular),
+                Text(
+                  "We are preparing your report. Will send the report to your email soon.",
+                  textAlign: TextAlign.center,
+                  style: textStyleSmall,
+                ),
+                SizedBox(height: MyTheme.marginLarge),
+                MaterialButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).pop();
+                  },
+                  color: MyTheme.colorButtonBackground,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  elevation: 1,
+                  minWidth: 150,
+                  height: 50,
+                  child: Text(
+                    "Close",
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _downloadReport(String email) async {
     var response = await KitRepository().downloadReport(email: email);
     if (response.statusCode == 200) {
-      _showSnackBar(
-        title: "Success",
-        message: "Report will be sent to your entered email address",
-        isSuccess: true,
-      );
-      if (context.mounted) {
-        Navigator.pop(context);
-      }
+      setState(() {
+        _isLoading = false;
+      });
+      showSuccessDialog(context);
     } else {
       setState(() {
         _isLoading = false;
