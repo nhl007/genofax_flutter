@@ -71,8 +71,8 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                     widget.isExpanded
                         ? "assets/icons/ic_faq_collapse.png"
                         : "assets/icons/ic_faq_expand.png",
-                    height: 24,
-                    width: 24,
+                    height: 20,
+                    width: 20,
                   ),
                 ],
               ),
