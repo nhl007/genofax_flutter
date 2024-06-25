@@ -7,6 +7,7 @@ import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/kit/kit_progress_list_page.dart';
 import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
+import 'package:genofax_flutter/views/others/faq_category_page.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
@@ -369,7 +370,7 @@ class _MenuPageState extends State<MenuPage> {
       elevation: MyTheme.cardElevationRegular,
       child: GestureDetector(
         onTap: () {
-          Get.to(() => const FaqListPage());
+          Get.to(() => const FaqCategoryPage());
         },
         child: Container(
           decoration: BoxDecoration(

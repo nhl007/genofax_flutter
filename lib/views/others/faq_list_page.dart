@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/faq_controller.dart';
 import 'package:genofax_flutter/utils/variables.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/faq_item_widget.dart';
 import 'package:get/get.dart';
 
 import '../../my_theme.dart';
 
 class FaqListPage extends StatefulWidget {
-  const FaqListPage({Key? key}) : super(key: key);
+  final String title;
+  final String faqType;
+
+  const FaqListPage({Key? key, required this.title, required this.faqType})
+      : super(key: key);
 
   @override
   State<FaqListPage> createState() => _FaqListPageState();
@@ -19,113 +24,110 @@ class _FaqListPageState extends State<FaqListPage> {
   @override
   void initState() {
     super.initState();
-    faqController.fetchFaqList(type: "", locale: Variables.isUserFromUSA ? "us" : "au");
+    faqController.fetchFaqList(
+        type: widget.faqType, locale: Variables.isUserFromUSA ? "us" : "au");
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
-      body: CustomScrollView(
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
-        ),
-        slivers: [
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                const SizedBox(
-                  height: 70,
-                ),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.keyboard_arrow_left),
-                        Text(
-                          "Back",
-                          style: TextStyle(
-                            fontSize: MyTheme.textSizeExtraLarge,
-                            color: MyTheme.colorTextDark,
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: MyTheme.marginLarge,
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Frequently Asked Questions",
-                        style: textStyleHeadingSmall,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginSmall,
-                      ),
-                      const Divider(
-                        thickness: 1.5,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginSmall,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+      appBar: AppBar(
+        backgroundColor: MyTheme.colorBackground,
+        title: Text(
+          "FAQ",
+          style: textStyleRegular.copyWith(
+            color: MyTheme.colorSecondary,
+            fontWeight: FontWeight.bold,
           ),
-          SliverToBoxAdapter(
-            child: Container(
-              margin: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginSmall,
+        ),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          splashRadius: 20,
+          icon: Icon(
+            size: MyTheme.backArrowSize,
+            Icons.arrow_back_ios,
+            color: MyTheme.colorSecondary,
+          ),
+        ),
+      ),
+      backgroundColor: MyTheme.colorBackground,
+      body: SizedBox(
+        width: double.infinity,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            horizontal: MyTheme.marginRegular,
+          ),
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            children: [
+              SizedBox(
+                height: MyTheme.marginRegular,
               ),
-              child: GetX<FaqController>(
+              CustomCard(
+                child: Text(
+                  widget.title,
+                  style: textStyleRegular.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              GetX<FaqController>(
                 builder: (controller) {
-                  return faqController.faqList.isNotEmpty
+                  return controller.faqList.isNotEmpty
                       ? ListView.builder(
                           padding: EdgeInsets.zero,
                           shrinkWrap: true,
                           physics: const ScrollPhysics(),
-                          itemCount: faqController.faqList.length,
+                          itemCount: controller.faqList.length,
                           itemBuilder: (context, index) {
                             return FaqItemWidget(
-                              faqItem: faqController.faqList[index],
+                              faqItem: controller.faqList[index],
                               isExpanded: index == 0,
                             );
                           },
                         )
-                      : SizedBox(
-                          width: context.width,
-                          height: context.height * 0.7,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: MyTheme.colorPrimary,
-                            ),
-                          ),
-                        );
+                      : controller.isLoading.value
+                          ? SizedBox(
+                              width: context.width,
+                              height: context.height * 0.7,
+                              child: Center(
+                                child: CircularProgressIndicator(
+                                  color: MyTheme.colorPrimary,
+                                ),
+                              ),
+                            )
+                          : _emptyLayout();
                 },
-              ),
-            ),
+              )
+            ],
           ),
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                SizedBox(
-                  height: MyTheme.marginExtraLarge,
-                ),
-              ],
-            ),
-          )
+        ),
+      ),
+    );
+  }
+
+  _emptyLayout() {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: Column(
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image.asset(
+            "assets/icons/ic_empty.png",
+            height: 120,
+            width: 120,
+          ),
+          SizedBox(
+            height: MyTheme.marginMedium,
+          ),
+          Text(
+            "Nothing to show",
+            style: textStyleSmall,
+          ),
         ],
       ),
     );
