@@ -33,11 +33,14 @@ class OthersKitStatusItemWidget extends StatelessWidget {
                     ),
                   ),
                 ),
-                Image.asset(
-                  "assets/icons/ic_arrow_down.png",
-                  height: 14,
-                  width: 14,
-                  color: MyTheme.colorAccent,
+                GestureDetector(
+                  onTap: onClicked,
+                  child: Image.asset(
+                    "assets/icons/ic_arrow_down.png",
+                    height: 14,
+                    width: 14,
+                    color: MyTheme.colorAccent,
+                  ),
                 )
               ],
             ),
@@ -53,7 +56,7 @@ class OthersKitStatusItemWidget extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  kitInfo.status!.capitalized,
+                  kitInfo.progress.capitalized,
                   style: textStyleSmall,
                 )
               ],
