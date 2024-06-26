@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/views/kit/nutrition_report_details_page.dart';
+import 'package:genofax_flutter/views/others/reference_page.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_item_widget.dart';
 import 'package:get/get.dart';
 import '../../my_theme.dart';
@@ -363,29 +365,13 @@ class _ScorePageState extends State<ScorePage> {
   }
 
   _referenceCard() {
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      color: MyTheme.colorCardBackground,
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorTagBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
-          ),
-          border: Border.all(
-            color: MyTheme.colorSecondary,
-            width: 0.5,
-          ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
+    return GestureDetector(
+      onTap: () {
+        Get.to(() => const ReferencePage());
+      },
+      child: CustomCard(
+        backgroundColor: MyTheme.colorTagBackground,
+        borderColor: MyTheme.colorSecondary,
         child: Row(
           children: [
             Expanded(
