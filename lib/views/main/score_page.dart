@@ -165,7 +165,7 @@ class _ScorePageState extends State<ScorePage> {
             ),
             GetX<KitController>(
               builder: (controller) {
-                if (kitController.latestReport.isEmpty) {
+                if (kitController.healthScores.isEmpty) {
                   return Container(
                     margin: EdgeInsets.all(
                       MyTheme.marginRegular,
@@ -181,15 +181,15 @@ class _ScorePageState extends State<ScorePage> {
                     padding: EdgeInsets.zero,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: kitController.latestReport.length,
+                    itemCount: kitController.healthScores.length,
                     itemBuilder: (context, index) {
                       return ReportItemWidget(
-                        reportItem: kitController.latestReport[index],
+                        reportItem: kitController.healthScores[index],
                         paddingExtra: 0,
                         onClicked: () {
                           Get.to(
                             () => ReportDetailsPage(
-                                reportItem: kitController.latestReport[index]),
+                                reportItem: kitController.healthScores[index]),
                           );
                         },
                       );
@@ -247,7 +247,7 @@ class _ScorePageState extends State<ScorePage> {
             ),
             GetX<KitController>(
               builder: (controller) {
-                if (kitController.microbiomeReport.isEmpty) {
+                if (kitController.functionalScores.isEmpty) {
                   return Container(
                     margin: EdgeInsets.all(
                       MyTheme.marginRegular,
@@ -263,16 +263,16 @@ class _ScorePageState extends State<ScorePage> {
                     padding: EdgeInsets.zero,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: kitController.microbiomeReport.length,
+                    itemCount: kitController.functionalScores.length,
                     itemBuilder: (context, index) {
                       return ReportItemWidget(
-                        reportItem: kitController.microbiomeReport[index],
+                        reportItem: kitController.functionalScores[index],
                         paddingExtra: 0,
                         onClicked: () {
                           Get.to(
                             () => ReportDetailsPage(
                                 reportItem:
-                                    kitController.microbiomeReport[index]),
+                                    kitController.functionalScores[index]),
                           );
                         },
                       );

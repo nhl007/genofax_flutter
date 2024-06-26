@@ -8,6 +8,7 @@ import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/dashboard_gauge_card.dart';
 import 'package:genofax_flutter/widgets/report_status_item.dart';
+import 'package:genofax_flutter/widgets/top_bacteria_item.dart';
 import 'package:get/get.dart';
 
 import '../../controller/kit_controller.dart';
@@ -168,13 +169,13 @@ class _HomePageState extends State<HomePage> {
                                   physics: const NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
                                   itemCount:
-                                      kitController.latestReport.length > 3
+                                      kitController.healthScores.length > 3
                                           ? 3
-                                          : kitController.latestReport.length,
+                                          : kitController.healthScores.length,
                                   itemBuilder: (context, index) {
                                     return ReportStatusItem(
                                       reportItem:
-                                          kitController.latestReport[index],
+                                          kitController.healthScores[index],
                                     );
                                   },
                                 );
@@ -223,14 +224,14 @@ class _HomePageState extends State<HomePage> {
                                   physics: const NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
                                   itemCount:
-                                      kitController.microbiomeReport.length > 3
+                                      kitController.functionalScores.length > 3
                                           ? 3
                                           : kitController
-                                              .microbiomeReport.length,
+                                              .functionalScores.length,
                                   itemBuilder: (context, index) {
                                     return ReportStatusItem(
                                       reportItem:
-                                          kitController.microbiomeReport[index],
+                                          kitController.functionalScores[index],
                                     );
                                   },
                                 );
@@ -250,6 +251,83 @@ class _HomePageState extends State<HomePage> {
                               "Top Bacterial Genera",
                               style: textStyleRegular.copyWith(
                                 fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Container(
+                              margin: EdgeInsets.symmetric(
+                                vertical: MyTheme.marginExtraSmall,
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: MyTheme.marginSmall,
+                              ),
+                              decoration: BoxDecoration(
+                                color: MyTheme.colorTagBackground,
+                              ),
+                              child: Column(
+                                children: [
+                                  SizedBox(
+                                    height: MyTheme.marginSmall,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          "Top 5 Bacterial Genera",
+                                          style: textStyleSmall.copyWith(
+                                            fontWeight: FontWeight.w700,
+                                            color: MyTheme.colorSecondary,
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.18,
+                                        child: Text(
+                                          "Level",
+                                          style: textStyleSmall.copyWith(
+                                            fontWeight: FontWeight.w700,
+                                            color: MyTheme.colorSecondary,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    height: MyTheme.marginSmall,
+                                  ),
+                                  GetX<KitController>(
+                                    builder: (controller) {
+                                      return controller.bacteriaList.isNotEmpty
+                                          ? ListView.builder(
+                                              padding: EdgeInsets.zero,
+                                              shrinkWrap: true,
+                                              physics:
+                                                  const NeverScrollableScrollPhysics(),
+                                              itemCount: controller
+                                                          .bacteriaList.length > 5 ? 5
+                                                  : controller
+                                                      .bacteriaList.length,
+                                              itemBuilder: (context, index) {
+                                                return TopBacteriaItem(
+                                                  bacterium: controller
+                                                      .bacteriaList[index],
+                                                );
+                                              },
+                                            )
+                                          : SizedBox(
+                                              width: context.width,
+                                              height: context.height * 0.7,
+                                              child: Center(
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  color: MyTheme.colorPrimary,
+                                                ),
+                                              ),
+                                            );
+                                    },
+                                  )
+                                ],
                               ),
                             ),
                             Text(
@@ -345,7 +423,7 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Top Bacterial Genera",
+            "Your Gut Microbiome Profile",
             style: textStyleRegular.copyWith(
               fontWeight: FontWeight.w700,
             ),

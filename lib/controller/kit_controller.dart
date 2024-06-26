@@ -14,9 +14,9 @@ class KitController extends GetxController {
   var myKitList = <KitInfo>[].obs;
   var otherKitList = <KitInfo>[].obs;
   var individualList = <Individual>[].obs;
-  var latestReport = <ReportItem>[].obs;
+  var healthScores = <ReportItem>[].obs;
   var dashboardCards = <CardItem>[].obs;
-  var microbiomeReport = <ReportItem>[].obs;
+  var functionalScores = <ReportItem>[].obs;
   var nutritionReport = <FoodAndNutrition>[].obs;
 
   var supplementList = <Supplement>[].obs;
@@ -47,8 +47,8 @@ class KitController extends GetxController {
 
   void fetchLatestReport() async {
     var latestReportResponse = await KitRepository().getLatestReport();
-    latestReport.value = latestReportResponse.healthScores;
-    microbiomeReport.value = latestReportResponse.functionalScores;
+    healthScores.value = latestReportResponse.healthScores;
+    functionalScores.value = latestReportResponse.functionalScores;
     nutritionReport.value = latestReportResponse.foodAndNutrition;
   }
 
@@ -73,6 +73,9 @@ class KitController extends GetxController {
   void fetchDashboardReport() async {
     var dashboardResponse = await KitRepository().getHomePageInfoResponse();
     dashboardCards.value = dashboardResponse.cards;
+    healthScores.value = dashboardResponse.healthScores;
+    functionalScores.value = dashboardResponse.functionalScores;
+    bacteriaList.value = dashboardResponse.containingBacteria;
     gutHealthText.value =
         dashboardResponse.additionalReport.scoreSummaryText ?? "";
   }
