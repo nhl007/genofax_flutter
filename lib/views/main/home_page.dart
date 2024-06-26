@@ -6,9 +6,9 @@ import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
+import 'package:genofax_flutter/widgets/dashboard_gauge_card.dart';
 import 'package:genofax_flutter/widgets/report_status_item.dart';
 import 'package:get/get.dart';
-import 'package:syncfusion_flutter_gauges/gauges.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../model/kit_info.dart';
@@ -308,402 +308,33 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _healthMeterCard() {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          SizedBox(
-            width: MediaQuery.of(context).size.width * 0.75,
-            height: 200,
-            child: GetX<AuthController>(builder: (controller) {
-              return Card(
-                color: MyTheme.white,
-                elevation: 3,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        kitController.dashboardCards.isNotEmpty
-                            ? kitController.dashboardCards[0].name!
-                            : "",
-                        style: TextStyle(
-                          color: MyTheme.colorTextHeading,
-                          fontSize: MyTheme.textSizeLarge,
-                        ),
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
-                      Text(
-                        kitController.dashboardCards.isNotEmpty
-                            ? kitController.dashboardCards[0].group!
-                            : "",
-                        style: textStyleSmall,
-                      ),
-                      Expanded(
-                        child: SizedBox(
-                          width: double.infinity,
-                          height: 150,
-                          child: SfRadialGauge(
-                            axes: [
-                              RadialAxis(
-                                canScaleToFit: true,
-                                startAngle: 170,
-                                endAngle: 375,
-                                showLabels: false,
-                                showAxisLine: true,
-                                showTicks: false,
-                                minimum: 0,
-                                maximum: 100,
-                                ranges: [
-                                  GaugeRange(
-                                    startValue: 0,
-                                    endValue: 10,
-                                    color: const Color(0xFFC00000),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 10,
-                                    endValue: 20,
-                                    color: const Color(0xFFFF7F7F),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 20,
-                                    endValue: 30,
-                                    color: const Color(0xFFFFB2B2),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 30,
-                                    endValue: 40,
-                                    color: const Color(0xFFBAE2DA),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 40,
-                                    endValue: 50,
-                                    color: const Color(0xFF8CCEC1),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 50,
-                                    endValue: 60,
-                                    color: const Color(0xFF75C5B5),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 60,
-                                    endValue: 70,
-                                    color: const Color(0xFF47B19C),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 70,
-                                    endValue: 80,
-                                    color: const Color(0xFF199E83),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 80,
-                                    endValue: 90,
-                                    color: const Color(0xFF2B8472),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                  GaugeRange(
-                                    startValue: 90,
-                                    endValue: 100,
-                                    color: const Color(0xFF0D4F42),
-                                    startWidth: 30,
-                                    endWidth: 30,
-                                  ),
-                                ],
-                                /*axisLineStyle: AxisLineStyle(
-                                                  thickness: 30,
-                                                  color: MyTheme.white,
-                                                  gradient: SweepGradient(
-                                                    colors: <Color>[
-                                                      MyTheme.colorExcellent,
-                                                      MyTheme.colorSafe,
-                                                      MyTheme.colorDanger,
-                                                    ],
-                                                    stops: const <double>[
-                                                      0,
-                                                      0.5,
-                                                      1
-                                                    ],
-                                                  ),
-                                                ),*/
-                                pointers: <GaugePointer>[
-                                  NeedlePointer(
-                                    needleStartWidth: 1,
-                                    needleEndWidth: 1,
-                                    lengthUnit: GaugeSizeUnit.factor,
-                                    needleLength: 0.99,
-                                    value:
-                                        kitController.dashboardCards.length > 1
-                                            ? kitController
-                                                .dashboardCards[0].position!
-                                                .toDouble()
-                                            : 1,
-                                    enableAnimation: true,
-                                  )
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-              );
-            }),
-          ),
-          SizedBox(
-            width: MyTheme.marginExtraSmall,
-          ),
-          Visibility(
-            visible: isProbioticsAvailable,
-            child: Expanded(
-              flex: 1,
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width * 0.75,
-                height: 200,
-                child: GetX<AuthController>(builder: (controller) {
-                  return Card(
-                    color: MyTheme.white,
-                    elevation: 3,
-                    child: Padding(
-                      padding: const EdgeInsets.only(
-                        left: 12,
-                        right: 12,
-                        top: 12,
-                        bottom: 4,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            kitController.dashboardCards.length > 3
-                                ? kitController.dashboardCards[3].name!
-                                : "",
-                            style: TextStyle(
-                              color: MyTheme.colorTextHeading,
-                              fontSize: MyTheme.textSizeLarge,
-                            ),
-                          ),
-                          SizedBox(
-                            height: MyTheme.marginExtraSmall,
-                          ),
-                          Text(
-                            kitController.dashboardCards.length > 3
-                                ? kitController.dashboardCards[3].group!
-                                : "",
-                            style: textStyleSmall,
-                          ),
-                          Expanded(
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                const Spacer(),
-                                Image.asset(
-                                  "assets/icons/ic_probiotics.png",
-                                  height: 60,
-                                  width: 60,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+    return SizedBox(
+      height: 280,
+      child: GetX<KitController>(
+        builder: (controller) {
+          return controller.dashboardCards.isNotEmpty
+              ? ListView.builder(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  itemCount: controller.dashboardCards.length,
+                  itemBuilder: (context, index) {
+                    return DashboardGaugeCard(
+                      reportItem: controller.dashboardCards[index],
+                    );
+                  },
+                )
+              : SizedBox(
+                  width: context.width,
+                  height: context.height * 0.7,
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      color: MyTheme.colorPrimary,
                     ),
-                  );
-                }),
-              ),
-            ),
-          ),
-          SizedBox(
-            width: MediaQuery.of(context).size.width * 0.75,
-            height: 200,
-            child: GetX<AuthController>(builder: (controller) {
-              return Card(
-                color: MyTheme.white,
-                elevation: 3,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        kitController.dashboardCards.length > 1
-                            ? kitController.dashboardCards[1].name!
-                            : "",
-                        style: TextStyle(
-                          color: MyTheme.colorTextHeading,
-                          fontSize: MyTheme.textSizeLarge,
-                        ),
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
-                      Text(
-                        kitController.dashboardCards.length > 1
-                            ? kitController.dashboardCards[1].group!
-                            : "",
-                        style: textStyleSmall,
-                      ),
-                      Expanded(
-                        child: SizedBox(
-                          height: 150,
-                          width: double.infinity,
-                          child: SfRadialGauge(
-                            axes: [
-                              RadialAxis(
-                                canScaleToFit: true,
-                                startAngle: 170,
-                                endAngle: 375,
-                                showLabels: false,
-                                showAxisLine: true,
-                                showTicks: false,
-                                minimum: 0,
-                                maximum: 10,
-                                axisLineStyle: AxisLineStyle(
-                                  thickness: 30,
-                                  color: MyTheme.white,
-                                  gradient: SweepGradient(
-                                    colors: <Color>[
-                                      MyTheme.colorDanger,
-                                      MyTheme.colorSafe,
-                                      MyTheme.colorExcellent,
-                                    ],
-                                    stops: const <double>[0, 0.5, 1],
-                                  ),
-                                ),
-                                pointers: <GaugePointer>[
-                                  NeedlePointer(
-                                    needleStartWidth: 1,
-                                    needleEndWidth: 1,
-                                    lengthUnit: GaugeSizeUnit.factor,
-                                    needleLength: 0.99,
-                                    value:
-                                        kitController.dashboardCards.length > 2
-                                            ? kitController
-                                                .dashboardCards[1].position!
-                                                .toDouble()
-                                            : 1,
-                                    enableAnimation: true,
-                                  )
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
                   ),
-                ),
-              );
-            }),
-          ),
-          SizedBox(
-            width: MyTheme.marginExtraSmall,
-          ),
-          SizedBox(
-            width: MediaQuery.of(context).size.width * 0.75,
-            height: 200,
-            child: GetX<AuthController>(builder: (controller) {
-              return Card(
-                color: MyTheme.white,
-                elevation: 3,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        kitController.dashboardCards.length > 2
-                            ? kitController.dashboardCards[2].name!
-                            : "",
-                        style: TextStyle(
-                          color: MyTheme.colorTextHeading,
-                          fontSize: MyTheme.textSizeLarge,
-                        ),
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
-                      Text(
-                        kitController.dashboardCards.length > 2
-                            ? kitController.dashboardCards[2].group!
-                            : "",
-                        style: textStyleSmall,
-                      ),
-                      Expanded(
-                        child: SizedBox(
-                          height: 150,
-                          width: double.infinity,
-                          child: SfRadialGauge(
-                            axes: [
-                              RadialAxis(
-                                canScaleToFit: true,
-                                startAngle: 170,
-                                endAngle: 375,
-                                showLabels: false,
-                                showAxisLine: true,
-                                showTicks: false,
-                                minimum: 0,
-                                maximum: 10,
-                                axisLineStyle: AxisLineStyle(
-                                  thickness: 30,
-                                  color: MyTheme.white,
-                                  gradient: SweepGradient(
-                                    colors: <Color>[
-                                      MyTheme.colorDanger,
-                                      MyTheme.colorSafe,
-                                      MyTheme.colorExcellent,
-                                    ],
-                                    stops: const <double>[0, 0.5, 1],
-                                  ),
-                                ),
-                                pointers: <GaugePointer>[
-                                  NeedlePointer(
-                                    needleStartWidth: 1,
-                                    needleEndWidth: 1,
-                                    lengthUnit: GaugeSizeUnit.factor,
-                                    needleLength: 0.99,
-                                    value:
-                                        kitController.dashboardCards.length > 3
-                                            ? kitController
-                                                .dashboardCards[2].position!
-                                                .toDouble()
-                                            : 1,
-                                    enableAnimation: true,
-                                  )
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            }),
-          ),
-        ],
+                );
+        },
       ),
     );
   }
