@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -126,15 +127,15 @@ class _ProgressPageState extends State<ProgressPage> {
                       KitProgressItemWidget(
                         kitInfo: selectedKit ?? kitController.kitList.last,
                       ),
+                      SizedBox(
+                        height: MyTheme.marginRegular,
+                      ),
+                      _buildQuestionnaireCard(),
                     ],
                   );
                 }
               },
             ),
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            _buildQuestionnaireCard(),
             SizedBox(
               height: MyTheme.marginRegular,
             ),
@@ -267,139 +268,99 @@ class _ProgressPageState extends State<ProgressPage> {
   }
 
   _buildQuestionnaireCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+    return CustomCard(
+      child: Column(
+        children: [
+          Text(
+            "Complete the Questionnaire",
+            style: textStyleLarge.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginSmall,
-          vertical: MyTheme.marginMedium,
-        ),
-        child: Column(
-          children: [
-            Text(
-              "Complete the Questionnaire",
-              style: textStyleLarge.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            Text(
-              "Your report is shaping up! To enhance its accuracy and personalization, please complete our brief health questionnaire. Your insights await!",
-              style: textStyleSmall,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(
-              height: MyTheme.marginMedium,
-            ),
-            MaterialButton(
-              elevation: 0,
-              hoverElevation: 0,
-              focusElevation: 0,
-              highlightElevation: 0,
-              onPressed: () {
-                Get.to(
-                  () => QuestionModulePage(
-                    kitInfo: selectedKit ?? kitController.kitList.last,
-                  ),
-                );
-              },
-              color: Colors.black,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
-              ),
-              height: 40,
-              child: Text(
-                "Click Here to Start",
-                style: TextStyle(
-                  color: MyTheme.white,
-                  fontSize: MyTheme.textSizeSmall,
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          Text(
+            "Your report is shaping up! To enhance its accuracy and personalization, please complete our brief health questionnaire. Your insights await!",
+            style: textStyleSmall,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(
+            height: MyTheme.marginMedium,
+          ),
+          MaterialButton(
+            elevation: 0,
+            hoverElevation: 0,
+            focusElevation: 0,
+            highlightElevation: 0,
+            onPressed: () {
+              Get.to(
+                () => QuestionModulePage(
+                  kitInfo: selectedKit ?? kitController.kitList.last,
                 ),
+              );
+            },
+            color: Colors.black,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(4),
+            ),
+            height: 40,
+            child: Text(
+              "Click Here to Start",
+              style: TextStyle(
+                color: MyTheme.white,
+                fontSize: MyTheme.textSizeSmall,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   _buildAddKitCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusLarge,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+    return CustomCard(
+      child: Column(
+        children: [
+          Text(
+            "Add Another Kit",
+            style: textStyleLarge.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginSmall,
-          vertical: MyTheme.marginMedium,
-        ),
-        child: Column(
-          children: [
-            Text(
-              "Add Another Kit",
-              style: textStyleLarge.copyWith(
-                fontWeight: FontWeight.bold,
+          SizedBox(
+            height: MyTheme.marginExtraSmall,
+          ),
+          Text(
+            "Considering another kit for yourself or a loved one? Add it now and amplify your wellness journey.",
+            style: textStyleSmall,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(
+            height: MyTheme.marginMedium,
+          ),
+          MaterialButton(
+            elevation: 0,
+            hoverElevation: 0,
+            focusElevation: 0,
+            highlightElevation: 0,
+            onPressed: () {
+              Get.to(() => AddKitPage());
+            },
+            color: Colors.black,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(4),
+            ),
+            height: 40,
+            child: Text(
+              "Register Kit",
+              style: TextStyle(
+                color: MyTheme.white,
+                fontSize: MyTheme.textSizeSmall,
               ),
             ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            Text(
-              "Considering another kit for yourself or a loved one? Add it now and amplify your wellness journey.",
-              style: textStyleSmall,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(
-              height: MyTheme.marginMedium,
-            ),
-            MaterialButton(
-              elevation: 0,
-              hoverElevation: 0,
-              focusElevation: 0,
-              highlightElevation: 0,
-              onPressed: () {
-                Get.to(() => AddKitPage());
-              },
-              color: Colors.black,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
-              ),
-              height: 40,
-              child: Text(
-                "Register Kit",
-                style: TextStyle(
-                  color: MyTheme.white,
-                  fontSize: MyTheme.textSizeSmall,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
