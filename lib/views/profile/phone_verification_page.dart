@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
 import '../../controller/auth_controller.dart';
@@ -38,11 +39,12 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
     return Scaffold(
       backgroundColor: MyTheme.colorBackground,
       appBar: AppBar(
-        backgroundColor: MyTheme.colorPrimary,
-        title: const Text(
-          "Phone number verification",
-          style: TextStyle(
-            color: Colors.white,
+        backgroundColor: MyTheme.colorBackground,
+        title: Text(
+          "Verify Number",
+          style: textStyleRegular.copyWith(
+            color: MyTheme.colorSecondary,
+            fontWeight: FontWeight.bold,
           ),
         ),
         leading: IconButton(
@@ -51,118 +53,147 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            Icons.arrow_back,
-            color: MyTheme.white,
+            size: MyTheme.backArrowSize,
+            Icons.arrow_back_ios,
+            color: MyTheme.colorSecondary,
           ),
         ),
       ),
       body: Container(
-        margin: EdgeInsets.all(MyTheme.marginLarge),
-        child: Column(
-          children: [
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            Text(
-              "OTP has been sent to your registered mobile number. Please enter the OTP below:",
-              style: textStyleRegular,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            OtpTextField(
-              textStyle: TextStyle(
-                color: MyTheme.colorTextDark,
-                fontWeight: FontWeight.bold,
-                fontSize: MyTheme.textSizeExtraLarge,
-              ),
-              enabled: !_isLoading,
-              numberOfFields: 6,
-              borderWidth: 2,
-              fieldWidth: MediaQuery.of(context).size.width * 0.12,
-              borderColor: MyTheme.colorLightGray.withOpacity(.8),
-              focusedBorderColor: MyTheme.colorPrimary,
-              cursorColor: MyTheme.colorPrimary,
-              showFieldAsBox: true,
-              onSubmit: (String verificationCode) {
-                otp = verificationCode;
-                if (!_isLoading) _verifyOTP();
-              }, // end onSubmit
-            ),
-            SizedBox(
-              height: MyTheme.marginRegular,
-            ),
-            MaterialButton(
-              onPressed: () {
-                if (otp.length > 5) {
-                  if (!_isLoading) _verifyOTP();
-                } else {
-                  _showSnackBar(title: "OTP Required", message: "Enter valid OTP");
-                }
-              },
-              color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
-              ),
-              minWidth: double.infinity,
-              height: 45,
-              child: _isLoading
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        backgroundColor: Colors.white,
-                        strokeWidth: 3,
-                        color: Colors.black,
-                      ),
-                    )
-                  : Text(
-                      "Verify",
-                      style: TextStyle(
-                        color: MyTheme.white,
-                        fontSize: MyTheme.textSizeRegular,
-                      ),
-                    ),
-            ),
-            SizedBox(
-              height: MyTheme.marginLarge,
-            ),
-            Visibility(
-              visible: !_isResendEnabled,
-              child: Text(
-                "OTP expires in ${formatHHMMSS(_remainingSeconds)} seconds",
-                style: textStyleRegular,
-              ),
-            ),
-            Visibility(
-              visible: !_isResendEnabled,
-              child: SizedBox(
-                height: MyTheme.marginMedium,
-              ),
-            ),
-            Text(
-              "Didn't receive the OTP?",
-              style: textStyleRegular,
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                if (_isResendEnabled) {
-                  _requestOTP();
-                }
-              },
-              child: Text(
-                "Resend OTP",
-                style: textStyleSubtitle.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: _isResendEnabled ? MyTheme.colorPrimary : MyTheme.grey153,
+        margin: EdgeInsets.all(
+          MyTheme.marginRegular,
+        ),
+        child: CustomCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  "Verify Mobile Number",
+                  style: textStyleRegular.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                  textAlign: TextAlign.start,
                 ),
               ),
-            )
-          ],
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              Text(
+                "OTP has been sent to your registered mobile number.",
+                style: textStyleSmall,
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  "Please enter the OTP below:",
+                  style: textStyleSmall,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              OtpTextField(
+                textStyle: textStyleLarge.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+                enabled: !_isLoading,
+                numberOfFields: 6,
+                borderWidth: 1,
+                borderColor: MyTheme.colorLightGray.withOpacity(.8),
+                focusedBorderColor: MyTheme.colorPrimary,
+                cursorColor: MyTheme.colorPrimary,
+                showFieldAsBox: true,
+                onSubmit: (String verificationCode) {
+                  otp = verificationCode;
+                  if (!_isLoading) _verifyOTP();
+                }, // end onSubmit
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              MaterialButton(
+                elevation: MyTheme.cardElevationRegular,
+                onPressed: () {
+                  if (otp.length > 5) {
+                    if (!_isLoading) _verifyOTP();
+                  } else {
+                    _showSnackBar(
+                        title: "OTP Required", message: "Enter valid OTP");
+                  }
+                },
+                color: MyTheme.colorMenuBackground,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    MyTheme.cornerRadiusRegular,
+                  ),
+                ),
+                minWidth: 150,
+                height: 40,
+                child: _isLoading
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          backgroundColor: Colors.white,
+                          strokeWidth: 3,
+                        ),
+                      )
+                    : Text(
+                        "Verify",
+                        style: textStyleSmall.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: MyTheme.white,
+                        ),
+                      ),
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              Visibility(
+                visible: !_isResendEnabled,
+                child: Text(
+                  "OTP expires in ${formatHHMMSS(_remainingSeconds)} seconds",
+                  style: textStyleSmall,
+                ),
+              ),
+              Visibility(
+                visible: !_isResendEnabled,
+                child: SizedBox(
+                  height: MyTheme.marginMedium,
+                ),
+              ),
+              Text(
+                "Didn't receive the OTP?",
+                style: textStyleSmall,
+              ),
+              SizedBox(
+                height: MyTheme.marginMedium,
+              ),
+              GestureDetector(
+                onTap: () {
+                  if (_isResendEnabled) {
+                    _requestOTP();
+                  }
+                },
+                child: Text(
+                  "Resend OTP",
+                  style: textStyleRegular.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: _isResendEnabled
+                        ? MyTheme.colorSecondary
+                        : MyTheme.grey153,
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -301,7 +332,10 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
     }
   }
 
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+  void _showSnackBar(
+      {required String title,
+      required String message,
+      bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
