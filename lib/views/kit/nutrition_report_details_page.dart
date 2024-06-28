@@ -6,6 +6,7 @@ import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/gradient_progressbar.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../widgets/food_item_vertical_widget.dart';
@@ -74,7 +75,9 @@ class _NutritionReportDetailsPageState
               SizedBox(
                 height: MyTheme.marginRegular,
               ),
-              ContactUsCard(onTap: () {}),
+              ContactUsCard(onTap: () {
+                _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+              }),
               SizedBox(
                 height: MyTheme.marginExtraLarge,
               ),
@@ -210,5 +213,11 @@ class _NutritionReportDetailsPageState
         ],
       ),
     );
+  }
+
+  Future<void> _launchUrl(url) async {
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
+    }
   }
 }

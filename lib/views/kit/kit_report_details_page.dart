@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/views/others/reference_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
+import 'package:get/get.dart';
 
 import '../../widgets/progressbar/segmented_progressbar_labeled.dart';
 
@@ -336,29 +338,13 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
   }
 
   _referenceCard() {
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      color: MyTheme.colorCardBackground,
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorTagBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
-          ),
-          border: Border.all(
-            color: MyTheme.colorSecondary,
-            width: 0.5,
-          ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
+    return GestureDetector(
+      onTap: () {
+        Get.to(() => const ReferencePage());
+      },
+      child: CustomCard(
+        backgroundColor: MyTheme.colorTagBackground,
+        borderColor: MyTheme.colorSecondary,
         child: Row(
           children: [
             Expanded(

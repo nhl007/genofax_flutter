@@ -9,6 +9,7 @@ import 'package:genofax_flutter/widgets/food_item_widget.dart';
 import 'package:genofax_flutter/widgets/supplement_item_widget.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../model/chart_data.dart';
@@ -124,7 +125,9 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       height: MyTheme.marginRegular,
                     ),
                     _phylumListWithGenera(),
-                    ContactUsCard(onTap: () {}),
+                    ContactUsCard(onTap: () {
+                      _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+                    }),
                     SizedBox(
                       height: MyTheme.marginRegular,
                     ),
@@ -442,5 +445,11 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         }
       },
     );
+  }
+
+  Future<void> _launchUrl(url) async {
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
+    }
   }
 }

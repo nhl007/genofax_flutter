@@ -8,7 +8,6 @@ import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/kit/kit_progress_list_page.dart';
 import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
 import 'package:genofax_flutter/views/others/faq_category_page.dart';
-import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -421,84 +420,65 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   Widget _contactUsCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusLarge,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: GestureDetector(
-        onTap: () {},
-        child: Container(
-          decoration: BoxDecoration(
-            color: MyTheme.colorWarningBackground,
-            borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
-            ),
-            border: Border.all(
-              color: MyTheme.colorWarning,
-              width: 0.5,
-            ),
-          ),
-          width: double.infinity,
-          padding: EdgeInsets.all(
-            MyTheme.marginMedium,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Can’t find an answer? Contact us directly",
+    return GestureDetector(
+      onTap: () {
+        _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+      },
+      child: CustomCard(
+        backgroundColor: MyTheme.colorWarningBackground,
+        borderColor: MyTheme.colorWarning,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Can’t find an answer? Contact us directly",
+                  style: textStyleExtraSmall.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: MyTheme.colorWarning,
+                  ),
+                ),
+                RichText(
+                  text: TextSpan(
                     style: textStyleExtraSmall.copyWith(
-                      fontWeight: FontWeight.bold,
                       color: MyTheme.colorWarning,
+                      fontWeight: FontWeight.bold,
                     ),
-                  ),
-                  RichText(
-                    text: TextSpan(
-                      style: textStyleExtraSmall.copyWith(
-                        color: MyTheme.colorWarning,
-                        fontWeight: FontWeight.bold,
+                    children: [
+                      const TextSpan(
+                        text: "Email - ",
                       ),
-                      children: [
-                        const TextSpan(
-                          text: "Email - ",
+                      TextSpan(
+                        text: " support@genofax.com",
+                        style: textStyleExtraSmall.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: MyTheme.colorMenuBackground,
                         ),
-                        TextSpan(
-                          text: " support@genofax.com",
-                          style: textStyleExtraSmall.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: MyTheme.colorMenuBackground,
-                          ),
-                        )
-                      ],
-                    ),
-                  )
-                ],
+                      )
+                    ],
+                  ),
+                )
+              ],
+            ),
+            Container(
+              decoration: BoxDecoration(
+                color: MyTheme.white,
+                borderRadius: BorderRadius.circular(20),
               ),
-              Container(
-                decoration: BoxDecoration(
-                  color: MyTheme.white,
-                  borderRadius: BorderRadius.circular(20),
+              child: Padding(
+                padding: EdgeInsets.all(
+                  MyTheme.marginExtraSmall,
                 ),
-                child: Padding(
-                  padding: EdgeInsets.all(
-                    MyTheme.marginExtraSmall,
-                  ),
-                  child: Image.asset(
-                    "assets/icons/ic_contact_us.png",
-                    height: 20,
-                    width: 20,
-                  ),
+                child: Image.asset(
+                  "assets/icons/ic_contact_us.png",
+                  height: 20,
+                  width: 20,
                 ),
-              )
-            ],
-          ),
+              ),
+            )
+          ],
         ),
       ),
     );

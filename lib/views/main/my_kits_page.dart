@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../widgets/others_kit_status_item_widget.dart';
@@ -171,7 +173,7 @@ class _MyKitsPageState extends State<MyKitsPage>
               ),
             ),
             SizedBox(
-              height: 400,
+              height: 300,
               child: TabBarView(
                 controller: _tabController,
                 children: [
@@ -248,6 +250,12 @@ class _MyKitsPageState extends State<MyKitsPage>
                   )
                 ],
               ),
+            ),
+            ContactUsCard(onTap: () {
+              _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+            }),
+            SizedBox(
+              height: MyTheme.marginLarge,
             ),
           ],
         ),
@@ -398,5 +406,11 @@ class _MyKitsPageState extends State<MyKitsPage>
         ],
       ),
     );
+  }
+
+  Future<void> _launchUrl(url) async {
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
+    }
   }
 }
