@@ -10,6 +10,7 @@ import 'package:genofax_flutter/widgets/dashboard_gauge_card.dart';
 import 'package:genofax_flutter/widgets/report_status_item.dart';
 import 'package:genofax_flutter/widgets/top_bacteria_item.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../model/kit_info.dart';
@@ -44,6 +45,7 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     _loadUserProfile();
     authController.fetchUserProfile();
+    kitController.fetchKitList();
   }
 
   @override
@@ -305,7 +307,9 @@ class _HomePageState extends State<HomePage> {
                                               physics:
                                                   const NeverScrollableScrollPhysics(),
                                               itemCount: controller
-                                                          .bacteriaList.length > 5 ? 5
+                                                          .bacteriaList.length >
+                                                      5
+                                                  ? 5
                                                   : controller
                                                       .bacteriaList.length,
                                               itemBuilder: (context, index) {
@@ -418,67 +422,79 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _gutMicrobiomeProfileCard() {
-    return CustomCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "Your Gut Microbiome Profile",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.w700,
+    return GestureDetector(
+      onTap: () {
+        navigationController
+            .selectedNavigation.value = 3;
+      },
+      child: CustomCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Your Gut Microbiome Profile",
+              style: textStyleRegular.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-          SizedBox(
-            height: MyTheme.marginExtraSmall,
-          ),
-          Text(
-            "Discover the diverse roles and functions of gut bacteria across various phyla defining their evolutionary connections.",
-            style: textStyleSmall,
-          ),
-          SizedBox(
-            height: MyTheme.marginExtraSmall,
-          ),
-          Text(
-            "Learn more",
-            style: textStyleSmall.copyWith(
-              color: MyTheme.colorSecondary,
-              fontWeight: FontWeight.bold,
+            SizedBox(
+              height: MyTheme.marginExtraSmall,
             ),
-          )
-        ],
+            Text(
+              "Discover the diverse roles and functions of gut bacteria across various phyla defining their evolutionary connections.",
+              style: textStyleSmall,
+            ),
+            SizedBox(
+              height: MyTheme.marginExtraSmall,
+            ),
+            Text(
+              "Learn more",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
+                fontWeight: FontWeight.bold,
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
 
   Widget _gutFoodAssociatedBacteriaCard() {
-    return CustomCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "Food Associated Bacteria",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.w700,
+    return GestureDetector(
+      onTap: () {
+        navigationController
+            .selectedNavigation.value = 1;
+      },
+      child: CustomCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Food Associated Bacteria",
+              style: textStyleRegular.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-          SizedBox(
-            height: MyTheme.marginExtraSmall,
-          ),
-          Text(
-            "Long-term diet influences gut bacteria, with Bacteroides, Prevotella, and Ruminococcus linked to meat, vegetable, and fiber-rich diets. Learn your gut’s unique combination of food-associated bacteria.",
-            style: textStyleSmall,
-          ),
-          SizedBox(
-            height: MyTheme.marginExtraSmall,
-          ),
-          Text(
-            "Learn more",
-            style: textStyleSmall.copyWith(
-              color: MyTheme.colorSecondary,
-              fontWeight: FontWeight.bold,
+            SizedBox(
+              height: MyTheme.marginExtraSmall,
             ),
-          )
-        ],
+            Text(
+              "Long-term diet influences gut bacteria, with Bacteroides, Prevotella, and Ruminococcus linked to meat, vegetable, and fiber-rich diets. Learn your gut’s unique combination of food-associated bacteria.",
+              style: textStyleSmall,
+            ),
+            SizedBox(
+              height: MyTheme.marginExtraSmall,
+            ),
+            Text(
+              "Learn more",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorSecondary,
+                fontWeight: FontWeight.bold,
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
@@ -553,12 +569,18 @@ class _HomePageState extends State<HomePage> {
         child: Row(
           children: [
             Expanded(
-              child: Text(
-                "User Name Here (March/2023)",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorAverage,
-                  fontWeight: FontWeight.w700,
-                ),
+              child: GetX<KitController>(
+                builder: (controller) {
+                  return Text(
+                    "${kitController.kitList.first.individual.name} (${DateFormat("MMM/y").format(
+                      kitController.kitList.first.userRegisteredAt!,
+                    )})",
+                    style: textStyleSmall.copyWith(
+                      color: MyTheme.colorAverage,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  );
+                },
               ),
             ),
             Image.asset(
