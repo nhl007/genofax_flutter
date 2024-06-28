@@ -25,7 +25,9 @@ class _FaqListPageState extends State<FaqListPage> {
   void initState() {
     super.initState();
     faqController.fetchFaqList(
-        type: widget.faqType, locale: Variables.isUserFromUSA ? "us" : "au");
+      type: widget.faqType,
+      locale: Variables.userRegion,
+    );
   }
 
   @override

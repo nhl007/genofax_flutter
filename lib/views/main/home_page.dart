@@ -74,9 +74,7 @@ class _HomePageState extends State<HomePage> {
       body: GetX<AuthController>(
         builder: (controller) {
           if (authController.hasReport && !isApiCalled) {
-            kitController.fetchLatestReport();
             kitController.fetchDashboardReport();
-            kitController.fetchKitList();
             isApiCalled = true;
           }
           return Container(
@@ -424,8 +422,7 @@ class _HomePageState extends State<HomePage> {
   Widget _gutMicrobiomeProfileCard() {
     return GestureDetector(
       onTap: () {
-        navigationController
-            .selectedNavigation.value = 3;
+        navigationController.selectedNavigation.value = 3;
       },
       child: CustomCard(
         child: Column(
@@ -463,8 +460,7 @@ class _HomePageState extends State<HomePage> {
   Widget _gutFoodAssociatedBacteriaCard() {
     return GestureDetector(
       onTap: () {
-        navigationController
-            .selectedNavigation.value = 1;
+        navigationController.selectedNavigation.value = 1;
       },
       child: CustomCard(
         child: Column(
@@ -550,47 +546,32 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _kitInfoCard() {
-    return Card(
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          border: Border.all(
-            color: MyTheme.colorSecondary,
-            width: 0.5,
-          ),
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
-          ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: GetX<KitController>(
-                builder: (controller) {
-                  return Text(
-                    "${kitController.kitList.first.individual.name} (${DateFormat("MMM/y").format(
-                      kitController.kitList.first.userRegisteredAt!,
-                    )})",
-                    style: textStyleSmall.copyWith(
-                      color: MyTheme.colorAverage,
-                      fontWeight: FontWeight.w700,
+    return CustomCard(
+      borderColor: MyTheme.colorSecondary,
+      child: GetX<KitController>(builder: (controller) {
+        return controller.kitList.isNotEmpty
+            ? Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      "${kitController.kitList.first.individual.name} (${DateFormat("MMM/y").format(
+                        kitController.kitList.first.userRegisteredAt!,
+                      )})",
+                      style: textStyleSmall.copyWith(
+                        color: MyTheme.colorAverage,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  );
-                },
-              ),
-            ),
-            Image.asset(
-              "assets/icons/ic_recycle.png",
-              width: 30,
-              height: 30,
-            ),
-          ],
-        ),
-      ),
+                  ),
+                  Image.asset(
+                    "assets/icons/ic_recycle.png",
+                    width: 30,
+                    height: 30,
+                  ),
+                ],
+              )
+            : Container();
+      }),
     );
   }
 }

@@ -247,17 +247,18 @@ class _MenuPageState extends State<MenuPage> {
           SizedBox(
             height: MyTheme.marginExtraSmall,
           ),
-          GestureDetector(
-            onTap: () {
-              if (Variables.hasKit) {
+          Visibility(
+            visible: !Variables.isUserFromUSA,
+            child: GestureDetector(
+              onTap: () {
                 Get.to(() => const ShopPage());
-              }
-            },
-            child: Text(
-              "Shop Tests, Plans & Supplements",
-              style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
-                fontWeight: FontWeight.bold,
+              },
+              child: Text(
+                "Shop Tests, Plans & Supplements",
+                style: textStyleSmall.copyWith(
+                  color: MyTheme.colorSecondary,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
