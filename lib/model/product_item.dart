@@ -53,7 +53,6 @@ class ProductNode {
     required this.priceRange,
     required this.compareAtPriceRange,
     required this.images,
-    required this.sellingPlanGroups,
     required this.variants,
     required this.updatedAt,
   });
@@ -67,7 +66,6 @@ class ProductNode {
   PriceRange priceRange;
   CompareAtPriceRange compareAtPriceRange;
   Images images;
-  SellingPlanGroups sellingPlanGroups;
   Variants variants;
   DateTime updatedAt;
 
@@ -82,8 +80,6 @@ class ProductNode {
         compareAtPriceRange:
             CompareAtPriceRange.fromJson(json["compareAtPriceRange"]),
         images: Images.fromJson(json["images"]),
-        sellingPlanGroups:
-            SellingPlanGroups.fromJson(json["sellingPlanGroups"]),
         variants: Variants.fromJson(json["variants"]),
         updatedAt: DateTime.parse(json["updatedAt"]),
       );
@@ -98,7 +94,6 @@ class ProductNode {
         "priceRange": priceRange.toJson(),
         "compareAtPriceRange": compareAtPriceRange.toJson(),
         "images": images.toJson(),
-        "sellingPlanGroups": sellingPlanGroups.toJson(),
         "variants": variants.toJson(),
         "updatedAt": updatedAt.toIso8601String(),
       };

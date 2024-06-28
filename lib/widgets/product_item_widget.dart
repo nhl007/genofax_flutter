@@ -57,7 +57,7 @@ class ProductItemWidget extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  "\$${product.node.priceRange.minVariantPrice.amount} ${product.node.priceRange.minVariantPrice.currencyCode}",
+                  "${product.node.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${product.node.priceRange.minVariantPrice.amount} ${product.node.priceRange.minVariantPrice.currencyCode}",
                   style: textStyleSmall.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -66,7 +66,7 @@ class ProductItemWidget extends StatelessWidget {
                   width: MyTheme.marginExtraSmall,
                 ),
                 Text(
-                  "\$${product.node.compareAtPriceRange.minVariantPrice.amount}",
+                  "${product.node.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${product.node.compareAtPriceRange.minVariantPrice.amount}",
                   style: textStyleExtraSmall.copyWith(
                     decoration: TextDecoration.lineThrough,
                   ),

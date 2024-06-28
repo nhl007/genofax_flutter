@@ -6,6 +6,7 @@ import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
 import '../../repository/shop_repository.dart';
+import '../../utils/variables.dart';
 import '../../widgets/product_item_widget.dart';
 
 class ShopPage extends StatefulWidget {
@@ -149,7 +150,8 @@ class _ShopPageState extends State<ShopPage> {
   }
 
   void fetchProductList() async {
-    var productListResponse = await ShopRepository().getProductList();
+    var productListResponse =
+        await ShopRepository().getProductList(locale: Variables.userLocale);
     setState(() {
       productList = productListResponse.products;
       isLoading = false;

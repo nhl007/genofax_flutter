@@ -8,5 +8,5 @@ class Variables {
   static bool isUserFromUSA = true;
   static bool isUserFromBD = false;
   static bool isUserFromAU = false;
-  static String userRegion = "us";
+  static String userLocale = "us";
 }

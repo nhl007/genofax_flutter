@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/shop/product_purchase_page.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
@@ -20,7 +21,6 @@ class ProductDetailsPage extends StatefulWidget {
 
 class _ProductDetailsPageState extends State<ProductDetailsPage> {
   bool _isLoading = false;
-  bool _isSubscription = false;
   final _carouselImageList = [];
   bool _isCarouselInitial = true;
   int _currentSlider = 0;
@@ -162,9 +162,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                 ),
                               )
                             : Text(
-                                _isSubscription
-                                    ? "Order Subscription"
-                                    : "Buy Now",
+                                "Buy Now",
                                 style: textStyleSmall.copyWith(
                                   color: MyTheme.white,
                                 ),
@@ -293,30 +291,22 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   }
 
   void _fetchProductDetails({required String handle}) async {
-    var productDetailsResponse =
-        await ShopRepository().getProductDetails(handle: handle);
+    var productDetailsResponse = await ShopRepository()
+        .getProductDetails(handle: handle, locale: Variables.userLocale);
     for (var element in productDetailsResponse.product.images.edges) {
       _carouselImageList.add(element.node.originalSrc);
     }
     _isCarouselInitial = false;
-    _isSubscription =
-        productDetailsResponse.product.sellingPlanGroups.edges.isNotEmpty;
     _productTitle = productDetailsResponse.product.title;
     _productTag = productDetailsResponse.product.tags.isNotEmpty
         ? productDetailsResponse.product.tags[0]
         : "";
     _productPrice =
-        "\$${productDetailsResponse.product.priceRange.minVariantPrice.amount} ${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode}";
+        "${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${productDetailsResponse.product.priceRange.minVariantPrice.amount} ${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode}";
     _discountedPrice =
-        "\$${productDetailsResponse.product.compareAtPriceRange.minVariantPrice.amount}";
+        "${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${productDetailsResponse.product.compareAtPriceRange.minVariantPrice.amount}";
     _productDescription = productDetailsResponse.product.descriptionHtml;
-    if (_isSubscription) {
-      _productVariant =
-          "${productDetailsResponse.product.sellingPlanGroups.edges[0].node.sellingPlans.edges[0].node.id}/${productDetailsResponse.product.variants.edges[0].node.id}";
-    } else {
-      _productVariant =
-          productDetailsResponse.product.variants.edges[0].node.id;
-    }
+    _productVariant = productDetailsResponse.product.variants.edges[0].node.id;
     setState(() {});
   }
 
@@ -324,15 +314,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     setState(() {
       _isLoading = true;
     });
-    if (_isSubscription) {
-      var purchaseInfoResponse =
-          await ShopRepository().getSubscriptionUrl(variants: _productVariant);
-      _purchaseUrl = purchaseInfoResponse.checkoutUrl;
-    } else {
-      var purchaseInfoResponse = await ShopRepository()
-          .getProductPurchaseUrl(variants: _productVariant);
-      _purchaseUrl = purchaseInfoResponse.checkoutUrl;
-    }
+
+    var purchaseInfoResponse = await ShopRepository().getProductPurchaseUrl(
+        variants: _productVariant, locale: Variables.userLocale);
+    _purchaseUrl = purchaseInfoResponse.checkoutUrl;
+
     setState(() {
       _isLoading = false;
     });

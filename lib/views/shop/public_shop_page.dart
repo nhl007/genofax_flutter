@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../model/product_item.dart';
 import '../../my_theme.dart';
 import '../../repository/shop_repository.dart';
+import '../../utils/variables.dart';
 import '../../widgets/product_item_widget.dart';
 
 class PublicShopPage extends StatefulWidget {
@@ -128,7 +129,8 @@ class _PublicShopPageState extends State<PublicShopPage> {
                       height: MyTheme.marginMedium,
                     ),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: MyTheme.marginMedium),
                       child: Text(
                         "Shop Wellness Tests",
                         style: TextStyle(
@@ -183,7 +185,8 @@ class _PublicShopPageState extends State<PublicShopPage> {
                                   onClicked: () {
                                     Get.to(
                                       () => ProductDetailsPage(
-                                        productHandle: productList[index].node.handle,
+                                        productHandle:
+                                            productList[index].node.handle,
                                       ),
                                     );
                                   },
@@ -223,7 +226,8 @@ class _PublicShopPageState extends State<PublicShopPage> {
   }
 
   void fetchProductList() async {
-    var productListResponse = await ShopRepository().getProductList();
+    var productListResponse =
+        await ShopRepository().getProductList(locale: Variables.userLocale);
     setState(() {
       productList = productListResponse.products;
       isLoading = false;

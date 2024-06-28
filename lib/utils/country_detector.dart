@@ -16,11 +16,11 @@ class CountryDetector {
         city.toString().toLowerCase().contains("dhaka");
 
     if (Variables.isUserFromAU) {
-      Variables.userRegion = "au";
+      Variables.userLocale = "au";
     } else if (Variables.isUserFromBD) {
-      Variables.userRegion = "bd";
+      Variables.userLocale = "bd";
     } else {
-      Variables.userRegion = "us";
+      Variables.userLocale = "us";
     }
   }
 }

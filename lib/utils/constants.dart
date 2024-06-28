@@ -7,7 +7,7 @@ class Constants {
   static const String BASE_URL_DEBUG = "https://qa.genofax.com/api";
   static const String BASE_URL_RELEASED = "https://app.genofax.com/api";
   static const String BASE_URL = kReleaseMode ? BASE_URL_RELEASED : BASE_URL_DEBUG;
-  static const String BASE_URL_SHOP = "https://genofax.com/api";
+  static const String BASE_URL_SHOP = "https://testing.genofax.com/api";
 
   // Shared pref
   static const KEY_AUTH_TOKEN = "auth_token";
