@@ -75,12 +75,12 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
             SliverList(
               delegate: SliverChildListDelegate(
                 [
-                  SizedBox(
-                    height: MyTheme.marginRegular,
-                  ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      SizedBox(
+                        height: MyTheme.marginRegular,
+                      ),
                       CustomCard(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,14 +261,14 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                 );
                               },
                             ),
+                            SizedBox(
+                              height: MyTheme.marginExtraLarge,
+                            ),
                           ],
                         )
                       : Container();
                 },
               ),
-            ),
-            SizedBox(
-              height: MyTheme.marginExtraLarge,
             ),
           ],
         ),

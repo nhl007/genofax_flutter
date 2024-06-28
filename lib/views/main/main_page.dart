@@ -69,7 +69,7 @@ class _MainPageState extends State<MainPage> {
         if (navigationController.selectedNavigation.value == -1) {
           index = 0;
           _pages.remove(homepage);
-          _pages.insert(0, progressPage);
+          if (!_pages.contains(progressPage)) _pages.insert(0, progressPage);
         } else if (Variables.hasReport && _pages.contains(progressPage)) {
           _pages.remove(progressPage);
           if (!_pages.contains(homepage)) _pages.insert(0, homepage);
