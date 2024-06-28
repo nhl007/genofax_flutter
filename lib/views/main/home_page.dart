@@ -563,10 +563,15 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
                   ),
-                  Image.asset(
-                    "assets/icons/ic_recycle.png",
-                    width: 30,
-                    height: 30,
+                  GestureDetector(
+                    onTap: (){
+                      navigationController.selectedNavigation.value = -1;
+                    },
+                    child: Image.asset(
+                      "assets/icons/ic_recycle.png",
+                      width: 30,
+                      height: 30,
+                    ),
                   ),
                 ],
               )

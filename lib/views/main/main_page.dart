@@ -1,11 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/main/home_page.dart';
 import 'package:genofax_flutter/views/main/microbiome_page.dart';
 import 'package:genofax_flutter/views/main/my_kits_page.dart';
+import 'package:genofax_flutter/views/main/progress_page.dart';
 import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:get/get.dart';
 
@@ -22,6 +24,9 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage> {
   var navigationController = Get.put(NavigationController());
+  var authController = Get.put(AuthController());
+  var progressPage = const ProgressPage();
+  var homepage = const HomePage();
 
   NotificationServices notificationServices = NotificationServices();
 
@@ -30,7 +35,7 @@ class _MainPageState extends State<MainPage> {
   @override
   void initState() {
     super.initState();
-    _buildPages();
+    authController.fetchUserProfile();
     navigationController.selectedNavigation.value = 0;
     notificationServices.requestNotificationPermission();
     notificationServices.foregroundMessage();
@@ -48,32 +53,56 @@ class _MainPageState extends State<MainPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GetX<NavigationController>(builder: (controller) {
-      return Scaffold(
-        body: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 250),
-          child: _pages[navigationController.selectedNavigation.value],
-          transitionBuilder: (child, animation) {
-            return FadeTransition(
-              opacity: animation,
-              child: child,
-            );
-          },
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: navigationController.selectedNavigation.value,
-          selectedItemColor: MyTheme.colorAccent,
-          unselectedItemColor: MyTheme.white,
-          backgroundColor: MyTheme.colorMenuBackground,
-          selectedFontSize: MyTheme.textSizeExtraSmall,
-          unselectedFontSize: MyTheme.textSizeExtraSmall,
-          type: BottomNavigationBarType.fixed,
-          items: _getBottomNavigationItems(),
-          onTap: (index) {
-            changeTab(index);
-          },
-        ),
-      );
+    return Obx(() {
+      if (authController.userName.isEmpty) {
+        return Scaffold(
+          backgroundColor: MyTheme.colorBackground,
+          body: Center(
+            child: CircularProgressIndicator(
+              color: MyTheme.colorPrimary,
+            ),
+          ),
+        );
+      } else {
+        if (_pages.isEmpty) _buildPages();
+        var index = 0;
+        if (navigationController.selectedNavigation.value == -1) {
+          index = 0;
+          _pages.remove(homepage);
+          _pages.insert(0, progressPage);
+        } else if (Variables.hasReport && _pages.contains(progressPage)) {
+          _pages.remove(progressPage);
+          if (!_pages.contains(homepage)) _pages.insert(0, homepage);
+          index = navigationController.selectedNavigation.value;
+        } else {
+          index = navigationController.selectedNavigation.value;
+        }
+        return Scaffold(
+          body: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: _pages[index],
+            transitionBuilder: (child, animation) {
+              return FadeTransition(
+                opacity: animation,
+                child: child,
+              );
+            },
+          ),
+          bottomNavigationBar: BottomNavigationBar(
+            currentIndex: index,
+            selectedItemColor: MyTheme.colorAccent,
+            unselectedItemColor: MyTheme.white,
+            backgroundColor: MyTheme.colorMenuBackground,
+            selectedFontSize: MyTheme.textSizeExtraSmall,
+            unselectedFontSize: MyTheme.textSizeExtraSmall,
+            type: BottomNavigationBarType.fixed,
+            items: _getBottomNavigationItems(),
+            onTap: (index) {
+              changeTab(index);
+            },
+          ),
+        );
+      }
     });
   }
 
@@ -89,7 +118,11 @@ class _MainPageState extends State<MainPage> {
   }
 
   _buildPages() {
-    _pages.add(const HomePage());
+    if (Variables.hasReport) {
+      _pages.add(homepage);
+    } else {
+      _pages.add(progressPage);
+    }
     _pages.add(const ScorePage());
     _pages.add(const MyKitsPage());
     _pages.add(const MicrobiomePage());

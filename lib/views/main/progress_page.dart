@@ -3,6 +3,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/auth_controller.dart';
 import '../../controller/kit_controller.dart';
@@ -88,7 +89,8 @@ class _ProgressPageState extends State<ProgressPage> {
                         ),
                       ),
                       const TextSpan(
-                        text: " your progress status to personalized gut health insights.",
+                        text:
+                            " your progress status to personalized gut health insights.",
                       )
                     ],
                   ),
@@ -101,21 +103,11 @@ class _ProgressPageState extends State<ProgressPage> {
             GetX<KitController>(
               builder: (controller) {
                 if (kitController.kitList.isEmpty) {
-                  return Container(
-                    margin: EdgeInsets.all(
-                      MyTheme.marginRegular,
-                    ),
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        backgroundColor: MyTheme.colorPrimary,
-                        strokeWidth: 5,
-                        color: MyTheme.colorItemBackground,
-                      ),
-                    ),
-                  );
+                  return Container();
                 } else {
                   if (dropDownHint.isEmpty) {
-                    dropDownHint = "${kitController.kitList.last.individual.name} (${DateFormat("MMM/y").format(
+                    dropDownHint =
+                        "${kitController.kitList.last.individual.name} (${DateFormat("MMM/y").format(
                       kitController.kitList.last.userRegisteredAt!,
                     )})";
                   }
@@ -151,7 +143,9 @@ class _ProgressPageState extends State<ProgressPage> {
               height: MyTheme.marginMedium,
             ),
             ContactUsCard(
-              onTap: () {},
+              onTap: () {
+                _launchUrl(Uri.parse("https://genofax.com/privacy-policy"));
+              },
             ),
             SizedBox(
               height: MyTheme.marginMedium,
@@ -261,7 +255,9 @@ class _ProgressPageState extends State<ProgressPage> {
               child: Icon(
                 Icons.keyboard_arrow_right,
                 size: 25,
-                color: kitInfo.resultPublishedAt != null ? MyTheme.colorSecondary : MyTheme.colorItemDisabled,
+                color: kitInfo.resultPublishedAt != null
+                    ? MyTheme.colorSecondary
+                    : MyTheme.colorItemDisabled,
               ),
             )
           ],
@@ -406,5 +402,11 @@ class _ProgressPageState extends State<ProgressPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _launchUrl(url) async {
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
+    }
   }
 }

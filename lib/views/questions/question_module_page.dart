@@ -64,8 +64,8 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
       ),
       backgroundColor: MyTheme.colorBackground,
       body: Container(
-        padding: EdgeInsets.all(
-          MyTheme.marginRegular,
+        padding: EdgeInsets.symmetric(
+          horizontal: MyTheme.marginRegular,
         ),
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(
@@ -75,6 +75,9 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
             SliverList(
               delegate: SliverChildListDelegate(
                 [
+                  SizedBox(
+                    height: MyTheme.marginRegular,
+                  ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -263,7 +266,10 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                       : Container();
                 },
               ),
-            )
+            ),
+            SizedBox(
+              height: MyTheme.marginExtraLarge,
+            ),
           ],
         ),
       ),

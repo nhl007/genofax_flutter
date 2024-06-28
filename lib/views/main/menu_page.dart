@@ -234,7 +234,7 @@ class _MenuPageState extends State<MenuPage> {
           ),
           GestureDetector(
             onTap: () {
-              Get.to(() => const KitProgressListPage());
+              navigationController.selectedNavigation.value = -1;
             },
             child: Text(
               "Track Your Sample",
