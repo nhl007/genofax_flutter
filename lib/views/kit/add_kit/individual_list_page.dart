@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
@@ -304,7 +303,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   highlightElevation: 0,
                   minWidth: 100,
                   height: 40,
-                  color: Colors.black,
+                  color: MyTheme.colorMenuBackground,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       MyTheme.cornerRadiusRegular,

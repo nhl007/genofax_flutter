@@ -700,48 +700,110 @@ class _RegistrationPageState extends State<RegistrationPage> {
           context: context,
           builder: (BuildContext context) {
             return AlertDialog(
-              insetPadding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginSmall,
-                vertical: MyTheme.marginExtraLarge,
-              ),
-              content: SizedBox(
-                height: MediaQuery.of(context).size.height,
-                width: MediaQuery.of(context).size.width,
-                child: Scrollbar(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.vertical,
-                    child: Html(
-                      data: privacyPolicyContent,
-                      style: {
-                        "body": htmlTextStyle.copyWith(
-                          color: MyTheme.colorTextDark,
-                        ),
-                      },
-                    ),
+              contentPadding: EdgeInsets.zero,
+              insetPadding: EdgeInsets.zero,
+              content: Container(
+                width: MediaQuery.of(context).size.width * 0.9,
+                height: MediaQuery.of(context).size.height * 0.7,
+                padding: EdgeInsets.all(
+                  MyTheme.marginMedium,
+                ),
+                decoration: BoxDecoration(
+                  color: MyTheme.colorBackground,
+                  borderRadius: BorderRadius.circular(
+                    MyTheme.cornerRadiusRegular,
                   ),
                 ),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: MediaQuery.of(context).size.height * 0.6,
+                      child: Scrollbar(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.vertical,
+                          child: Html(
+                            data: privacyPolicyContent,
+                            style: {
+                              "body": htmlTextStyle.copyWith(
+                                color: MyTheme.colorTextDark,
+                              ),
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: 45,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          MaterialButton(
+                            elevation: 0,
+                            hoverElevation: 0,
+                            focusElevation: 0,
+                            highlightElevation: 0,
+                            minWidth: 100,
+                            height: 40,
+                            color: MyTheme.colorBackground,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                MyTheme.cornerRadiusRegular,
+                              ),
+                              side: BorderSide(
+                                color: MyTheme.colorDisabledBackground,
+                                width: 0.5,
+                              ),
+                            ),
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                            child: Text(
+                              "Decline",
+                              style: textStyleSmall.copyWith(
+                                color: MyTheme.colorItemDisabled,
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            width: MyTheme.marginExtraSmall,
+                          ),
+                          MaterialButton(
+                            elevation: 0,
+                            hoverElevation: 0,
+                            focusElevation: 0,
+                            highlightElevation: 0,
+                            minWidth: 100,
+                            height: 40,
+                            color: MyTheme.colorMenuBackground,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                MyTheme.cornerRadiusRegular,
+                              ),
+                            ),
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                              setState(() {
+                                if (isPrivacyPolicy) {
+                                  _isCheckedPrivacyPolicy = true;
+                                } else {
+                                  _isCheckedTermsAndConditions = true;
+                                }
+                              });
+                            },
+                            child: Text(
+                              "Accept",
+                              style: textStyleSmall.copyWith(
+                                color: MyTheme.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop(); // Close the dialog
-                  },
-                  child: const Text('Decline'),
-                ),
-                TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    setState(() {
-                      if (isPrivacyPolicy) {
-                        _isCheckedPrivacyPolicy = true;
-                      } else {
-                        _isCheckedTermsAndConditions = true;
-                      }
-                    });
-                  },
-                  child: const Text('Accept'),
-                ),
-              ],
             );
           },
         );
