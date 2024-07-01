@@ -46,15 +46,6 @@ class _ProgressPageState extends State<ProgressPage> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        leading: IconButton(
-          onPressed: () {},
-          splashRadius: 20,
-          icon: Icon(
-            size: 24,
-            Icons.notifications_none,
-            color: MyTheme.colorSecondary,
-          ),
-        ),
       ),
       backgroundColor: MyTheme.colorBackground,
       body: SingleChildScrollView(
@@ -145,7 +136,7 @@ class _ProgressPageState extends State<ProgressPage> {
             ),
             ContactUsCard(
               onTap: () {
-                _launchUrl(Uri.parse("https://genofax.com/privacy-policy"));
+                _launchUrl(Uri.parse("https://genofax.com/contact-us"));
               },
             ),
             SizedBox(

@@ -60,15 +60,6 @@ class _HomePageState extends State<HomePage> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        leading: IconButton(
-          onPressed: () {},
-          splashRadius: 20,
-          icon: Icon(
-            size: 24,
-            Icons.notifications_none,
-            color: MyTheme.colorSecondary,
-          ),
-        ),
       ),
       backgroundColor: MyTheme.colorBackground,
       body: GetX<AuthController>(
