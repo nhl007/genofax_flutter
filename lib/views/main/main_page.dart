@@ -13,6 +13,8 @@ import 'package:get/get.dart';
 
 import '../../repository/auth_repository.dart';
 import '../../service/NotificationService.dart';
+import '../../utils/constants.dart';
+import '../intro/onboarding_page.dart';
 import 'menu_page.dart';
 
 class MainPage extends StatefulWidget {
@@ -35,6 +37,7 @@ class _MainPageState extends State<MainPage> {
   @override
   void initState() {
     super.initState();
+    _loadUserProfile();
     authController.fetchUserProfile();
     navigationController.selectedNavigation.value = 0;
     notificationServices.requestNotificationPermission();
@@ -212,5 +215,24 @@ class _MainPageState extends State<MainPage> {
       ),
     );
     return navigationItems;
+  }
+
+  _loadUserProfile() async {
+    var response = await AuthRepository().getUserProfile();
+    if (response.statusCode != 200) {
+      _logoutUser();
+    }
+  }
+
+  _logoutUser() async {
+    Variables.authToken = "";
+    await Variables.sharedPreferences.remove(Constants.KEY_AUTH_TOKEN);
+    if (context.mounted) {
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
+        builder: (context) {
+          return const OnBoardingPage();
+        },
+      ), (route) => false);
+    }
   }
 }
