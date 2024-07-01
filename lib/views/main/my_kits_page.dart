@@ -190,7 +190,8 @@ class _MyKitsPageState extends State<MyKitsPage>
                                   kitInfo: controller.myKitList[index],
                                   onClicked: () {
                                     _showKitInfoPopup(
-                                        controller.myKitList[index]);
+                                      controller.myKitList[index],
+                                    );
                                   },
                                 );
                               },

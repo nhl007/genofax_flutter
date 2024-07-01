@@ -1,12 +1,14 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/individual_item_widget.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../controller/kit_controller.dart';
 import '../../../widgets/input_field.dart';
@@ -139,7 +141,9 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   },
                 ),
               ),
-              ContactUsCard(onTap: () {}),
+              ContactUsCard(onTap: () {
+                _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+              }),
               SizedBox(
                 height: MyTheme.marginRegular,
               ),
@@ -148,6 +152,12 @@ class _IndividualListPageState extends State<IndividualListPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _launchUrl(url) async {
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
+    }
   }
 
   Future showAddIndividualDialog({Individual? individual}) async {
@@ -159,136 +169,177 @@ class _IndividualListPageState extends State<IndividualListPage> {
       context: context,
       builder: (context) => StatefulBuilder(builder: (context, newSetState) {
         return AlertDialog(
-          title: Text(
-            individual == null ? "Add Family Member" : "Update Family Member",
-            style: textStyleTitle,
-            textAlign: TextAlign.center,
-          ),
-          content: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(
-                height: MyTheme.marginSmall,
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          content: Container(
+            width: MediaQuery.of(context).size.width * 0.9,
+            padding: EdgeInsets.all(
+              MyTheme.marginMedium,
+            ),
+            decoration: BoxDecoration(
+              color: MyTheme.colorBackground,
+              borderRadius: BorderRadius.circular(
+                MyTheme.cornerRadiusRegular,
               ),
-              Padding(
-                padding: const EdgeInsets.only(left: 2),
-                child: Text(
-                  "Relation",
-                  style: TextStyle(
-                    color: MyTheme.colorTextDark,
-                    fontSize: MyTheme.textSizeRegular,
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: MyTheme.marginSmall,
-              ),
-              Container(
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                  color: MyTheme.colorItemBackground,
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(8.0),
-                  ),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginSmall,
-                    vertical: 0,
-                  ),
-                  child: DropdownButton(
-                    value: selectedRelation,
-                    underline: const SizedBox(),
-                    isExpanded: true,
-                    hint: Text(
-                      "Select Relation",
-                      style: textStyleRegular.copyWith(
-                        color: MyTheme.colorTextDark,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        individual == null
+                            ? "Add Family Member"
+                            : "Update Family Member",
+                        style: textStyleRegular.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                    items: [
-                      "Spouse",
-                      "Son",
-                      "Daughter",
-                      "Father",
-                      "Mother",
-                      "Brother",
-                      "Sister"
-                    ].map((relation) {
-                      return DropdownMenuItem(
-                        value: relation,
-                        child: Text(
-                          relation,
-                          style: textStyleRegular.copyWith(
-                            color: MyTheme.colorTextDark,
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (relation) {
-                      if (selectedRelation != relation) {
-                        newSetState(() {
-                          selectedRelation = relation!;
-                        });
-                      }
-                    },
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: Image.asset(
+                        "assets/icons/ic_close_gray.png",
+                        height: 20,
+                        width: 20,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                InputField(
+                  title: "Name",
+                  hint: "Input Name Here",
+                  textEditingController: _nameController,
+                  isPassword: false,
+                  isEnabled: true,
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.only(left: 2),
+                  child: Text(
+                    "Relation",
+                    style: textStyleSmall,
                   ),
                 ),
-              ),
-              SizedBox(
-                height: MyTheme.marginMedium,
-              ),
-              InputField(
-                title: "Name",
-                hint: "Enter name",
-                textEditingController: _nameController,
-                isPassword: false,
-                isEnabled: true,
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: Text(
-                "Not Now".toUpperCase(),
-                style: textStyleSmall,
-              ),
-            ),
-            TextButton(
-              onPressed: () {
-                if (selectedRelation == null) {
-                  _showSnackBar(title: "Error", message: "Select relation");
-                } else if (_nameController.text.trim().isEmpty) {
-                  _showSnackBar(title: "Error", message: "Enter name");
-                } else {
-                  Navigator.pop(context);
-                  setState(() {
-                    _isLoading = true;
-                    individual == null
-                        ? addFamilyMember(
-                            name: _nameController.text,
-                            relation: selectedRelation!)
-                        : updateFamilyMember(
-                            id: individual.id,
-                            name: _nameController.text,
-                            relation: selectedRelation!);
-                  });
-                }
-              },
-              child: Text(
-                individual == null
-                    ? "Add".toUpperCase()
-                    : "Update".toUpperCase(),
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorPrimary,
+                SizedBox(
+                  height: MyTheme.marginExtraSmall,
                 ),
-              ),
+                Container(
+                  width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                    color: MyTheme.colorTagBackground,
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(
+                        MyTheme.cornerRadiusRegular,
+                      ),
+                    ),
+                    border: Border.all(
+                      color: MyTheme.colorSecondary,
+                      width: 0.5,
+                    ),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: MyTheme.marginSmall,
+                      vertical: 0,
+                    ),
+                    child: DropdownButton(
+                      icon: Icon(
+                        Icons.keyboard_arrow_down_outlined,
+                        size: 25,
+                        color: MyTheme.colorSecondary,
+                      ),
+                      dropdownColor: MyTheme.colorTagBackground,
+                      underline: const SizedBox(),
+                      isExpanded: true,
+                      value: selectedRelation,
+                      hint: Text(
+                        "Select Relation",
+                        style: textStyleSmall,
+                      ),
+                      items: [
+                        "Spouse",
+                        "Son",
+                        "Daughter",
+                        "Father",
+                        "Mother",
+                        "Brother",
+                        "Sister"
+                      ].map((relation) {
+                        return DropdownMenuItem(
+                          value: relation,
+                          child: Text(
+                            relation,
+                            style: textStyleSmall,
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (relation) {
+                        if (selectedRelation != relation) {
+                          newSetState(() {
+                            selectedRelation = relation!;
+                          });
+                        }
+                      },
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: MyTheme.marginExtraLarge,
+                ),
+                MaterialButton(
+                  elevation: 0,
+                  hoverElevation: 0,
+                  focusElevation: 0,
+                  highlightElevation: 0,
+                  minWidth: 100,
+                  height: 40,
+                  color: Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      MyTheme.cornerRadiusRegular,
+                    ),
+                  ),
+                  onPressed: () {
+                    if (selectedRelation == null) {
+                      _showSnackBar(title: "Error", message: "Select relation");
+                    } else if (_nameController.text.trim().isEmpty) {
+                      _showSnackBar(title: "Error", message: "Enter name");
+                    } else {
+                      Navigator.pop(context);
+                      setState(() {
+                        _isLoading = true;
+                        individual == null
+                            ? addFamilyMember(
+                                name: _nameController.text,
+                                relation: selectedRelation!)
+                            : updateFamilyMember(
+                                id: individual.id,
+                                name: _nameController.text,
+                                relation: selectedRelation!);
+                      });
+                    }
+                  },
+                  child: Text(
+                    "Save",
+                    style: textStyleSmall.copyWith(
+                      color: MyTheme.white,
+                    ),
+                  ),
+                )
+              ],
             ),
-          ],
+          ),
         );
       }),
     );
