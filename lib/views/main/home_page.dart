@@ -138,8 +138,7 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    navigationController
-                                        .selectedNavigation.value = 1;
+                                    navigationController.selectedNavigation.value = 1;
                                   },
                                   child: Text(
                                     "See All",
@@ -159,14 +158,10 @@ class _HomePageState extends State<HomePage> {
                                   padding: EdgeInsets.zero,
                                   physics: const NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
-                                  itemCount:
-                                      kitController.healthScores.length > 3
-                                          ? 3
-                                          : kitController.healthScores.length,
+                                  itemCount: kitController.healthScores.length > 3 ? 3 : kitController.healthScores.length,
                                   itemBuilder: (context, index) {
                                     return ReportStatusItem(
-                                      reportItem:
-                                          kitController.healthScores[index],
+                                      reportItem: kitController.healthScores[index],
                                     );
                                   },
                                 );
@@ -193,8 +188,7 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    navigationController
-                                        .selectedNavigation.value = 1;
+                                    navigationController.selectedNavigation.value = 1;
                                   },
                                   child: Text(
                                     "See All",
@@ -215,14 +209,10 @@ class _HomePageState extends State<HomePage> {
                                   physics: const NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
                                   itemCount:
-                                      kitController.functionalScores.length > 3
-                                          ? 3
-                                          : kitController
-                                              .functionalScores.length,
+                                      kitController.functionalScores.length > 3 ? 3 : kitController.functionalScores.length,
                                   itemBuilder: (context, index) {
                                     return ReportStatusItem(
-                                      reportItem:
-                                          kitController.functionalScores[index],
+                                      reportItem: kitController.functionalScores[index],
                                     );
                                   },
                                 );
@@ -271,9 +261,7 @@ class _HomePageState extends State<HomePage> {
                                         ),
                                       ),
                                       SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.18,
+                                        width: MediaQuery.of(context).size.width * 0.18,
                                         child: Text(
                                           "Level",
                                           style: textStyleSmall.copyWith(
@@ -293,18 +281,11 @@ class _HomePageState extends State<HomePage> {
                                           ? ListView.builder(
                                               padding: EdgeInsets.zero,
                                               shrinkWrap: true,
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              itemCount: controller
-                                                          .bacteriaList.length >
-                                                      5
-                                                  ? 5
-                                                  : controller
-                                                      .bacteriaList.length,
+                                              physics: const NeverScrollableScrollPhysics(),
+                                              itemCount: controller.bacteriaList.length > 5 ? 5 : controller.bacteriaList.length,
                                               itemBuilder: (context, index) {
                                                 return TopBacteriaItem(
-                                                  bacterium: controller
-                                                      .bacteriaList[index],
+                                                  bacterium: controller.bacteriaList[index],
                                                 );
                                               },
                                             )
@@ -312,8 +293,7 @@ class _HomePageState extends State<HomePage> {
                                               width: context.width,
                                               height: context.height * 0.7,
                                               child: Center(
-                                                child:
-                                                    CircularProgressIndicator(
+                                                child: CircularProgressIndicator(
                                                   color: MyTheme.colorPrimary,
                                                 ),
                                               ),
@@ -383,28 +363,35 @@ class _HomePageState extends State<HomePage> {
       height: 280,
       child: GetX<KitController>(
         builder: (controller) {
-          return controller.dashboardCards.isNotEmpty
-              ? ListView.builder(
-                  padding: EdgeInsets.zero,
-                  shrinkWrap: true,
-                  scrollDirection: Axis.horizontal,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: controller.dashboardCards.length,
-                  itemBuilder: (context, index) {
-                    return DashboardGaugeCard(
-                      reportItem: controller.dashboardCards[index],
-                    );
-                  },
-                )
-              : SizedBox(
-                  width: context.width,
-                  height: context.height * 0.7,
-                  child: Center(
-                    child: CircularProgressIndicator(
-                      color: MyTheme.colorPrimary,
-                    ),
-                  ),
-                );
+          if (controller.dashboardCards.isNotEmpty) {
+            return Scrollbar(
+              trackVisibility: false,
+              thumbVisibility: true,
+              scrollbarOrientation: ScrollbarOrientation.bottom,
+              child: ListView.builder(
+                padding: EdgeInsets.zero,
+                shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                physics: const AlwaysScrollableScrollPhysics(),
+                itemCount: controller.dashboardCards.length,
+                itemBuilder: (context, index) {
+                  return DashboardGaugeCard(
+                    reportItem: controller.dashboardCards[index],
+                  );
+                },
+              ),
+            );
+          } else {
+            return SizedBox(
+              width: context.width,
+              height: context.height * 0.7,
+              child: Center(
+                child: CircularProgressIndicator(
+                  color: MyTheme.colorPrimary,
+                ),
+              ),
+            );
+          }
         },
       ),
     );
@@ -555,7 +542,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       navigationController.selectedNavigation.value = -1;
                     },
                     child: Image.asset(
