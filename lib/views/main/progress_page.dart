@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -23,6 +24,7 @@ class ProgressPage extends StatefulWidget {
 class _ProgressPageState extends State<ProgressPage> {
   var authController = Get.put(AuthController());
   var kitController = Get.put(KitController());
+  final _navigationController = Get.put(NavigationController());
 
   KitInfo? selectedKit;
   var dropDownHint = "";
@@ -243,7 +245,11 @@ class _ProgressPageState extends State<ProgressPage> {
               width: MyTheme.marginSmall,
             ),
             GestureDetector(
-              onTap: () {},
+              onTap: () {
+                if (kitInfo.resultPublishedAt != null) {
+                  _navigationController.selectedNavigation.value = 0;
+                }
+              },
               child: Icon(
                 Icons.keyboard_arrow_right,
                 size: 25,

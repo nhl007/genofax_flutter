@@ -48,6 +48,7 @@ class OthersKitStatusItemWidget extends StatelessWidget {
               height: MyTheme.marginSmall,
             ),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
                   child: Text(
