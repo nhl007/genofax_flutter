@@ -5,7 +5,6 @@ import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
-import 'package:genofax_flutter/views/kit/kit_progress_list_page.dart';
 import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
 import 'package:genofax_flutter/views/others/faq_category_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
@@ -134,6 +133,8 @@ class _MenuPageState extends State<MenuPage> {
     if (context.mounted) {
       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
         builder: (context) {
+          Variables.hasKit = false;
+          Variables.hasReport = false;
           return const OnBoardingPage();
         },
       ), (route) => false);
@@ -171,12 +172,16 @@ class _MenuPageState extends State<MenuPage> {
           ),
           GestureDetector(
             onTap: () {
-              Get.to(() => QuestionModulePage());
+              if (Variables.hasKit) {
+                Get.to(() => QuestionModulePage());
+              }
             },
             child: Text(
               "Your Questionnaires",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: Variables.hasKit
+                    ? MyTheme.colorSecondary
+                    : MyTheme.colorItemDisabled,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -193,7 +198,9 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Download Your Report",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: Variables.hasReport
+                    ? MyTheme.colorSecondary
+                    : MyTheme.colorItemDisabled,
                 fontWeight: FontWeight.bold,
               ),
             ),

@@ -330,13 +330,13 @@ class _HomePageState extends State<HomePage> {
                                 ],
                               ),
                             ),
-                            Text(
+                            /*Text(
                               "Learn more",
                               style: textStyleSmall.copyWith(
                                 color: MyTheme.colorSecondary,
                                 fontWeight: FontWeight.bold,
                               ),
-                            )
+                            )*/
                           ],
                         ),
                       ),

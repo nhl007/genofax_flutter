@@ -55,9 +55,19 @@ class _MainPageState extends State<MainPage> {
   }
 
   @override
+  void dispose() {
+    navigationController.dispose();
+    authController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Obx(() {
       if (authController.userName.isEmpty) {
+        if (authController.isLoading.value == false) {
+          _loadUserProfile();
+        }
         return Scaffold(
           backgroundColor: MyTheme.colorBackground,
           body: Center(
@@ -230,6 +240,8 @@ class _MainPageState extends State<MainPage> {
     if (context.mounted) {
       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
         builder: (context) {
+          Variables.hasKit = false;
+          Variables.hasReport = false;
           return const OnBoardingPage();
         },
       ), (route) => false);

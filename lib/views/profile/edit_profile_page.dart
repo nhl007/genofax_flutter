@@ -321,49 +321,68 @@ class _EditProfilePageState extends State<EditProfilePage> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          insetPadding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginSmall,
-            vertical: MyTheme.marginExtraLarge,
-          ),
-          title: Text(
-            "Select a Country",
-            style: textStyleLarge,
-          ),
-          content: SizedBox(
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          content: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: MyTheme.marginMedium,
+              vertical: MyTheme.marginMedium,
+            ),
+            decoration: BoxDecoration(
+              color: MyTheme.colorBackground,
+              borderRadius: BorderRadius.circular(
+                MyTheme.cornerRadiusRegular,
+              ),
+            ),
             width: MediaQuery.of(context).size.width * 0.7,
             child: SingleChildScrollView(
-              child: ListBody(
-                children: _countryList.map((Country country) {
-                  return ListTile(
-                    leading: Text(
-                      country.countryFlag,
-                      style: textStyleExtraLarge,
-                    ), // Display country flag emoji
-                    title: Row(
-                      children: [
-                        Text(
-                          "${country.name} (${country.countryCode})",
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    "Select a Country",
+                    style: textStyleRegular.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  SizedBox(
+                    height: MyTheme.marginSmall,
+                  ),
+                  ListView(
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    children: _countryList.map((Country country) {
+                      return ListTile(
+                        leading: Text(
+                          country.countryFlag,
                           style: textStyleRegular.copyWith(
-                            color: MyTheme.colorTextDark,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const Spacer(),
-                        Text(
-                          country.dialCode,
-                          style: textStyleRegular.copyWith(
-                            color: MyTheme.colorTextDark,
-                          ),
-                        )
-                      ],
-                    ),
-                    onTap: () {
-                      setState(() {
-                        _selectedCountry = country;
-                      });
-                      Navigator.of(context).pop(); // Close the dialog
-                    },
-                  );
-                }).toList(),
+                        title: Row(
+                          children: [
+                            Text(
+                              "${country.name} (${country.countryCode})",
+                              style: textStyleSmall,
+                            ),
+                            const Spacer(),
+                            Text(
+                              country.dialCode,
+                              style: textStyleSmall,
+                            )
+                          ],
+                        ),
+                        onTap: () {
+                          setState(() {
+                            _selectedCountry = country;
+                          });
+                          Navigator.of(context).pop(); // Close the dialog
+                        },
+                      );
+                    }).toList(),
+                  )
+                ],
               ),
             ),
           ),
@@ -555,7 +574,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
                     color: MyTheme.white,
                   ),
-                  height: 50,
+                  height: 45,
                   width: 100,
                   child: Center(
                     child: Text(

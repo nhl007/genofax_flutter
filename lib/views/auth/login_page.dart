@@ -169,7 +169,7 @@ class _LoginPageState extends State<LoginPage> {
                       width: MyTheme.marginSmall,
                     ),
                     Text(
-                      "Credential does not match",
+                      errorMessage,
                       style: textStyleSmall.copyWith(
                         color: MyTheme.colorDanger,
                       ),
