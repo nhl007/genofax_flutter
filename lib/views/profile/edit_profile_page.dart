@@ -20,6 +20,8 @@ class EditProfilePage extends StatefulWidget {
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
+  static const List<String> choices = <String>[Constants.delete];
+
   bool _isLoading = false;
   bool _isPasswordUpdating = false;
 
@@ -33,9 +35,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final TextEditingController _passwordController = TextEditingController();
 
   // for password fields
-  final TextEditingController _currentPasswordController = TextEditingController();
+  final TextEditingController _currentPasswordController =
+      TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   final _countryList = <Country>[];
   late Country _selectedCountry;
@@ -70,6 +74,28 @@ class _EditProfilePageState extends State<EditProfilePage> {
             color: MyTheme.colorSecondary,
           ),
         ),
+        actionsIconTheme: IconThemeData(
+          color: MyTheme.colorSecondary,
+        ),
+        actions: <Widget>[
+          PopupMenuButton<String>(
+            surfaceTintColor: MyTheme.colorBackground,
+            color: MyTheme.colorBackground,
+            padding: EdgeInsets.zero,
+            onSelected: choiceAction,
+            itemBuilder: (BuildContext context) {
+              return choices.map((String choice) {
+                return PopupMenuItem<String>(
+                  value: choice,
+                  child: Text(
+                    choice,
+                    style: textStyleSmall,
+                  ),
+                );
+              }).toList();
+            },
+          )
+        ],
       ),
       backgroundColor: MyTheme.colorBackground,
       body: GetX<AuthController>(
@@ -107,30 +133,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   height: MyTheme.marginLarge,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
-                ),
-                MaterialButton(
-                  onPressed: () {
-                    showDeleteDialog();
-                  },
-                  color: MyTheme.colorError,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(
-                      MyTheme.cornerRadiusRegular,
-                    ),
-                  ),
-                  elevation: 1,
-                  minWidth: double.infinity,
-                  height: 40,
-                  child: Text(
-                    "Delete Account",
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: MyTheme.white,
-                    ),
-                  ),
-                ),
-                SizedBox(
                   height: MyTheme.marginExtraLarge,
                 ),
               ],
@@ -147,21 +149,28 @@ class _EditProfilePageState extends State<EditProfilePage> {
     if (name == "") {
       _showSnackBar(title: "Name required", message: "Please enter your name");
     } else if (authController.userPhone.isEmpty && phone.length < 4) {
-      _showSnackBar(title: "Phone number required", message: "Please enter valid phone number");
+      _showSnackBar(
+          title: "Phone number required",
+          message: "Please enter valid phone number");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var phoneNumber =
-          authController.userPhone.isEmpty ? "${_selectedCountry.dialCode}$phone" : authController.userPhone;
-      var response = await AuthRepository().updateUserProfile(name: name, phone: phoneNumber);
+      var phoneNumber = authController.userPhone.isEmpty
+          ? "${_selectedCountry.dialCode}$phone"
+          : authController.userPhone;
+      var response = await AuthRepository()
+          .updateUserProfile(name: name, phone: phoneNumber);
       if (response.statusCode == 200) {
-        _showSnackBar(
-          title: "Success",
-          message: "Profile updated successfully",
-          isSuccess: true,
-        );
-        authController.fetchUserProfile();
+        setState(() {
+          authController.fetchUserProfile();
+          _showSnackBar(
+            title: "Success",
+            message: "Profile updated successfully",
+            isSuccess: true,
+          );
+          _isLoading = false;
+        });
       } else {
         setState(() {
           _isLoading = false;
@@ -233,7 +242,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
     }
   }
 
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+  void _showSnackBar(
+      {required String title,
+      required String message,
+      bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
@@ -261,54 +273,136 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Future showDeleteDialog() => showDialog(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(
-            "Delete Account",
-            style: textStyleTitle,
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
-                style: textStyleRegular,
-              ),
-              SizedBox(
-                height: MyTheme.marginMedium,
-              ),
-              InputField(
-                hint: 'Enter your password',
-                isPassword: true,
-                isEnabled: true,
-                textEditingController: _passwordController,
-              )
-            ],
-          ),
-          actions: [
-            TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: Text(
-                  "Cancel".toUpperCase(),
-                  style: textStyleRegular,
-                )),
-            TextButton(
-              onPressed: () {
-                deleteUserAccount();
-              },
-              child: Text(
-                "Delete".toUpperCase(),
-                style: textStyleRegular.copyWith(color: MyTheme.colorDanger),
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          content: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: MyTheme.marginSmall,
+              vertical: MyTheme.marginExtraSmall,
+            ),
+            decoration: BoxDecoration(
+              color: MyTheme.colorBackground,
+              borderRadius: BorderRadius.circular(
+                MyTheme.cornerRadiusRegular,
               ),
             ),
-          ],
+            width: MediaQuery.of(context).size.width * 0.8,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  height: MyTheme.marginExtraSmall,
+                ),
+                Text(
+                  "Delete Account",
+                  style: textStyleRegular.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                Text(
+                  "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
+                  style: textStyleSmall,
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                InputField(
+                  hint: 'Enter your password',
+                  isPassword: true,
+                  isEnabled: true,
+                  textEditingController: _passwordController,
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                SizedBox(
+                  height: MyTheme.marginRegular,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    MaterialButton(
+                      elevation: 0,
+                      hoverElevation: 0,
+                      focusElevation: 0,
+                      highlightElevation: 0,
+                      minWidth: 100,
+                      height: 40,
+                      color: MyTheme.colorBackground,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          MyTheme.cornerRadiusRegular,
+                        ),
+                        side: BorderSide(
+                          color: MyTheme.colorDisabledBackground,
+                          width: 0.5,
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text(
+                        "Cancel",
+                        style: textStyleSmall.copyWith(
+                          color: MyTheme.colorItemDisabled,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: MyTheme.marginExtraSmall,
+                    ),
+                    MaterialButton(
+                      elevation: 0,
+                      hoverElevation: 0,
+                      focusElevation: 0,
+                      highlightElevation: 0,
+                      minWidth: 100,
+                      height: 40,
+                      color: MyTheme.colorDanger,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          MyTheme.cornerRadiusRegular,
+                        ),
+                      ),
+                      onPressed: () {
+                        deleteUserAccount();
+                      },
+                      child: Text(
+                        "Delete",
+                        style: textStyleSmall.copyWith(
+                          color: MyTheme.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
         ),
       );
 
   void prepareCountryPicker() {
-    _countryList.add(Country(name: "United States", countryCode: "US", dialCode: "+1", countryFlag: "🇺🇸"));
-    _countryList.add(Country(name: "Australia", countryCode: "AU", dialCode: "+61", countryFlag: "🇦🇺"));
-    _countryList.add(Country(name: "Bangladesh", countryCode: "BD", dialCode: "+880", countryFlag: "🇧🇩"));
+    _countryList.add(Country(
+        name: "United States",
+        countryCode: "US",
+        dialCode: "+1",
+        countryFlag: "🇺🇸"));
+    _countryList.add(Country(
+        name: "Australia",
+        countryCode: "AU",
+        dialCode: "+61",
+        countryFlag: "🇦🇺"));
+    _countryList.add(Country(
+        name: "Bangladesh",
+        countryCode: "BD",
+        dialCode: "+880",
+        countryFlag: "🇧🇩"));
 
     _selectedCountry = _countryList.first;
   }
@@ -391,13 +485,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Future<void> deleteUserAccount() async {
     var password = _passwordController.text.toString();
     if (password == "") {
-      _showSnackBar(title: "Password required", message: "Please enter your password");
+      _showSnackBar(
+          title: "Password required", message: "Please enter your password");
     } else {
       Navigator.pop(context);
       setState(() {
         _isLoading = true;
       });
-      var response = await AuthRepository().deleteUserAccount(password: password);
+      var response =
+          await AuthRepository().deleteUserAccount(password: password);
       if (response.statusCode == 200) {
         _showSnackBar(
           title: "Success",
@@ -709,17 +805,28 @@ class _EditProfilePageState extends State<EditProfilePage> {
     var newPassword = _newPasswordController.text.toString();
     var confirmPassword = _confirmPasswordController.text.toString();
     if (currentPassword.isEmpty) {
-      _showSnackBar(title: "Current Password required", message: "Enter your current password");
+      _showSnackBar(
+          title: "Current Password required",
+          message: "Enter your current password");
     } else if (currentPassword.length < 7) {
-      _showSnackBar(title: "Current Password required", message: "Current password must be at least 8 characters");
+      _showSnackBar(
+          title: "Current Password required",
+          message: "Current password must be at least 8 characters");
     } else if (newPassword.isEmpty) {
-      _showSnackBar(title: "New Password required", message: "Enter new password");
+      _showSnackBar(
+          title: "New Password required", message: "Enter new password");
     } else if (newPassword.length < 7) {
-      _showSnackBar(title: "New Password required", message: "New password must be at least 8 characters");
+      _showSnackBar(
+          title: "New Password required",
+          message: "New password must be at least 8 characters");
     } else if (confirmPassword.isEmpty) {
-      _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
+      _showSnackBar(
+          title: "Password confirmation required",
+          message: "Confirm your password");
     } else if (newPassword != confirmPassword) {
-      _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with new password");
+      _showSnackBar(
+          title: "Password Mismatched",
+          message: "Confirmation password does not match with new password");
     } else {
       setState(() {
         _isPasswordUpdating = true;
