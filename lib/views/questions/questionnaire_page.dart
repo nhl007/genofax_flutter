@@ -272,9 +272,22 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Visibility(
-                            visible: !questionStack.isEmpty,
-                            child: OutlinedButton.icon(
+                          Expanded(
+                            child: MaterialButton(
+                              elevation: questionStack.isEmpty
+                                  ? 0
+                                  : MyTheme.cardElevationRegular,
+                              hoverElevation: 0,
+                              focusElevation: 0,
+                              highlightElevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  MyTheme.cornerRadiusRegular,
+                                ),
+                              ),
+                              color: questionStack.isEmpty
+                                  ? MyTheme.colorDisabledBackground
+                                  : MyTheme.colorTagBackground,
                               onPressed: () {
                                 setState(() {
                                   var questionId = questionStack.pop();
@@ -296,56 +309,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                   isQuestionsEnd = false;
                                 });
                               },
-                              icon: Icon(
-                                Icons.arrow_back_ios,
-                                color: MyTheme.colorPrimary,
-                                size: 14,
-                              ),
-                              label: Text(
+                              child: Text(
                                 "Previous",
                                 textAlign: TextAlign.center,
                                 style: textStyleSmall.copyWith(
-                                  color: MyTheme.colorPrimary,
-                                ),
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const Spacer(),
-                          Visibility(
-                            visible: false,
-                            child: OutlinedButton.icon(
-                              onPressed: () {
-                                setState(() {
-                                  _verifyNextQuestion(nextQuestionId);
-                                  nextQuestionId = null;
-                                  selectedItem = null;
-                                  countrySelectedItem = null;
-                                  answer = "";
-                                  answerType = "";
-                                  answerItemList.clear();
-                                  answerEditingController.clear();
-                                });
-                              },
-                              icon: Text(
-                                "Skip",
-                                textAlign: TextAlign.center,
-                                style: textStyleSmall.copyWith(
-                                  color: MyTheme.colorPrimary,
-                                ),
-                              ),
-                              label: Icon(
-                                Icons.fast_forward_rounded,
-                                color: MyTheme.colorPrimary,
-                                size: 14,
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(4),
+                                  color: questionStack.isEmpty
+                                      ? MyTheme.colorItemDisabled
+                                      : MyTheme.colorTextDark,
                                 ),
                               ),
                             ),
@@ -353,130 +323,65 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                           SizedBox(
                             width: MyTheme.marginSmall,
                           ),
-                          OutlinedButton.icon(
-                            onPressed: () {
-                              setState(() {
-                                isOtherChecked = othersMap.isNotEmpty;
-
-                                otherValue = "Please specify";
-                                othersMap.forEach((key, value) {
-                                  TextEditingController? controller =
-                                      _controllers[key];
-                                  var text = controller?.text ?? "";
-                                  othersMap[key] = text;
-                                  if (text.isEmpty) {
-                                    otherValue = "";
-                                  }
-                                });
-
-                                isQuestionsEnd =
-                                    currentQuestionPos == totalQuestions - 1;
-                                if (isFinished) {
-                                  if (currentQuestion?.type == "table" &&
-                                      currentQuestion?.maxSelect != null &&
-                                      !isAtLeastOneCheckedInAllRows(
-                                          tableAnswer)) {
-                                    _showSnackBar(
-                                      title: "Answer Required",
-                                      message:
-                                          "Please select any of the options from each row.",
-                                    );
-                                  } else if (currentQuestion?.type ==
-                                          "multiple" &&
-                                      (currentQuestion?.maxSelect ??
-                                              answerItemList.length) >
-                                          answerItemList.length) {
-                                    _showSnackBar(
-                                      title: "Answer Required",
-                                      message:
-                                          "Please select at least ${currentQuestion?.maxSelect} options",
-                                    );
-                                  } else {
-                                    _collectAndSaveAnswer(true);
-                                  }
-                                } else if (currentQuestionPos <
-                                    totalQuestions - 1) {
-                                  if (answer.isEmpty) {
-                                    answer =
-                                        answerEditingController.text.toString();
-                                  }
-                                  if (questionList[currentQuestionPos]
-                                      .isOptional) {
-                                    questionStack.push(currentQuestionId);
-                                    _collectAndSaveAnswer(false);
-                                    _verifyNextQuestion(nextQuestionId);
-                                    nextQuestionId = null;
-                                    selectedItem = null;
-                                    countrySelectedItem = null;
-                                    tableAnswer.clear();
-                                    optionTextList.clear();
-                                  } else if (answer.isEmpty &&
-                                      currentQuestion?.type == "name") {
-                                    var firstName = firstNameEditingController
-                                        .text
-                                        .toString()
-                                        .trim();
-                                    var middleName = middleNameEditingController
-                                        .text
-                                        .toString()
-                                        .trim();
-                                    var lastName = lastNameEditingController
-                                        .text
-                                        .toString()
-                                        .trim();
-
-                                    if (firstName.isEmpty) {
-                                      _showSnackBar(
-                                        title: "First name required",
-                                        message: "Please enter first name",
-                                      );
-                                    } else if (lastName.isEmpty) {
-                                      _showSnackBar(
-                                        title: "Last name required",
-                                        message: "Please enter last name",
-                                      );
-                                    } else {
-                                      questionStack.push(currentQuestionId);
-
-                                      answer =
-                                          "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
-                                      _collectAndSaveAnswer(false);
-                                      _verifyNextQuestion(nextQuestionId);
-                                      nextQuestionId = null;
-                                      selectedItem = null;
-                                      countrySelectedItem = null;
-                                      tableAnswer.clear();
-                                      optionTextList.clear();
+                          Expanded(
+                            child: MaterialButton(
+                              elevation: MyTheme.cardElevationRegular,
+                              hoverElevation: 0,
+                              focusElevation: 0,
+                              highlightElevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  MyTheme.cornerRadiusRegular,
+                                ),
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  isOtherChecked = othersMap.isNotEmpty;
+                                  otherValue = "Please specify";
+                                  othersMap.forEach((key, value) {
+                                    TextEditingController? controller =
+                                        _controllers[key];
+                                    var text = controller?.text ?? "";
+                                    othersMap[key] = text;
+                                    if (text.isEmpty) {
+                                      otherValue = "";
                                     }
-                                  } else if (currentQuestion?.type ==
-                                      "height") {
-                                    var feet =
-                                        feetEditingController.text.toString();
-                                    var inch =
-                                        inchEditingController.text.toString();
-                                    if (feet.isEmpty || inch.isEmpty) {
+                                  });
+
+                                  isQuestionsEnd =
+                                      currentQuestionPos == totalQuestions - 1;
+                                  if (isFinished) {
+                                    if (currentQuestion?.type == "table" &&
+                                        currentQuestion?.maxSelect != null &&
+                                        !isAtLeastOneCheckedInAllRows(
+                                            tableAnswer)) {
                                       _showSnackBar(
                                         title: "Answer Required",
-                                        message: "Please type your answer",
-                                      );
-                                    } else if (int.parse(feet) < 1 ||
-                                        int.parse(feet) > 10) {
-                                      _showSnackBar(
-                                        title: "Error",
                                         message:
-                                            "Feet value must be less then or equal to 10",
+                                            "Please select any of the options from each row.",
                                       );
-                                    } else if (int.parse(inch) < 0 ||
-                                        int.parse(inch) > 11) {
+                                    } else if (currentQuestion?.type ==
+                                            "multiple" &&
+                                        (currentQuestion?.maxSelect ??
+                                                answerItemList.length) >
+                                            answerItemList.length) {
                                       _showSnackBar(
-                                        title: "Error",
+                                        title: "Answer Required",
                                         message:
-                                            "Inch value must be less then or equal to 11",
+                                            "Please select at least ${currentQuestion?.maxSelect} options",
                                       );
                                     } else {
+                                      _collectAndSaveAnswer(true);
+                                    }
+                                  } else if (currentQuestionPos <
+                                      totalQuestions - 1) {
+                                    if (answer.isEmpty) {
+                                      answer = answerEditingController.text
+                                          .toString();
+                                    }
+                                    if (questionList[currentQuestionPos]
+                                        .isOptional) {
                                       questionStack.push(currentQuestionId);
-
-                                      answer = "Feet->$feet;Inch->$inch";
                                       _collectAndSaveAnswer(false);
                                       _verifyNextQuestion(nextQuestionId);
                                       nextQuestionId = null;
@@ -484,14 +389,184 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       countrySelectedItem = null;
                                       tableAnswer.clear();
                                       optionTextList.clear();
+                                    } else if (answer.isEmpty &&
+                                        currentQuestion?.type == "name") {
+                                      var firstName = firstNameEditingController
+                                          .text
+                                          .toString()
+                                          .trim();
+                                      var middleName =
+                                          middleNameEditingController.text
+                                              .toString()
+                                              .trim();
+                                      var lastName = lastNameEditingController
+                                          .text
+                                          .toString()
+                                          .trim();
+
+                                      if (firstName.isEmpty) {
+                                        _showSnackBar(
+                                          title: "First name required",
+                                          message: "Please enter first name",
+                                        );
+                                      } else if (lastName.isEmpty) {
+                                        _showSnackBar(
+                                          title: "Last name required",
+                                          message: "Please enter last name",
+                                        );
+                                      } else {
+                                        questionStack.push(currentQuestionId);
+
+                                        answer =
+                                            "Firstname->$firstName;Middlename->$middleName;Lastname->$lastName";
+                                        _collectAndSaveAnswer(false);
+                                        _verifyNextQuestion(nextQuestionId);
+                                        nextQuestionId = null;
+                                        selectedItem = null;
+                                        countrySelectedItem = null;
+                                        tableAnswer.clear();
+                                        optionTextList.clear();
+                                      }
+                                    } else if (currentQuestion?.type ==
+                                        "height") {
+                                      var feet =
+                                          feetEditingController.text.toString();
+                                      var inch =
+                                          inchEditingController.text.toString();
+                                      if (feet.isEmpty || inch.isEmpty) {
+                                        _showSnackBar(
+                                          title: "Answer Required",
+                                          message: "Please type your answer",
+                                        );
+                                      } else if (int.parse(feet) < 1 ||
+                                          int.parse(feet) > 10) {
+                                        _showSnackBar(
+                                          title: "Error",
+                                          message:
+                                              "Feet value must be less then or equal to 10",
+                                        );
+                                      } else if (int.parse(inch) < 0 ||
+                                          int.parse(inch) > 11) {
+                                        _showSnackBar(
+                                          title: "Error",
+                                          message:
+                                              "Inch value must be less then or equal to 11",
+                                        );
+                                      } else {
+                                        questionStack.push(currentQuestionId);
+
+                                        answer = "Feet->$feet;Inch->$inch";
+                                        _collectAndSaveAnswer(false);
+                                        _verifyNextQuestion(nextQuestionId);
+                                        nextQuestionId = null;
+                                        selectedItem = null;
+                                        countrySelectedItem = null;
+                                        tableAnswer.clear();
+                                        optionTextList.clear();
+                                      }
+                                    } else if (currentQuestion?.type ==
+                                            "length" ||
+                                        currentQuestion?.type == "mass" ||
+                                        currentQuestion?.type == "duration") {
+                                      answer = answerEditingController.text
+                                          .toString();
+                                      if (answer.isEmpty) {
+                                        _showSnackBar(
+                                          title: "Answer Required",
+                                          message:
+                                              "Please type / or select your answer",
+                                        );
+                                      } else {
+                                        questionStack.push(currentQuestionId);
+                                        answer =
+                                            "$answer ${answerType.toLowerCase()}";
+                                        _collectAndSaveAnswer(false);
+                                        _verifyNextQuestion(nextQuestionId);
+                                        nextQuestionId = null;
+                                        selectedItem = null;
+                                        countrySelectedItem = null;
+                                        tableAnswer.clear();
+                                        optionTextList.clear();
+                                      }
+                                    } else if (currentQuestion?.type ==
+                                            "select" &&
+                                        selectedItem?.extraInfo == "text box") {
+                                      answer =
+                                          "$answer->${otherEditingController.text.toString()}";
+                                      questionStack.push(currentQuestionId);
+                                      _collectAndSaveAnswer(false);
+                                      _verifyNextQuestion(nextQuestionId);
+                                      nextQuestionId = null;
+                                      selectedItem = null;
+                                      countrySelectedItem = null;
+                                      tableAnswer.clear();
+                                      optionTextList.clear();
+                                      /*if (otherEditingController.text.toString().isEmpty) {
+                                            _showSnackBar(
+                                              title: "Answer Required",
+                                              message: "Please specify in the text box",
+                                            );
+                                          } else {
+                                            answer = "$answer->${otherEditingController.text.toString()}";
+                                            questionStack.push(currentQuestionId);
+                                            _collectAndSaveAnswer(false);
+                                            _verifyNextQuestion(selectedOptionPos);
+                                            selectedOptionPos = null;
+                                            selectedItem = null;
+                                            countrySelectedItem = null;
+                                            tableAnswer.clear();
+                                          }*/
                                     }
-                                  } else if (currentQuestion?.type ==
-                                          "length" ||
-                                      currentQuestion?.type == "mass" ||
-                                      currentQuestion?.type == "duration") {
-                                    answer =
-                                        answerEditingController.text.toString();
-                                    if (answer.isEmpty) {
+                                    /*else if (currentQuestion?.type == "multiple" &&
+                                            isOtherChecked &&
+                                            otherValue.isEmpty) {
+                                          _showSnackBar(
+                                            title: "Answer Required",
+                                            message: "Please specify in the text box",
+                                          );
+                                        } */
+                                    else if (currentQuestion?.type ==
+                                            "multiple" &&
+                                        (currentQuestion?.maxSelect ??
+                                                answerItemList.length) >
+                                            answerItemList.length) {
+                                      _showSnackBar(
+                                        title: "Answer Required",
+                                        message:
+                                            "Please select at least ${currentQuestion?.maxSelect} options",
+                                      );
+                                    } else if (currentQuestion?.type ==
+                                            "table" &&
+                                        currentQuestion?.maxSelect != null &&
+                                        !isAtLeastOneCheckedInAllRows(
+                                            tableAnswer)) {
+                                      _showSnackBar(
+                                        title: "Answer Required",
+                                        message:
+                                            "Please select any of the options from each row.",
+                                      );
+                                    } else if (currentQuestion?.type ==
+                                        "multiple-line") {
+                                      if (_isRowTextValueEmpty()) {
+                                        _showSnackBar(
+                                          title: "Answer Required",
+                                          message: "All fields are required",
+                                        );
+                                      } else {
+                                        answerItemList
+                                            .addAll(_getTextFieldValues());
+                                        questionStack.push(currentQuestionId);
+                                        _collectAndSaveAnswer(false);
+                                        _verifyNextQuestion(nextQuestionId);
+                                        nextQuestionId = null;
+                                        selectedItem = null;
+                                        countrySelectedItem = null;
+                                        tableAnswer.clear();
+                                        optionTextList.clear();
+                                        _multipleLineControllers.clear();
+                                      }
+                                    } else if (answer.isEmpty &&
+                                        answerItemList.isEmpty) {
                                       _showSnackBar(
                                         title: "Answer Required",
                                         message:
@@ -499,8 +574,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       );
                                     } else {
                                       questionStack.push(currentQuestionId);
-                                      answer =
-                                          "$answer ${answerType.toLowerCase()}";
                                       _collectAndSaveAnswer(false);
                                       _verifyNextQuestion(nextQuestionId);
                                       nextQuestionId = null;
@@ -509,124 +582,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       tableAnswer.clear();
                                       optionTextList.clear();
                                     }
-                                  } else if (currentQuestion?.type ==
-                                          "select" &&
-                                      selectedItem?.extraInfo == "text box") {
-                                    answer =
-                                        "$answer->${otherEditingController.text.toString()}";
-                                    questionStack.push(currentQuestionId);
-                                    _collectAndSaveAnswer(false);
-                                    _verifyNextQuestion(nextQuestionId);
-                                    nextQuestionId = null;
-                                    selectedItem = null;
-                                    countrySelectedItem = null;
-                                    tableAnswer.clear();
-                                    optionTextList.clear();
-                                    /*if (otherEditingController.text.toString().isEmpty) {
-                                          _showSnackBar(
-                                            title: "Answer Required",
-                                            message: "Please specify in the text box",
-                                          );
-                                        } else {
-                                          answer = "$answer->${otherEditingController.text.toString()}";
-                                          questionStack.push(currentQuestionId);
-                                          _collectAndSaveAnswer(false);
-                                          _verifyNextQuestion(selectedOptionPos);
-                                          selectedOptionPos = null;
-                                          selectedItem = null;
-                                          countrySelectedItem = null;
-                                          tableAnswer.clear();
-                                        }*/
-                                  }
-                                  /*else if (currentQuestion?.type == "multiple" &&
-                                          isOtherChecked &&
-                                          otherValue.isEmpty) {
-                                        _showSnackBar(
-                                          title: "Answer Required",
-                                          message: "Please specify in the text box",
-                                        );
-                                      } */
-                                  else if (currentQuestion?.type ==
-                                          "multiple" &&
-                                      (currentQuestion?.maxSelect ??
-                                              answerItemList.length) >
-                                          answerItemList.length) {
-                                    _showSnackBar(
-                                      title: "Answer Required",
-                                      message:
-                                          "Please select at least ${currentQuestion?.maxSelect} options",
-                                    );
-                                  } else if (currentQuestion?.type == "table" &&
-                                      currentQuestion?.maxSelect != null &&
-                                      !isAtLeastOneCheckedInAllRows(
-                                          tableAnswer)) {
-                                    _showSnackBar(
-                                      title: "Answer Required",
-                                      message:
-                                          "Please select any of the options from each row.",
-                                    );
-                                  } else if (currentQuestion?.type ==
-                                      "multiple-line") {
-                                    if (_isRowTextValueEmpty()) {
-                                      _showSnackBar(
-                                        title: "Answer Required",
-                                        message: "All fields are required",
-                                      );
-                                    } else {
-                                      answerItemList
-                                          .addAll(_getTextFieldValues());
-                                      questionStack.push(currentQuestionId);
-                                      _collectAndSaveAnswer(false);
-                                      _verifyNextQuestion(nextQuestionId);
-                                      nextQuestionId = null;
-                                      selectedItem = null;
-                                      countrySelectedItem = null;
-                                      tableAnswer.clear();
-                                      optionTextList.clear();
-                                      _multipleLineControllers.clear();
-                                    }
-                                  } else if (answer.isEmpty &&
-                                      answerItemList.isEmpty) {
-                                    _showSnackBar(
-                                      title: "Answer Required",
-                                      message:
-                                          "Please type / or select your answer",
-                                    );
                                   } else {
-                                    questionStack.push(currentQuestionId);
-                                    _collectAndSaveAnswer(false);
-                                    _verifyNextQuestion(nextQuestionId);
-                                    nextQuestionId = null;
-                                    selectedItem = null;
-                                    countrySelectedItem = null;
-                                    tableAnswer.clear();
-                                    optionTextList.clear();
-                                  }
-                                } else {
-                                  if (answer.isEmpty) {
-                                    answer =
-                                        answerEditingController.text.toString();
-                                  }
+                                    if (answer.isEmpty) {
+                                      answer = answerEditingController.text
+                                          .toString();
+                                    }
 
-                                  if (questionList[currentQuestionPos]
-                                      .isOptional) {
-                                    _collectAndSaveAnswer(true);
-                                    nextQuestionId = null;
-                                    selectedItem = null;
-                                    countrySelectedItem = null;
-                                    tableAnswer.clear();
-                                    optionTextList.clear();
-                                    _multipleLineControllers.clear();
-                                  } else if (currentQuestion?.type ==
-                                      "multiple-line") {
-                                    if (_isRowTextValueEmpty()) {
-                                      _showSnackBar(
-                                        title: "Answer Required",
-                                        message: "All fields are required",
-                                      );
-                                    } else {
-                                      answerItemList
-                                          .addAll(_getTextFieldValues());
+                                    if (questionList[currentQuestionPos]
+                                        .isOptional) {
                                       _collectAndSaveAnswer(true);
                                       nextQuestionId = null;
                                       selectedItem = null;
@@ -634,54 +597,64 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       tableAnswer.clear();
                                       optionTextList.clear();
                                       _multipleLineControllers.clear();
+                                    } else if (currentQuestion?.type ==
+                                        "multiple-line") {
+                                      if (_isRowTextValueEmpty()) {
+                                        _showSnackBar(
+                                          title: "Answer Required",
+                                          message: "All fields are required",
+                                        );
+                                      } else {
+                                        answerItemList
+                                            .addAll(_getTextFieldValues());
+                                        _collectAndSaveAnswer(true);
+                                        nextQuestionId = null;
+                                        selectedItem = null;
+                                        countrySelectedItem = null;
+                                        tableAnswer.clear();
+                                        optionTextList.clear();
+                                        _multipleLineControllers.clear();
+                                      }
+                                    } else if (currentQuestion?.type ==
+                                            "table" &&
+                                        currentQuestion?.maxSelect != null &&
+                                        !isAtLeastOneCheckedInAllRows(
+                                            tableAnswer)) {
+                                      _showSnackBar(
+                                        title: "Answer Required",
+                                        message:
+                                            "Please select any of the options from each row.",
+                                      );
+                                    } else if (answer.isEmpty &&
+                                        answerItemList.isEmpty) {
+                                      isQuestionsEnd = true;
+                                      _showSnackBar(
+                                        title: "Answer Required",
+                                        message:
+                                            "Please type / or select your answer",
+                                      );
+                                    } else if (currentQuestion?.type ==
+                                            "length" ||
+                                        currentQuestion?.type == "mass" ||
+                                        currentQuestion?.type == "duration") {
+                                      questionStack.push(currentQuestionId);
+                                      answer =
+                                          "$answer ${answerType.toLowerCase()}";
+                                      _collectAndSaveAnswer(true);
+                                    } else {
+                                      questionStack.push(currentQuestionId);
+                                      _collectAndSaveAnswer(true);
                                     }
-                                  } else if (currentQuestion?.type == "table" &&
-                                      currentQuestion?.maxSelect != null &&
-                                      !isAtLeastOneCheckedInAllRows(
-                                          tableAnswer)) {
-                                    _showSnackBar(
-                                      title: "Answer Required",
-                                      message:
-                                          "Please select any of the options from each row.",
-                                    );
-                                  } else if (answer.isEmpty &&
-                                      answerItemList.isEmpty) {
-                                    isQuestionsEnd = true;
-                                    _showSnackBar(
-                                      title: "Answer Required",
-                                      message:
-                                          "Please type / or select your answer",
-                                    );
-                                  } else if (currentQuestion?.type ==
-                                          "length" ||
-                                      currentQuestion?.type == "mass" ||
-                                      currentQuestion?.type == "duration") {
-                                    questionStack.push(currentQuestionId);
-                                    answer =
-                                        "$answer ${answerType.toLowerCase()}";
-                                    _collectAndSaveAnswer(true);
-                                  } else {
-                                    questionStack.push(currentQuestionId);
-                                    _collectAndSaveAnswer(true);
                                   }
-                                }
-                              });
-                            },
-                            icon: Text(
-                              isQuestionsEnd ? "Submit" : "Next",
-                              textAlign: TextAlign.center,
-                              style: textStyleSmall.copyWith(
-                                color: MyTheme.colorPrimary,
-                              ),
-                            ),
-                            label: Icon(
-                              Icons.arrow_forward_ios,
-                              color: MyTheme.colorPrimary,
-                              size: 14,
-                            ),
-                            style: OutlinedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(4),
+                                });
+                              },
+                              color: MyTheme.colorMenuBackground,
+                              child: Text(
+                                isQuestionsEnd ? "Submit" : "Next",
+                                textAlign: TextAlign.center,
+                                style: textStyleSmall.copyWith(
+                                  color: MyTheme.white,
+                                ),
                               ),
                             ),
                           ),
@@ -876,9 +849,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: MyTheme.colorItemBackground,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(8.0),
+        color: MyTheme.white,
+        border: Border.all(
+          color: MyTheme.colorSecondary,
+          width: 0.1,
         ),
       ),
       child: Padding(
@@ -887,7 +861,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           keyboardType: TextInputType.text,
           obscureText: false,
           maxLines: 4,
-          style: textStyleRegular,
+          style: textStyleSmall,
           controller: answerEditingController,
           onTap: () => answerEditingController.selection = TextSelection(
             baseOffset: 0,
@@ -909,11 +883,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: MyTheme.colorItemBackground,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(8.0),
-        ),
-      ),
+          color: MyTheme.white,
+          border: Border.all(
+            color: MyTheme.colorSecondary,
+            width: 0.1,
+          )),
       child: Padding(
         padding: EdgeInsets.all(
           MyTheme.marginMedium,
@@ -922,7 +896,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           keyboardType: TextInputType.number,
           obscureText: false,
           maxLines: 1,
-          style: textStyleRegular,
+          style: textStyleSmall,
           controller: answerEditingController,
           onTap: () => answerEditingController.selection = TextSelection(
             baseOffset: 0,
@@ -1482,6 +1456,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         }
 
         return CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
           value: optionMap[option.title!.trim()] ?? false,
           activeColor: MyTheme.colorPrimary,
@@ -1585,7 +1560,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           },
           title: Text(
             option.title!,
-            style: textStyleRegular.copyWith(
+            style: textStyleSmall.copyWith(
               color: selectedItem?.extraInfo == "deselector"
                   ? MyTheme.colorTextLight
                   : MyTheme.colorTextDark,
@@ -1636,27 +1611,25 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             return Row(
               children: [
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(2),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: MyTheme.colorItemBackground,
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(8.0),
-                        ),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: MyTheme.white,
+                      border: Border.all(
+                        color: MyTheme.colorSecondary,
+                        width: 0.1,
                       ),
-                      child: Padding(
-                        padding: EdgeInsets.all(
-                          MyTheme.marginSmall,
-                        ),
-                        child: TextField(
-                          obscureText: false,
-                          maxLines: 1,
-                          style: textStyleRegular,
-                          controller: controller,
-                          decoration: const InputDecoration.collapsed(
-                            hintText: "Type here",
-                          ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(
+                        MyTheme.marginSmall,
+                      ),
+                      child: TextField(
+                        obscureText: false,
+                        maxLines: 1,
+                        style: textStyleSmall,
+                        controller: controller,
+                        decoration: const InputDecoration.collapsed(
+                          hintText: "Type here",
                         ),
                       ),
                     ),
