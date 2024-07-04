@@ -15,7 +15,7 @@ class SegmentedProgressbar extends StatelessWidget {
     required this.lowMax,
     required this.averageMax,
     this.isReversed = false,
-    this.segments = 10,
+    this.segments = 100,
     this.borders = 10,
   });
 
@@ -34,20 +34,23 @@ class SegmentedProgressbar extends StatelessWidget {
   }
 
   Widget _buildSegmentedBar() {
-    return Row(
-      children: List.generate(segments, (index) {
-        return Expanded(
-          child: Center(
-            child: Container(
-              height: 14,
-              decoration: BoxDecoration(
-                color: _getSegmentColor(index),
-                borderRadius: _getBorderRadius(index),
-              ),
-            ),
+    return Center(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(30.0), // Apply border radius to entire bar
+        child: Container(
+          color: MyTheme.colorBackground, // Background color for the bar
+          child: Row(
+            children: List.generate(segments, (index) {
+              return Expanded(
+                child: Container(
+                  height: 14,
+                  color: _getSegmentColor(index),
+                ),
+              );
+            }),
           ),
-        );
-      }),
+        ),
+      ),
     );
   }
 
