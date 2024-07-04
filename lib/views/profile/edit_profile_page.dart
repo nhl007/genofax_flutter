@@ -162,9 +162,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isSuccess: true,
         );
         authController.fetchUserProfile();
-        if (context.mounted) {
-          Navigator.pop(context);
-        }
       } else {
         setState(() {
           _isLoading = false;

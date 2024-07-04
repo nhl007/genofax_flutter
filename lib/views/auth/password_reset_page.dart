@@ -124,14 +124,19 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
   void showSuccessDialog(BuildContext context) {
     showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
           ),
-          backgroundColor: MyTheme.colorDialogBackground, // Use your desired background color
+          backgroundColor: MyTheme.colorDialogBackground,
           child: Padding(
-            padding: const EdgeInsets.all(20.0),
+            padding: EdgeInsets.all(
+              MyTheme.marginRegular,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -177,12 +182,15 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
   void _sendPasswordResetLink() async {
     var email = _emailController.text.toString();
     if (email.isEmpty) {
-      _showSnackBar(title: "Email required", message: "Please enter your registered email address");
+      _showSnackBar(
+          title: "Email required",
+          message: "Please enter your registered email address");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var response = await AuthRepository().sendPasswordResetEmail(email: email);
+      var response =
+          await AuthRepository().sendPasswordResetEmail(email: email);
 
       if (response.statusCode == 200) {
         if (context.mounted) {
@@ -219,7 +227,10 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
     }
   }
 
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+  void _showSnackBar(
+      {required String title,
+      required String message,
+      bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,

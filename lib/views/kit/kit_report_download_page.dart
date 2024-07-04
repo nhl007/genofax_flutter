@@ -151,15 +151,20 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
   void showSuccessDialog(BuildContext context) {
     showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
           ),
           backgroundColor: MyTheme.colorDialogBackground,
           // Use your desired background color
           child: Padding(
-            padding: const EdgeInsets.all(20.0),
+            padding: EdgeInsets.all(
+              MyTheme.marginRegular,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

@@ -698,6 +698,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
       if (context.mounted) {
         showDialog(
           context: context,
+          barrierDismissible: false,
           builder: (BuildContext context) {
             return AlertDialog(
               contentPadding: EdgeInsets.zero,
@@ -879,6 +880,64 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   )
                 ],
               ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void showSuccessDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
+          ),
+          backgroundColor: MyTheme.colorDialogBackground,
+          child: Padding(
+            padding: EdgeInsets.all(
+              MyTheme.marginRegular,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.check_circle,
+                  color: MyTheme.colorSuccess,
+                  size: 50,
+                ),
+                SizedBox(height: MyTheme.marginRegular),
+                Text(
+                  'Account registered successfully. An email has been sent to verify your account. Please follow up the email to continue.',
+                  textAlign: TextAlign.center,
+                  style: textStyleSmall,
+                ),
+                SizedBox(height: MyTheme.marginLarge),
+                MaterialButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).pop();
+                  },
+                  color: MyTheme.colorButtonBackground,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  elevation: 1,
+                  minWidth: 150,
+                  height: 50,
+                  child: Text(
+                    "Close",
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         );
