@@ -167,10 +167,8 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                       .push(MaterialPageRoute<dynamic>(
                                     builder: (BuildContext context) {
                                       return QuestionnairePage(
-                                        moduleId: questionnaireController
-                                            .mainModuleList[index].id,
-                                        moduleName: questionnaireController
-                                            .mainModuleList[index].name,
+                                        questionModule: questionnaireController
+                                            .mainModuleList[index],
                                         kitId: selectedKitId,
                                         kitCode: selectedKitCode,
                                       );
@@ -248,10 +246,9 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                         selectedKitCode.isNotEmpty) {
                                       Get.to(
                                         () => QuestionnairePage(
-                                          moduleId: questionnaireController
-                                              .mainModuleList[index].id,
-                                          moduleName: questionnaireController
-                                              .mainModuleList[index].name,
+                                          questionModule:
+                                              questionnaireController
+                                                  .mainModuleList[index],
                                           kitId: selectedKitId,
                                           kitCode: selectedKitCode,
                                         ),

@@ -27,6 +27,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
 
   String? nextModuleName;
   int? nextModuleId;
+  QuestionModuleItem? questionModule;
 
   @override
   void initState() {
@@ -42,7 +43,8 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
       backgroundColor: MyTheme.colorBackground,
       body: GetX<QuestionnaireController>(
         builder: (controller) {
-          _findNextQuestionModule(questionnaireController.mainModuleList, questionnaireController.followupModuleList);
+          _findNextQuestionModule(questionnaireController.mainModuleList,
+              questionnaireController.followupModuleList);
           return Padding(
             padding: EdgeInsets.all(
               MyTheme.marginExtraLarge,
@@ -71,7 +73,8 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                   height: MyTheme.marginExtraLarge,
                 ),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
                   child: Column(
                     children: [
                       OutlinedButton(
@@ -107,8 +110,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                             Navigator.of(context).pop({'isSubmitted': true});
                             Get.to(
                               () => QuestionnairePage(
-                                moduleId: nextModuleId!,
-                                moduleName: nextModuleName!,
+                                questionModule: questionModule!,
                                 kitId: widget.kitId,
                                 kitCode: widget.kitCode,
                               ),
@@ -144,18 +146,21 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
     );
   }
 
-  void _findNextQuestionModule(List<QuestionModuleItem> mainModuleList, List<QuestionModuleItem> followupModuleList) {
+  void _findNextQuestionModule(List<QuestionModuleItem> mainModuleList,
+      List<QuestionModuleItem> followupModuleList) {
     // merge two module into an array list
     var mergedModules = <QuestionModuleItem>[];
     mergedModules.addAll(mainModuleList);
     mergedModules.addAll(followupModuleList);
 
     // get current module index from mergedModules
-    var currentModuleIndex = mergedModules.indexWhere((module) => module.id == widget.moduleId);
+    var currentModuleIndex =
+        mergedModules.indexWhere((module) => module.id == widget.moduleId);
 
     // find unanswered next module
     for (int index = 0; index < mergedModules.length; index++) {
       if (index > currentModuleIndex && !mergedModules[index].is_answered) {
+        questionModule = mergedModules[index];
         nextModuleId = mergedModules[index].id;
         nextModuleName = mergedModules[index].name;
         break;
