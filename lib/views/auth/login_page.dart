@@ -40,17 +40,17 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            padding: EdgeInsets.only(left: MyTheme.marginRegular),
-            icon: Image.asset(
-              "assets/icons/ic_back_arrow.png",
-              height: 25,
-              width: 25,
-            ),
-            onPressed: () => Navigator.of(context).pop(),
-          )),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(
+            size: MyTheme.backArrowSize,
+            Icons.arrow_back_ios,
+            color: MyTheme.colorSecondary,
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
       body: Container(
         color: MyTheme.colorBackground,
         padding: EdgeInsets.symmetric(
@@ -239,7 +239,8 @@ class _LoginPageState extends State<LoginPage> {
                 _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
               },
               child: Html(
-                data: "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
+                data:
+                    "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
                 style: {
                   "body": htmlTextStyle.copyWith(
                     color: MyTheme.colorTextDark,
@@ -264,16 +265,21 @@ class _LoginPageState extends State<LoginPage> {
     var email = _emailController.text.toString();
     var password = _passwordController.text.toString();
     if (email == "") {
-      _showSnackBar(title: "Email required", message: "Please enter your email address");
+      _showSnackBar(
+          title: "Email required", message: "Please enter your email address");
     } else if (password == "") {
-      _showSnackBar(title: "Password required", message: "Please enter your password");
+      _showSnackBar(
+          title: "Password required", message: "Please enter your password");
     } else if (password.length < 8) {
-      _showSnackBar(title: "Invalid password", message: "Password must be at least 8 characters");
+      _showSnackBar(
+          title: "Invalid password",
+          message: "Password must be at least 8 characters");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var response = await AuthRepository().loginUser(email: email, password: password);
+      var response =
+          await AuthRepository().loginUser(email: email, password: password);
       if (response.statusCode == 200) {
         var authResponse = authResponseFromJson(response.body);
         Variables.authToken = authResponse.access_token!;
@@ -281,7 +287,8 @@ class _LoginPageState extends State<LoginPage> {
           _saveUserToken(authResponse.access_token!);
         }
         if (context.mounted) {
-          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) {
+          Navigator.pushAndRemoveUntil(context,
+              MaterialPageRoute(builder: (context) {
             return const MainPage();
           }), (route) => false);
         }
@@ -317,7 +324,10 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+  void _showSnackBar(
+      {required String title,
+      required String message,
+      bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
@@ -337,7 +347,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _saveUserToken(String accessToken) async {
-    await Variables.sharedPreferences.setString(Constants.KEY_AUTH_TOKEN, accessToken);
+    await Variables.sharedPreferences
+        .setString(Constants.KEY_AUTH_TOKEN, accessToken);
   }
 
   Future<void> _launchUrl(url) async {

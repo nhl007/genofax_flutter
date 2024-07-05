@@ -1004,16 +1004,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           child: Container(
             width: MediaQuery.of(context).size.width,
             decoration: BoxDecoration(
-                color: MyTheme.white,
-                borderRadius: BorderRadius.all(
-                  Radius.circular(
-                    MyTheme.cornerRadiusRegular,
-                  ),
+              color: MyTheme.white,
+              borderRadius: BorderRadius.all(
+                Radius.circular(
+                  MyTheme.cornerRadiusRegular,
                 ),
-                border: Border.all(
-                  color: MyTheme.colorAccent,
-                  width: 0.5,
-                )),
+              ),
+              border: Border.all(
+                color: MyTheme.colorAccent,
+                width: 0.5,
+              ),
+            ),
             child: Padding(
               padding: EdgeInsets.all(
                 MyTheme.marginSmall,
