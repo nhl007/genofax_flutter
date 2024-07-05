@@ -161,7 +161,7 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
-            "assets/icons/ic_empty.png",
+            "assets/icons/ic_no_data.png",
             height: 150,
             width: 150,
           ),

@@ -163,7 +163,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               height: MyTheme.marginExtraSmall,
                             ),
                             Html(
-                              data: widget.reportItem.interpretation!,
+                              data: widget.reportItem.interpretation ?? "",
                               style: {
                                 "body": htmlTextStyle.copyWith(
                                   fontSize: FontSize(

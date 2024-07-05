@@ -273,7 +273,7 @@ class _MyKitsPageState extends State<MyKitsPage>
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
-            "assets/icons/ic_empty.png",
+            "assets/icons/ic_no_data.png",
             height: 100,
             width: 100,
           ),

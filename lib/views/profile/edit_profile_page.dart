@@ -704,7 +704,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
               MyTheme.cornerRadiusRegular,
             ),
           ),
-          elevation: 1,
+          elevation: 0,
+          hoverElevation: 0,
+          focusElevation: 0,
+          highlightElevation: 0,
           minWidth: 150,
           height: 50,
           child: _isLoading

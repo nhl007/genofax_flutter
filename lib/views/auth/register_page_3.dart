@@ -51,7 +51,8 @@ class _RegisterPage3State extends State<RegisterPage3> {
                   _isScanning = false;
                 });
                 if (barcode.rawValue == null) {
-                  _showSnackBar(title: "Error", message: "Failed to scan Barcode");
+                  _showSnackBar(
+                      title: "Error", message: "Failed to scan Barcode");
                 } else {
                   final String code = barcode.rawValue!;
                   if (code.length > 9 && code.length < 20) {
@@ -68,11 +69,8 @@ class _RegisterPage3State extends State<RegisterPage3> {
               },
             )
           : Container(
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage("assets/images/background_auth_screen.png"),
-                  fit: BoxFit.cover,
-                ),
+              decoration: BoxDecoration(
+                color: MyTheme.colorBackground,
               ),
               padding: const EdgeInsets.symmetric(horizontal: 25),
               child: Column(
@@ -82,7 +80,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
                     height: MyTheme.marginExtraLarge,
                   ),
                   Text(
-                    _isTyping ? "Register Your Kit" : "We’d like to access your camera",
+                    _isTyping
+                        ? "Register Your Kit"
+                        : "We’d like to access your camera",
                     style: TextStyle(
                       fontFamily: 'Wulkan',
                       fontSize: MyTheme.textSizeHeadingSmall,
@@ -121,7 +121,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
                             if (!_isLoading) {
                               var kitCode = _kitCodeController.text.toString();
                               if (kitCode == "") {
-                                _showSnackBar(title: "Kit code required", message: "Please enter your kit");
+                                _showSnackBar(
+                                    title: "Kit code required",
+                                    message: "Please enter your kit");
                               } else {
                                 setState(() {
                                   _isLoading = true;
@@ -130,7 +132,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
                               }
                             }
                           },
-                          color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+                          color: _isLoading
+                              ? MyTheme.darkGrey
+                              : MyTheme.colorPrimary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4),
                           ),
@@ -148,7 +152,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
                                 )
                               : Text(
                                   "Add Kit".toUpperCase(),
-                                  style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                                  style: TextStyle(
+                                      color: MyTheme.white,
+                                      fontSize: MyTheme.textSizeSmall),
                                 ),
                         ),
                         SizedBox(
@@ -172,8 +178,12 @@ class _RegisterPage3State extends State<RegisterPage3> {
                     minWidth: double.infinity,
                     height: 45,
                     child: Text(
-                      _isTyping ? "Enter code with camera".toUpperCase() : "Enable camera access".toUpperCase(),
-                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                      _isTyping
+                          ? "Enter code with camera".toUpperCase()
+                          : "Enable camera access".toUpperCase(),
+                      style: TextStyle(
+                          color: MyTheme.white,
+                          fontSize: MyTheme.textSizeSmall),
                     ),
                   ),
                   SizedBox(height: MyTheme.marginMedium),
@@ -204,7 +214,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
                           ),
                           Text(
                             "Enter kit id manually".toUpperCase(),
-                            style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
+                            style: TextStyle(
+                                color: MyTheme.colorTextDark,
+                                fontSize: MyTheme.textSizeSmall),
                           ),
                         ],
                       ),
@@ -265,7 +277,8 @@ class _RegisterPage3State extends State<RegisterPage3> {
                             Navigator.pop(context);
                             _showSnackBar(
                               title: "Error",
-                              message: "Registration cannot proceed without agreeing to our terms and conditions.",
+                              message:
+                                  "Registration cannot proceed without agreeing to our terms and conditions.",
                               isSuccess: false,
                             );
                           },

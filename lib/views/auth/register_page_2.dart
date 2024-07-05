@@ -24,13 +24,8 @@ class RegisterPage2 extends StatelessWidget {
             ),
             onPressed: () => Navigator.of(context).pop(),
           )),
+      backgroundColor: MyTheme.colorBackground,
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/background_auth_screen.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
         padding: const EdgeInsets.symmetric(horizontal: 25),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/views/shop/public_shop_page.dart';
 import 'package:get/get.dart';
@@ -114,45 +115,35 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               height: MyTheme.marginRegular,
             ),
             Visibility(
-              visible: false,
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: MyTheme.marginSmall,
-                  right: MyTheme.marginSmall,
-                  bottom: MyTheme.marginExtraSmall,
-                ),
-                child: MaterialButton(
-                  onPressed: () {
-                    Get.to(() => const PublicShopPage());
-                  },
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  minWidth: double.infinity,
-                  height: 45,
-                  color: MyTheme.colorPrimary,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        "assets/icons/ic_shopping_bag.png",
-                        width: 20,
-                        height: 20,
-                        color: MyTheme.white,
-                      ),
-                      SizedBox(
-                        width: MyTheme.marginSmall,
-                      ),
-                      Text(
-                        "Shop genofax® products".toUpperCase(),
-                        style: TextStyle(
-                          color: MyTheme.white,
-                          fontSize: MyTheme.textSizeSmall,
-                        ),
-                      ),
-                    ],
+              visible: !Variables.isUserFromUSA,
+              child: MaterialButton(
+                elevation: 0,
+                hoverElevation: 0,
+                focusElevation: 0,
+                highlightElevation: 0,
+                onPressed: () {
+                  Get.to(() => const PublicShopPage());
+                },
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    MyTheme.cornerRadiusRegular,
                   ),
                 ),
+                minWidth: 150,
+                color: MyTheme.colorMenuBackground,
+                child: Text(
+                  "Shop Now",
+                  style: textStyleSmall.copyWith(
+                    color: MyTheme.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+            Visibility(
+              visible: !Variables.isUserFromUSA,
+              child: SizedBox(
+                height: MyTheme.marginExtraLarge,
               ),
             ),
             Padding(
@@ -222,7 +213,9 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
       margin: const EdgeInsets.only(right: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: currentIndex == index ? MyTheme.colorPrimary : MyTheme.colorViewBackground,
+        color: currentIndex == index
+            ? MyTheme.colorPrimary
+            : MyTheme.colorViewBackground,
       ),
     );
   }

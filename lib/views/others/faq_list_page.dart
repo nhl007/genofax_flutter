@@ -119,7 +119,7 @@ class _FaqListPageState extends State<FaqListPage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
-            "assets/icons/ic_empty.png",
+            "assets/icons/ic_no_data.png",
             height: 120,
             width: 120,
           ),

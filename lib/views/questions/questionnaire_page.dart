@@ -1677,6 +1677,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               children: [
                 Expanded(
                   child: Container(
+                    margin: EdgeInsets.only(
+                      bottom: MyTheme.marginSmall,
+                    ),
                     decoration: BoxDecoration(
                       color: MyTheme.white,
                       border: Border.all(
@@ -1702,12 +1705,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
                 if (index == _multipleLineControllers.length - 1 &&
                     _showPlusButton)
-                  IconButton(
-                    icon: Icon(
-                      Icons.add_circle_outline,
-                      color: MyTheme.colorPrimary,
-                    ),
-                    onPressed: () {
+                  GestureDetector(
+                    onTap: () {
                       setState(() {
                         if (_multipleLineControllers.length < 10) {
                           _multipleLineControllers.add(TextEditingController());
@@ -1716,20 +1715,36 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         }
                       });
                     },
+                    child: Padding(
+                      padding: EdgeInsets.all(
+                        MyTheme.marginExtraSmall,
+                      ),
+                      child: Image.asset(
+                        "assets/icons/ic_faq_expand.png",
+                        height: 20,
+                        width: 20,
+                      ),
+                    ),
                   ),
                 if (index != 0)
-                  IconButton(
-                    icon: Icon(
-                      Icons.close,
-                      color: MyTheme.colorDanger,
-                    ),
-                    onPressed: () {
+                  GestureDetector(
+                    onTap: () {
                       setState(() {
                         _multipleLineControllers.removeAt(index);
                         _showPlusButton = _multipleLineControllers.length < 10;
                       });
                     },
-                  ),
+                    child: Padding(
+                      padding: EdgeInsets.all(
+                        MyTheme.marginExtraSmall,
+                      ),
+                      child: Image.asset(
+                        "assets/icons/ic_remove_rounded.png",
+                        height: 20,
+                        width: 20,
+                      ),
+                    ),
+                  )
               ],
             );
           }).toList(),
