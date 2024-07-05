@@ -12,6 +12,7 @@ import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/custom_stack.dart';
 import 'package:genofax_flutter/views/questions/answer_submitted_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
+import 'package:genofax_flutter/widgets/progressbar_with_text.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -182,6 +183,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               ),
                             ],
                           ),
+                        ),
+                        SizedBox(
+                          height: MyTheme.marginRegular,
+                        ),
+                        ProgressbarWithText(
+                          percentage:
+                              (currentQuestionPos / totalQuestions) * 100,
                         ),
                         SizedBox(
                           height: MyTheme.marginRegular,
