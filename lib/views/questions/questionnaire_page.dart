@@ -14,7 +14,6 @@ import 'package:genofax_flutter/views/questions/answer_submitted_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:toggle_switch/toggle_switch.dart';
 
 import '../../controller/questionnaire_controller.dart';
 import '../../widgets/input_field.dart';
@@ -126,41 +125,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              SizedBox(
-                height: MyTheme.marginRegular,
-              ),
-              CustomCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.questionModule.name,
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginExtraSmall,
-                    ),
-                    Text(
-                      widget.questionModule.shortDetails,
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginExtraSmall,
-                    ),
-                    Text(
-                      widget.questionModule.details,
-                      style: textStyleSmall,
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: MyTheme.marginRegular,
-              ),
               GetX<QuestionnaireController>(
                 builder: (controller) {
                   var questionList = questionnaireController.questionnaireList;
@@ -187,6 +151,41 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        SizedBox(
+                          height: MyTheme.marginRegular,
+                        ),
+                        CustomCard(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                widget.questionModule.name,
+                                style: textStyleRegular.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              SizedBox(
+                                height: MyTheme.marginExtraSmall,
+                              ),
+                              Text(
+                                widget.questionModule.shortDetails,
+                                style: textStyleSmall.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              SizedBox(
+                                height: MyTheme.marginExtraSmall,
+                              ),
+                              Text(
+                                widget.questionModule.details,
+                                style: textStyleSmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: MyTheme.marginRegular,
+                        ),
                         CustomCard(
                           padding: EdgeInsets.symmetric(
                             horizontal: MyTheme.marginSmall,
@@ -697,7 +696,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   ),
                   child: Text(
                     "Reprinted with permission from the Rome Foundation; all rights reserved.",
-                    style: textStyleSmall.copyWith(
+                    style: textStyleExtraSmall.copyWith(
                       fontStyle: FontStyle.italic,
                     ),
                     textAlign: TextAlign.center,
@@ -724,7 +723,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   ),
                   child: Text(
                     "Copyright (or ©) 2016 Rome Foundation, Inc. All Rights Reserved.",
-                    style: textStyleSmall.copyWith(
+                    style: textStyleExtraSmall.copyWith(
                       fontStyle: FontStyle.italic,
                     ),
                     textAlign: TextAlign.center,
@@ -759,29 +758,57 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       children: [
         Container(
           width: MediaQuery.of(context).size.width,
+          padding: EdgeInsets.all(
+            MyTheme.marginSmall,
+          ),
           decoration: BoxDecoration(
-            color: MyTheme.colorItemBackground,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(8.0),
+            color: MyTheme.white,
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.1,
             ),
           ),
-          child: Padding(
-            padding: EdgeInsets.all(MyTheme.marginSmall),
-            child: TextField(
-              keyboardType: TextInputType.text,
-              obscureText: false,
-              maxLines: 1,
-              style: textStyleRegular.copyWith(
-                color: MyTheme.colorTextDark,
-              ),
-              controller: firstNameEditingController,
-              onTap: () => firstNameEditingController.selection = TextSelection(
-                baseOffset: 0,
-                extentOffset: firstNameEditingController.value.text.length,
-              ),
-              decoration: const InputDecoration.collapsed(
-                hintText: "First name",
-              ),
+          child: TextField(
+            keyboardType: TextInputType.text,
+            obscureText: false,
+            maxLines: 1,
+            style: textStyleSmall,
+            controller: firstNameEditingController,
+            onTap: () => firstNameEditingController.selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: firstNameEditingController.value.text.length,
+            ),
+            decoration: const InputDecoration.collapsed(
+              hintText: "First name",
+            ),
+          ),
+        ),
+        SizedBox(
+          height: MyTheme.marginExtraSmall,
+        ),
+        Container(
+          padding: EdgeInsets.all(
+            MyTheme.marginSmall,
+          ),
+          decoration: BoxDecoration(
+            color: MyTheme.white,
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.1,
+            ),
+          ),
+          child: TextField(
+            keyboardType: TextInputType.text,
+            obscureText: false,
+            maxLines: 1,
+            style: textStyleSmall,
+            controller: middleNameEditingController,
+            onTap: () => middleNameEditingController.selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: middleNameEditingController.value.text.length,
+            ),
+            decoration: const InputDecoration.collapsed(
+              hintText: "Middle name",
             ),
           ),
         ),
@@ -790,57 +817,28 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
         Container(
           width: MediaQuery.of(context).size.width,
+          padding: EdgeInsets.all(
+            MyTheme.marginSmall,
+          ),
           decoration: BoxDecoration(
-            color: MyTheme.colorItemBackground,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(8.0),
+            color: MyTheme.white,
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.1,
             ),
           ),
-          child: Padding(
-            padding: EdgeInsets.all(MyTheme.marginSmall),
-            child: TextField(
-              keyboardType: TextInputType.text,
-              obscureText: false,
-              maxLines: 1,
-              style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
-              controller: middleNameEditingController,
-              onTap: () =>
-                  middleNameEditingController.selection = TextSelection(
-                baseOffset: 0,
-                extentOffset: middleNameEditingController.value.text.length,
-              ),
-              decoration: const InputDecoration.collapsed(
-                hintText: "Middle name",
-              ),
+          child: TextField(
+            keyboardType: TextInputType.text,
+            obscureText: false,
+            maxLines: 1,
+            style: textStyleSmall,
+            controller: lastNameEditingController,
+            onTap: () => lastNameEditingController.selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: lastNameEditingController.value.text.length,
             ),
-          ),
-        ),
-        SizedBox(
-          height: MyTheme.marginExtraSmall,
-        ),
-        Container(
-          width: MediaQuery.of(context).size.width,
-          decoration: BoxDecoration(
-            color: MyTheme.colorItemBackground,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(8.0),
-            ),
-          ),
-          child: Padding(
-            padding: EdgeInsets.all(MyTheme.marginSmall),
-            child: TextField(
-              keyboardType: TextInputType.text,
-              obscureText: false,
-              maxLines: 1,
-              style: textStyleRegular.copyWith(color: MyTheme.colorTextDark),
-              controller: lastNameEditingController,
-              onTap: () => lastNameEditingController.selection = TextSelection(
-                baseOffset: 0,
-                extentOffset: lastNameEditingController.value.text.length,
-              ),
-              decoration: const InputDecoration.collapsed(
-                hintText: "Last name",
-              ),
+            decoration: const InputDecoration.collapsed(
+              hintText: "Last name",
             ),
           ),
         ),
@@ -855,6 +853,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
     return Container(
       width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.symmetric(
+        horizontal: MyTheme.marginMedium,
+        vertical: MyTheme.marginSmall,
+      ),
       decoration: BoxDecoration(
         color: MyTheme.white,
         border: Border.all(
@@ -862,21 +864,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           width: 0.1,
         ),
       ),
-      child: Padding(
-        padding: EdgeInsets.all(MyTheme.marginMedium),
-        child: TextField(
-          keyboardType: TextInputType.text,
-          obscureText: false,
-          maxLines: 4,
-          style: textStyleSmall,
-          controller: answerEditingController,
-          onTap: () => answerEditingController.selection = TextSelection(
-            baseOffset: 0,
-            extentOffset: answerEditingController.value.text.length,
-          ),
-          decoration: const InputDecoration.collapsed(
-            hintText: "Please type your answer",
-          ),
+      child: TextField(
+        keyboardType: TextInputType.text,
+        obscureText: false,
+        maxLines: 4,
+        style: textStyleSmall,
+        controller: answerEditingController,
+        onTap: () => answerEditingController.selection = TextSelection(
+          baseOffset: 0,
+          extentOffset: answerEditingController.value.text.length,
+        ),
+        decoration: const InputDecoration.collapsed(
+          hintText: "Please type your answer",
         ),
       ),
     );
@@ -896,8 +895,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             width: 0.1,
           )),
       child: Padding(
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
+        padding: EdgeInsets.symmetric(
+          horizontal: MyTheme.marginMedium,
+          vertical: MyTheme.marginSmall,
         ),
         child: TextField(
           keyboardType: TextInputType.number,
@@ -945,6 +945,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       children: [
         Container(
           width: MediaQuery.of(context).size.width,
+          padding: EdgeInsets.symmetric(
+            horizontal: MyTheme.marginMedium,
+            vertical: MyTheme.marginSmall,
+          ),
           decoration: BoxDecoration(
             color: MyTheme.white,
             border: Border.all(
@@ -952,42 +956,44 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               width: 0.1,
             ),
           ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
+          child: DropdownButton(
+            padding: EdgeInsets.zero,
+            underline: const SizedBox(),
+            isExpanded: true,
+            isDense: true,
+            iconSize: 25,
+            icon: Icon(
+              Icons.keyboard_arrow_down_outlined,
+              color: MyTheme.colorSecondary,
             ),
-            child: DropdownButton(
-              underline: const SizedBox(),
-              isExpanded: true,
-              value: selectedItem,
-              hint: Text(
-                "Please select an option",
-                style: textStyleSmall.copyWith(
-                  color: MyTheme.colorHintText,
-                ),
+            value: selectedItem,
+            hint: Text(
+              "Please select an option",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorHintText,
               ),
-              items: questionItem.options.map((optionItem) {
-                return DropdownMenuItem(
-                  value: optionItem,
-                  child: Text(
-                    optionItem.title!,
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                );
-              }).toList(),
-              onChanged: (optionItem) {
-                setState(() {
-                  selectedItem = optionItem!;
-                  nextQuestionId = optionItem.nextQuestionId;
-                  answer = selectedItem!.title!;
-                  isFinished =
-                      !_hasNextQuestion(optionList.indexOf(selectedItem!));
-                  isQuestionsEnd = isFinished;
-                });
-              },
             ),
+            items: questionItem.options.map((optionItem) {
+              return DropdownMenuItem(
+                value: optionItem,
+                child: Text(
+                  optionItem.title!,
+                  style: textStyleSmall.copyWith(
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              );
+            }).toList(),
+            onChanged: (optionItem) {
+              setState(() {
+                selectedItem = optionItem!;
+                nextQuestionId = optionItem.nextQuestionId;
+                answer = selectedItem!.title!;
+                isFinished =
+                    !_hasNextQuestion(optionList.indexOf(selectedItem!));
+                isQuestionsEnd = isFinished;
+              });
+            },
           ),
         ),
         SizedBox(
@@ -1087,43 +1093,49 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
         Container(
           width: MediaQuery.of(context).size.width,
+          padding: EdgeInsets.symmetric(
+            horizontal: MyTheme.marginMedium,
+            vertical: MyTheme.marginSmall,
+          ),
           decoration: BoxDecoration(
-            color: MyTheme.colorItemBackground,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(8.0),
+            color: MyTheme.white,
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.1,
             ),
           ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
+          child: DropdownButton(
+            value: selectedItem,
+            underline: const SizedBox(),
+            isExpanded: true,
+            isDense: true,
+            iconSize: 25,
+            icon: Icon(
+              Icons.keyboard_arrow_down_outlined,
+              color: MyTheme.colorSecondary,
             ),
-            child: DropdownButton(
-              value: selectedItem,
-              underline: const SizedBox(),
-              isExpanded: true,
-              hint: Text(
-                "Please select an option",
-                style: textStyleRegular,
+            hint: Text(
+              "Please select an option",
+              style: textStyleSmall.copyWith(
+                color: MyTheme.colorHintText,
               ),
-              items: questionItem.options.map((optionItem) {
-                return DropdownMenuItem(
-                  value: optionItem,
-                  child: Text(
-                    optionItem.title!,
-                    style: textStyleRegular.copyWith(
-                      color: MyTheme.colorTextDark,
-                    ),
-                  ),
-                );
-              }).toList(),
-              onChanged: (optionItem) {
-                setState(() {
-                  selectedItem = optionItem!;
-                  nextQuestionId = optionItem.nextQuestionId;
-                  answer = selectedItem!.title!;
-                });
-              },
             ),
+            items: questionItem.options.map((optionItem) {
+              return DropdownMenuItem(
+                value: optionItem,
+                child: Text(
+                  optionItem.title!,
+                  style: textStyleSmall,
+                ),
+              );
+            }).toList(),
+            onChanged: (optionItem) {
+              setState(() {
+                selectedItem = optionItem!;
+                nextQuestionId = optionItem.nextQuestionId;
+                answer = selectedItem!.title!;
+              });
+            },
           ),
         ),
       ],
@@ -1140,6 +1152,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
     return Container(
       width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.symmetric(
+        horizontal: MyTheme.marginMedium,
+        vertical: MyTheme.marginSmall,
+      ),
       decoration: BoxDecoration(
         color: MyTheme.white,
         border: Border.all(
@@ -1147,38 +1163,39 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           width: 0.1,
         ),
       ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginMedium,
+      child: DropdownButton(
+        value: countrySelectedItem,
+        underline: const SizedBox(),
+        isExpanded: true,
+        isDense: true,
+        iconSize: 25,
+        icon: Icon(
+          Icons.keyboard_arrow_down_outlined,
+          color: MyTheme.colorSecondary,
         ),
-        child: DropdownButton(
-          value: countrySelectedItem,
-          underline: const SizedBox(),
-          isExpanded: true,
-          hint: Text(
-            "Please select an option",
-            style: textStyleSmall.copyWith(
-              color: MyTheme.colorHintText,
-            ),
+        hint: Text(
+          "Please select an option",
+          style: textStyleSmall.copyWith(
+            color: MyTheme.colorHintText,
           ),
-          items: Constants.countryList.map((optionItem) {
-            return DropdownMenuItem(
-              value: optionItem,
-              child: Text(
-                optionItem,
-                style: textStyleSmall.copyWith(
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            );
-          }).toList(),
-          onChanged: (optionItem) {
-            setState(() {
-              countrySelectedItem = optionItem;
-              answer = optionItem.toString();
-            });
-          },
         ),
+        items: Constants.countryList.map((optionItem) {
+          return DropdownMenuItem(
+            value: optionItem,
+            child: Text(
+              optionItem,
+              style: textStyleSmall.copyWith(
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          );
+        }).toList(),
+        onChanged: (optionItem) {
+          setState(() {
+            countrySelectedItem = optionItem;
+            answer = optionItem.toString();
+          });
+        },
       ),
     );
   }
@@ -1203,21 +1220,22 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: 70,
           decoration: BoxDecoration(
-            color: MyTheme.colorItemBackground,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(8.0),
+            color: MyTheme.white,
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.1,
             ),
           ),
           child: Padding(
-            padding: EdgeInsets.all(MyTheme.marginSmall),
+            padding: EdgeInsets.all(
+              MyTheme.marginSmall,
+            ),
             child: TextField(
               keyboardType: TextInputType.number,
               obscureText: false,
               maxLines: 1,
               textAlign: TextAlign.center,
-              style: textStyleRegular.copyWith(
-                color: MyTheme.colorTextDark,
-              ),
+              style: textStyleSmall,
               controller: feetEditingController,
               onTap: () => feetEditingController.selection = TextSelection(
                 baseOffset: 0,
@@ -1234,39 +1252,36 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
         Text(
           "Feet",
-          style: textStyleRegular,
+          style: textStyleSmall,
         ),
         SizedBox(
           width: MyTheme.marginMedium,
         ),
         Container(
           width: 70,
+          padding: EdgeInsets.all(
+            MyTheme.marginSmall,
+          ),
           decoration: BoxDecoration(
-            color: MyTheme.colorItemBackground,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(8.0),
+            color: MyTheme.white,
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.1,
             ),
           ),
-          child: Padding(
-            padding: EdgeInsets.all(
-              MyTheme.marginSmall,
+          child: TextField(
+            keyboardType: TextInputType.number,
+            obscureText: false,
+            maxLines: 1,
+            textAlign: TextAlign.center,
+            style: textStyleSmall,
+            controller: inchEditingController,
+            onTap: () => inchEditingController.selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: inchEditingController.value.text.length,
             ),
-            child: TextField(
-              keyboardType: TextInputType.number,
-              obscureText: false,
-              maxLines: 1,
-              textAlign: TextAlign.center,
-              style: textStyleRegular.copyWith(
-                color: MyTheme.colorTextDark,
-              ),
-              controller: inchEditingController,
-              onTap: () => inchEditingController.selection = TextSelection(
-                baseOffset: 0,
-                extentOffset: inchEditingController.value.text.length,
-              ),
-              decoration: const InputDecoration.collapsed(
-                hintText: "0 to 11",
-              ),
+            decoration: const InputDecoration.collapsed(
+              hintText: "0 to 11",
             ),
           ),
         ),
@@ -1275,59 +1290,49 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
         Text(
           "Inches",
-          style: textStyleRegular,
+          style: textStyleSmall,
         ),
       ],
     );
   }
 
   _getToggleLayout(QuestionItem questionItem, List<String> labels) {
-    answerType = labels[0].toLowerCase();
-    if (questionItem.answer != null) {
+    if (questionItem.answer != null && answerType.isEmpty) {
       answerEditingController.text = questionItem.answer!.answer;
 
       answerEditingController.text =
           questionItem.answer!.answer.replaceAll(RegExp("[^.0-9]"), "");
 
-      answerType =
-          questionItem.answer!.answer.replaceAll(RegExp("[^A-Za-z]"), "");
+      answerType = questionItem.answer!.answer
+          .replaceAll(RegExp("[^A-Za-z]"), "")
+          .toLowerCase();
+      if (!labels.contains(answerType.toUpperCase())) {
+        answerType = labels.first.toLowerCase();
+      }
+    } else if (answerType.isEmpty) {
+      answerType = labels.first.toLowerCase();
     }
 
-    return Column(
+    return Row(
       children: [
-        SizedBox(
-          height: MyTheme.marginSmall,
-        ),
-        ToggleSwitch(
-          minWidth: MediaQuery.of(context).size.width * 0.25,
-          initialLabelIndex: labels.indexOf(answerType.toUpperCase()),
-          totalSwitches: labels.length,
-          cornerRadius: 8,
-          labels: labels,
-          onToggle: (index) {
-            if (index != null) {
-              answerType = labels[index].toLowerCase();
-            }
-          },
-        ),
-        SizedBox(
-          height: MyTheme.marginRegular,
-        ),
-        Container(
-          width: MediaQuery.of(context).size.width,
-          decoration: BoxDecoration(
-            color: MyTheme.colorItemBackground,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(8.0),
+        Expanded(
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: MyTheme.marginMedium,
+              vertical: MyTheme.marginSmall,
             ),
-          ),
-          child: Padding(
-            padding: EdgeInsets.all(MyTheme.marginMedium),
+            decoration: BoxDecoration(
+              color: MyTheme.white,
+              border: Border.all(
+                color: MyTheme.colorSecondary,
+                width: 0.1,
+              ),
+            ),
             child: TextField(
               keyboardType: TextInputType.number,
               obscureText: false,
               maxLines: 1,
-              style: textStyleRegular,
+              style: textStyleSmall,
               controller: answerEditingController,
               onTap: () => answerEditingController.selection = TextSelection(
                   baseOffset: 0,
@@ -1337,7 +1342,51 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               ),
             ),
           ),
-        )
+        ),
+        SizedBox(
+          width: MyTheme.marginExtraSmall,
+        ),
+        Container(
+          height: 41,
+          padding: EdgeInsets.symmetric(
+            horizontal: MyTheme.marginMedium,
+            vertical: MyTheme.marginSmall,
+          ),
+          decoration: BoxDecoration(
+            color: MyTheme.white,
+            border: Border.all(
+              color: MyTheme.colorSecondary,
+              width: 0.1,
+            ),
+          ),
+          child: DropdownButton(
+            isDense: true,
+            padding: EdgeInsets.zero,
+            underline: const SizedBox(),
+            iconSize: 25,
+            icon: Icon(
+              Icons.keyboard_arrow_down_outlined,
+              color: MyTheme.colorSecondary,
+            ),
+            value: answerType,
+            items: labels.map((optionItem) {
+              return DropdownMenuItem(
+                value: optionItem.toLowerCase(),
+                child: Text(
+                  optionItem.toLowerCase(),
+                  style: textStyleSmall.copyWith(
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              );
+            }).toList(),
+            onChanged: (optionItem) {
+              setState(() {
+                answerType = optionItem!.toLowerCase();
+              });
+            },
+          ),
+        ),
       ],
     );
   }
@@ -1762,7 +1811,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
                 child: Text(
                   header,
-                  style: textStyleRegular,
+                  style: textStyleSmall,
                 ),
               ),
             ),
@@ -1781,7 +1830,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   color: MyTheme.colorCardBackground,
                   child: Text(
                     rowHeadingList[rowIndex],
-                    style: textStyleRegular,
+                    style: textStyleSmall,
                     maxLines: null,
                     overflow: TextOverflow.visible,
                   ),
