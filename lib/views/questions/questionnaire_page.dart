@@ -23,12 +23,14 @@ class QuestionnairePage extends StatefulWidget {
   final QuestionModuleItem questionModule;
   final int kitId;
   final String kitCode;
+  final bool isLastModule;
 
   const QuestionnairePage({
     Key? key,
     required this.questionModule,
     required this.kitId,
     required this.kitCode,
+    required this.isLastModule,
   }) : super(key: key);
 
   @override
@@ -2090,6 +2092,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               moduleId: widget.questionModule.id,
               kitId: widget.kitId,
               kitCode: widget.kitCode,
+              finishedModule: widget.questionModule.name,
+              isLastModule: widget.isLastModule,
             ));
       }
     } else {

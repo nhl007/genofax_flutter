@@ -10,12 +10,16 @@ class AnswerSubmittedPage extends StatefulWidget {
   final int moduleId;
   final int kitId;
   final String kitCode;
+  final String finishedModule;
+  final bool isLastModule;
 
   const AnswerSubmittedPage({
     super.key,
     required this.moduleId,
     required this.kitId,
     required this.kitCode,
+    required this.finishedModule,
+    required this.isLastModule,
   });
 
   @override
@@ -28,6 +32,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
   String? nextModuleName;
   int? nextModuleId;
   QuestionModuleItem? questionModule;
+  bool isLastModule = false;
 
   @override
   void initState() {
@@ -53,91 +58,112 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Image.asset(
-                  "assets/icons/ic_check_badge.png",
-                  color: MyTheme.colorPrimary,
-                  height: 200,
-                  width: 200,
+                Icon(
+                  Icons.check_circle,
+                  size: 120,
+                  color: MyTheme.colorSuccess,
                 ),
-                SizedBox(
-                  height: MyTheme.marginLarge,
+                const SizedBox(
+                  height: 50,
                 ),
-                Text(
-                  "Thank you for submitting your answers. We appreciate your completion of all the modules.",
-                  style: textStyleRegular.copyWith(
-                    color: MyTheme.colorTextDark,
-                  ),
+                RichText(
                   textAlign: TextAlign.center,
-                ),
-                SizedBox(
-                  height: MyTheme.marginExtraLarge,
-                ),
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
-                  child: Column(
+                  text: TextSpan(
                     children: [
-                      OutlinedButton(
-                        onPressed: () {
-                          Navigator.of(context).pop({'isSubmitted': true});
-                        },
-                        style: OutlinedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          side: BorderSide(
-                            width: 1.0,
-                            color: MyTheme.colorTextDark,
-                          ),
-                          minimumSize: const Size.fromHeight(45),
-                        ),
-                        child: Text(
-                          "Back to Modules",
-                          style: TextStyle(
-                            color: MyTheme.colorTextDark,
-                            fontSize: MyTheme.textSizeSmall,
-                          ),
+                      const TextSpan(
+                        text: "Thank you for completing ",
+                      ),
+                      TextSpan(
+                        text: widget.finishedModule,
+                        style: textStyleSmall.copyWith(
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                      SizedBox(
-                        height: MyTheme.marginSmall,
-                      ),
-                      MaterialButton(
-                        onPressed: () {
-                          if (nextModuleId == null && nextModuleName == null) {
-                            Navigator.of(context).pop({'isSubmitted': true});
-                          } else {
-                            Navigator.of(context).pop({'isSubmitted': true});
-                            Get.to(
-                              () => QuestionnairePage(
-                                questionModule: questionModule!,
-                                kitId: widget.kitId,
-                                kitCode: widget.kitCode,
-                              ),
-                            );
-                          }
-                        },
-                        elevation: 0,
+                      const TextSpan(
+                        text:
+                            ". Please proceed to answering the remaining modules.",
+                      )
+                    ],
+                    style: textStyleSmall,
+                  ),
+                ),
+                const SizedBox(
+                  height: 50,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: MaterialButton(
+                        elevation: MyTheme.cardElevationRegular,
                         hoverElevation: 0,
                         focusElevation: 0,
                         highlightElevation: 0,
-                        color: MyTheme.colorPrimary,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(
+                            MyTheme.cornerRadiusRegular,
+                          ),
                         ),
-                        minWidth: double.infinity,
-                        height: 45,
+                        color: MyTheme.colorTagBackground,
+                        onPressed: () {
+                          Navigator.of(context).pop({'isSubmitted': true});
+                        },
                         child: Text(
-                          "Goto Next Module",
-                          style: TextStyle(
-                            color: MyTheme.white,
-                            fontSize: MyTheme.textSizeSmall,
+                          "Back to Modules",
+                          textAlign: TextAlign.center,
+                          style: textStyleSmall.copyWith(
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                )
+                    ),
+                    Visibility(
+                      visible: !widget.isLastModule,
+                      child: SizedBox(
+                        width: MyTheme.marginRegular,
+                      ),
+                    ),
+                    Visibility(
+                      visible: !widget.isLastModule,
+                      child: Expanded(
+                        child: MaterialButton(
+                          elevation: MyTheme.cardElevationRegular,
+                          hoverElevation: 0,
+                          focusElevation: 0,
+                          highlightElevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              MyTheme.cornerRadiusRegular,
+                            ),
+                          ),
+                          onPressed: () {
+                            if (nextModuleId == null &&
+                                nextModuleName == null) {
+                              Navigator.of(context).pop({'isSubmitted': true});
+                            } else {
+                              Navigator.of(context).pop({'isSubmitted': true});
+                              Get.to(() => QuestionnairePage(
+                                    questionModule: questionModule!,
+                                    kitId: widget.kitId,
+                                    kitCode: widget.kitCode,
+                                    isLastModule: isLastModule,
+                                  ));
+                            }
+                          },
+                          color: MyTheme.colorMenuBackground,
+                          child: Text(
+                            "Go to Next Module",
+                            textAlign: TextAlign.center,
+                            style: textStyleSmall.copyWith(
+                              color: MyTheme.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           );
@@ -163,6 +189,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
         questionModule = mergedModules[index];
         nextModuleId = mergedModules[index].id;
         nextModuleName = mergedModules[index].name;
+        isLastModule = index == mergedModules.length - 1;
         break;
       }
     }

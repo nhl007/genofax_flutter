@@ -171,6 +171,10 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                             .mainModuleList[index],
                                         kitId: selectedKitId,
                                         kitCode: selectedKitCode,
+                                        isLastModule: index ==
+                                            questionnaireController
+                                                    .mainModuleList.length -
+                                                1,
                                       );
                                     },
                                   ));
@@ -236,11 +240,11 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               physics: const NeverScrollableScrollPhysics(),
                               padding: EdgeInsets.zero,
                               itemCount:
-                                  questionnaireController.mainModuleList.length,
+                                  questionnaireController.followupModuleList.length,
                               itemBuilder: (context, index) {
                                 return QuestionModuleItemWidget(
                                   questionModuleItem: questionnaireController
-                                      .mainModuleList[index],
+                                      .followupModuleList[index],
                                   onClicked: () {
                                     if (selectedKitId != 0 &&
                                         selectedKitCode.isNotEmpty) {
@@ -248,9 +252,13 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                         () => QuestionnairePage(
                                           questionModule:
                                               questionnaireController
-                                                  .mainModuleList[index],
+                                                  .followupModuleList[index],
                                           kitId: selectedKitId,
                                           kitCode: selectedKitCode,
+                                          isLastModule: index ==
+                                              questionnaireController
+                                                  .followupModuleList.length -
+                                                  1,
                                         ),
                                       );
                                     }
