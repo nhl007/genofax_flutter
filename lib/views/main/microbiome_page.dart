@@ -71,14 +71,17 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                     SizedBox(
                       height: MyTheme.marginRegular,
                     ),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(
-                        parent: AlwaysScrollableScrollPhysics(),
-                      ),
-                      child: Image.asset(
-                        "assets/images/phylum.png",
-                        height: 25,
+                    SizedBox(
+                      width: double.infinity,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(
+                          parent: AlwaysScrollableScrollPhysics(),
+                        ),
+                        child: Image.asset(
+                          "assets/images/phylum.png",
+                          height: 25,
+                        ),
                       ),
                     ),
                     _phylumListChart(),

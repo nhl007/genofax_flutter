@@ -22,7 +22,7 @@ class KitProgressItemWidget extends StatelessWidget {
     if (kitInfo.labProcessedAt != null) {
       progress += 10;
       popupText = "Report preparing";
-      paddingExtra = -105;
+      paddingExtra = 0;
     }
     if (kitInfo.resultPublishedAt != null) {
       progress += 10;
