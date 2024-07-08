@@ -1673,79 +1673,84 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           children: _multipleLineControllers.asMap().entries.map((entry) {
             final index = entry.key;
             final controller = entry.value;
-            return Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    margin: EdgeInsets.only(
-                      bottom: MyTheme.marginSmall,
-                    ),
-                    decoration: BoxDecoration(
-                      color: MyTheme.white,
-                      border: Border.all(
-                        color: MyTheme.colorSecondary,
-                        width: 0.1,
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom: MyTheme.marginSmall,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: MyTheme.white,
+                        border: Border.all(
+                          color: MyTheme.colorSecondary,
+                          width: 0.1,
+                        ),
                       ),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.all(
-                        MyTheme.marginSmall,
-                      ),
-                      child: TextField(
-                        obscureText: false,
-                        maxLines: 1,
-                        style: textStyleSmall,
-                        controller: controller,
-                        decoration: const InputDecoration.collapsed(
-                          hintText: "Type here",
+                      child: Padding(
+                        padding: EdgeInsets.all(
+                          MyTheme.marginSmall,
+                        ),
+                        child: TextField(
+                          obscureText: false,
+                          maxLines: 1,
+                          style: textStyleSmall,
+                          controller: controller,
+                          decoration: const InputDecoration.collapsed(
+                            hintText: "Type here",
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                if (index == _multipleLineControllers.length - 1 &&
-                    _showPlusButton)
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        if (_multipleLineControllers.length < 10) {
-                          _multipleLineControllers.add(TextEditingController());
+                  if (index == _multipleLineControllers.length - 1 &&
+                      _showPlusButton)
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          if (_multipleLineControllers.length < 10) {
+                            _multipleLineControllers
+                                .add(TextEditingController());
+                            _showPlusButton =
+                                _multipleLineControllers.length < 10;
+                          }
+                        });
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.all(
+                          MyTheme.marginExtraSmall,
+                        ),
+                        child: Image.asset(
+                          "assets/icons/ic_faq_expand.png",
+                          height: 20,
+                          width: 20,
+                        ),
+                      ),
+                    ),
+                  if (index != 0)
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _multipleLineControllers.removeAt(index);
                           _showPlusButton =
                               _multipleLineControllers.length < 10;
-                        }
-                      });
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.all(
-                        MyTheme.marginExtraSmall,
+                        });
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.all(
+                          MyTheme.marginExtraSmall,
+                        ),
+                        child: Image.asset(
+                          "assets/icons/ic_remove_rounded.png",
+                          height: 20,
+                          width: 20,
+                        ),
                       ),
-                      child: Image.asset(
-                        "assets/icons/ic_faq_expand.png",
-                        height: 20,
-                        width: 20,
-                      ),
-                    ),
-                  ),
-                if (index != 0)
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _multipleLineControllers.removeAt(index);
-                        _showPlusButton = _multipleLineControllers.length < 10;
-                      });
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.all(
-                        MyTheme.marginExtraSmall,
-                      ),
-                      child: Image.asset(
-                        "assets/icons/ic_remove_rounded.png",
-                        height: 20,
-                        width: 20,
-                      ),
-                    ),
-                  )
-              ],
+                    )
+                ],
+              ),
             );
           }).toList(),
         ),

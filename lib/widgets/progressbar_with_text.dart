@@ -42,7 +42,8 @@ class ProgressbarWithText extends StatelessWidget {
             ),
           ),
           Positioned(
-            left: percentage > 5 ? progressWidth / 2 : 2,
+            left: percentage > 5 ? (progressWidth / 2) - 5 : 2,
+            bottom: 2,
             child: Visibility(
               visible: percentage != 0,
               child: Text(
