@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/views/profile/phone_verification_page.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/input_field_with_icon.dart';
 import 'package:get/get.dart';
 
@@ -277,7 +278,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginSmall,
+              horizontal: MyTheme.marginMedium,
               vertical: MyTheme.marginExtraSmall,
             ),
             decoration: BoxDecoration(
@@ -536,30 +537,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   _headingCard(String title) {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
-          ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        child: Text(
-          title,
-          style: textStyleRegular.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+    return CustomCard(
+      child: Text(
+        title,
+        style: textStyleRegular.copyWith(
+          fontWeight: FontWeight.bold,
         ),
       ),
     );
@@ -614,12 +596,25 @@ class _EditProfilePageState extends State<EditProfilePage> {
             isEnabled: false,
             textEditingController: _phoneController,
             widget: authController.isPhoneVerified
-                ? Image.asset(
-                    "assets/icons/ic_check_badge.png",
-                    height: 24,
-                    width: 24,
-                    color: MyTheme.colorPrimary,
-                  )
+                ? Row(
+              children: [
+                Text(
+                  "Verified",
+                  style: textStyleSmall.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: MyTheme.colorSuccess,
+                  ),
+                ),
+                SizedBox(
+                  width: MyTheme.marginExtraSmall,
+                ),
+                Icon(
+                  Icons.check_circle,
+                  size: 18,
+                  color: MyTheme.colorSuccess,
+                )
+              ],
+            )
                 : GestureDetector(
                     onTap: () {
                       _requestOTP();
