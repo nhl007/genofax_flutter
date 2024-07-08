@@ -206,60 +206,41 @@ class _ProgressPageState extends State<ProgressPage> {
   }
 
   _buildKitStatusCard(KitInfo kitInfo) {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
-      child: Container(
-        decoration: BoxDecoration(
-          color: MyTheme.colorCardBackground,
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusRegular,
+    return CustomCard(
+      child: Row(
+        children: [
+          Text(
+            "Progress",
+            style: textStyleRegular.copyWith(
+              color: MyTheme.colorTextDark,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        width: double.infinity,
-        padding: EdgeInsets.all(
-          MyTheme.marginMedium,
-        ),
-        child: Row(
-          children: [
-            Text(
-              "Progress",
-              style: textStyleRegular.copyWith(
-                color: MyTheme.colorTextDark,
-                fontWeight: FontWeight.bold,
-              ),
+          const Spacer(),
+          Text(
+            kitInfo.progress,
+            style: textStyleExtraSmall.copyWith(
+              color: MyTheme.colorSecondary,
             ),
-            const Spacer(),
-            Text(
-              kitInfo.progress,
-              style: textStyleExtraSmall.copyWith(
-                color: MyTheme.colorSecondary,
-              ),
+          ),
+          SizedBox(
+            width: MyTheme.marginSmall,
+          ),
+          GestureDetector(
+            onTap: () {
+              if (kitInfo.resultPublishedAt != null) {
+                _navigationController.selectedNavigation.value = 0;
+              }
+            },
+            child: Icon(
+              Icons.keyboard_arrow_right,
+              size: 25,
+              color: kitInfo.resultPublishedAt != null
+                  ? MyTheme.colorSecondary
+                  : MyTheme.colorItemDisabled,
             ),
-            SizedBox(
-              width: MyTheme.marginSmall,
-            ),
-            GestureDetector(
-              onTap: () {
-                if (kitInfo.resultPublishedAt != null) {
-                  _navigationController.selectedNavigation.value = 0;
-                }
-              },
-              child: Icon(
-                Icons.keyboard_arrow_right,
-                size: 25,
-                color: kitInfo.resultPublishedAt != null
-                    ? MyTheme.colorSecondary
-                    : MyTheme.colorItemDisabled,
-              ),
-            )
-          ],
-        ),
+          )
+        ],
       ),
     );
   }
