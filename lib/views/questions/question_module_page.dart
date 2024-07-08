@@ -35,7 +35,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
   void initState() {
     super.initState();
     _loadKitList();
-    selectedKit = widget.kitInfo;
+    //selectedKit = widget.kitInfo;
   }
 
   @override

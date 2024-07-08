@@ -255,7 +255,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       colorText: isSuccess ? Colors.green : Colors.red,
       icon: isSuccess
           ? const Icon(
-              Icons.check_box_outlined,
+              Icons.check_circle,
               color: Colors.green,
             )
           : const Icon(
