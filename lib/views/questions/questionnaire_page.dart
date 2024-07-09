@@ -301,6 +301,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                     ? MyTheme.colorDisabledBackground
                                     : MyTheme.colorTagBackground,
                                 onPressed: () {
+                                  if (questionStack.isEmpty) return;
                                   setState(() {
                                     var questionId = questionStack.pop();
                                     var question = questionnaireController
