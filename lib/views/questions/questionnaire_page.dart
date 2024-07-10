@@ -1708,6 +1708,26 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       ),
                     ),
                   ),
+                  if (index != 0)
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _multipleLineControllers.removeAt(index);
+                          _showPlusButton =
+                              _multipleLineControllers.length < 10;
+                        });
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.all(
+                          MyTheme.marginExtraSmall,
+                        ),
+                        child: Image.asset(
+                          "assets/icons/ic_remove_rounded.png",
+                          height: 20,
+                          width: 20,
+                        ),
+                      ),
+                    ),
                   if (index == _multipleLineControllers.length - 1 &&
                       _showPlusButton)
                     GestureDetector(
@@ -1732,26 +1752,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         ),
                       ),
                     ),
-                  if (index != 0)
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _multipleLineControllers.removeAt(index);
-                          _showPlusButton =
-                              _multipleLineControllers.length < 10;
-                        });
-                      },
-                      child: Padding(
-                        padding: EdgeInsets.all(
-                          MyTheme.marginExtraSmall,
-                        ),
-                        child: Image.asset(
-                          "assets/icons/ic_remove_rounded.png",
-                          height: 20,
-                          width: 20,
-                        ),
-                      ),
-                    )
                 ],
               ),
             );
