@@ -1406,7 +1406,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _showDatePickerLayout(QuestionItem questionItem) {
     if (questionItem.answer != null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
-      _selectedDate = _selectedDate == null
+      _selectedDate = _selectedDate == null && answer.contains("-")
           ? DateFormat("yyyy-MM-dd").parse(answer)
           : DateTime.now();
     } else {
@@ -1806,14 +1806,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
-        if (!element.contains("->")) return;
-        var rowText = element.split("->")[0];
-        var columnText = element.split("->")[1];
-        if (!rowHeadingList.contains(rowText) ||
-            !colHeadingList.contains(columnText)) return;
-        tableAnswer[rowHeadingList.indexOf(rowText)]
-            [colHeadingList.indexOf(columnText)] = true;
-        answerItemList.add(element);
+        if (element.contains("->")) {
+          var rowText = element.split("->")[0];
+          var columnText = element.split("->")[1];
+          if (!rowHeadingList.contains(rowText) ||
+              !colHeadingList.contains(columnText)) return;
+          tableAnswer[rowHeadingList.indexOf(rowText)]
+              [colHeadingList.indexOf(columnText)] = true;
+          answerItemList.add(element);
+        }
       }
     } else if (tableAnswer.isEmpty) {
       tableAnswer = List.generate(rowHeadingList.length,
