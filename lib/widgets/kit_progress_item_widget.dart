@@ -15,17 +15,17 @@ class KitProgressItemWidget extends StatelessWidget {
     var paddingExtra = 0;
 
     if (kitInfo.partnerReceivedAt != null) {
-      progress += 10;
+      progress = 40;
       popupText = "Sequencing in process";
       paddingExtra = -35;
     }
     if (kitInfo.labProcessedAt != null) {
-      progress += 10;
+      progress = 50;
       popupText = "Report preparing";
       paddingExtra = 0;
     }
     if (kitInfo.resultPublishedAt != null) {
-      progress += 10;
+      progress = 60;
       popupText = "Report ready";
       paddingExtra = 5;
     }
@@ -80,7 +80,7 @@ class KitProgressItemWidget extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  left: ((MediaQuery.of(context).size.width - 100) * (progress / 60)),
+                  left: ((MediaQuery.of(context).size.width - 102) * (progress / 60)),
                   top: 3,
                   child: Image.asset(
                     "assets/icons/ic_dna_progress.png",

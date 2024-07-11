@@ -1157,7 +1157,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   _getCountryDropDown(QuestionItem questionItem) {
     if (questionItem.answer != null && countrySelectedItem == null) {
       answer = answer.isEmpty ? questionItem.answer!.answer : answer;
-      countrySelectedItem = questionItem.answer!.answer;
+      var answerPos = Constants.countryList.indexOf(answer);
+      if (!answerPos.isNegative) {
+        countrySelectedItem = Constants.countryList[answerPos];
+      }
     } else {
       countrySelectedItem.isBlank ?? Constants.countryList[0];
     }
