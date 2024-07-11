@@ -1888,6 +1888,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     child: Checkbox(
                       activeColor: MyTheme.colorPrimary,
                       value: tableAnswer[rowIndex][colIndex],
+                      side: BorderSide(
+                        color: MyTheme.colorTextDark,
+                        width: 1.0,
+                      ),
+                      shape: questionItem.maxSelect == null
+                          ? RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                3,
+                              ),
+                            )
+                          : const CircleBorder(),
                       onChanged: (value) {
                         var selectedNum = 0;
                         for (var element in tableAnswer[rowIndex]) {
