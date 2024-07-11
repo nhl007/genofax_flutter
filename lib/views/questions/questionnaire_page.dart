@@ -1532,6 +1532,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           value: optionMap[option.title!.trim()] ?? false,
           activeColor: MyTheme.colorPrimary,
           dense: true,
+          side: BorderSide(
+            color: selectedItem?.extraInfo == "deselector" &&
+                    selectedItem?.title != option.title
+                ? MyTheme.colorItemDisabled
+                : MyTheme.colorTextDark,
+            width: 1.0,
+          ),
           onChanged: (bool? isChecked) {
             setState(() {
               if (isChecked! && option.extraInfo == "deselector") {
@@ -1632,8 +1639,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           title: Text(
             option.title!,
             style: textStyleSmall.copyWith(
-              color: selectedItem?.extraInfo == "deselector"
-                  ? MyTheme.colorTextLight
+              color: selectedItem?.extraInfo == "deselector" &&
+                      selectedItem?.title != option.title
+                  ? MyTheme.colorItemDisabled
                   : MyTheme.colorTextDark,
             ),
           ),
