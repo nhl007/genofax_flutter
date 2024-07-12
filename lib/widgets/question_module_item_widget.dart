@@ -18,47 +18,52 @@ class QuestionModuleItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onClicked,
-      child: CustomCard(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    questionModuleItem.name,
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.w700,
+      child: Container(
+        margin: EdgeInsets.only(
+          bottom: MyTheme.marginMedium,
+        ),
+        child: CustomCard(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      questionModuleItem.name,
+                      style: textStyleSmall.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  Text(
-                    questionModuleItem.details,
-                    style: textStyleExtraSmall,
-                  )
-                ],
+                    Text(
+                      questionModuleItem.details,
+                      style: textStyleExtraSmall,
+                    )
+                  ],
+                ),
               ),
-            ),
-            SizedBox(
-              width: MyTheme.marginSmall,
-            ),
-            Container(
-              width: 25,
-              height: 25,
-              decoration: BoxDecoration(
-                color: MyTheme.colorAverage,
-                shape: BoxShape.circle,
+              SizedBox(
+                width: MyTheme.marginSmall,
               ),
-              child: Icon(
-                questionModuleItem.is_answered
-                    ? Icons.check
-                    : Icons.arrow_forward_ios,
-                size: 16,
-                color: MyTheme.white,
-              ),
-            )
-          ],
+              Container(
+                width: 25,
+                height: 25,
+                decoration: BoxDecoration(
+                  color: MyTheme.colorAverage,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  questionModuleItem.is_answered
+                      ? Icons.check
+                      : Icons.arrow_forward_ios,
+                  size: 16,
+                  color: MyTheme.white,
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

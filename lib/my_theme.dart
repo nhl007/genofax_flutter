@@ -45,6 +45,12 @@ class MyTheme {
   static Color colorSafe = const Color(0xFFC5F5FF);
   static Color colorExcellent = const Color(0xFF115D59);
 
+  // Bacterial function color
+  static Color colorPhylum = const Color(0xFFFAFAFA);
+  static Color colorPercentile = const Color(0xFFC5F5FF);
+  static Color colorPopulationMean = const Color(0xFFD7F7FF);
+  static Color colorStatus = const Color(0xFFE2E2E2);
+
   static var phylumChartColors = [
     const Color(0xFF115D59),
     const Color(0xFF118173),
@@ -94,7 +100,7 @@ class MyTheme {
   static double marginExtraLarge = 35.0;
 
   // Corner Radius
-  static double cornerRadiusRegular = 5.0;
+  static double cornerRadiusRegular = 8.0;
   static double cornerRadiusLarge = 8.0;
 
   // Elevation

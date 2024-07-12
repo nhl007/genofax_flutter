@@ -4,6 +4,7 @@ import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/faq_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/views/kit/report/bacterial_function_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/dashboard_gauge_card.dart';
 import 'package:genofax_flutter/widgets/report_status_item.dart';
@@ -330,13 +331,18 @@ class _HomePageState extends State<HomePage> {
                                 ],
                               ),
                             ),
-                            /*Text(
-                              "Learn more",
-                              style: textStyleSmall.copyWith(
-                                color: MyTheme.colorSecondary,
-                                fontWeight: FontWeight.bold,
+                            GestureDetector(
+                              onTap: () {
+                                Get.to(const BacterialFunctionPage());
+                              },
+                              child: Text(
+                                "Learn more",
+                                style: textStyleSmall.copyWith(
+                                  color: MyTheme.colorSecondary,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            )*/
+                            )
                           ],
                         ),
                       ),
