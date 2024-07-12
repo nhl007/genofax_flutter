@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
-import 'package:genofax_flutter/views/kit/nutrition_report_details_page.dart';
 import 'package:genofax_flutter/views/others/reference_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_item_widget.dart';
 import 'package:get/get.dart';
 import '../../my_theme.dart';
 import '../../widgets/report_item_widget.dart';
-import '../kit/kit_report_details_page.dart';
+import '../kit/report/kit_report_details_page.dart';
+import '../kit/report/nutrition_report_details_page.dart';
 
 class ScorePage extends StatefulWidget {
   const ScorePage({Key? key}) : super(key: key);

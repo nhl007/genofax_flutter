@@ -4,7 +4,6 @@ import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/faq_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/dashboard_gauge_card.dart';
 import 'package:genofax_flutter/widgets/report_status_item.dart';
@@ -18,6 +17,7 @@ import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
 import '../../utils/variables.dart';
 import '../intro/onboarding_page.dart';
+import '../kit/report/kit_report_download_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:get/get.dart';
 
-import '../../controller/faq_controller.dart';
-import '../../controller/kit_controller.dart';
-import '../../model/nutrition_page_response.dart';
-import '../../widgets/faq_item_widget.dart';
-import '../../widgets/supplement_item_vertical_widget.dart';
+import '../../../controller/faq_controller.dart';
+import '../../../controller/kit_controller.dart';
+import '../../../model/nutrition_page_response.dart';
+import '../../../widgets/faq_item_widget.dart';
+import '../../../widgets/supplement_item_vertical_widget.dart';
 
 class SupplementPage extends StatefulWidget {
   const SupplementPage({Key? key}) : super(key: key);

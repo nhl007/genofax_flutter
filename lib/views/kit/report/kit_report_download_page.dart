@@ -5,8 +5,8 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
-import '../../repository/kit_repository.dart';
-import '../../widgets/input_field.dart';
+import '../../../repository/kit_repository.dart';
+import '../../../widgets/input_field.dart';
 
 class KitReportDownloadPage extends StatefulWidget {
   const KitReportDownloadPage({Key? key}) : super(key: key);

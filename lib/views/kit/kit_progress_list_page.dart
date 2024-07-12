@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/views/kit/kit_report_download_page.dart';
+import 'package:genofax_flutter/views/kit/report/kit_report_download_page.dart';
 import 'package:genofax_flutter/views/questions/question_module_page.dart';
 import 'package:get/get.dart';
 

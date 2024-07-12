@@ -8,8 +8,8 @@ import 'package:genofax_flutter/widgets/gradient_progressbar.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../controller/kit_controller.dart';
-import '../../widgets/food_item_vertical_widget.dart';
+import '../../../controller/kit_controller.dart';
+import '../../../widgets/food_item_vertical_widget.dart';
 
 class NutritionReportDetailsPage extends StatefulWidget {
   final FoodAndNutrition reportItem;

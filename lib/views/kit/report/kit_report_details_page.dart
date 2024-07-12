@@ -6,7 +6,7 @@ import 'package:genofax_flutter/views/others/reference_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
-import '../../widgets/progressbar/segmented_progressbar_labeled.dart';
+import '../../../widgets/progressbar/segmented_progressbar_labeled.dart';
 
 class ReportDetailsPage extends StatefulWidget {
   final ReportItem reportItem;

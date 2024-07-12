@@ -1,28 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/widgets/food_item_vertical_widget.dart';
+import 'package:genofax_flutter/controller/kit_controller.dart';
+import 'package:genofax_flutter/widgets/bacteria_item_vertical_widget.dart';
 import 'package:get/get.dart';
 
-import '../../controller/faq_controller.dart';
-import '../../controller/kit_controller.dart';
-import '../../widgets/faq_item_widget.dart';
+import '../../../controller/faq_controller.dart';
+import '../../../my_theme.dart';
+import '../../../widgets/faq_item_widget.dart';
 
-class FoodPage extends StatefulWidget {
-  const FoodPage({Key? key}) : super(key: key);
+class ProbioticBacteriaPage extends StatefulWidget {
+  const ProbioticBacteriaPage({Key? key}) : super(key: key);
 
   @override
-  State<FoodPage> createState() => _FoodPageState();
+  State<ProbioticBacteriaPage> createState() => _ProbioticBacteriaPageState();
 }
 
-class _FoodPageState extends State<FoodPage> {
+class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
   var kitController = Get.put(KitController());
   var faqController = Get.put(FaqController());
-  var isCollapsed = true;
 
   @override
   void initState() {
     super.initState();
-    faqController.fetchFaqList(type: "foods");
+    kitController.fetchBacteriaList();
+    faqController.fetchFaqList(type: "bacteria");
   }
 
   @override
@@ -50,7 +50,7 @@ class _FoodPageState extends State<FoodPage> {
                       children: [
                         const Icon(Icons.keyboard_arrow_left),
                         Text(
-                          "Foods",
+                          "Probiotic Bacteria",
                           style: TextStyle(
                             fontSize: MyTheme.textSizeExtraLarge,
                             color: MyTheme.colorTextDark,
@@ -61,7 +61,7 @@ class _FoodPageState extends State<FoodPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: MyTheme.marginLarge,
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
@@ -69,7 +69,7 @@ class _FoodPageState extends State<FoodPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Foods for Thriving Microbiome",
+                        "Beneficial bacteria in your gut",
                         style: textStyleHeadingSmall,
                       ),
                       SizedBox(
@@ -82,20 +82,40 @@ class _FoodPageState extends State<FoodPage> {
                         height: MyTheme.marginSmall,
                       ),
                       Text(
-                        "Foods have strong influence on reshaping the gut microbiome since specific foods increase the growth of probiotic bacteria or decrease the pathogenic bacteria. The presence or absence of certain bacteria indicates which foods are utilized by your gut bacteria and hence, allow us to infer the food recommendations for your to improve your Gut Status™ scores.",
+                        "Your gut is full of good or beneficial bacteria  playing critical roles in food digestion, stimulating immune system, synthesizing essential metabolites etc. It’s important to have a balanced gut microbiome with plenty of beneficial bacteria. Here is the list of beneficial bacteria in your gut and their abundances indicated as Low, Average and High based on the expected abundances in healthy individuals.",
                         style: textStyleRegular,
                       ),
                       SizedBox(
                         height: MyTheme.marginRegular,
                       ),
-                      Text(
-                        "Certain foods can help to reduce symptoms of gastrointestinal and metabolic disorders through promoting the growth of beneficial bacteria. Here are some of good foods for you to choose from.",
-                        style: textStyleRegular.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Image.asset(
+                            "assets/icons/ic_list.png",
+                            height: 18,
+                            width: 18,
+                          ),
+                          SizedBox(
+                            width: MyTheme.marginSmall,
+                          ),
+                          Expanded(
+                            child: Text(
+                              "List of probiotic and beneficial bacteria",
+                              style: textStyleTitle,
+                            ),
+                          ),
+                        ],
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: MyTheme.marginMedium,
+                      ),
+                      Text(
+                        "High levels of beneficial and probiotic bacteria maintain vitamin and butyrate synthesis, support immune health, and help protect against inflammation.",
+                        style: textStyleRegular,
+                      ),
+                      SizedBox(
+                        height: MyTheme.marginMedium,
                       ),
                     ],
                   ),
@@ -104,56 +124,20 @@ class _FoodPageState extends State<FoodPage> {
             ),
           ),
           SliverToBoxAdapter(
-            child: Card(
-              color: MyTheme.white,
-              elevation: 3,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: MyTheme.marginSmall,
-                  horizontal: MyTheme.marginRegular,
-                ),
-                child: Column(
-                  children: [
-                    GetX<KitController>(
-                      builder: (controller) {
-                        return ListView.builder(
-                          padding: EdgeInsets.zero,
-                          shrinkWrap: true,
-                          physics: const ScrollPhysics(),
-                          itemCount: isCollapsed
-                              ? kitController.foodList.length > 5
-                                  ? 5
-                                  : kitController.foodList.length
-                              : kitController.foodList.length,
-                          itemBuilder: (context, index) {
-                            return FoodItemVerticalWidget(
-                              food: kitController.foodList[index],
-                            );
-                          },
-                        );
-                      },
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          isCollapsed = !isCollapsed;
-                        });
-                      },
-                      child: Container(
-                        width: MediaQuery.of(context).size.width,
-                        padding: EdgeInsets.all(MyTheme.marginSmall),
-                        child: Text(
-                          isCollapsed ? "See more" : "See less",
-                          style: textStyleRegular.copyWith(
-                            color: MyTheme.colorSecondary,
-                          ),
-                          textAlign: TextAlign.end,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            child: GetX<KitController>(
+              builder: (controller) {
+                return ListView.builder(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  physics: const ScrollPhysics(),
+                  itemCount: kitController.bacteriaList.length,
+                  itemBuilder: (context, index) {
+                    return BacteriaItemVerticalWidget(
+                      bacterium: kitController.bacteriaList[index],
+                    );
+                  },
+                );
+              },
             ),
           ),
           SliverList(
@@ -164,7 +148,7 @@ class _FoodPageState extends State<FoodPage> {
                 ),
                 Container(
                   margin: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginSmall,
+                    horizontal: MyTheme.marginExtraSmall,
                   ),
                   child: GetX<FaqController>(
                     builder: (controller) {
@@ -188,7 +172,7 @@ class _FoodPageState extends State<FoodPage> {
                 )
               ],
             ),
-          ),
+          )
         ],
       ),
     );

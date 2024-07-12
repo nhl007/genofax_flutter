@@ -9,7 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../controller/kit_controller.dart';
 import '../../widgets/others_kit_status_item_widget.dart';
 import '../kit/add_kit/add_kit_page.dart';
-import '../kit/kit_report_download_page.dart';
+import '../kit/report/kit_report_download_page.dart';
 import '../questions/question_module_page.dart';
 
 class MyKitsPage extends StatefulWidget {
