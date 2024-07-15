@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/widgets/bacterial_function.dart';
+import 'package:genofax_flutter/widgets/bacterial_function_widget.dart';
+import 'package:get/get.dart';
 
+import '../../../controller/kit_controller.dart';
 import '../../../widgets/custom_card.dart';
 
 class BacterialFunctionPage extends StatefulWidget {
@@ -12,6 +14,14 @@ class BacterialFunctionPage extends StatefulWidget {
 }
 
 class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
+  var kitController = Get.put(KitController());
+
+  @override
+  void initState() {
+    kitController.fetchBacterialFunctionList();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -192,6 +202,33 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
   }
 
   Widget _bacteriaList() {
-    return BacterialFunction();
+    return GetX<KitController>(
+      builder: (controller) {
+        return kitController.bacteriaFunctionList.isNotEmpty
+            ? ListView.builder(
+                padding: EdgeInsets.only(
+                  bottom: MyTheme.marginExtraLarge,
+                ),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: kitController.bacteriaFunctionList.length,
+                itemBuilder: (context, index) {
+                  return BacterialFunctionWidget(
+                    serialNo: index + 1,
+                    bacterialFunction: kitController.bacteriaFunctionList[index],
+                  );
+                },
+              )
+            : SizedBox(
+                width: context.width,
+                height: context.height * 0.7,
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: MyTheme.colorPrimary,
+                  ),
+                ),
+              );
+      },
+    );
   }
 }

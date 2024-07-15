@@ -100,7 +100,7 @@ class MyTheme {
   static double marginExtraLarge = 35.0;
 
   // Corner Radius
-  static double cornerRadiusRegular = 8.0;
+  static double cornerRadiusRegular = 6.0;
   static double cornerRadiusLarge = 8.0;
 
   // Elevation

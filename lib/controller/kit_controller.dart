@@ -1,3 +1,4 @@
+import 'package:genofax_flutter/model/bacteria_function.dart';
 import 'package:genofax_flutter/model/chart_data.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/model/phylum.dart';
@@ -21,6 +22,7 @@ class KitController extends GetxController {
 
   var supplementList = <Supplement>[].obs;
   var bacteriaList = <ProbioticBacterium>[].obs;
+  var bacteriaFunctionList = <BacteriaFunction>[].obs;
   var phylumList = <Phylum>[].obs;
   var foodList = <Food>[].obs;
   var gutHealthText = "".obs;
@@ -70,14 +72,18 @@ class KitController extends GetxController {
     processPhylumData();
   }
 
+  void fetchBacterialFunctionList() async {
+    var bacterialFunctionListResponse = await KitRepository().getBacterialFunctionListResponse();
+    bacteriaFunctionList.value = bacterialFunctionListResponse.data!;
+  }
+
   void fetchDashboardReport() async {
     var dashboardResponse = await KitRepository().getHomePageInfoResponse();
     dashboardCards.value = dashboardResponse.cards;
     healthScores.value = dashboardResponse.healthScores;
     functionalScores.value = dashboardResponse.functionalScores;
     bacteriaList.value = dashboardResponse.containingBacteria;
-    gutHealthText.value =
-        dashboardResponse.additionalReport.scoreSummaryText ?? "";
+    gutHealthText.value = dashboardResponse.additionalReport.scoreSummaryText ?? "";
   }
 
   void processPhylumData() {

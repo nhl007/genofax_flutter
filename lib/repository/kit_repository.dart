@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:ffi';
 
+import 'package:genofax_flutter/model/bacteria_function.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
 import 'package:genofax_flutter/model/phylum.dart';
 import 'package:http/http.dart' as http;
@@ -181,6 +183,17 @@ class KitRepository {
     Uri url = Uri.parse("${Constants.BASE_URL}/phylum");
     final response = await http.get(url, headers: authHeaders);
     return phylumListResponseFromJson(response.body);
+  }
+
+  Future<BacteriaFunctionResponse> getBacterialFunctionListResponse() async {
+    var authHeaders = {
+      "Accept": "*/*",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Variables.authToken}"
+    };
+    Uri url = Uri.parse("${Constants.BASE_URL}/bacterial-functions");
+    final response = await http.get(url, headers: authHeaders);
+    return bacterialFunctionResponseFromJson(response.body);
   }
 
   Future<http.Response> downloadReport({required String email}) async {

@@ -4,3 +4,9 @@ extension Capitalize on String {
     return replaceFirst(this[0], this[0].toUpperCase());
   }
 }
+
+extension StringExtensions on String {
+  String removeNewlinesAndExtraSpaces() {
+    return replaceAll('\n', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+  }
+}
