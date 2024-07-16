@@ -3,12 +3,45 @@ import 'dart:math' as math;
 
 import 'package:genofax_flutter/my_theme.dart';
 
-class GaugeChartWithImages extends StatelessWidget {
+class GaugeChartWithImages extends StatefulWidget {
   final num value;
   final String label;
 
-  const GaugeChartWithImages(
-      {super.key, required this.value, required this.label});
+  const GaugeChartWithImages({super.key, required this.value, required this.label});
+
+  @override
+  _GaugeChartWithImagesState createState() => _GaugeChartWithImagesState();
+}
+
+class _GaugeChartWithImagesState extends State<GaugeChartWithImages> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      duration: const Duration(
+        seconds: 1,
+      ),
+      vsync: this,
+    );
+
+    _animation = Tween<double>(begin: 0, end: widget.value.toDouble()).animate(_controller)
+      ..addListener(() {
+        setState(() {});
+      });
+
+    // Start the animation
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,24 +56,28 @@ class GaugeChartWithImages extends StatelessWidget {
           width: 200,
         ),
         // Rotating needle
-        Transform.rotate(
-          angle: (((86.5 * value / 100) + 50) / 100) * math.pi * 3 / 2 -
-              math.pi * 3 / 4,
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: Image.asset(
-              'assets/images/needle.png',
-              fit: BoxFit.contain,
-              height: 170,
-              width: 170,
-            ),
-          ),
+        AnimatedBuilder(
+          animation: _animation,
+          builder: (context, child) {
+            return Transform.rotate(
+              angle: (((86.5 * _animation.value / 100) + 50) / 100) * math.pi * 3 / 2 - math.pi * 3 / 4,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: Image.asset(
+                  'assets/images/needle.png',
+                  fit: BoxFit.contain,
+                  height: 170,
+                  width: 170,
+                ),
+              ),
+            );
+          },
         ),
         // Label
         Positioned(
           bottom: 40,
           child: Text(
-            label,
+            widget.label,
             style: textStyleSmall.copyWith(
               color: MyTheme.colorSecondary,
               fontWeight: FontWeight.w400,
