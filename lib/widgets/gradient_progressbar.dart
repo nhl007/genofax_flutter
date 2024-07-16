@@ -1,11 +1,53 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/my_theme.dart';
 
-import '../my_theme.dart';
-
-class GradientProgressbar extends StatelessWidget {
+class GradientProgressbar extends StatefulWidget {
   final num progress;
 
   const GradientProgressbar({super.key, required this.progress});
+
+  @override
+  _GradientProgressbarState createState() => _GradientProgressbarState();
+}
+
+class _GradientProgressbarState extends State<GradientProgressbar> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      duration: const Duration(
+        seconds: 1,
+      ),
+      vsync: this,
+    );
+
+    _animation = Tween<double>(begin: 0, end: widget.progress.toDouble()).animate(_controller)
+      ..addListener(() {
+        setState(() {});
+      });
+
+    // Start the animation
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant GradientProgressbar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.progress != widget.progress) {
+      _animation = Tween<double>(begin: oldWidget.progress.toDouble(), end: widget.progress.toDouble()).animate(_controller);
+      _controller.forward(from: 0);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,38 +84,43 @@ class GradientProgressbar extends StatelessWidget {
   }
 
   Widget _buildCircularIndicator(BuildContext context) {
-    return Positioned(
-      left: (MediaQuery.of(context).size.width - 118) * (progress / 100),
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: MyTheme.colorSecondary.withOpacity(0.60),
-          shape: BoxShape.circle,
-        ),
-        child: Center(
+    return AnimatedBuilder(
+      animation: _animation,
+      builder: (context, child) {
+        return Positioned(
+          left: (MediaQuery.of(context).size.width - 118) * (_animation.value / 100),
           child: Container(
-            width: 30,
-            height: 30,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
-              color: MyTheme.white,
+              color: MyTheme.colorSecondary.withOpacity(0.60),
               shape: BoxShape.circle,
-              border: Border.all(
-                color: MyTheme.colorSecondary,
-                width: 2.5,
-              ),
             ),
             child: Center(
-              child: Text(
-                progress.toString(),
-                style: textStyleExtraSmall.copyWith(
-                  color: MyTheme.colorAccent,
+              child: Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: MyTheme.white,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: MyTheme.colorSecondary,
+                    width: 2.5,
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    _animation.value.toStringAsFixed(0),
+                    style: textStyleExtraSmall.copyWith(
+                      color: MyTheme.colorAccent,
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

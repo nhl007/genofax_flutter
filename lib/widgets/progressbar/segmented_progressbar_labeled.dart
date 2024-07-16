@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/progressbar/segmented_progressbar_painter.dart';
 
-class SegmentedProgressBarLabeled extends StatelessWidget {
+class SegmentedProgressBarLabeled extends StatefulWidget {
   final num progress;
   final num lowMax;
   final num averageMax;
@@ -23,6 +23,49 @@ class SegmentedProgressBarLabeled extends StatelessWidget {
   });
 
   @override
+  _SegmentedProgressBarLabeledState createState() => _SegmentedProgressBarLabeledState();
+}
+
+class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabeled> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      duration: const Duration(
+        seconds: 1,
+      ),
+      vsync: this,
+    );
+
+    _animation = Tween<double>(begin: 0, end: widget.progress.toDouble()).animate(_controller)
+      ..addListener(() {
+        setState(() {});
+      });
+
+    // Start the animation
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant SegmentedProgressBarLabeled oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.progress != widget.progress) {
+      _animation = Tween<double>(begin: oldWidget.progress.toDouble(), end: widget.progress.toDouble()).animate(_controller);
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(children: [
       SizedBox(
@@ -35,12 +78,12 @@ class SegmentedProgressBarLabeled extends StatelessWidget {
                 child: CustomPaint(
                   size: const Size(double.infinity, 20),
                   painter: SegmentedProgressBarPainter(
-                    segment1End: lowMax,
-                    segment2End: averageMax,
-                    label1: label1,
-                    label2: label2,
-                    label3: label3,
-                    isReversed: isReversed,
+                    segment1End: widget.lowMax,
+                    segment2End: widget.averageMax,
+                    label1: widget.label1,
+                    label2: widget.label2,
+                    label3: widget.label3,
+                    isReversed: widget.isReversed,
                   ),
                 ),
               ),
@@ -59,48 +102,53 @@ class SegmentedProgressBarLabeled extends StatelessWidget {
   }
 
   Widget _buildCircularIndicator(BuildContext context) {
-    return Positioned(
-      left: (MediaQuery.of(context).size.width - 118) * (progress / 100),
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: _getColor().withOpacity(0.60),
-          shape: BoxShape.circle,
-        ),
-        child: Center(
+    return AnimatedBuilder(
+      animation: _animation,
+      builder: (context, child) {
+        return Positioned(
+          left: (MediaQuery.of(context).size.width - 118) * (_animation.value / 100),
           child: Container(
-            width: 30,
-            height: 30,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
-              color: MyTheme.white,
+              color: _getColor().withOpacity(0.60),
               shape: BoxShape.circle,
-              border: Border.all(
-                color: _getColor(),
-                width: 2.5,
-              ),
             ),
             child: Center(
-              child: Text(
-                progress.toString(),
-                style: textStyleExtraSmall.copyWith(
-                  color: MyTheme.colorAccent,
+              child: Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: MyTheme.white,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: _getColor(),
+                    width: 2.5,
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    _animation.value.toStringAsFixed(0),
+                    style: textStyleExtraSmall.copyWith(
+                      color: MyTheme.colorAccent,
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
   Color _getColor() {
-    if (progress <= lowMax) {
-      return !isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
-    } else if (lowMax < progress && progress <= averageMax) {
+    if (_animation.value <= widget.lowMax) {
+      return !widget.isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
+    } else if (widget.lowMax < _animation.value && _animation.value <= widget.averageMax) {
       return MyTheme.colorSafe;
     } else {
-      return !isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+      return !widget.isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
     }
   }
 }

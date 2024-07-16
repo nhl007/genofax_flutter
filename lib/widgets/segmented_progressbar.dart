@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 
-class SegmentedProgressbar extends StatelessWidget {
+class SegmentedProgressbar extends StatefulWidget {
   final num progress;
   final num lowMax;
   final num averageMax;
@@ -18,6 +18,40 @@ class SegmentedProgressbar extends StatelessWidget {
     this.segments = 100,
     this.borders = 10,
   });
+
+  @override
+  _SegmentedProgressbarState createState() => _SegmentedProgressbarState();
+}
+
+class _SegmentedProgressbarState extends State<SegmentedProgressbar> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      duration: const Duration(
+        seconds: 1,
+      ),
+      vsync: this,
+    );
+
+    _animation = Tween<double>(begin: 0, end: widget.progress.toDouble()).animate(_controller)
+      ..addListener(() {
+        setState(() {});
+      });
+
+    // Start the animation
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +74,7 @@ class SegmentedProgressbar extends StatelessWidget {
         child: Container(
           color: MyTheme.colorBackground, // Background color for the bar
           child: Row(
-            children: List.generate(segments, (index) {
+            children: List.generate(widget.segments, (index) {
               return Expanded(
                 child: Container(
                   height: 14,
@@ -60,7 +94,7 @@ class SegmentedProgressbar extends StatelessWidget {
         topLeft: Radius.circular(30.0),
         bottomLeft: Radius.circular(30.0),
       );
-    } else if (index == segments - 1) {
+    } else if (index == widget.segments - 1) {
       return const BorderRadius.only(
         topRight: Radius.circular(30.0),
         bottomRight: Radius.circular(30.0),
@@ -71,68 +105,73 @@ class SegmentedProgressbar extends StatelessWidget {
   }
 
   Widget _buildCircularIndicator(BuildContext context) {
-    return Positioned(
-      left: (MediaQuery.of(context).size.width - 118) * (progress / 100),
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: _getColor().withOpacity(0.60),
-          shape: BoxShape.circle,
-        ),
-        child: Center(
+    return AnimatedBuilder(
+      animation: _animation,
+      builder: (context, child) {
+        return Positioned(
+          left: (MediaQuery.of(context).size.width - 118) * (_animation.value / 100),
           child: Container(
-            width: 30,
-            height: 30,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
-              color: MyTheme.white,
+              color: _getColor().withOpacity(0.60),
               shape: BoxShape.circle,
-              border: Border.all(
-                color: _getColor(),
-                width: 2.5,
-              ),
             ),
             child: Center(
-              child: Text(
-                progress.toString(),
-                style: textStyleExtraSmall.copyWith(
-                  color: MyTheme.colorAccent,
+              child: Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: MyTheme.white,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: _getColor(),
+                    width: 2.5,
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    _animation.value.toStringAsFixed(0),
+                    style: textStyleExtraSmall.copyWith(
+                      color: MyTheme.colorAccent,
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
   Color _getSegmentColor(int index) {
-    double redThreshold = (lowMax / 100) * segments;
-    double greenThreshold = (averageMax / 100) * segments;
+    double redThreshold = (widget.lowMax / 100) * widget.segments;
+    double greenThreshold = (widget.averageMax / 100) * widget.segments;
 
     if (index < redThreshold) {
-      return !isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
+      return !widget.isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
     } else if (index < greenThreshold) {
       return MyTheme.colorSafe;
     } else {
-      return !isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+      return !widget.isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
     }
   }
 
   Color _getColor() {
-    if (progress <= lowMax) {
-      return !isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
-    } else if (lowMax < progress && progress <= averageMax) {
+    if (_animation.value <= widget.lowMax) {
+      return !widget.isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
+    } else if (widget.lowMax < _animation.value && _animation.value <= widget.averageMax) {
       return MyTheme.colorSafe;
     } else {
-      return !isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+      return !widget.isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
     }
   }
 
   Widget _buildBorderList() {
     return Positioned.fill(
       child: Row(
-        children: List.generate(borders, (index) {
+        children: List.generate(widget.borders, (index) {
           return Expanded(
             child: Container(
               height: 14,
