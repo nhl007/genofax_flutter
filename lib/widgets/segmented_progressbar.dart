@@ -159,9 +159,9 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
   }
 
   Color _getColor() {
-    if (_animation.value <= widget.lowMax) {
+    if (widget.progress <= widget.lowMax) {
       return !widget.isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
-    } else if (widget.lowMax < _animation.value && _animation.value <= widget.averageMax) {
+    } else if (widget.lowMax < widget.progress && widget.progress <= widget.averageMax) {
       return MyTheme.colorSafe;
     } else {
       return !widget.isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
