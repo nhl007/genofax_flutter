@@ -5,6 +5,7 @@ import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
+import 'package:genofax_flutter/views/others/contact_us_page.dart';
 import 'package:genofax_flutter/views/others/faq_category_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
@@ -145,9 +146,7 @@ class _MenuPageState extends State<MenuPage> {
     if (Platform.isAndroid || Platform.isIOS) {
       final appId = Platform.isAndroid ? 'com.genofax.app' : '1582401116';
       final url = Uri.parse(
-        Platform.isAndroid
-            ? "market://details?id=$appId"
-            : "https://apps.apple.com/au/app/genofax/id1659824945",
+        Platform.isAndroid ? "market://details?id=$appId" : "https://apps.apple.com/au/app/genofax/id1659824945",
       );
       launchUrl(
         url,
@@ -179,9 +178,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Your Questionnaires",
               style: textStyleSmall.copyWith(
-                color: Variables.hasKit
-                    ? MyTheme.colorSecondary
-                    : MyTheme.colorItemDisabled,
+                color: Variables.hasKit ? MyTheme.colorSecondary : MyTheme.colorItemDisabled,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -198,9 +195,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Download Your Report",
               style: textStyleSmall.copyWith(
-                color: Variables.hasReport
-                    ? MyTheme.colorSecondary
-                    : MyTheme.colorItemDisabled,
+                color: Variables.hasReport ? MyTheme.colorSecondary : MyTheme.colorItemDisabled,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -305,7 +300,7 @@ class _MenuPageState extends State<MenuPage> {
           ),
           GestureDetector(
             onTap: () {
-              _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+              Get.to(const ContactUsPage());
             },
             child: Text(
               "Contact Support",

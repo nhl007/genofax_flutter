@@ -179,7 +179,7 @@ class _ScorePageState extends State<ScorePage> {
           Text(
             "Functions of microbiome",
             style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w700,
               color: MyTheme.colorMenuBackground,
             ),
           ),
