@@ -23,6 +23,7 @@ class KitController extends GetxController {
   var supplementList = <Supplement>[].obs;
   var bacteriaList = <ProbioticBacterium>[].obs;
   var bacteriaFunctionList = <BacteriaFunction>[].obs;
+  var healthScoreItem = <HealthReport>[].obs;
   var phylumList = <Phylum>[].obs;
   var foodList = <Food>[].obs;
   var gutHealthText = "".obs;
@@ -74,7 +75,8 @@ class KitController extends GetxController {
 
   void fetchBacterialFunctionList() async {
     var bacterialFunctionListResponse = await KitRepository().getBacterialFunctionListResponse();
-    bacteriaFunctionList.value = bacterialFunctionListResponse.data!;
+    bacteriaFunctionList.value = bacterialFunctionListResponse.phylumScore;
+    healthScoreItem.add(bacterialFunctionListResponse.healthReport);
   }
 
   void fetchDashboardReport() async {

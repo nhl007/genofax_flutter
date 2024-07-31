@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/bacterial_function_widget.dart';
 import 'package:get/get.dart';
@@ -104,40 +105,52 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
   }
 
   Widget _abundantBacterialCard() {
-    return CustomCard(
-      child: Column(
-        children: [
-          Text(
-            "YOUR TOP 5 MOST ABUNDANT BACTERIAL PHYLA",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.w700,
+    return GetX<KitController>(builder: (controller) {
+      return CustomCard(
+        child: Column(
+          children: [
+            Text(
+              "YOUR TOP 5 MOST ABUNDANT BACTERIAL PHYLA",
+              style: textStyleRegular.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-          SizedBox(
-            height: MyTheme.marginSmall,
-          ),
-          CustomCard(
-            backgroundColor: MyTheme.colorTagBackground,
-            child: Text(
-              "Does your sample have a high abundance of any phylum? Yes",
-              textAlign: TextAlign.center,
-              style: textStyleSmall,
+            SizedBox(
+              height: MyTheme.marginSmall,
             ),
-          ),
-          SizedBox(
-            height: MyTheme.marginMedium,
-          ),
-          CustomCard(
-            backgroundColor: MyTheme.colorTagBackground,
-            child: Text(
-              "Does your sample have a low abundance of any phylum? Yes",
-              textAlign: TextAlign.center,
-              style: textStyleSmall,
+            CustomCard(
+              backgroundColor: MyTheme.colorTagBackground,
+              child: Html(
+                data: kitController.healthScoreItem.isEmpty ? "" : kitController.healthScoreItem.first.highPhylumStatus,
+                style: {
+                  "body": htmlTextStyle.copyWith(
+                    fontSize: FontSize(
+                      MyTheme.textSizeSmall,
+                    ),
+                  ),
+                },
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+            SizedBox(
+              height: MyTheme.marginMedium,
+            ),
+            CustomCard(
+              backgroundColor: MyTheme.colorTagBackground,
+              child: Html(
+                data: kitController.healthScoreItem.isEmpty ? "" : kitController.healthScoreItem.first.lowPhylumStatus,
+                style: {
+                  "body": htmlTextStyle.copyWith(
+                    fontSize: FontSize(
+                      MyTheme.textSizeSmall,
+                    ),
+                  ),
+                },
+              ),
+            ),
+          ],
+        ),
+      );
+    });
   }
 
   Widget _bacterialLegends() {
