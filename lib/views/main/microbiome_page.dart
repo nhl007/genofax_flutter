@@ -9,13 +9,13 @@ import 'package:genofax_flutter/widgets/food_item_widget.dart';
 import 'package:genofax_flutter/widgets/supplement_item_widget.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../model/chart_data.dart';
 import '../../model/nutrition_page_response.dart';
 import '../../repository/kit_repository.dart';
 import '../../widgets/tree/tree_diagram.dart';
+import '../others/contact_us_page.dart';
 
 class MicrobiomePage extends StatefulWidget {
   const MicrobiomePage({Key? key}) : super(key: key);
@@ -52,8 +52,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
       ),
       backgroundColor: MyTheme.colorBackground,
       body: CustomScrollView(
-        physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics()),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           SliverList(
             delegate: SliverChildListDelegate([
@@ -128,9 +127,11 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       height: MyTheme.marginRegular,
                     ),
                     _phylumListWithGenera(),
-                    ContactUsCard(onTap: () {
-                      _launchUrl(Uri.parse("https://genofax.com/contact-us"));
-                    }),
+                    ContactUsCard(
+                      onTap: () {
+                        Get.to(() => const ContactUsPage());
+                      },
+                    ),
                     SizedBox(
                       height: MyTheme.marginRegular,
                     ),
@@ -147,12 +148,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   buildSupplementList(context) {
     if (_supplementList.isEmpty) {
       _supplementList.add(
-        Supplement(
-            id: 0,
-            name: "Not Recommended",
-            capsule_count: "",
-            benefits: "",
-            descriptions: ""),
+        Supplement(id: 0, name: "Not Recommended", capsule_count: "", benefits: "", descriptions: ""),
       );
     }
     return Scrollbar(
@@ -271,10 +267,8 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                         ),
                       ),
                     ),
-                    placeholder: (context, url) =>
-                        Image.asset("assets/images/image_placeholder.png"),
-                    errorWidget: (context, url, error) =>
-                        Image.asset("assets/images/image_placeholder.png"),
+                    placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
+                    errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
                   ),
                 ),
                 SizedBox(
@@ -439,8 +433,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                     textStyle: textStyleExtraSmall,
                   ),
                   pointColorMapper: (ChartData data, _) => data.pointColor,
-                  dataLabelMapper: (ChartData data, _) =>
-                      "${data.x} : ${data.text}",
+                  dataLabelMapper: (ChartData data, _) => "${data.x} : ${data.text}",
                 )
               ],
             ),
@@ -448,11 +441,5 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         }
       },
     );
-  }
-
-  Future<void> _launchUrl(url) async {
-    if (!await launchUrl(url)) {
-      throw 'Could not launch $url';
-    }
   }
 }

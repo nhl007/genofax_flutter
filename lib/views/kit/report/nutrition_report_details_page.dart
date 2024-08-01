@@ -6,24 +6,21 @@ import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/gradient_progressbar.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../controller/kit_controller.dart';
 import '../../../widgets/food_item_vertical_widget.dart';
+import '../../others/contact_us_page.dart';
 
 class NutritionReportDetailsPage extends StatefulWidget {
   final FoodAndNutrition reportItem;
 
-  const NutritionReportDetailsPage({Key? key, required this.reportItem})
-      : super(key: key);
+  const NutritionReportDetailsPage({Key? key, required this.reportItem}) : super(key: key);
 
   @override
-  State<NutritionReportDetailsPage> createState() =>
-      _NutritionReportDetailsPageState();
+  State<NutritionReportDetailsPage> createState() => _NutritionReportDetailsPageState();
 }
 
-class _NutritionReportDetailsPageState
-    extends State<NutritionReportDetailsPage> {
+class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage> {
   var kitController = Get.put(KitController());
 
   @override
@@ -75,9 +72,11 @@ class _NutritionReportDetailsPageState
               SizedBox(
                 height: MyTheme.marginRegular,
               ),
-              ContactUsCard(onTap: () {
-                _launchUrl(Uri.parse("https://genofax.com/contact-us"));
-              }),
+              ContactUsCard(
+                onTap: () {
+                  Get.to(() => const ContactUsPage());
+                },
+              ),
               SizedBox(
                 height: MyTheme.marginExtraLarge,
               ),
@@ -213,11 +212,5 @@ class _NutritionReportDetailsPageState
         ],
       ),
     );
-  }
-
-  Future<void> _launchUrl(url) async {
-    if (!await launchUrl(url)) {
-      throw 'Could not launch $url';
-    }
   }
 }

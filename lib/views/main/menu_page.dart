@@ -300,7 +300,7 @@ class _MenuPageState extends State<MenuPage> {
           ),
           GestureDetector(
             onTap: () {
-              Get.to(const ContactUsPage());
+              Get.to(() => const ContactUsPage());
             },
             child: Text(
               "Contact Support",

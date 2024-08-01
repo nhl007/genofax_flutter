@@ -4,12 +4,12 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../widgets/others_kit_status_item_widget.dart';
 import '../kit/add_kit/add_kit_page.dart';
 import '../kit/report/kit_report_download_page.dart';
+import '../others/contact_us_page.dart';
 import '../questions/question_module_page.dart';
 
 class MyKitsPage extends StatefulWidget {
@@ -19,8 +19,7 @@ class MyKitsPage extends StatefulWidget {
   State<MyKitsPage> createState() => _MyKitsPageState();
 }
 
-class _MyKitsPageState extends State<MyKitsPage>
-    with SingleTickerProviderStateMixin {
+class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final kitController = Get.put(KitController());
 
@@ -221,9 +220,7 @@ class _MyKitsPageState extends State<MyKitsPage>
                                 return OthersKitStatusItemWidget(
                                   kitInfo: controller.otherKitList[index],
                                   onClicked: () {
-                                    if (controller.myKitList[index]
-                                            .resultPublishedAt ==
-                                        null) {
+                                    if (controller.myKitList[index].resultPublishedAt == null) {
                                       Get.to(
                                         QuestionModulePage(
                                           kitInfo: controller.myKitList[index],
@@ -252,9 +249,11 @@ class _MyKitsPageState extends State<MyKitsPage>
                 ],
               ),
             ),
-            ContactUsCard(onTap: () {
-              _launchUrl(Uri.parse("https://genofax.com/contact-us"));
-            }),
+            ContactUsCard(
+              onTap: () {
+                Get.to(() => const ContactUsPage());
+              },
+            ),
             SizedBox(
               height: MyTheme.marginLarge,
             ),
@@ -407,11 +406,5 @@ class _MyKitsPageState extends State<MyKitsPage>
         ],
       ),
     );
-  }
-
-  Future<void> _launchUrl(url) async {
-    if (!await launchUrl(url)) {
-      throw 'Could not launch $url';
-    }
   }
 }

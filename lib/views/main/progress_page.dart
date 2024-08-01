@@ -5,13 +5,13 @@ import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/auth_controller.dart';
 import '../../controller/kit_controller.dart';
 import '../../model/kit_info.dart';
 import '../../widgets/kit_progress_item_widget.dart';
 import '../kit/add_kit/add_kit_page.dart';
+import '../others/contact_us_page.dart';
 import '../questions/question_module_page.dart';
 
 class ProgressPage extends StatefulWidget {
@@ -83,8 +83,7 @@ class _ProgressPageState extends State<ProgressPage> {
                         ),
                       ),
                       const TextSpan(
-                        text:
-                            " your progress status to personalized gut health insights.",
+                        text: " your progress status to personalized gut health insights.",
                       )
                     ],
                   ),
@@ -100,8 +99,7 @@ class _ProgressPageState extends State<ProgressPage> {
                   return Container();
                 } else {
                   if (dropDownHint.isEmpty) {
-                    dropDownHint =
-                        "${kitController.kitList.last.individual.name} (${DateFormat("MMM/y").format(
+                    dropDownHint = "${kitController.kitList.last.individual.name} (${DateFormat("MMM/y").format(
                       kitController.kitList.last.userRegisteredAt!,
                     )})";
                   }
@@ -138,7 +136,7 @@ class _ProgressPageState extends State<ProgressPage> {
             ),
             ContactUsCard(
               onTap: () {
-                _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+                Get.to(() => const ContactUsPage());
               },
             ),
             SizedBox(
@@ -235,9 +233,7 @@ class _ProgressPageState extends State<ProgressPage> {
             child: Icon(
               Icons.keyboard_arrow_right,
               size: 25,
-              color: kitInfo.resultPublishedAt != null
-                  ? MyTheme.colorSecondary
-                  : MyTheme.colorItemDisabled,
+              color: kitInfo.resultPublishedAt != null ? MyTheme.colorSecondary : MyTheme.colorItemDisabled,
             ),
           )
         ],
@@ -341,11 +337,5 @@ class _ProgressPageState extends State<ProgressPage> {
         ],
       ),
     );
-  }
-
-  Future<void> _launchUrl(url) async {
-    if (!await launchUrl(url)) {
-      throw 'Could not launch $url';
-    }
   }
 }

@@ -7,10 +7,10 @@ import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/individual_item_widget.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../controller/kit_controller.dart';
 import '../../../widgets/input_field.dart';
+import '../../others/contact_us_page.dart';
 
 class IndividualListPage extends StatefulWidget {
   const IndividualListPage({super.key});
@@ -130,8 +130,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                                 individual: controller.individualList[index],
                                 onClicked: () {
                                   showAddIndividualDialog(
-                                    individual:
-                                        controller.individualList[index],
+                                    individual: controller.individualList[index],
                                   );
                                 },
                               );
@@ -140,9 +139,11 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   },
                 ),
               ),
-              ContactUsCard(onTap: () {
-                _launchUrl(Uri.parse("https://genofax.com/contact-us"));
-              }),
+              ContactUsCard(
+                onTap: () {
+                  Get.to(() => const ContactUsPage());
+                },
+              ),
               SizedBox(
                 height: MyTheme.marginRegular,
               ),
@@ -151,12 +152,6 @@ class _IndividualListPageState extends State<IndividualListPage> {
         ),
       ),
     );
-  }
-
-  Future<void> _launchUrl(url) async {
-    if (!await launchUrl(url)) {
-      throw 'Could not launch $url';
-    }
   }
 
   Future showAddIndividualDialog({Individual? individual}) async {
@@ -189,9 +184,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        individual == null
-                            ? "Add Family Member"
-                            : "Update Family Member",
+                        individual == null ? "Add Family Member" : "Update Family Member",
                         style: textStyleRegular.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -266,15 +259,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                         "Select Relation",
                         style: textStyleSmall,
                       ),
-                      items: [
-                        "Spouse",
-                        "Son",
-                        "Daughter",
-                        "Father",
-                        "Mother",
-                        "Brother",
-                        "Sister"
-                      ].map((relation) {
+                      items: ["Spouse", "Son", "Daughter", "Father", "Mother", "Brother", "Sister"].map((relation) {
                         return DropdownMenuItem(
                           value: relation,
                           child: Text(
@@ -319,13 +304,8 @@ class _IndividualListPageState extends State<IndividualListPage> {
                       setState(() {
                         _isLoading = true;
                         individual == null
-                            ? addFamilyMember(
-                                name: _nameController.text,
-                                relation: selectedRelation!)
-                            : updateFamilyMember(
-                                id: individual.id,
-                                name: _nameController.text,
-                                relation: selectedRelation!);
+                            ? addFamilyMember(name: _nameController.text, relation: selectedRelation!)
+                            : updateFamilyMember(id: individual.id, name: _nameController.text, relation: selectedRelation!);
                       });
                     }
                   },
@@ -345,15 +325,11 @@ class _IndividualListPageState extends State<IndividualListPage> {
   }
 
   void addFamilyMember({required String name, required String relation}) async {
-    var response =
-        await KitRepository().storeIndividual(name: name, relation: relation);
+    var response = await KitRepository().storeIndividual(name: name, relation: relation);
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        _showSnackBar(
-            title: "Success",
-            message: "Family member profile has been added",
-            isSuccess: true);
+        _showSnackBar(title: "Success", message: "Family member profile has been added", isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
@@ -364,17 +340,12 @@ class _IndividualListPageState extends State<IndividualListPage> {
     }
   }
 
-  void updateFamilyMember(
-      {required int id, required String name, required String relation}) async {
-    var response = await KitRepository()
-        .updateIndividual(id: id, name: name, relation: relation);
+  void updateFamilyMember({required int id, required String name, required String relation}) async {
+    var response = await KitRepository().updateIndividual(id: id, name: name, relation: relation);
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        _showSnackBar(
-            title: "Success",
-            message: "Family member profile has been updated",
-            isSuccess: true);
+        _showSnackBar(title: "Success", message: "Family member profile has been updated", isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
@@ -411,10 +382,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
     _showSnackBar(title: "Error", message: message);
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,

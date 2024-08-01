@@ -10,9 +10,9 @@ import 'package:genofax_flutter/views/kit/add_kit/individual_list_page.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../widgets/input_field.dart';
+import '../../others/contact_us_page.dart';
 
 class AddKitPage extends StatefulWidget {
   bool isScanning;
@@ -71,8 +71,7 @@ class _AddKitPageState extends State<AddKitPage> {
                   widget.isScanning = false;
                 });
                 if (barcode.rawValue == null) {
-                  _showSnackBar(
-                      title: "Error", message: "Failed to scan Barcode");
+                  _showSnackBar(title: "Error", message: "Failed to scan Barcode");
                 } else {
                   final String code = barcode.rawValue!;
                   if (code.length > 9 && code.length < 20) {
@@ -145,8 +144,7 @@ class _AddKitPageState extends State<AddKitPage> {
                                     "${controller.individualList.first.name} ${controller.individualList.first.relation == "own" ? "(You)" : ""}",
                                     style: textStyleSmall,
                                   ),
-                                  items: controller.individualList
-                                      .map((individual) {
+                                  items: controller.individualList.map((individual) {
                                     return DropdownMenuItem(
                                       value: individual,
                                       child: Text(
@@ -198,8 +196,7 @@ class _AddKitPageState extends State<AddKitPage> {
                         },
                         child: RichText(
                           text: TextSpan(
-                            text:
-                                "To add a kit for a family member, please add them to your account first. ",
+                            text: "To add a kit for a family member, please add them to your account first. ",
                             style: textStyleSmall,
                             children: <TextSpan>[
                               TextSpan(
@@ -268,10 +265,8 @@ class _AddKitPageState extends State<AddKitPage> {
                                 message: "Please enter your kit code",
                               );
                             } else {
-                              if (selectedIndividual == null &&
-                                  kitController.individualList.isNotEmpty) {
-                                selectedIndividual =
-                                    kitController.individualList.first;
+                              if (selectedIndividual == null && kitController.individualList.isNotEmpty) {
+                                selectedIndividual = kitController.individualList.first;
                               }
                               setState(() {
                                 _isLoading = true;
@@ -319,7 +314,7 @@ class _AddKitPageState extends State<AddKitPage> {
                   ),
                   ContactUsCard(
                     onTap: () {
-                      _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+                      Get.to(() => const ContactUsPage());
                     },
                   ),
                   SizedBox(
@@ -373,12 +368,6 @@ class _AddKitPageState extends State<AddKitPage> {
         }
       }
       _showSnackBar(title: "Error", message: message);
-    }
-  }
-
-  Future<void> _launchUrl(url) async {
-    if (!await launchUrl(url)) {
-      throw 'Could not launch $url';
     }
   }
 
