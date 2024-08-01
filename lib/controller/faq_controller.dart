@@ -1,4 +1,4 @@
-import 'package:genofax_flutter/repository/faq_repository.dart';
+import 'package:genofax_flutter/repository/others_repository.dart';
 import 'package:get/get.dart';
 
 import '../model/faq_item.dart';
@@ -11,7 +11,7 @@ class FaqController extends GetxController {
     isLoading.value = true;
     faqList.clear();
     var faqListResponse =
-        await FaqRepository().getFaqList(type: type, locale: locale);
+        await OthersRepository().getFaqList(type: type, locale: locale);
     faqList.value = faqListResponse.data;
     isLoading.value = false;
   }

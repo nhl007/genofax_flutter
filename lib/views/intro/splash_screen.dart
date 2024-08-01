@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/repository/faq_repository.dart';
+import 'package:genofax_flutter/repository/others_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/country_detector.dart';
 import 'package:genofax_flutter/utils/variables.dart';
@@ -108,7 +108,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _loadVersionInfo() async {
-    var versionInfo = await FaqRepository().getVersionInfo();
+    var versionInfo = await OthersRepository().getVersionInfo();
 
     if (versionInfo.data!.versionCode <= int.parse(_packageInfo.buildNumber)) {
       _checkAuthAndNext();

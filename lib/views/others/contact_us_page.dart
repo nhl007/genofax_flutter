@@ -1,5 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/repository/others_repository.dart';
 import 'package:genofax_flutter/widgets/input_field.dart';
+import 'package:get/get.dart';
 
 import '../../my_theme.dart';
 import '../../widgets/custom_card.dart';
@@ -12,6 +16,10 @@ class ContactUsPage extends StatefulWidget {
 }
 
 class _ContactUsPageState extends State<ContactUsPage> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _subjectController = TextEditingController();
+  final TextEditingController _messageController = TextEditingController();
   bool _isLoading = false;
 
   @override
@@ -105,19 +113,31 @@ class _ContactUsPageState extends State<ContactUsPage> {
           SizedBox(
             height: MyTheme.marginMedium,
           ),
-          InputField(hint: "Name"),
+          InputField(
+            hint: "Name",
+            textEditingController: _nameController,
+          ),
           SizedBox(
             height: MyTheme.marginMedium,
           ),
-          InputField(hint: "Your Email"),
+          InputField(
+            hint: "Your Email",
+            textEditingController: _emailController,
+          ),
           SizedBox(
             height: MyTheme.marginMedium,
           ),
-          InputField(hint: "Subject"),
+          InputField(
+            hint: "Subject",
+            textEditingController: _subjectController,
+          ),
           SizedBox(
             height: MyTheme.marginMedium,
           ),
-          InputField(hint: "Message"),
+          InputField(
+            hint: "Message",
+            textEditingController: _messageController,
+          ),
           SizedBox(
             height: MyTheme.marginMedium,
           ),
@@ -127,7 +147,9 @@ class _ContactUsPageState extends State<ContactUsPage> {
             child: Center(
               child: MaterialButton(
                 onPressed: () {
-                  if (!_isLoading) {}
+                  if (!_isLoading) {
+                    _sendMessage();
+                  }
                 },
                 color: MyTheme.colorMenuBackground,
                 shape: RoundedRectangleBorder(
@@ -159,6 +181,145 @@ class _ContactUsPageState extends State<ContactUsPage> {
           ),
         ],
       ),
+    );
+  }
+
+  void _sendMessage() async {
+    var name = _nameController.text.toString();
+    var email = _emailController.text.toString();
+    var subject = _subjectController.text.toString();
+    var message = _messageController.text.toString();
+
+    if (name.isEmpty) {
+      _showSnackBar(title: "Name required", message: "Enter your name");
+    } else if (email.isEmpty) {
+      _showSnackBar(title: "Email required", message: "Enter your email address");
+    } else if (subject.isEmpty) {
+      _showSnackBar(title: "Subject required", message: "Enter subject");
+    } else if (message.isEmpty) {
+      _showSnackBar(title: "Message text required", message: "Enter your message");
+    } else {
+      setState(() {
+        _isLoading = true;
+      });
+      var response = await OthersRepository().sendMessage(
+        name: name,
+        email: email,
+        subject: subject,
+        message: message,
+      );
+      if (response.statusCode == 200) {
+        setState(() {
+          _isLoading = false;
+        });
+        if (context.mounted) {
+          _showSuccessDialog(context);
+        }
+      } else {
+        setState(() {
+          _isLoading = false;
+        });
+        var responseBody = jsonDecode(response.body);
+        var message = "";
+        if (responseBody['message'] != null) {
+          message = responseBody['message'].toString();
+        } else {
+          var errorMessage = responseBody['data'];
+          try {
+            var errorMap = responseBody['data'] as Map<String, dynamic>;
+            errorMap.forEach((key, value) {
+              if (value is Iterable) {
+                for (var data in value) {
+                  message += "$data\n";
+                }
+              } else {
+                message += "$value\n";
+              }
+            });
+            message = message.substring(0, message.length - 1);
+          } catch (e) {
+            message = errorMessage.toString();
+          }
+        }
+        _showSnackBar(title: "Error", message: message);
+      }
+    }
+  }
+
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
+    Get.snackbar(
+      title,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.white,
+      colorText: isSuccess ? Colors.green : Colors.red,
+      icon: isSuccess
+          ? const Icon(
+              Icons.check_box_outlined,
+              color: Colors.green,
+            )
+          : const Icon(
+              Icons.error_outline,
+              color: Colors.red,
+            ),
+    );
+  }
+
+  void _showSuccessDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              MyTheme.cornerRadiusRegular,
+            ),
+          ),
+          backgroundColor: MyTheme.colorDialogBackground,
+          child: Padding(
+            padding: EdgeInsets.all(
+              MyTheme.marginRegular,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.check_circle,
+                  color: MyTheme.colorSuccess,
+                  size: 50,
+                ),
+                SizedBox(height: MyTheme.marginRegular),
+                Text(
+                  "Your message has been successfully sent. Please follow up the email to continue.",
+                  textAlign: TextAlign.center,
+                  style: textStyleSmall,
+                ),
+                SizedBox(height: MyTheme.marginLarge),
+                MaterialButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).pop();
+                  },
+                  color: MyTheme.colorButtonBackground,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  elevation: 1,
+                  minWidth: 150,
+                  height: 50,
+                  child: Text(
+                    "Close",
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

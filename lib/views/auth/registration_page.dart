@@ -38,13 +38,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneNumberController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   final _countryList = <Country>[];
   late Country _selectedCountry;
-  final privacyPolicyText =
-      'I have read and agree with <u>terms & conditions</u>';
+  final privacyPolicyText = 'I have read and agree with <u>terms & conditions</u>';
 
   onPasswordChanged(String password) {
     final numericRegex = RegExp(r'[0-9]');
@@ -243,12 +241,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         Row(
                           children: [
                             Icon(
-                              _isPasswordEightCharacters
-                                  ? Icons.check
-                                  : Icons.close,
-                              color: _isPasswordEightCharacters
-                                  ? MyTheme.colorPrimary
-                                  : MyTheme.colorDanger,
+                              _isPasswordEightCharacters ? Icons.check : Icons.close,
+                              color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
@@ -257,9 +251,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             Text(
                               "8 characters minimum",
                               style: textStyleSmall.copyWith(
-                                color: _isPasswordEightCharacters
-                                    ? MyTheme.colorPrimary
-                                    : MyTheme.colorDanger,
+                                color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               ),
                             )
                           ],
@@ -270,12 +262,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         Row(
                           children: [
                             Icon(
-                              _hasPasswordOneLowercase
-                                  ? Icons.check
-                                  : Icons.close,
-                              color: _hasPasswordOneLowercase
-                                  ? MyTheme.colorPrimary
-                                  : MyTheme.colorDanger,
+                              _hasPasswordOneLowercase ? Icons.check : Icons.close,
+                              color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
@@ -284,9 +272,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             Text(
                               "One lowercase character",
                               style: textStyleSmall.copyWith(
-                                color: _hasPasswordOneLowercase
-                                    ? MyTheme.colorPrimary
-                                    : MyTheme.colorDanger,
+                                color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               ),
                             )
                           ],
@@ -297,12 +283,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         Row(
                           children: [
                             Icon(
-                              _hasPasswordOneUppercase
-                                  ? Icons.check
-                                  : Icons.close,
-                              color: _hasPasswordOneUppercase
-                                  ? MyTheme.colorPrimary
-                                  : MyTheme.colorDanger,
+                              _hasPasswordOneUppercase ? Icons.check : Icons.close,
+                              color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
@@ -311,9 +293,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             Text(
                               "One uppercase character",
                               style: textStyleSmall.copyWith(
-                                color: _hasPasswordOneUppercase
-                                    ? MyTheme.colorPrimary
-                                    : MyTheme.colorDanger,
+                                color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               ),
                             )
                           ],
@@ -325,9 +305,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           children: [
                             Icon(
                               _hasPasswordOneNumber ? Icons.check : Icons.close,
-                              color: _hasPasswordOneNumber
-                                  ? MyTheme.colorPrimary
-                                  : MyTheme.colorDanger,
+                              color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
@@ -336,9 +314,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             Text(
                               "One number",
                               style: textStyleSmall.copyWith(
-                                color: _hasPasswordOneNumber
-                                    ? MyTheme.colorPrimary
-                                    : MyTheme.colorDanger,
+                                color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               ),
                             )
                           ],
@@ -349,12 +325,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         Row(
                           children: [
                             Icon(
-                              _hasPasswordOnSpacialChar
-                                  ? Icons.check
-                                  : Icons.close,
-                              color: _hasPasswordOnSpacialChar
-                                  ? MyTheme.colorPrimary
-                                  : MyTheme.colorDanger,
+                              _hasPasswordOnSpacialChar ? Icons.check : Icons.close,
+                              color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
@@ -363,9 +335,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             Text(
                               "One special character",
                               style: textStyleSmall.copyWith(
-                                color: _hasPasswordOnSpacialChar
-                                    ? MyTheme.colorPrimary
-                                    : MyTheme.colorDanger,
+                                color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
                               ),
                             )
                           ],
@@ -427,9 +397,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     child: CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
-                      title: Text(
-                          "I have read and agree to the Terms and Conditions",
-                          style: textStyleSmall),
+                      title: Text("I have read and agree to the Terms and Conditions", style: textStyleSmall),
                       dense: true,
                       value: _isCheckedTermsAndConditions,
                       activeColor: MyTheme.colorPrimary,
@@ -538,43 +506,27 @@ class _RegistrationPageState extends State<RegistrationPage> {
     var confirmPassword = _confirmPasswordController.text.toString();
 
     if (firstname.isEmpty) {
-      _showSnackBar(
-          title: "First name required", message: "Enter your first name");
+      _showSnackBar(title: "First name required", message: "Enter your first name");
     } else if (lastname.isEmpty) {
-      _showSnackBar(
-          title: "Last name required", message: "Enter your last name");
+      _showSnackBar(title: "Last name required", message: "Enter your last name");
     } else if (email.isEmpty) {
-      _showSnackBar(
-          title: "Email required", message: "Enter your email address");
+      _showSnackBar(title: "Email required", message: "Enter your email address");
     } else if (phone.isEmpty) {
-      _showSnackBar(
-          title: "Phone number required", message: "Enter your phone number");
+      _showSnackBar(title: "Phone number required", message: "Enter your phone number");
     } else if (password.isEmpty) {
       _showSnackBar(title: "Password required", message: "Enter password");
     } else if (password.length < 8) {
-      _showSnackBar(
-          title: "Password required",
-          message: "Password must be at least 8 characters");
+      _showSnackBar(title: "Password required", message: "Password must be at least 8 characters");
     } else if (!_isPasswordValid) {
-      _showSnackBar(
-          title: "Valid password required",
-          message: "Please enter valid password");
+      _showSnackBar(title: "Valid password required", message: "Please enter valid password");
     } else if (confirmPassword.isEmpty) {
-      _showSnackBar(
-          title: "Password confirmation required",
-          message: "Confirm your password");
+      _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
     } else if (password != confirmPassword) {
-      _showSnackBar(
-          title: "Password Mismatched",
-          message: "Confirmation password does not match with password");
+      _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with password");
     } else if (!_isCheckedPrivacyPolicy) {
-      _showSnackBar(
-          title: "Attention required",
-          message: "You have to accept our privacy policy");
+      _showSnackBar(title: "Attention required", message: "You have to accept our privacy policy");
     } else if (!_isCheckedTermsAndConditions) {
-      _showSnackBar(
-          title: "Attention required",
-          message: "You have to accept our terms & conditions");
+      _showSnackBar(title: "Attention required", message: "You have to accept our terms & conditions");
     } else {
       setState(() {
         _isLoading = true;
@@ -587,18 +539,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
         phone: "${_selectedCountry.dialCode}$phone",
       );
       if (response.statusCode == 200) {
-        var authResponse = authResponseFromJson(response.body);
-        _showSnackBar(
-            title: "Successful",
-            message: authResponse.message.toString(),
-            isSuccess: true);
+        setState(() {
+          _isLoading = false;
+        });
         if (context.mounted) {
-          Navigator.pushReplacement(context,
-              MaterialPageRoute(builder: (context) {
-            return LoginPage(
-              message: authResponse.message.toString(),
-            );
-          }));
+          _showSuccessDialog(context);
         }
       } else {
         setState(() {
@@ -631,10 +576,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
+  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
     Get.snackbar(
       title,
       message,
@@ -654,21 +596,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
   }
 
   void prepareCountryPicker() {
-    _countryList.add(Country(
-        name: "United States",
-        countryCode: "US",
-        dialCode: "+1",
-        countryFlag: "🇺🇸"));
-    _countryList.add(Country(
-        name: "Australia",
-        countryCode: "AU",
-        dialCode: "+61",
-        countryFlag: "🇦🇺"));
-    _countryList.add(Country(
-        name: "Bangladesh",
-        countryCode: "BD",
-        dialCode: "+880",
-        countryFlag: "🇧🇩"));
+    _countryList.add(Country(name: "United States", countryCode: "US", dialCode: "+1", countryFlag: "🇺🇸"));
+    _countryList.add(Country(name: "Australia", countryCode: "AU", dialCode: "+61", countryFlag: "🇦🇺"));
+    _countryList.add(Country(name: "Bangladesh", countryCode: "BD", dialCode: "+880", countryFlag: "🇧🇩"));
 
     _selectedCountry = _countryList.first;
   }
@@ -689,12 +619,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
     }
   }
 
-  void showPrivacyPolicyDialog(
-      BuildContext context, bool isPrivacyPolicy) async {
+  void showPrivacyPolicyDialog(BuildContext context, bool isPrivacyPolicy) async {
     try {
-      final privacyPolicyContent = await rootBundle.loadString(isPrivacyPolicy
-          ? getPrivacyPolicyFilename()
-          : getTermsAndConditionsFilename());
+      final privacyPolicyContent =
+          await rootBundle.loadString(isPrivacyPolicy ? getPrivacyPolicyFilename() : getTermsAndConditionsFilename());
       if (context.mounted) {
         showDialog(
           context: context,
@@ -887,7 +815,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
     );
   }
 
-  void showSuccessDialog(BuildContext context) {
+  void _showSuccessDialog(BuildContext context) {
     showDialog(
       context: context,
       barrierDismissible: false,
