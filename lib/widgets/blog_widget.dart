@@ -7,75 +7,79 @@ import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class BlogWidget extends StatelessWidget {
   final Blog blog;
+  final VoidCallback onClicked;
 
-  const BlogWidget({super.key, required this.blog});
+  const BlogWidget({super.key, required this.blog, required this.onClicked});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.symmetric(
-        vertical: MyTheme.marginSmall,
-      ),
-      child: CustomCard(
-        padding: EdgeInsets.zero,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(
-                  MyTheme.cornerRadiusRegular,
-                ),
-                topRight: Radius.circular(
-                  MyTheme.cornerRadiusRegular,
-                ),
-              ),
-              child: CachedNetworkImage(
-                height: 200,
-                imageBuilder: (context, imageProvider) => Container(
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
-                    ),
+    return GestureDetector(
+      onTap: onClicked,
+      child: Container(
+        margin: EdgeInsets.symmetric(
+          vertical: MyTheme.marginSmall,
+        ),
+        child: CustomCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(
+                    MyTheme.cornerRadiusRegular,
+                  ),
+                  topRight: Radius.circular(
+                    MyTheme.cornerRadiusRegular,
                   ),
                 ),
-                imageUrl: blog.thumbnailUrl!,
-                placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
-                errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
-              ),
-            ),
-            Container(
-              padding: EdgeInsets.all(
-                MyTheme.marginMedium,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    blog.title!,
-                    style: textStyleRegular.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  SizedBox(
-                    height: MyTheme.marginExtraSmall,
-                  ),
-                  Html(
-                    data: blog.details!.length > 200 ? "${blog.details!.substring(0, 200)}..." : blog.details!,
-                    style: {
-                      "body": htmlTextStyle.copyWith(
-                        fontSize: FontSize(
-                          MyTheme.textSizeSmall,
-                        ),
-                        color: MyTheme.colorTextDark,
+                child: CachedNetworkImage(
+                  height: 200,
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
                       ),
-                    },
+                    ),
                   ),
-                ],
+                  imageUrl: blog.thumbnailUrl!,
+                  placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
+                  errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
+                ),
               ),
-            )
-          ],
+              Container(
+                padding: EdgeInsets.all(
+                  MyTheme.marginMedium,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      blog.title!,
+                      style: textStyleRegular.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(
+                      height: MyTheme.marginExtraSmall,
+                    ),
+                    Html(
+                      data: blog.details!.length > 200 ? "${blog.details!.substring(0, 200)}..." : blog.details!,
+                      style: {
+                        "body": htmlTextStyle.copyWith(
+                          fontSize: FontSize(
+                            MyTheme.textSizeSmall,
+                          ),
+                          color: MyTheme.colorTextDark,
+                        ),
+                      },
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

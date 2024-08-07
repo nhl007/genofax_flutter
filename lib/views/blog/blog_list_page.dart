@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/views/blog/blog_details_page.dart';
 import 'package:genofax_flutter/widgets/blog_widget.dart';
 import 'package:get/get.dart';
 
@@ -69,6 +70,9 @@ class _BlogListPageState extends State<BlogListPage> {
                           itemBuilder: (context, index) {
                             return BlogWidget(
                               blog: controller.blogList[index],
+                              onClicked: () {
+                                Get.to(() => BlogDetailsPage(blog: controller.blogList[index]));
+                              },
                             );
                           },
                         )
