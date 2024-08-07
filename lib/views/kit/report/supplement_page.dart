@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:get/get.dart';
 
-import '../../../controller/faq_controller.dart';
+import '../../../controller/others_controller.dart';
 import '../../../controller/kit_controller.dart';
 import '../../../model/nutrition_page_response.dart';
 import '../../../widgets/faq_item_widget.dart';
@@ -17,7 +17,7 @@ class SupplementPage extends StatefulWidget {
 
 class _SupplementPageState extends State<SupplementPage> {
   var kitController = Get.put(KitController());
-  var faqController = Get.put(FaqController());
+  var faqController = Get.put(OthersController());
 
   @override
   void initState() {
@@ -152,7 +152,7 @@ class _SupplementPageState extends State<SupplementPage> {
                   margin: EdgeInsets.symmetric(
                     horizontal: MyTheme.marginSmall,
                   ),
-                  child: GetX<FaqController>(
+                  child: GetX<OthersController>(
                     builder: (controller) {
                       return ListView.builder(
                         padding: EdgeInsets.zero,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
-import 'package:genofax_flutter/controller/faq_controller.dart';
+import 'package:genofax_flutter/controller/others_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/views/kit/report/bacterial_function_page.dart';
@@ -31,7 +31,7 @@ class _HomePageState extends State<HomePage> {
   var authController = Get.put(AuthController());
   var kitController = Get.put(KitController());
   var navigationController = Get.put(NavigationController());
-  var faqController = Get.put(FaqController());
+  var faqController = Get.put(OthersController());
   final ScrollController _scrollController = ScrollController();
 
   var healthSummery = "";

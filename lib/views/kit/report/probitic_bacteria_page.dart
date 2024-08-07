@@ -3,7 +3,7 @@ import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/widgets/bacteria_item_vertical_widget.dart';
 import 'package:get/get.dart';
 
-import '../../../controller/faq_controller.dart';
+import '../../../controller/others_controller.dart';
 import '../../../my_theme.dart';
 import '../../../widgets/faq_item_widget.dart';
 
@@ -16,7 +16,7 @@ class ProbioticBacteriaPage extends StatefulWidget {
 
 class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
   var kitController = Get.put(KitController());
-  var faqController = Get.put(FaqController());
+  var faqController = Get.put(OthersController());
 
   @override
   void initState() {
@@ -150,7 +150,7 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                   margin: EdgeInsets.symmetric(
                     horizontal: MyTheme.marginExtraSmall,
                   ),
-                  child: GetX<FaqController>(
+                  child: GetX<OthersController>(
                     builder: (controller) {
                       return ListView.builder(
                         padding: EdgeInsets.zero,

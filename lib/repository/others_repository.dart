@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:genofax_flutter/model/blog.dart';
 import 'package:http/http.dart' as http;
 
 import '../model/faq_item.dart';
@@ -44,5 +45,11 @@ class OthersRepository {
     final response = await http.post(url, headers: authHeaders, body: postBody);
 
     return response;
+  }
+
+  Future<BlogListResponse> getBolgList() async {
+    Uri url = Uri.parse("${Constants.BASE_URL}/blogs");
+    final response = await http.get(url);
+    return blogListResponseFromJson(response.body);
   }
 }

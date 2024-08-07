@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/controller/faq_controller.dart';
+import 'package:genofax_flutter/controller/others_controller.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/faq_item_widget.dart';
@@ -19,7 +19,7 @@ class FaqListPage extends StatefulWidget {
 }
 
 class _FaqListPageState extends State<FaqListPage> {
-  var faqController = Get.put(FaqController());
+  var faqController = Get.put(OthersController());
 
   @override
   void initState() {
@@ -75,7 +75,7 @@ class _FaqListPageState extends State<FaqListPage> {
                   ),
                 ),
               ),
-              GetX<FaqController>(
+              GetX<OthersController>(
                 builder: (controller) {
                   return controller.faqList.isNotEmpty
                       ? ListView.builder(
@@ -90,7 +90,7 @@ class _FaqListPageState extends State<FaqListPage> {
                             );
                           },
                         )
-                      : controller.isLoading.value
+                      : controller.isFaqLoading.value
                           ? SizedBox(
                               width: context.width,
                               height: context.height * 0.7,

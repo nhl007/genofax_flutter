@@ -3,7 +3,7 @@ import 'package:genofax_flutter/my_theme.dart';
 import 'package:genofax_flutter/widgets/food_item_vertical_widget.dart';
 import 'package:get/get.dart';
 
-import '../../../controller/faq_controller.dart';
+import '../../../controller/others_controller.dart';
 import '../../../controller/kit_controller.dart';
 import '../../../widgets/faq_item_widget.dart';
 
@@ -16,7 +16,7 @@ class FoodPage extends StatefulWidget {
 
 class _FoodPageState extends State<FoodPage> {
   var kitController = Get.put(KitController());
-  var faqController = Get.put(FaqController());
+  var faqController = Get.put(OthersController());
   var isCollapsed = true;
 
   @override
@@ -166,7 +166,7 @@ class _FoodPageState extends State<FoodPage> {
                   margin: EdgeInsets.symmetric(
                     horizontal: MyTheme.marginSmall,
                   ),
-                  child: GetX<FaqController>(
+                  child: GetX<OthersController>(
                     builder: (controller) {
                       return ListView.builder(
                         padding: EdgeInsets.zero,
