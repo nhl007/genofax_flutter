@@ -11,7 +11,6 @@ class FaqCategoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "FAQ",
           style: textStyleRegular.copyWith(
@@ -31,7 +30,6 @@ class FaqCategoryPage extends StatelessWidget {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         height: double.infinity,
         width: double.infinity,

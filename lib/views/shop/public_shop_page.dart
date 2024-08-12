@@ -30,7 +30,6 @@ class _PublicShopPageState extends State<PublicShopPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Shop",
           style: textStyleRegular.copyWith(
@@ -50,7 +49,6 @@ class _PublicShopPageState extends State<PublicShopPage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: Container(
         height: double.infinity,
         padding: EdgeInsets.symmetric(

@@ -42,7 +42,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Product Details",
           style: textStyleRegular.copyWith(
@@ -62,7 +61,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           horizontal: ThemeColors.marginRegular,

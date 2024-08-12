@@ -26,7 +26,6 @@ class _ProductPurchasePageState extends State<ProductPurchasePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Purchase",
           style: textStyleRegular.copyWith(
@@ -46,7 +45,6 @@ class _ProductPurchasePageState extends State<ProductPurchasePage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: WebView(
         javascriptMode: JavascriptMode.unrestricted,
         initialUrl: widget.purchaseUrl,

@@ -45,7 +45,6 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ThemeColors.colorBackground,
       body: GetX<QuestionnaireController>(
         builder: (controller) {
           _findNextQuestionModule(questionnaireController.mainModuleList,

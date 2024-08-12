@@ -10,7 +10,6 @@ import 'package:genofax_flutter/views/auth/login_page.dart';
 import 'package:get/get.dart';
 
 import '../../model/country.dart';
-import '../../model/user.dart';
 import '../../theme/style.dart';
 import '../../widgets/input_field.dart';
 
@@ -109,7 +108,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -193,7 +191,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             borderRadius: BorderRadius.circular(
                               ThemeColors.cornerRadiusRegular,
                             ),
-                            color: ThemeColors.white,
                             border: Border.all(
                               color: ThemeColors.colorSecondary,
                               width: 0.5,

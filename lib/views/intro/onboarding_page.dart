@@ -35,7 +35,6 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: ThemeColors.colorBackground,
         padding: EdgeInsets.symmetric(
           horizontal: ThemeColors.marginRegular,
         ),

@@ -40,7 +40,6 @@ class _ProgressPageState extends State<ProgressPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Progress",
           style: textStyleRegular.copyWith(
@@ -49,7 +48,6 @@ class _ProgressPageState extends State<ProgressPage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           horizontal: ThemeColors.marginRegular,

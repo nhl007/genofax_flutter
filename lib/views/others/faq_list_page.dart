@@ -34,7 +34,6 @@ class _FaqListPageState extends State<FaqListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "FAQ",
           style: textStyleRegular.copyWith(
@@ -54,7 +53,6 @@ class _FaqListPageState extends State<FaqListPage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(

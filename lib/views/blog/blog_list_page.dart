@@ -26,7 +26,6 @@ class _BlogListPageState extends State<BlogListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Blogs",
           style: textStyleRegular.copyWith(
@@ -46,7 +45,6 @@ class _BlogListPageState extends State<BlogListPage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(

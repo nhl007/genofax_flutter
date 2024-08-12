@@ -22,7 +22,6 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Blog Details",
           style: textStyleRegular.copyWith(
@@ -42,7 +41,6 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(

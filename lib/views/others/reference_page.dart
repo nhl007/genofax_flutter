@@ -9,7 +9,6 @@ class ReferencePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Reference",
           style: textStyleRegular.copyWith(
@@ -29,7 +28,6 @@ class ReferencePage extends StatelessWidget {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         height: double.infinity,
         child: SingleChildScrollView(

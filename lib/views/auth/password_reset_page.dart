@@ -39,7 +39,6 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
             onPressed: () => Navigator.of(context).pop(),
           )),
       body: Container(
-        color: ThemeColors.colorBackground,
         padding: const EdgeInsets.symmetric(
           horizontal: 25,
         ),

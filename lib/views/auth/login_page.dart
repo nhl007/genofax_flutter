@@ -52,7 +52,6 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
       body: Container(
-        color: ThemeColors.colorBackground,
         padding: EdgeInsets.symmetric(
           horizontal: ThemeColors.marginLarge,
         ),
