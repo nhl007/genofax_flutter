@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class KitProgressItemWidget extends StatelessWidget {
@@ -32,8 +32,8 @@ class KitProgressItemWidget extends StatelessWidget {
 
     return CustomCard(
       padding: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginSmall,
-        vertical: MyTheme.marginMedium,
+        horizontal: ThemeColors.marginSmall,
+        vertical: ThemeColors.marginMedium,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +41,7 @@ class KitProgressItemWidget extends StatelessWidget {
           Row(
             children: [
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: ThemeColors.marginSmall,
               ),
               Text(
                 "Week 1",
@@ -57,7 +57,7 @@ class KitProgressItemWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: ThemeColors.marginSmall,
               ),
             ],
           ),
@@ -75,8 +75,8 @@ class KitProgressItemWidget extends StatelessWidget {
                   child: LinearProgressIndicator(
                     minHeight: 5,
                     value: progress / 60,
-                    backgroundColor: MyTheme.colorViewBackground,
-                    valueColor: AlwaysStoppedAnimation<Color>(MyTheme.colorSecondary),
+                    backgroundColor: ThemeColors.colorViewBackground,
+                    valueColor: AlwaysStoppedAnimation<Color>(ThemeColors.colorSecondary),
                   ),
                 ),
                 Positioned(
@@ -93,18 +93,18 @@ class KitProgressItemWidget extends StatelessWidget {
                   top: 45,
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: MyTheme.marginExtraSmall,
+                      horizontal: ThemeColors.marginExtraSmall,
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: MyTheme.colorTagBackground,
+                      color: ThemeColors.colorTagBackground,
                       borderRadius: BorderRadius.all(
                         Radius.circular(
-                          MyTheme.cornerRadiusRegular,
+                          ThemeColors.cornerRadiusRegular,
                         ),
                       ),
                       border: Border.all(
-                        color: MyTheme.colorSecondary,
+                        color: ThemeColors.colorSecondary,
                         width: 0.5,
                       ),
                     ),
@@ -116,11 +116,11 @@ class KitProgressItemWidget extends StatelessWidget {
                 ),
                 CustomCircle(
                   position: CirclePosition.start,
-                  color: MyTheme.colorSecondary,
+                  color: ThemeColors.colorSecondary,
                 ),
                 CustomCircle(
                   position: CirclePosition.end,
-                  color: progress == 60 ? MyTheme.colorSecondary : MyTheme.colorViewBackground,
+                  color: progress == 60 ? ThemeColors.colorSecondary : ThemeColors.colorViewBackground,
                 ),
               ],
             ),

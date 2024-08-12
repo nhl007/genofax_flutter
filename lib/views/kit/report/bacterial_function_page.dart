@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/bacterial_function_widget.dart';
 import 'package:get/get.dart';
 
@@ -27,11 +27,11 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Bacterial Function",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -41,38 +41,38 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(
           children: [
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _headingCard(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _abundantBacterialCard(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _bacterialLegends(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _bacteriaList(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
           ],
         ),
@@ -89,11 +89,11 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
             "Your Gut Bacterial Community",
             style: textStyleRegular.copyWith(
               fontWeight: FontWeight.bold,
-              color: MyTheme.colorMenuBackground,
+              color: ThemeColors.colorMenuBackground,
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           Text(
             "A phylum is a higher-level taxonomic group which contains one or more bacterial genera. Here we list the top five most abundant bacterial phyla. Your status — High, Low or Average — indicates your ranges compared to the Genofax’s database.",
@@ -116,32 +116,32 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: ThemeColors.marginSmall,
             ),
             CustomCard(
-              backgroundColor: MyTheme.colorTagBackground,
+              backgroundColor: ThemeColors.colorTagBackground,
               child: Html(
                 data: kitController.healthScoreItem.isEmpty ? "" : kitController.healthScoreItem.first.highPhylumStatus,
                 style: {
                   "body": htmlTextStyle.copyWith(
                     fontSize: FontSize(
-                      MyTheme.textSizeSmall,
+                      ThemeColors.textSizeSmall,
                     ),
                   ),
                 },
               ),
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: ThemeColors.marginMedium,
             ),
             CustomCard(
-              backgroundColor: MyTheme.colorTagBackground,
+              backgroundColor: ThemeColors.colorTagBackground,
               child: Html(
                 data: kitController.healthScoreItem.isEmpty ? "" : kitController.healthScoreItem.first.lowPhylumStatus,
                 style: {
                   "body": htmlTextStyle.copyWith(
                     fontSize: FontSize(
-                      MyTheme.textSizeSmall,
+                      ThemeColors.textSizeSmall,
                     ),
                   ),
                 },
@@ -157,28 +157,28 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
     return Column(
       children: [
         _legendItem(
-          color: MyTheme.colorPhylum,
+          color: ThemeColors.colorPhylum,
           label: "Phylum",
         ),
         SizedBox(
-          height: MyTheme.marginSmall,
+          height: ThemeColors.marginSmall,
         ),
         _legendItem(
-          color: MyTheme.colorPercentile,
+          color: ThemeColors.colorPercentile,
           label: "Percentile",
         ),
         SizedBox(
-          height: MyTheme.marginSmall,
+          height: ThemeColors.marginSmall,
         ),
         _legendItem(
-          color: MyTheme.colorPopulationMean,
+          color: ThemeColors.colorPopulationMean,
           label: "Population mean",
         ),
         SizedBox(
-          height: MyTheme.marginSmall,
+          height: ThemeColors.marginSmall,
         ),
         _legendItem(
-          color: MyTheme.colorStatus,
+          color: ThemeColors.colorStatus,
           label: "Status",
         ),
       ],
@@ -190,7 +190,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Material(
-          elevation: MyTheme.cardElevationRegular,
+          elevation: ThemeColors.cardElevationRegular,
           shape: const CircleBorder(),
           child: ClipOval(
             child: Container(
@@ -204,7 +204,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
           ),
         ),
         SizedBox(
-          width: MyTheme.marginExtraSmall,
+          width: ThemeColors.marginExtraSmall,
         ),
         Text(
           label,
@@ -220,7 +220,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
         return kitController.bacteriaFunctionList.isNotEmpty
             ? ListView.builder(
                 padding: EdgeInsets.only(
-                  bottom: MyTheme.marginExtraLarge,
+                  bottom: ThemeColors.marginExtraLarge,
                 ),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -237,7 +237,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
                 height: context.height * 0.7,
                 child: Center(
                   child: CircularProgressIndicator(
-                    color: MyTheme.colorPrimary,
+                    color: ThemeColors.colorPrimary,
                   ),
                 ),
               );

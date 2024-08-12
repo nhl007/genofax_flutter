@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class BacteriaItemVerticalWidget extends StatelessWidget {
   final ProbioticBacterium bacterium;
@@ -12,8 +12,8 @@ class BacteriaItemVerticalWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-          vertical: MyTheme.marginExtraSmall,
-          horizontal: MyTheme.marginRegular),
+          vertical: ThemeColors.marginExtraSmall,
+          horizontal: ThemeColors.marginRegular),
       child: Row(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -42,10 +42,10 @@ class BacteriaItemVerticalWidget extends StatelessWidget {
               bacterium.result,
               style: textStyleLarge.copyWith(
                 color: bacterium.result.toLowerCase() == "poor"
-                    ? MyTheme.colorSafe
+                    ? ThemeColors.colorSafe
                     : bacterium.result.toLowerCase() == "high"
-                        ? MyTheme.colorSecondary
-                        : MyTheme.colorTextDark,
+                        ? ThemeColors.colorSecondary
+                        : ThemeColors.colorTextPrimary,
               ),
               textAlign: TextAlign.end,
             ),

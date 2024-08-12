@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:get/get.dart';
 
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import '../../widgets/input_field.dart';
 
 class PasswordResetPage extends StatefulWidget {
@@ -29,7 +29,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
           elevation: 0,
           leading: IconButton(
             padding: EdgeInsets.only(
-              left: MyTheme.marginRegular,
+              left: ThemeColors.marginRegular,
             ),
             icon: Image.asset(
               "assets/icons/ic_back_arrow.png",
@@ -39,7 +39,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
             onPressed: () => Navigator.of(context).pop(),
           )),
       body: Container(
-        color: MyTheme.colorBackground,
+        color: ThemeColors.colorBackground,
         padding: const EdgeInsets.symmetric(
           horizontal: 25,
         ),
@@ -47,18 +47,18 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
-              color: MyTheme.colorMenuBackground,
+              color: ThemeColors.colorMenuBackground,
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             Text(
               "Forgot Password",
@@ -67,7 +67,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             Text(
               "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
@@ -75,7 +75,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               textAlign: TextAlign.center,
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             InputField(
               title: "Email",
@@ -84,7 +84,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
@@ -93,7 +93,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(5),
               ),
-              color: MyTheme.colorButtonBackground,
+              color: ThemeColors.colorButtonBackground,
               elevation: 1,
               minWidth: 150,
               height: 50,
@@ -102,9 +102,9 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: MyTheme.colorBackground,
+                        backgroundColor: ThemeColors.colorBackground,
                         strokeWidth: 3,
-                        color: MyTheme.colorTextDark,
+                        color: ThemeColors.colorTextPrimary,
                       ),
                     )
                   : Text(
@@ -129,35 +129,35 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
         return Dialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              ThemeColors.cornerRadiusRegular,
             ),
           ),
-          backgroundColor: MyTheme.colorDialogBackground,
+          backgroundColor: ThemeColors.colorDialogBackground,
           child: Padding(
             padding: EdgeInsets.all(
-              MyTheme.marginRegular,
+              ThemeColors.marginRegular,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   Icons.check_circle,
-                  color: MyTheme.colorSuccess,
+                  color: ThemeColors.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: MyTheme.marginRegular),
+                SizedBox(height: ThemeColors.marginRegular),
                 Text(
                   'An email has been sent with password reset link to reset your password. Please follow up the email to continue.',
                   textAlign: TextAlign.center,
                   style: textStyleSmall,
                 ),
-                SizedBox(height: MyTheme.marginLarge),
+                SizedBox(height: ThemeColors.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
                   },
-                  color: MyTheme.colorButtonBackground,
+                  color: ThemeColors.colorButtonBackground,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
                   ),

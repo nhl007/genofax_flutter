@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/question_module_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/questions/questionnaire_page.dart';
 import 'package:get/get.dart';
 
@@ -45,14 +45,14 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: GetX<QuestionnaireController>(
         builder: (controller) {
           _findNextQuestionModule(questionnaireController.mainModuleList,
               questionnaireController.followupModuleList);
           return Padding(
             padding: EdgeInsets.all(
-              MyTheme.marginExtraLarge,
+              ThemeColors.marginExtraLarge,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -61,7 +61,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                 Icon(
                   Icons.check_circle,
                   size: 120,
-                  color: MyTheme.colorSuccess,
+                  color: ThemeColors.colorSuccess,
                 ),
                 const SizedBox(
                   height: 50,
@@ -95,16 +95,16 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                   children: [
                     Expanded(
                       child: MaterialButton(
-                        elevation: MyTheme.cardElevationRegular,
+                        elevation: ThemeColors.cardElevationRegular,
                         hoverElevation: 0,
                         focusElevation: 0,
                         highlightElevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
+                            ThemeColors.cornerRadiusRegular,
                           ),
                         ),
-                        color: MyTheme.colorTagBackground,
+                        color: ThemeColors.colorTagBackground,
                         onPressed: () {
                           Navigator.of(context).pop({'isSubmitted': true});
                         },
@@ -120,20 +120,20 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                     Visibility(
                       visible: !widget.isLastModule,
                       child: SizedBox(
-                        width: MyTheme.marginRegular,
+                        width: ThemeColors.marginRegular,
                       ),
                     ),
                     Visibility(
                       visible: !widget.isLastModule,
                       child: Expanded(
                         child: MaterialButton(
-                          elevation: MyTheme.cardElevationRegular,
+                          elevation: ThemeColors.cardElevationRegular,
                           hoverElevation: 0,
                           focusElevation: 0,
                           highlightElevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
+                              ThemeColors.cornerRadiusRegular,
                             ),
                           ),
                           onPressed: () {
@@ -150,12 +150,12 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                                   ));
                             }
                           },
-                          color: MyTheme.colorMenuBackground,
+                          color: ThemeColors.colorMenuBackground,
                           child: Text(
                             "Go to Next Module",
                             textAlign: TextAlign.center,
                             style: textStyleSmall.copyWith(
-                              color: MyTheme.white,
+                              color: ThemeColors.white,
                               fontWeight: FontWeight.w700,
                             ),
                           ),

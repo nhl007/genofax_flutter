@@ -4,7 +4,7 @@ import 'package:genofax_flutter/widgets/blog_widget.dart';
 import 'package:get/get.dart';
 
 import '../../controller/others_controller.dart';
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 
 class BlogListPage extends StatefulWidget {
   const BlogListPage({super.key});
@@ -26,11 +26,11 @@ class _BlogListPageState extends State<BlogListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Blogs",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -40,24 +40,24 @@ class _BlogListPageState extends State<BlogListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginRegular,
+            horizontal: ThemeColors.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               GetX<OthersController>(
                 builder: (controller) {
@@ -82,7 +82,7 @@ class _BlogListPageState extends State<BlogListPage> {
                               height: context.height * 0.7,
                               child: Center(
                                 child: CircularProgressIndicator(
-                                  color: MyTheme.colorPrimary,
+                                  color: ThemeColors.colorPrimary,
                                 ),
                               ),
                             )
@@ -110,7 +110,7 @@ class _BlogListPageState extends State<BlogListPage> {
             width: 120,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: ThemeColors.marginMedium,
           ),
           Text(
             "Nothing to show",

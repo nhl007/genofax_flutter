@@ -4,7 +4,7 @@ import 'package:genofax_flutter/widgets/nutrition_report_progress.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../model/report_item.dart';
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class NutritionReportItemWidget extends StatelessWidget {
   FoodAndNutrition reportItem;
@@ -26,31 +26,31 @@ class NutritionReportItemWidget extends StatelessWidget {
           Text(
             reportItem.name,
             style: textStyleRegular.copyWith(
-              color: MyTheme.colorMenuBackground,
+              color: ThemeColors.colorMenuBackground,
               fontWeight: FontWeight.bold,
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           Html(
             data: reportItem.description,
             style: {
               "body": htmlTextStyle.copyWith(
                 fontSize: FontSize(
-                  MyTheme.textSizeSmall,
+                  ThemeColors.textSizeSmall,
                 ),
               ),
             },
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: ThemeColors.marginMedium,
           ),
           NutritionReportProgress(
             score: reportItem.scores[0],
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: ThemeColors.marginMedium,
           ),
           NutritionReportProgress(
             score: reportItem.scores[1],
@@ -58,7 +58,7 @@ class NutritionReportItemWidget extends StatelessWidget {
           Visibility(
             visible: reportItem.scores.length == 3,
             child: SizedBox(
-              height: MyTheme.marginMedium,
+              height: ThemeColors.marginMedium,
             ),
           ),
           Visibility(
@@ -69,7 +69,7 @@ class NutritionReportItemWidget extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: MyTheme.marginRegular,
+            height: ThemeColors.marginRegular,
           ),
         ],
       ),

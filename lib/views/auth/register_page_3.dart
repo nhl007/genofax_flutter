@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/widgets/input_field.dart';
 import 'package:get/get.dart';
@@ -34,12 +34,12 @@ class _RegisterPage3State extends State<RegisterPage3> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            padding: EdgeInsets.only(left: MyTheme.marginRegular),
+            padding: EdgeInsets.only(left: ThemeColors.marginRegular),
             icon: Image.asset(
               "assets/icons/ic_back_arrow.png",
               height: 40,
               width: 40,
-              color: MyTheme.colorBackground,
+              color: ThemeColors.colorBackground,
             ),
             onPressed: () => Navigator.of(context).pop(),
           )),
@@ -70,14 +70,14 @@ class _RegisterPage3State extends State<RegisterPage3> {
             )
           : Container(
               decoration: BoxDecoration(
-                color: MyTheme.colorBackground,
+                color: ThemeColors.colorBackground,
               ),
               padding: const EdgeInsets.symmetric(horizontal: 25),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: ThemeColors.marginExtraLarge,
                   ),
                   Text(
                     _isTyping
@@ -85,25 +85,25 @@ class _RegisterPage3State extends State<RegisterPage3> {
                         : "We’d like to access your camera",
                     style: TextStyle(
                       fontFamily: 'Wulkan',
-                      fontSize: MyTheme.textSizeHeadingSmall,
-                      color: MyTheme.white,
+                      fontSize: ThemeColors.textSizeHeadingSmall,
+                      color: ThemeColors.white,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                   Text(
                     _isTyping
                         ? "Enter the Kit Code located on the outside of your silver box"
                         : "This will allow you to scan your Kit ID",
                     style: TextStyle(
-                      fontSize: MyTheme.textSizeLarge,
-                      color: MyTheme.white,
+                      fontSize: ThemeColors.textSizeLarge,
+                      color: ThemeColors.white,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: MyTheme.marginExtraLarge),
+                  SizedBox(height: ThemeColors.marginExtraLarge),
                   Visibility(
                     visible: _isTyping,
                     child: Column(
@@ -114,7 +114,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                           textEditingController: _kitCodeController,
                         ),
                         SizedBox(
-                          height: MyTheme.marginSmall,
+                          height: ThemeColors.marginSmall,
                         ),
                         MaterialButton(
                           onPressed: () {
@@ -133,8 +133,8 @@ class _RegisterPage3State extends State<RegisterPage3> {
                             }
                           },
                           color: _isLoading
-                              ? MyTheme.darkGrey
-                              : MyTheme.colorPrimary,
+                              ? ThemeColors.darkGrey
+                              : ThemeColors.colorPrimary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4),
                           ),
@@ -153,12 +153,12 @@ class _RegisterPage3State extends State<RegisterPage3> {
                               : Text(
                                   "Add Kit".toUpperCase(),
                                   style: TextStyle(
-                                      color: MyTheme.white,
-                                      fontSize: MyTheme.textSizeSmall),
+                                      color: ThemeColors.white,
+                                      fontSize: ThemeColors.textSizeSmall),
                                 ),
                         ),
                         SizedBox(
-                          height: MyTheme.marginSmall,
+                          height: ThemeColors.marginSmall,
                         ),
                       ],
                     ),
@@ -171,7 +171,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                         });
                       }
                     },
-                    color: MyTheme.colorPrimary,
+                    color: ThemeColors.colorPrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -182,11 +182,11 @@ class _RegisterPage3State extends State<RegisterPage3> {
                           ? "Enter code with camera".toUpperCase()
                           : "Enable camera access".toUpperCase(),
                       style: TextStyle(
-                          color: MyTheme.white,
-                          fontSize: MyTheme.textSizeSmall),
+                          color: ThemeColors.white,
+                          fontSize: ThemeColors.textSizeSmall),
                     ),
                   ),
-                  SizedBox(height: MyTheme.marginMedium),
+                  SizedBox(height: ThemeColors.marginMedium),
                   Visibility(
                     visible: !_isTyping,
                     child: MaterialButton(
@@ -195,7 +195,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                           _isTyping = true;
                         });
                       },
-                      color: MyTheme.colorBackground,
+                      color: ThemeColors.colorBackground,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -210,20 +210,20 @@ class _RegisterPage3State extends State<RegisterPage3> {
                             height: 18,
                           ),
                           SizedBox(
-                            width: MyTheme.marginSmall,
+                            width: ThemeColors.marginSmall,
                           ),
                           Text(
                             "Enter kit id manually".toUpperCase(),
                             style: TextStyle(
-                                color: MyTheme.colorTextDark,
-                                fontSize: MyTheme.textSizeSmall),
+                                color: ThemeColors.colorTextPrimary,
+                                fontSize: ThemeColors.textSizeSmall),
                           ),
                         ],
                       ),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginLarge,
+                    height: ThemeColors.marginLarge,
                   )
                 ],
               ),
@@ -244,9 +244,9 @@ class _RegisterPage3State extends State<RegisterPage3> {
           isDismissible: false,
           builder: (BuildContext context) {
             return Container(
-              color: MyTheme.colorBackground,
+              color: ThemeColors.colorBackground,
               child: Padding(
-                padding: EdgeInsets.all(MyTheme.marginRegular),
+                padding: EdgeInsets.all(ThemeColors.marginRegular),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -265,7 +265,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                       },
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
@@ -288,7 +288,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                           ),
                         ),
                         SizedBox(
-                          width: MyTheme.marginSmall,
+                          width: ThemeColors.marginSmall,
                         ),
                         MaterialButton(
                           onPressed: () {
@@ -299,7 +299,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                                   ),
                             );
                           },
-                          color: MyTheme.colorPrimary,
+                          color: ThemeColors.colorPrimary,
                           child: Text(
                             "I Agree",
                             style: textStyleSmall.copyWith(

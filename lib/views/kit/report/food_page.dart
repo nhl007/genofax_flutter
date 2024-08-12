@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/food_item_vertical_widget.dart';
 import 'package:get/get.dart';
 
@@ -28,7 +28,7 @@ class _FoodPageState extends State<FoodPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
@@ -45,15 +45,15 @@ class _FoodPageState extends State<FoodPage> {
                     Navigator.pop(context);
                   },
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
+                    padding: EdgeInsets.symmetric(horizontal: ThemeColors.marginMedium),
                     child: Row(
                       children: [
                         const Icon(Icons.keyboard_arrow_left),
                         Text(
                           "Foods",
                           style: TextStyle(
-                            fontSize: MyTheme.textSizeExtraLarge,
-                            color: MyTheme.colorTextDark,
+                            fontSize: ThemeColors.textSizeExtraLarge,
+                            color: ThemeColors.colorTextPrimary,
                           ),
                         )
                       ],
@@ -61,10 +61,10 @@ class _FoodPageState extends State<FoodPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                  padding: EdgeInsets.symmetric(horizontal: ThemeColors.marginRegular),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -73,20 +73,20 @@ class _FoodPageState extends State<FoodPage> {
                         style: textStyleHeadingSmall,
                       ),
                       SizedBox(
-                        height: MyTheme.marginSmall,
+                        height: ThemeColors.marginSmall,
                       ),
                       const Divider(
                         thickness: 1.5,
                       ),
                       SizedBox(
-                        height: MyTheme.marginSmall,
+                        height: ThemeColors.marginSmall,
                       ),
                       Text(
                         "Foods have strong influence on reshaping the gut microbiome since specific foods increase the growth of probiotic bacteria or decrease the pathogenic bacteria. The presence or absence of certain bacteria indicates which foods are utilized by your gut bacteria and hence, allow us to infer the food recommendations for your to improve your Gut Status™ scores.",
                         style: textStyleRegular,
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       Text(
                         "Certain foods can help to reduce symptoms of gastrointestinal and metabolic disorders through promoting the growth of beneficial bacteria. Here are some of good foods for you to choose from.",
@@ -95,7 +95,7 @@ class _FoodPageState extends State<FoodPage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                     ],
                   ),
@@ -105,12 +105,12 @@ class _FoodPageState extends State<FoodPage> {
           ),
           SliverToBoxAdapter(
             child: Card(
-              color: MyTheme.white,
+              color: ThemeColors.white,
               elevation: 3,
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  vertical: MyTheme.marginSmall,
-                  horizontal: MyTheme.marginRegular,
+                  vertical: ThemeColors.marginSmall,
+                  horizontal: ThemeColors.marginRegular,
                 ),
                 child: Column(
                   children: [
@@ -141,11 +141,11 @@ class _FoodPageState extends State<FoodPage> {
                       },
                       child: Container(
                         width: MediaQuery.of(context).size.width,
-                        padding: EdgeInsets.all(MyTheme.marginSmall),
+                        padding: EdgeInsets.all(ThemeColors.marginSmall),
                         child: Text(
                           isCollapsed ? "See more" : "See less",
                           style: textStyleRegular.copyWith(
-                            color: MyTheme.colorSecondary,
+                            color: ThemeColors.colorSecondary,
                           ),
                           textAlign: TextAlign.end,
                         ),
@@ -160,11 +160,11 @@ class _FoodPageState extends State<FoodPage> {
             delegate: SliverChildListDelegate(
               [
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: ThemeColors.marginExtraLarge,
                 ),
                 Container(
                   margin: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginSmall,
+                    horizontal: ThemeColors.marginSmall,
                   ),
                   child: GetX<OthersController>(
                     builder: (controller) {
@@ -184,7 +184,7 @@ class _FoodPageState extends State<FoodPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: ThemeColors.marginExtraLarge,
                 )
               ],
             ),

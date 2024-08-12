@@ -1,9 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class MyTheme {
-  /*configurable colors stars*/
+class ThemeColors {
+  /* Light theme color*/
   static Color colorPrimary = const Color(0xFF0B7C65);
   static Color colorPrimaryDark = const Color(0xFF025A48);
   static Color colorSecondary = const Color(0xFF115D59);
@@ -22,7 +24,7 @@ class MyTheme {
   static Color colorItemDisabled = const Color(0xFFAAAAAA);
 
   static Color colorTextHeading = const Color(0xFF000000);
-  static Color colorTextDark = const Color(0xFF000000);
+  static Color colorTextPrimary = const Color(0xFF000000);
   static Color colorTextLight = const Color(0xFF000000);
   static Color colorHintText = const Color(0xFFAAAAAA);
 
@@ -77,6 +79,12 @@ class MyTheme {
   static Color fontGrey = const Color.fromRGBO(73, 73, 73, 1);
   static Color textFieldGrey = const Color.fromRGBO(209, 209, 209, 1);
 
+
+  //Dark theme colors
+  static Color colorBackgroundDark = const Color(0xFF1B1B1B);
+  static Color colorTextPrimaryDark = const Color(0xFFFFFFFF);
+  static Color colorCardBackgroundDark = const Color(0xFF292929);
+
   // Text size
   static double textSizeExtraSmall = 12.0;
   static double textSizeSmall = 14.0;
@@ -112,9 +120,9 @@ class MyTheme {
 TextStyle get textStyleHeading {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeHeading,
+      fontSize: ThemeColors.textSizeHeading,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorTextDark,
+      color: ThemeColors.colorTextPrimary,
       height: 1.5,
     ),
   );
@@ -123,9 +131,9 @@ TextStyle get textStyleHeading {
 TextStyle get textStyleHeadingSmall {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeHeadingSmall,
+      fontSize: ThemeColors.textSizeHeadingSmall,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorTextHeading,
+      color: ThemeColors.colorTextHeading,
       height: 1.5,
     ),
   );
@@ -134,9 +142,9 @@ TextStyle get textStyleHeadingSmall {
 TextStyle get textStyleSubHeading {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeSubHeading,
+      fontSize: ThemeColors.textSizeSubHeading,
       fontWeight: FontWeight.w500,
-      color: MyTheme.colorTextLight,
+      color: ThemeColors.colorTextLight,
       height: 1.5,
     ),
   );
@@ -145,8 +153,8 @@ TextStyle get textStyleSubHeading {
 TextStyle get textStyleSubHeadingLarge {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeSubHeadingLarge,
-      color: MyTheme.colorTextHeading,
+      fontSize: ThemeColors.textSizeSubHeadingLarge,
+      color: ThemeColors.colorTextHeading,
       fontWeight: FontWeight.w500,
       height: 1.5,
     ),
@@ -156,9 +164,9 @@ TextStyle get textStyleSubHeadingLarge {
 TextStyle get textStyleTitle {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeExtraLarge,
+      fontSize: ThemeColors.textSizeExtraLarge,
       fontWeight: FontWeight.w500,
-      color: MyTheme.colorTextDark,
+      color: ThemeColors.colorTextPrimary,
     ),
   );
 }
@@ -166,9 +174,9 @@ TextStyle get textStyleTitle {
 TextStyle get textStyleSubtitle {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeLarge,
+      fontSize: ThemeColors.textSizeLarge,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorTextLight,
+      color: ThemeColors.colorTextLight,
       height: 1.5,
     ),
   );
@@ -177,9 +185,9 @@ TextStyle get textStyleSubtitle {
 TextStyle get hintTextStyle {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeSmall,
+      fontSize: ThemeColors.textSizeSmall,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorHintText,
+      color: ThemeColors.colorHintText,
       height: 1.5,
     ),
   );
@@ -188,9 +196,9 @@ TextStyle get hintTextStyle {
 TextStyle get textStyleExtraLarge {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeExtraLarge,
+      fontSize: ThemeColors.textSizeExtraLarge,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorTextDark,
+      color: ThemeColors.colorTextPrimary,
       height: 1.5,
     ),
   );
@@ -199,9 +207,9 @@ TextStyle get textStyleExtraLarge {
 TextStyle get textStyleLarge {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeLarge,
+      fontSize: ThemeColors.textSizeLarge,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorTextDark,
+      color: ThemeColors.colorTextPrimary,
       height: 1.5,
     ),
   );
@@ -210,9 +218,9 @@ TextStyle get textStyleLarge {
 TextStyle get textStyleRegular {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeRegular,
+      fontSize: ThemeColors.textSizeRegular,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorTextLight,
+      color: ThemeColors.colorTextLight,
       height: 1.5,
     ),
   );
@@ -221,9 +229,9 @@ TextStyle get textStyleRegular {
 TextStyle get textStyleSmall {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeSmall,
+      fontSize: ThemeColors.textSizeSmall,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorTextDark,
+      color: ThemeColors.colorTextPrimary,
       height: 1.5,
     ),
   );
@@ -232,9 +240,9 @@ TextStyle get textStyleSmall {
 TextStyle get textStyleExtraSmall {
   return GoogleFonts.lato(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeExtraSmall,
+      fontSize: ThemeColors.textSizeExtraSmall,
       fontWeight: FontWeight.w400,
-      color: MyTheme.colorTextDark,
+      color: ThemeColors.colorTextPrimary,
       height: 1.5,
     ),
   );
@@ -243,9 +251,9 @@ TextStyle get textStyleExtraSmall {
 TextStyle get textStyleSmallLight {
   return GoogleFonts.roboto(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeSmall,
+      fontSize: ThemeColors.textSizeSmall,
       fontWeight: FontWeight.w400,
-      color: MyTheme.white,
+      color: ThemeColors.white,
       height: 1.5,
     ),
   );
@@ -254,9 +262,9 @@ TextStyle get textStyleSmallLight {
 TextStyle get textStyleRegularLight {
   return GoogleFonts.roboto(
     textStyle: TextStyle(
-      fontSize: MyTheme.textSizeRegular,
+      fontSize: ThemeColors.textSizeRegular,
       fontWeight: FontWeight.w400,
-      color: MyTheme.white,
+      color: ThemeColors.white,
       height: 1.5,
     ),
   );
@@ -272,9 +280,9 @@ Style get htmlTextStyle {
     ),
     padding: HtmlPaddings.zero,
     fontSize: FontSize(
-      MyTheme.textSizeRegular,
+      ThemeColors.textSizeRegular,
     ),
-    color: MyTheme.colorTextLight,
+    color: ThemeColors.colorTextLight,
     lineHeight: const LineHeight(1.5),
   );
 }

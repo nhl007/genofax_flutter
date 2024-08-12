@@ -6,7 +6,7 @@ import 'package:genofax_flutter/views/shop/product_purchase_page.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import '../../repository/shop_repository.dart';
 
 class ProductDetailsPage extends StatefulWidget {
@@ -42,11 +42,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Product Details",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -56,16 +56,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         child: !_isCarouselInitial
             ? Column(
@@ -73,7 +73,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 children: [
                   _buildProductImageCarouselSlider(context),
                   SizedBox(
-                    height: MyTheme.marginLarge,
+                    height: ThemeColors.marginLarge,
                   ),
                   Text(
                     _productTitle,
@@ -81,29 +81,29 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         textStyleRegular.copyWith(fontWeight: FontWeight.w700),
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraSmall,
+                    height: ThemeColors.marginExtraSmall,
                   ),
                   Text(
                     _productTag,
                     style: textStyleSmall.copyWith(
-                      color: MyTheme.colorSecondary,
+                      color: ThemeColors.colorSecondary,
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                   Html(
                     data: _productDescription,
                     style: {
                       "body": htmlTextStyle.copyWith(
                         fontSize: FontSize(
-                          MyTheme.textSizeSmall,
+                          ThemeColors.textSizeSmall,
                         ),
                       ),
                     },
                   ),
                   SizedBox(
-                    height: MyTheme.marginMedium,
+                    height: ThemeColors.marginMedium,
                   ),
                   Row(
                     children: [
@@ -113,7 +113,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             fontWeight: FontWeight.w700),
                       ),
                       SizedBox(
-                        width: MyTheme.marginExtraSmall,
+                        width: ThemeColors.marginExtraSmall,
                       ),
                       Text(
                         _discountedPrice,
@@ -126,11 +126,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   Text(
                     "(plus tax, if applicable)",
                     style: textStyleExtraSmall.copyWith(
-                      color: MyTheme.colorTextDark,
+                      color: ThemeColors.colorTextPrimary,
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: ThemeColors.marginExtraLarge,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -143,10 +143,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         onPressed: () {
                           if (!_isLoading) _getProductPurchaseUrl();
                         },
-                        color: MyTheme.colorMenuBackground,
+                        color: ThemeColors.colorMenuBackground,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
+                            ThemeColors.cornerRadiusRegular,
                           ),
                         ),
                         minWidth: 150,
@@ -164,14 +164,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             : Text(
                                 "Buy Now",
                                 style: textStyleSmall.copyWith(
-                                  color: MyTheme.white,
+                                  color: ThemeColors.white,
                                 ),
                               ),
                       ),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: ThemeColors.marginExtraLarge,
                   ),
                 ],
               )
@@ -180,9 +180,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 width: MediaQuery.of(context).size.width,
                 child: Center(
                   child: CircularProgressIndicator(
-                    backgroundColor: MyTheme.colorPrimary,
+                    backgroundColor: ThemeColors.colorPrimary,
                     strokeWidth: 5,
-                    color: MyTheme.colorItemBackground,
+                    color: ThemeColors.colorItemBackground,
                   ),
                 ),
               ),
@@ -193,12 +193,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   _buildProductImageCarouselSlider(context) {
     if (_isCarouselInitial && _carouselImageList.isEmpty) {
       return Shimmer.fromColors(
-        baseColor: MyTheme.shimmerBase,
-        highlightColor: MyTheme.shimmerHighlighted,
+        baseColor: ThemeColors.shimmerBase,
+        highlightColor: ThemeColors.shimmerHighlighted,
         child: Container(
           height: 250,
           width: double.infinity,
-          color: MyTheme.colorBackground,
+          color: ThemeColors.colorBackground,
         ),
       );
     } else if (_carouselImageList.isNotEmpty) {
@@ -233,7 +233,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.all(
                         Radius.circular(
-                          MyTheme.cornerRadiusRegular,
+                          ThemeColors.cornerRadiusRegular,
                         ),
                       ),
                       child: FadeInImage.assetNetwork(
@@ -260,7 +260,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: _currentSlider == index
-                                  ? MyTheme.white
+                                  ? ThemeColors.white
                                   : const Color.fromRGBO(112, 112, 112, .3),
                             ),
                           );
@@ -280,7 +280,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           child: Center(
               child: Text(
             "No image found",
-            style: TextStyle(color: MyTheme.colorTextLight),
+            style: TextStyle(color: ThemeColors.colorTextLight),
           )));
     } else {
       // should not be happening

@@ -7,7 +7,7 @@ import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
 import '../../controller/auth_controller.dart';
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import '../../repository/auth_repository.dart';
 
 class PhoneVerificationPage extends StatefulWidget {
@@ -37,13 +37,13 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Verify Number",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -53,15 +53,15 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
       body: Container(
         margin: EdgeInsets.all(
-          MyTheme.marginRegular,
+          ThemeColors.marginRegular,
         ),
         child: CustomCard(
           child: Column(
@@ -79,14 +79,14 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               Text(
                 "OTP has been sent to your registered mobile number.",
                 style: textStyleSmall,
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               SizedBox(
                 width: double.infinity,
@@ -97,7 +97,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               OtpTextField(
                 textStyle: textStyleLarge.copyWith(
@@ -106,9 +106,9 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 enabled: !_isLoading,
                 numberOfFields: 6,
                 borderWidth: 1,
-                borderColor: MyTheme.colorLightGray.withOpacity(.8),
-                focusedBorderColor: MyTheme.colorPrimary,
-                cursorColor: MyTheme.colorPrimary,
+                borderColor: ThemeColors.colorLightGray.withOpacity(.8),
+                focusedBorderColor: ThemeColors.colorPrimary,
+                cursorColor: ThemeColors.colorPrimary,
                 showFieldAsBox: true,
                 onSubmit: (String verificationCode) {
                   otp = verificationCode;
@@ -116,10 +116,10 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 }, // end onSubmit
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               MaterialButton(
-                elevation: MyTheme.cardElevationRegular,
+                elevation: ThemeColors.cardElevationRegular,
                 onPressed: () {
                   if (otp.length > 5) {
                     if (!_isLoading) _verifyOTP();
@@ -128,10 +128,10 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                         title: "OTP Required", message: "Enter valid OTP");
                   }
                 },
-                color: MyTheme.colorMenuBackground,
+                color: ThemeColors.colorMenuBackground,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    ThemeColors.cornerRadiusRegular,
                   ),
                 ),
                 minWidth: 150,
@@ -149,12 +149,12 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                         "Verify",
                         style: textStyleSmall.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: MyTheme.white,
+                          color: ThemeColors.white,
                         ),
                       ),
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               Visibility(
                 visible: !_isResendEnabled,
@@ -166,7 +166,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
               Visibility(
                 visible: !_isResendEnabled,
                 child: SizedBox(
-                  height: MyTheme.marginMedium,
+                  height: ThemeColors.marginMedium,
                 ),
               ),
               Text(
@@ -174,7 +174,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 style: textStyleSmall,
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               GestureDetector(
                 onTap: () {
@@ -187,8 +187,8 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                   style: textStyleRegular.copyWith(
                     fontWeight: FontWeight.w700,
                     color: _isResendEnabled
-                        ? MyTheme.colorSecondary
-                        : MyTheme.grey153,
+                        ? ThemeColors.colorSecondary
+                        : ThemeColors.grey153,
                   ),
                 ),
               )

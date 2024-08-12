@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/product_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/shop/product_details_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -30,11 +30,11 @@ class _ShopPageState extends State<ShopPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Shop",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -44,17 +44,17 @@ class _ShopPageState extends State<ShopPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: Container(
         height: double.infinity,
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -72,7 +72,7 @@ class _ShopPageState extends State<ShopPage> {
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginExtraSmall,
+                      height: ThemeColors.marginExtraSmall,
                     ),
                     Text(
                       "Choose any plan ANY TIME",
@@ -82,7 +82,7 @@ class _ShopPageState extends State<ShopPage> {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               SizedBox(
                 child: isLoading
@@ -91,7 +91,7 @@ class _ShopPageState extends State<ShopPage> {
                         width: context.width,
                         child: Center(
                           child: CircularProgressIndicator(
-                            color: MyTheme.colorPrimary,
+                            color: ThemeColors.colorPrimary,
                           ),
                         ),
                       )
@@ -127,12 +127,12 @@ class _ShopPageState extends State<ShopPage> {
                                   height: 130,
                                 ),
                                 SizedBox(
-                                  height: MyTheme.marginSmall,
+                                  height: ThemeColors.marginSmall,
                                 ),
                                 Text(
                                   "No products available",
                                   style: textStyleRegular.copyWith(
-                                    color: MyTheme.colorTextLight,
+                                    color: ThemeColors.colorTextLight,
                                   ),
                                 )
                               ],
@@ -140,7 +140,7 @@ class _ShopPageState extends State<ShopPage> {
                           ),
               ),
               SizedBox(
-                height: MyTheme.marginExtraLarge,
+                height: ThemeColors.marginExtraLarge,
               ),
             ],
           ),

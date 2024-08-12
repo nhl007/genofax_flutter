@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class ContactUsCard extends StatelessWidget {
   VoidCallback onTap;
@@ -11,57 +12,36 @@ class ContactUsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Card(
-        color: MyTheme.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusLarge,
-          ),
-        ),
-        elevation: MyTheme.cardElevationRegular,
-        child: Container(
-          decoration: BoxDecoration(
-            color: MyTheme.colorWarningBackground,
-            borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+      child: CustomCard(
+        backgroundColor: ThemeColors.colorWarningBackground,
+        borderColor: ThemeColors.colorWarning,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Can’t find what you’re looking for? Write to us.",
+              style: textStyleExtraSmall.copyWith(
+                fontWeight: FontWeight.bold,
+                color: ThemeColors.colorWarning,
+              ),
             ),
-            border: Border.all(
-              color: MyTheme.colorWarning,
-              width: 0.5,
-            ),
-          ),
-          width: double.infinity,
-          padding: EdgeInsets.all(
-            MyTheme.marginMedium,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Can’t find what you’re looking for? Write to us.",
-                style: textStyleExtraSmall.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: MyTheme.colorWarning,
+            Container(
+              decoration: BoxDecoration(
+                color: ThemeColors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(
+                  ThemeColors.marginExtraSmall,
+                ),
+                child: Image.asset(
+                  "assets/icons/ic_contact_us.png",
+                  height: 15,
+                  width: 15,
                 ),
               ),
-              Container(
-                decoration: BoxDecoration(
-                  color: MyTheme.white,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(
-                    MyTheme.marginExtraSmall,
-                  ),
-                  child: Image.asset(
-                    "assets/icons/ic_contact_us.png",
-                    height: 15,
-                    width: 15,
-                  ),
-                ),
-              )
-            ],
-          ),
+            )
+          ],
         ),
       ),
     );

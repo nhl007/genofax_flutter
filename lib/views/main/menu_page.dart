@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/blog/blog_list_page.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
@@ -15,6 +15,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/auth_controller.dart';
+import '../../controller/theme_controller.dart';
 import '../../utils/constants.dart';
 import '../../utils/variables.dart';
 import '../kit/report/kit_report_download_page.dart';
@@ -30,6 +31,7 @@ class MenuPage extends StatefulWidget {
 class _MenuPageState extends State<MenuPage> {
   var navigationController = Get.put(NavigationController());
   var authController = Get.put(AuthController());
+  final ThemeController themeController = Get.find<ThemeController>();
 
   @override
   void initState() {
@@ -41,66 +43,86 @@ class _MenuPageState extends State<MenuPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "More",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         scrollDirection: Axis.vertical,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _userInfoSectionCard(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
+            ),
+            CustomCard(
+              child: Row(
+                children: [
+                  Text(
+                    "Dark Mode",
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const Spacer(),
+                  Obx(() => Switch(
+                        value: themeController.currentTheme == ThemeMode.dark,
+                        onChanged: (value) {
+                          themeController.changeThemeMode(value);
+                        },
+                      )),
+                ],
+              ),
+            ),
+            SizedBox(
+              height: ThemeColors.marginRegular,
             ),
             _accountSectionCard(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _testAndSupplementSectionCard(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _helpSectionCard(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _faqSectionCard(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _legalSectionCard(),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _contactUsCard(),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             MaterialButton(
               onPressed: () {
                 _logoutUser();
               },
-              color: MyTheme.colorMenuBackground,
+              color: ThemeColors.colorMenuBackground,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(
-                  MyTheme.cornerRadiusRegular,
+                  ThemeColors.cornerRadiusRegular,
                 ),
               ),
               elevation: 1,
@@ -110,12 +132,12 @@ class _MenuPageState extends State<MenuPage> {
                 "Log Out",
                 style: textStyleSmall.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: MyTheme.white,
+                  color: ThemeColors.white,
                 ),
               ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
           ],
         ),
@@ -168,7 +190,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -179,13 +201,13 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Your Questionnaires",
               style: textStyleSmall.copyWith(
-                color: Variables.hasKit ? MyTheme.colorSecondary : MyTheme.colorItemDisabled,
+                color: Variables.hasKit ? ThemeColors.colorSecondary : ThemeColors.colorItemDisabled,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -196,7 +218,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Download Your Report",
               style: textStyleSmall.copyWith(
-                color: Variables.hasReport ? MyTheme.colorSecondary : MyTheme.colorItemDisabled,
+                color: Variables.hasReport ? ThemeColors.colorSecondary : ThemeColors.colorItemDisabled,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -218,7 +240,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -227,13 +249,13 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Register a Kit",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -242,13 +264,13 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Track Your Sample",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           Visibility(
             visible: !Variables.isUserFromUSA,
@@ -259,7 +281,7 @@ class _MenuPageState extends State<MenuPage> {
               child: Text(
                 "Shop Tests, Plans & Supplements",
                 style: textStyleSmall.copyWith(
-                  color: MyTheme.colorSecondary,
+                  color: ThemeColors.colorSecondary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -282,7 +304,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -291,13 +313,13 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Blogs",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -306,7 +328,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Contact Support",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -328,7 +350,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -337,13 +359,13 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Terms of Services",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -352,7 +374,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Privacy Policy",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -363,61 +385,42 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   _faqSectionCard() {
-    return Card(
-      color: MyTheme.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
-        ),
-      ),
-      elevation: MyTheme.cardElevationRegular,
+    return CustomCard(
       child: GestureDetector(
         onTap: () {
           Get.to(() => const FaqCategoryPage());
         },
-        child: Container(
-          decoration: BoxDecoration(
-            color: MyTheme.colorCardBackground,
-            borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Frequently Asked Questions",
+              style: textStyleRegular.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-          width: double.infinity,
-          padding: EdgeInsets.all(
-            MyTheme.marginMedium,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Frequently Asked Questions",
-                style: textStyleRegular.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(
-                height: MyTheme.marginExtraSmall,
-              ),
-              RichText(
-                text: TextSpan(
-                  style: textStyleSmall,
-                  children: [
-                    const TextSpan(
-                      text:
-                          "Got Questions? We have Got Answers! Browse through our FAQs for insights into our process, your report, and more on our website - Genofax® - ",
+            SizedBox(
+              height: ThemeColors.marginExtraSmall,
+            ),
+            RichText(
+              text: TextSpan(
+                style: textStyleSmall,
+                children: [
+                  const TextSpan(
+                    text:
+                        "Got Questions? We have Got Answers! Browse through our FAQs for insights into our process, your report, and more on our website - Genofax® - ",
+                  ),
+                  TextSpan(
+                    text: " Frequently Asked Questions",
+                    style: textStyleSmall.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: ThemeColors.colorSecondary,
                     ),
-                    TextSpan(
-                      text: " Frequently Asked Questions",
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: MyTheme.colorSecondary,
-                      ),
-                    )
-                  ],
-                ),
-              )
-            ],
-          ),
+                  )
+                ],
+              ),
+            )
+          ],
         ),
       ),
     );
@@ -429,8 +432,8 @@ class _MenuPageState extends State<MenuPage> {
         _launchUrl(Uri.parse("https://genofax.com/contact-us"));
       },
       child: CustomCard(
-        backgroundColor: MyTheme.colorWarningBackground,
-        borderColor: MyTheme.colorWarning,
+        backgroundColor: ThemeColors.colorWarningBackground,
+        borderColor: ThemeColors.colorWarning,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -441,13 +444,13 @@ class _MenuPageState extends State<MenuPage> {
                   "Can’t find an answer? Contact us directly",
                   style: textStyleExtraSmall.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: MyTheme.colorWarning,
+                    color: ThemeColors.colorWarning,
                   ),
                 ),
                 RichText(
                   text: TextSpan(
                     style: textStyleExtraSmall.copyWith(
-                      color: MyTheme.colorWarning,
+                      color: ThemeColors.colorWarning,
                       fontWeight: FontWeight.bold,
                     ),
                     children: [
@@ -458,7 +461,7 @@ class _MenuPageState extends State<MenuPage> {
                         text: " support@genofax.com",
                         style: textStyleExtraSmall.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: MyTheme.colorMenuBackground,
+                          color: ThemeColors.colorMenuBackground,
                         ),
                       )
                     ],
@@ -468,12 +471,12 @@ class _MenuPageState extends State<MenuPage> {
             ),
             Container(
               decoration: BoxDecoration(
-                color: MyTheme.white,
+                color: ThemeColors.white,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Padding(
                 padding: EdgeInsets.all(
-                  MyTheme.marginExtraSmall,
+                  ThemeColors.marginExtraSmall,
                 ),
                 child: Image.asset(
                   "assets/icons/ic_contact_us.png",
@@ -502,7 +505,7 @@ class _MenuPageState extends State<MenuPage> {
                       authController.userName,
                       style: textStyleRegular.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: MyTheme.colorMenuBackground,
+                        color: ThemeColors.colorMenuBackground,
                       ),
                     ),
                   ),

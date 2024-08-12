@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class GradientProgressbar extends StatefulWidget {
   final num progress;
@@ -76,7 +76,7 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
             ],
           ),
           borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusLarge,
+            ThemeColors.cornerRadiusLarge,
           ),
         ),
       ),
@@ -93,7 +93,7 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: MyTheme.colorSecondary.withOpacity(0.60),
+              color: ThemeColors.colorSecondary.withOpacity(0.60),
               shape: BoxShape.circle,
             ),
             child: Center(
@@ -101,10 +101,10 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: MyTheme.white,
+                  color: ThemeColors.white,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: MyTheme.colorSecondary,
+                    color: ThemeColors.colorSecondary,
                     width: 2.5,
                   ),
                 ),
@@ -112,7 +112,7 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
                   child: Text(
                     _animation.value.toStringAsFixed(0),
                     style: textStyleExtraSmall.copyWith(
-                      color: MyTheme.colorAccent,
+                      color: ThemeColors.colorAccent,
                     ),
                   ),
                 ),

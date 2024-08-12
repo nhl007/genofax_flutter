@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
@@ -15,7 +15,7 @@ class BacterialFunctionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        bottom: MyTheme.marginRegular,
+        bottom: ThemeColors.marginRegular,
       ),
       child: CustomCard(
         child: Row(
@@ -28,7 +28,7 @@ class BacterialFunctionWidget extends StatelessWidget {
               ),
             ),
             SizedBox(
-              width: MyTheme.marginSmall,
+              width: ThemeColors.marginSmall,
             ),
             Expanded(
               child: Column(
@@ -41,19 +41,19 @@ class BacterialFunctionWidget extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                   Row(
                     children: [
                       Expanded(
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            vertical: MyTheme.marginExtraSmall,
+                            vertical: ThemeColors.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.only(
                             right: 2,
                           ),
-                          color: MyTheme.colorPercentile,
+                          color: ThemeColors.colorPercentile,
                           child: Text(
                             "${bacterialFunction.score}",
                             textAlign: TextAlign.center,
@@ -64,12 +64,12 @@ class BacterialFunctionWidget extends StatelessWidget {
                       Expanded(
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            vertical: MyTheme.marginExtraSmall,
+                            vertical: ThemeColors.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.symmetric(
                             horizontal: 2,
                           ),
-                          color: MyTheme.colorPopulationMean,
+                          color: ThemeColors.colorPopulationMean,
                           child: Text(
                             "${bacterialFunction.populationMean}",
                             textAlign: TextAlign.center,
@@ -80,12 +80,12 @@ class BacterialFunctionWidget extends StatelessWidget {
                       Expanded(
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            vertical: MyTheme.marginExtraSmall,
+                            vertical: ThemeColors.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.only(
                             left: 2,
                           ),
-                          color: MyTheme.colorStatus,
+                          color: ThemeColors.colorStatus,
                           child: Text(
                             "${bacterialFunction.group}",
                             textAlign: TextAlign.center,
@@ -96,7 +96,7 @@ class BacterialFunctionWidget extends StatelessWidget {
                     ],
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                   Text(
                     bacterialFunction.description!.removeNewlinesAndExtraSpaces(),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
@@ -18,7 +18,7 @@ class IndividualItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        bottom: MyTheme.marginMedium,
+        bottom: ThemeColors.marginMedium,
       ),
       child: CustomCard(
         child: Column(
@@ -47,12 +47,12 @@ class IndividualItemWidget extends StatelessWidget {
               ],
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: ThemeColors.marginExtraSmall,
             ),
             Text(
               individual.relation.capitalized,
               style: textStyleSmall.apply(
-                color: MyTheme.colorAverage,
+                color: ThemeColors.colorAverage,
               ),
             )
           ],

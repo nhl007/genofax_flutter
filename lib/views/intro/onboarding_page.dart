@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/views/shop/public_shop_page.dart';
@@ -35,9 +35,9 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: MyTheme.colorBackground,
+        color: ThemeColors.colorBackground,
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -56,14 +56,14 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   return Padding(
                     padding: EdgeInsets.symmetric(
                       vertical: 40,
-                      horizontal: MyTheme.marginSmall,
+                      horizontal: ThemeColors.marginSmall,
                     ),
                     child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
                         children: [
                           SizedBox(
-                            height: MyTheme.marginRegular,
+                            height: ThemeColors.marginRegular,
                           ),
                           Expanded(
                             child: Image.asset(
@@ -71,28 +71,28 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             ),
                           ),
                           SizedBox(
-                            height: MyTheme.marginRegular,
+                            height: ThemeColors.marginRegular,
                           ),
                           Text(
                             contents[i].title,
                             textAlign: TextAlign.center,
                             style: textStyleSubHeading.copyWith(
-                              color: MyTheme.colorTextDark,
+                              color: ThemeColors.colorTextPrimary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           SizedBox(
-                            height: MyTheme.marginSmall,
+                            height: ThemeColors.marginSmall,
                           ),
                           Text(
                             contents[i].description,
                             textAlign: TextAlign.center,
                             style: textStyleSmall.copyWith(
-                              color: MyTheme.colorTextDark,
+                              color: ThemeColors.colorTextPrimary,
                             ),
                           ),
                           SizedBox(
-                            height: MyTheme.marginRegular,
+                            height: ThemeColors.marginRegular,
                           ),
                         ],
                       ),
@@ -112,7 +112,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             Visibility(
               visible: !Variables.isUserFromUSA,
@@ -126,15 +126,15 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 },
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    ThemeColors.cornerRadiusRegular,
                   ),
                 ),
                 minWidth: 150,
-                color: MyTheme.colorMenuBackground,
+                color: ThemeColors.colorMenuBackground,
                 child: Text(
                   "Shop Now",
                   style: textStyleSmall.copyWith(
-                    color: MyTheme.white,
+                    color: ThemeColors.white,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -143,13 +143,13 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
             Visibility(
               visible: !Variables.isUserFromUSA,
               child: SizedBox(
-                height: MyTheme.marginExtraLarge,
+                height: ThemeColors.marginExtraLarge,
               ),
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginSmall,
-                vertical: MyTheme.marginSmall,
+                horizontal: ThemeColors.marginSmall,
+                vertical: ThemeColors.marginSmall,
               ),
               child: MaterialButton(
                 onPressed: () {
@@ -161,18 +161,18 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 ),
                 minWidth: 150,
                 height: 50,
-                color: MyTheme.colorButtonBackground,
+                color: ThemeColors.colorButtonBackground,
                 child: Text(
                   "Log In",
                   style: textStyleSmall.copyWith(
-                    color: MyTheme.colorTextDark,
+                    color: ThemeColors.colorTextPrimary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
             ),
             SizedBox(
-              height: MyTheme.marginLarge,
+              height: ThemeColors.marginLarge,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -180,7 +180,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 Text(
                   "New to Genofax®?",
                   style: textStyleSmall.copyWith(
-                    color: MyTheme.colorTextDark,
+                    color: ThemeColors.colorTextPrimary,
                   ),
                 ),
                 GestureDetector(
@@ -190,7 +190,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   child: Text(
                     " Register",
                     style: textStyleRegular.copyWith(
-                      color: MyTheme.colorTextDark,
+                      color: ThemeColors.colorTextPrimary,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -214,8 +214,8 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         color: currentIndex == index
-            ? MyTheme.colorPrimary
-            : MyTheme.colorViewBackground,
+            ? ThemeColors.colorPrimary
+            : ThemeColors.colorViewBackground,
       ),
     );
   }

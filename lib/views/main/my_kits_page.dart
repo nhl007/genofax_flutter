@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -40,79 +41,57 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "My Kits",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
-            Card(
-              color: MyTheme.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(
-                  MyTheme.cornerRadiusRegular,
-                ),
-              ),
-              elevation: MyTheme.cardElevationRegular,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: MyTheme.colorCardBackground,
-                  borderRadius: BorderRadius.circular(
-                    MyTheme.cornerRadiusRegular,
+            CustomCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Hello!",
+                    style: textStyleSubHeading.copyWith(
+                      color: ThemeColors.colorSecondary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                width: double.infinity,
-                padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginSmall,
-                  vertical: MyTheme.marginMedium,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Hello!",
-                      style: textStyleSubHeading.copyWith(
-                        color: MyTheme.colorSecondary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(
-                      height: MyTheme.marginExtraSmall,
-                    ),
-                    Text(
-                      "You will find comprehensive details about all your kits on this page, both those you’ve added for yourself and those you’ve given to others.",
-                      style: textStyleSmall,
-                    ),
-                  ],
-                ),
+                  SizedBox(
+                    height: ThemeColors.marginExtraSmall,
+                  ),
+                  Text(
+                    "You will find comprehensive details about all your kits on this page, both those you’ve added for yourself and those you’ve given to others.",
+                    style: textStyleSmall,
+                  ),
+                ],
               ),
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             Text(
               "This section provides real-time updates on the current progress of each kit, ensuring you stay informed every step of the way.",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorAverage,
+                color: ThemeColors.colorAverage,
                 fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             MaterialButton(
               elevation: 0,
@@ -131,30 +110,30 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
               child: Text(
                 "Add Kit",
                 style: TextStyle(
-                  color: MyTheme.white,
-                  fontSize: MyTheme.textSizeSmall,
+                  color: ThemeColors.white,
+                  fontSize: ThemeColors.textSizeSmall,
                 ),
               ),
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(
-                  MyTheme.cornerRadiusRegular,
+                  ThemeColors.cornerRadiusRegular,
                 ),
                 border: Border.all(
-                  color: MyTheme.colorSecondary,
+                  color: ThemeColors.colorSecondary,
                 ),
               ),
               child: TabBar(
                 padding: EdgeInsets.zero,
                 controller: _tabController,
                 indicator: BoxDecoration(
-                  color: MyTheme.colorMenuBackground,
+                  color: ThemeColors.colorMenuBackground,
                   borderRadius: BorderRadius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    ThemeColors.cornerRadiusRegular,
                   ),
                 ),
                 labelStyle: textStyleSmall.copyWith(
@@ -163,7 +142,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 indicatorSize: TabBarIndicatorSize.tab,
                 labelPadding: EdgeInsets.zero,
                 indicatorPadding: EdgeInsets.zero,
-                unselectedLabelColor: MyTheme.colorItemDisabled,
+                unselectedLabelColor: ThemeColors.colorItemDisabled,
                 labelColor: Colors.white,
                 tabs: const [
                   Tab(text: "Kits in My Journey"),
@@ -201,7 +180,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                                   height: context.height * 0.7,
                                   child: Center(
                                     child: CircularProgressIndicator(
-                                      color: MyTheme.colorPrimary,
+                                      color: ThemeColors.colorPrimary,
                                     ),
                                   ),
                                 )
@@ -239,7 +218,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                                   height: context.height * 0.7,
                                   child: Center(
                                     child: CircularProgressIndicator(
-                                      color: MyTheme.colorPrimary,
+                                      color: ThemeColors.colorPrimary,
                                     ),
                                   ),
                                 )
@@ -255,7 +234,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
               },
             ),
             SizedBox(
-              height: MyTheme.marginLarge,
+              height: ThemeColors.marginLarge,
             ),
           ],
         ),
@@ -277,7 +256,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
             width: 100,
           ),
           SizedBox(
-            height: MyTheme.marginSmall,
+            height: ThemeColors.marginSmall,
           ),
           Text(
             "Nothing to show",
@@ -297,9 +276,9 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
           insetPadding: EdgeInsets.zero,
           content: Container(
             decoration: BoxDecoration(
-              color: MyTheme.colorBackground,
+              color: ThemeColors.colorBackground,
               borderRadius: BorderRadius.circular(
-                MyTheme.cornerRadiusRegular,
+                ThemeColors.cornerRadiusRegular,
               ),
             ),
             width: MediaQuery.of(context).size.width * 0.8,
@@ -310,10 +289,10 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                   width: double.infinity,
                   height: 30,
                   decoration: BoxDecoration(
-                    color: MyTheme.colorSecondary,
+                    color: ThemeColors.colorSecondary,
                     borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(MyTheme.cornerRadiusRegular),
-                      topRight: Radius.circular(MyTheme.cornerRadiusRegular),
+                      topLeft: Radius.circular(ThemeColors.cornerRadiusRegular),
+                      topRight: Radius.circular(ThemeColors.cornerRadiusRegular),
                     ),
                   ),
                   child: Row(
@@ -325,12 +304,12 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                         },
                         child: Icon(
                           Icons.close,
-                          color: MyTheme.white,
+                          color: ThemeColors.white,
                           size: 20,
                         ),
                       ),
                       SizedBox(
-                        width: MyTheme.marginSmall,
+                        width: ThemeColors.marginSmall,
                       ),
                     ],
                   ),
@@ -361,16 +340,16 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                         Text(
                           "Report Ready",
                           style: textStyleSmall.copyWith(
-                            color: MyTheme.colorAccent,
+                            color: ThemeColors.colorAccent,
                           ),
                         ),
                         SizedBox(
-                          width: MyTheme.marginExtraSmall,
+                          width: ThemeColors.marginExtraSmall,
                         ),
                         Icon(
                           Icons.remove_red_eye_outlined,
                           size: 15,
-                          color: MyTheme.colorAccent,
+                          color: ThemeColors.colorAccent,
                         )
                       ],
                     ),
@@ -378,7 +357,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraSmall,
+                  height: ThemeColors.marginExtraSmall,
                 ),
               ],
             ),
@@ -391,8 +370,8 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
   Widget _getPopupKitInfo(Widget widget, DateTime date) {
     return Container(
       margin: EdgeInsets.symmetric(
-        vertical: MyTheme.marginExtraSmall,
-        horizontal: MyTheme.marginSmall,
+        vertical: ThemeColors.marginExtraSmall,
+        horizontal: ThemeColors.marginSmall,
       ),
       child: Row(
         children: [

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/segmented_progressbar.dart';
 
 class ReportItemWidget extends StatelessWidget {
@@ -21,7 +21,7 @@ class ReportItemWidget extends StatelessWidget {
       onTap: onClicked,
       child: Padding(
         padding: EdgeInsets.only(
-          top: MyTheme.marginMedium,
+          top: ThemeColors.marginMedium,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,7 +32,7 @@ class ReportItemWidget extends StatelessWidget {
                   child: Text(
                     reportItem.name!,
                     style: textStyleSmall.copyWith(
-                      color: MyTheme.colorMenuBackground,
+                      color: ThemeColors.colorMenuBackground,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -40,7 +40,7 @@ class ReportItemWidget extends StatelessWidget {
                 Icon(
                   Icons.arrow_forward_ios,
                   size: 14,
-                  color: MyTheme.colorAccent,
+                  color: ThemeColors.colorAccent,
                 )
               ],
             ),
@@ -50,7 +50,7 @@ class ReportItemWidget extends StatelessWidget {
             Text(
               reportItem.group!,
               style: TextStyle(
-                fontSize: MyTheme.textSizeExtraSmall,
+                fontSize: ThemeColors.textSizeExtraSmall,
                 color: _getColor(
                   reportItem.position!,
                   reportItem.lowMax!,
@@ -73,14 +73,14 @@ class ReportItemWidget extends StatelessWidget {
   _getColor(num position, num lowMax, num highMax) {
     if (position <= lowMax) {
       return !reportItem.isReversed!
-          ? MyTheme.colorDanger
-          : MyTheme.colorExcellent;
+          ? ThemeColors.colorDanger
+          : ThemeColors.colorExcellent;
     } else if (lowMax < position && position <= highMax) {
-      return MyTheme.colorSuccess;
+      return ThemeColors.colorSuccess;
     } else {
       return !reportItem.isReversed!
-          ? MyTheme.colorExcellent
-          : MyTheme.colorDanger;
+          ? ThemeColors.colorExcellent
+          : ThemeColors.colorDanger;
     }
   }
 }

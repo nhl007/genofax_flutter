@@ -6,7 +6,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/blog.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 
 class BlogDetailsPage extends StatefulWidget {
   final Blog blog;
@@ -22,11 +22,11 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Blog Details",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -36,13 +36,13 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(
@@ -51,7 +51,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               CachedNetworkImage(
                 imageUrl: widget.blog.imagePath!,
@@ -78,11 +78,11 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                 },
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginRegular,
+                  horizontal: ThemeColors.marginRegular,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,29 +94,29 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     Container(
                       width: double.infinity,
                       height: 1.5,
-                      color: MyTheme.colorViewBackground,
+                      color: ThemeColors.colorViewBackground,
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     Html(
                       data: widget.blog.details!,
                       style: {
                         "body": htmlTextStyle.copyWith(
                           fontSize: FontSize(
-                            MyTheme.textSizeSmall,
+                            ThemeColors.textSizeSmall,
                           ),
-                          color: MyTheme.colorTextDark,
+                          color: ThemeColors.colorTextPrimary,
                         ),
                       },
                     ),
                     SizedBox(
-                      height: MyTheme.marginRegular,
+                      height: ThemeColors.marginRegular,
                     ),
                     SizedBox(
                       width: double.infinity,
@@ -127,14 +127,14 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                         style: ButtonStyle(
                           side: WidgetStateProperty.all(
                             BorderSide(
-                              color: MyTheme.colorBorder,
+                              color: ThemeColors.colorBorder,
                               width: 1.5,
                             ), // Border color and width
                           ),
                           shape: WidgetStateProperty.all(
                             RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
-                                MyTheme.cornerRadiusRegular,
+                                ThemeColors.cornerRadiusRegular,
                               ), // Border radius
                             ),
                           ),
@@ -149,7 +149,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginExtraLarge,
+                height: ThemeColors.marginExtraLarge,
               ),
             ],
           ),

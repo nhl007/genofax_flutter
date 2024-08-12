@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class MenuItemWidget extends StatelessWidget {
   String icon;
@@ -29,14 +29,14 @@ class MenuItemWidget extends StatelessWidget {
               width: 24,
             ),
             SizedBox(
-              width: MyTheme.marginRegular,
+              width: ThemeColors.marginRegular,
             ),
             Expanded(
               child: Text(
                 title,
                 style: TextStyle(
-                  fontSize: MyTheme.textSizeRegular,
-                  color: MyTheme.colorTextDark,
+                  fontSize: ThemeColors.textSizeRegular,
+                  color: ThemeColors.colorTextPrimary,
                 ),
               ),
             ),

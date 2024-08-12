@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/faq_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class FaqItemWidget extends StatefulWidget {
@@ -21,13 +21,13 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusLarge,
+          ThemeColors.cornerRadiusLarge,
         ),
       ),
       margin: EdgeInsets.only(
-        top: MyTheme.marginRegular,
+        top: ThemeColors.marginRegular,
       ),
-      elevation: MyTheme.cardElevationRegular,
+      elevation: ThemeColors.cardElevationRegular,
       child: Column(
         children: [
           GestureDetector(
@@ -38,13 +38,13 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
             },
             child: Container(
               padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginMedium,
-                vertical: MyTheme.marginSmall,
+                horizontal: ThemeColors.marginMedium,
+                vertical: ThemeColors.marginSmall,
               ),
               decoration: BoxDecoration(
                 color: widget.isExpanded
-                    ? MyTheme.colorHighlightBackground
-                    : MyTheme.colorCardBackground,
+                    ? ThemeColors.colorHighlightBackground
+                    : ThemeColors.colorCardBackground,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,9 +54,9 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                       data: widget.faqItem.title,
                       style: {
                         "body": htmlTextStyle.copyWith(
-                          color: MyTheme.colorTextDark,
+                          color: ThemeColors.colorTextPrimary,
                           fontSize: FontSize(
-                            MyTheme.textSizeSmall,
+                            ThemeColors.textSizeSmall,
                           ),
                           lineHeight: const LineHeight(1.3),
                           fontWeight: FontWeight.w400,
@@ -65,7 +65,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                     ),
                   ),
                   SizedBox(
-                    width: MyTheme.marginExtraSmall,
+                    width: ThemeColors.marginExtraSmall,
                   ),
                   Image.asset(
                     widget.isExpanded
@@ -80,11 +80,11 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
           ),
           Container(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
-              vertical: MyTheme.marginSmall,
+              horizontal: ThemeColors.marginMedium,
+              vertical: ThemeColors.marginSmall,
             ),
             decoration: BoxDecoration(
-              color: MyTheme.colorTagBackground,
+              color: ThemeColors.colorTagBackground,
             ),
             height: widget.isExpanded ? null : 0.0,
             child: AnimatedOpacity(
@@ -95,7 +95,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                 style: {
                   "body": htmlTextStyle.copyWith(
                     fontSize: FontSize(
-                      MyTheme.textSizeSmall,
+                      ThemeColors.textSizeSmall,
                     ),
                   ),
                 },

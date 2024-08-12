@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/others/reference_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -35,11 +35,10 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Score Details",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -49,13 +48,12 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: CustomScrollView(
         scrollDirection: Axis.vertical,
         slivers: [
@@ -64,14 +62,13 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
               [
                 Container(
                   margin: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginRegular,
+                    horizontal: ThemeColors.marginRegular,
                   ),
-                  color: MyTheme.colorBackground,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Text(
@@ -82,7 +79,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: SegmentedProgressBarLabeled(
@@ -96,7 +93,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         backgroundColor: _getColor(
@@ -117,7 +114,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -130,16 +127,16 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ),
                             ),
                             SizedBox(
-                              height: MyTheme.marginExtraSmall,
+                              height: ThemeColors.marginExtraSmall,
                             ),
                             Html(
                               data: widget.reportItem.insights ?? "",
                               style: {
                                 "body": htmlTextStyle.copyWith(
                                   fontSize: FontSize(
-                                    MyTheme.textSizeSmall,
+                                    ThemeColors.textSizeSmall,
                                   ),
-                                  color: MyTheme.colorTextDark,
+                                  color: ThemeColors.colorTextPrimary,
                                 ),
                               },
                             ),
@@ -147,7 +144,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -160,16 +157,16 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ),
                             ),
                             SizedBox(
-                              height: MyTheme.marginExtraSmall,
+                              height: ThemeColors.marginExtraSmall,
                             ),
                             Html(
                               data: widget.reportItem.interpretation ?? "",
                               style: {
                                 "body": htmlTextStyle.copyWith(
                                   fontSize: FontSize(
-                                    MyTheme.textSizeSmall,
+                                    ThemeColors.textSizeSmall,
                                   ),
-                                  color: MyTheme.colorTextDark,
+                                  color: ThemeColors.colorTextPrimary,
                                 ),
                               },
                             ),
@@ -177,7 +174,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -190,14 +187,14 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ),
                             ),
                             SizedBox(
-                              height: MyTheme.marginExtraSmall,
+                              height: ThemeColors.marginExtraSmall,
                             ),
                             Text(
                               "Approximately ${widget.reportItem.lowPopText}% of our clients are in the Suboptimal range, ${widget.reportItem.avgPopText}% are in the Normal range, and the remaining ${widget.reportItem.highPopText}% are in the Ideal range.",
                               style: textStyleSmall,
                             ),
                             SizedBox(
-                              height: MyTheme.marginSmall,
+                              height: ThemeColors.marginSmall,
                             ),
                             Text(
                               "Score Ranges",
@@ -206,7 +203,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ),
                             ),
                             SizedBox(
-                              height: MyTheme.marginSmall,
+                              height: ThemeColors.marginSmall,
                             ),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -215,11 +212,11 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   width: 5,
                                   height: 50,
                                   color: !widget.reportItem.isReversed!
-                                      ? MyTheme.colorDanger
-                                      : MyTheme.colorExcellent,
+                                      ? ThemeColors.colorDanger
+                                      : ThemeColors.colorExcellent,
                                 ),
                                 SizedBox(
-                                  width: MyTheme.marginSmall,
+                                  width: ThemeColors.marginSmall,
                                 ),
                                 Expanded(
                                   child: Column(
@@ -244,7 +241,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ],
                             ),
                             SizedBox(
-                              height: MyTheme.marginSmall,
+                              height: ThemeColors.marginSmall,
                             ),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -252,10 +249,10 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 Container(
                                   width: 5,
                                   height: 50,
-                                  color: MyTheme.colorLow,
+                                  color: ThemeColors.colorLow,
                                 ),
                                 SizedBox(
-                                  width: MyTheme.marginSmall,
+                                  width: ThemeColors.marginSmall,
                                 ),
                                 Expanded(
                                   child: Column(
@@ -279,7 +276,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               ],
                             ),
                             SizedBox(
-                              height: MyTheme.marginSmall,
+                              height: ThemeColors.marginSmall,
                             ),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -288,11 +285,11 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   width: 5,
                                   height: 50,
                                   color: !widget.reportItem.isReversed!
-                                      ? MyTheme.colorExcellent
-                                      : MyTheme.colorDanger,
+                                      ? ThemeColors.colorExcellent
+                                      : ThemeColors.colorDanger,
                                 ),
                                 SizedBox(
-                                  width: MyTheme.marginSmall,
+                                  width: ThemeColors.marginSmall,
                                 ),
                                 Expanded(
                                   child: Column(
@@ -320,11 +317,11 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _referenceCard(),
                       SizedBox(
-                        height: MyTheme.marginExtraLarge,
+                        height: ThemeColors.marginExtraLarge,
                       ),
                     ],
                   ),
@@ -343,15 +340,15 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
         Get.to(() => const ReferencePage());
       },
       child: CustomCard(
-        backgroundColor: MyTheme.colorTagBackground,
-        borderColor: MyTheme.colorSecondary,
+        backgroundColor: ThemeColors.colorTagBackground,
+        borderColor: ThemeColors.colorSecondary,
         child: Row(
           children: [
             Expanded(
               child: Text(
                 "Reference",
                 style: textStyleRegular.copyWith(
-                  color: MyTheme.colorAccent,
+                  color: ThemeColors.colorAccent,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -359,7 +356,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
             Icon(
               Icons.arrow_forward_ios,
               size: 16,
-              color: MyTheme.colorAccent,
+              color: ThemeColors.colorAccent,
             )
           ],
         ),
@@ -370,24 +367,24 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
   Color _getColor(num position, num lowMax, num averageMax) {
     if (position <= lowMax) {
       return !widget.reportItem.isReversed!
-          ? MyTheme.colorDanger
-          : MyTheme.colorExcellent;
+          ? ThemeColors.colorDanger
+          : ThemeColors.colorExcellent;
     } else if (lowMax < position && position <= averageMax) {
-      return MyTheme.colorSafe;
+      return ThemeColors.colorSafe;
     } else {
       return !widget.reportItem.isReversed!
-          ? MyTheme.colorExcellent
-          : MyTheme.colorDanger;
+          ? ThemeColors.colorExcellent
+          : ThemeColors.colorDanger;
     }
   }
 
   Color _getTextColor(num position, num lowMax, num averageMax) {
     if (position <= lowMax) {
-      return MyTheme.white;
+      return ThemeColors.white;
     } else if (lowMax < position && position <= averageMax) {
-      return MyTheme.colorTextDark;
+      return ThemeColors.colorTextPrimary;
     } else {
-      return MyTheme.white;
+      return ThemeColors.white;
     }
   }
 }

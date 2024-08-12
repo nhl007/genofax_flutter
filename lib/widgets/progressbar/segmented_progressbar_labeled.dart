@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/progressbar/segmented_progressbar_painter.dart';
 
 class SegmentedProgressBarLabeled extends StatefulWidget {
@@ -93,7 +93,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
         ),
       ),
       SizedBox(
-        height: MyTheme.marginSmall,
+        height: ThemeColors.marginSmall,
       ),
       Image.asset(
         "assets/images/image_scale_indicator.png",
@@ -119,7 +119,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: MyTheme.white,
+                  color: ThemeColors.white,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: _getColor(),
@@ -130,7 +130,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
                   child: Text(
                     _animation.value.toStringAsFixed(0),
                     style: textStyleExtraSmall.copyWith(
-                      color: MyTheme.colorAccent,
+                      color: ThemeColors.colorAccent,
                     ),
                   ),
                 ),
@@ -144,11 +144,11 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
 
   Color _getColor() {
     if (widget.progress <= widget.lowMax) {
-      return !widget.isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
+      return !widget.isReversed ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
     } else if (widget.lowMax < widget.progress && widget.progress <= widget.averageMax) {
-      return MyTheme.colorSafe;
+      return ThemeColors.colorSafe;
     } else {
-      return !widget.isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+      return !widget.isReversed ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
     }
   }
 }

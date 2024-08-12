@@ -13,7 +13,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/user.dart';
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import '../../widgets/input_field.dart';
 
 class LoginPage extends StatefulWidget {
@@ -44,17 +44,17 @@ class _LoginPageState extends State<LoginPage> {
         elevation: 0,
         leading: IconButton(
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
       body: Container(
-        color: MyTheme.colorBackground,
+        color: ThemeColors.colorBackground,
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginLarge,
+          horizontal: ThemeColors.marginLarge,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -63,18 +63,18 @@ class _LoginPageState extends State<LoginPage> {
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
-              color: MyTheme.colorMenuBackground,
+              color: ThemeColors.colorMenuBackground,
             ),
             const Spacer(),
             Text(
               "Gut Status Test Login",
               style: textStyleRegular.copyWith(
-                color: MyTheme.colorTextDark,
+                color: ThemeColors.colorTextPrimary,
                 fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             InputField(
               title: "Email",
@@ -82,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: ThemeColors.marginMedium,
             ),
             InputField(
               title: "Password",
@@ -91,7 +91,7 @@ class _LoginPageState extends State<LoginPage> {
               textEditingController: _passwordController,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     SizedBox(
-                      width: MyTheme.marginExtraSmall,
+                      width: ThemeColors.marginExtraSmall,
                     ),
                     Text(
                       "Remember me",
@@ -132,23 +132,23 @@ class _LoginPageState extends State<LoginPage> {
             Visibility(
               visible: errorMessage.isNotEmpty,
               child: SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
             ),
             Visibility(
               visible: errorMessage.isNotEmpty,
               child: Container(
                 padding: EdgeInsets.all(
-                  MyTheme.marginExtraSmall,
+                  ThemeColors.marginExtraSmall,
                 ),
                 decoration: BoxDecoration(
-                  color: MyTheme.colorDangerBackground,
+                  color: ThemeColors.colorDangerBackground,
                   borderRadius: BorderRadius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    ThemeColors.cornerRadiusRegular,
                   ),
                   border: Border.all(
                     width: 0.5,
-                    color: MyTheme.colorDanger,
+                    color: ThemeColors.colorDanger,
                   ),
                 ),
                 child: Row(
@@ -166,12 +166,12 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     SizedBox(
-                      width: MyTheme.marginSmall,
+                      width: ThemeColors.marginSmall,
                     ),
                     Text(
                       errorMessage,
                       style: textStyleSmall.copyWith(
-                        color: MyTheme.colorDanger,
+                        color: ThemeColors.colorDanger,
                       ),
                     )
                   ],
@@ -179,13 +179,13 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
                 if (!_isLoading) _loginUser();
               },
-              color: MyTheme.colorButtonBackground,
+              color: ThemeColors.colorButtonBackground,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(5),
               ),
@@ -197,9 +197,9 @@ class _LoginPageState extends State<LoginPage> {
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: MyTheme.colorBackground,
+                        backgroundColor: ThemeColors.colorBackground,
                         strokeWidth: 3,
-                        color: MyTheme.colorTextDark,
+                        color: ThemeColors.colorTextPrimary,
                       ),
                     )
                   : Text(
@@ -216,7 +216,7 @@ class _LoginPageState extends State<LoginPage> {
                 Text(
                   "Don’t have any account?",
                   style: textStyleSmall.copyWith(
-                    color: MyTheme.colorTextDark,
+                    color: ThemeColors.colorTextPrimary,
                   ),
                 ),
                 GestureDetector(
@@ -226,7 +226,7 @@ class _LoginPageState extends State<LoginPage> {
                   child: Text(
                     " Create Here",
                     style: textStyleRegular.copyWith(
-                      color: MyTheme.colorTextDark,
+                      color: ThemeColors.colorTextPrimary,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -243,9 +243,9 @@ class _LoginPageState extends State<LoginPage> {
                     "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
                 style: {
                   "body": htmlTextStyle.copyWith(
-                    color: MyTheme.colorTextDark,
+                    color: ThemeColors.colorTextPrimary,
                     fontSize: FontSize(
-                      MyTheme.textSizeSmall,
+                      ThemeColors.textSizeSmall,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -253,7 +253,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             )
           ],
         ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:intl/intl.dart';
 
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class KitStatusItemWidget extends StatelessWidget {
   KitInfo kitInfo;
@@ -13,8 +13,8 @@ class KitStatusItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginRegular,
-        vertical: MyTheme.marginSmall,
+        horizontal: ThemeColors.marginRegular,
+        vertical: ThemeColors.marginSmall,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -27,12 +27,12 @@ class KitStatusItemWidget extends StatelessWidget {
                 height: 8,
                 width: 8,
                 decoration: BoxDecoration(
-                  color: MyTheme.colorAccent,
+                  color: ThemeColors.colorAccent,
                   shape: BoxShape.circle,
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: ThemeColors.marginSmall,
               ),
               Text(
                 kitInfo.userRegisteredAt == null
@@ -43,7 +43,7 @@ class KitStatusItemWidget extends StatelessWidget {
             ],
           ),
           SizedBox(
-            height: MyTheme.marginSmall,
+            height: ThemeColors.marginSmall,
           ),
           Card(
             elevation: 3,
@@ -56,8 +56,8 @@ class KitStatusItemWidget extends StatelessWidget {
                     width: MediaQuery.of(context).size.width,
                     child: Padding(
                       padding: EdgeInsets.symmetric(
-                          horizontal: MyTheme.marginMedium,
-                          vertical: MyTheme.marginMedium),
+                          horizontal: ThemeColors.marginMedium,
+                          vertical: ThemeColors.marginMedium),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
@@ -67,7 +67,7 @@ class KitStatusItemWidget extends StatelessWidget {
                             style: textStyleTitle,
                           ),
                           SizedBox(
-                            height: MyTheme.marginExtraSmall,
+                            height: ThemeColors.marginExtraSmall,
                           ),
                           Text(
                             kitInfo.userRegisteredAt == null
@@ -85,11 +85,11 @@ class KitStatusItemWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginMedium,
+                  height: ThemeColors.marginMedium,
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginMedium,
+                    horizontal: ThemeColors.marginMedium,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,7 +103,7 @@ class KitStatusItemWidget extends StatelessWidget {
                         style: textStyleLarge,
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -116,7 +116,7 @@ class KitStatusItemWidget extends StatelessWidget {
                             width: 40,
                           ),
                           SizedBox(
-                            width: MyTheme.marginMedium,
+                            width: ThemeColors.marginMedium,
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +137,7 @@ class KitStatusItemWidget extends StatelessWidget {
                         ],
                       ),
                       SizedBox(
-                        height: MyTheme.marginMedium,
+                        height: ThemeColors.marginMedium,
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -150,7 +150,7 @@ class KitStatusItemWidget extends StatelessWidget {
                             width: 40,
                           ),
                           SizedBox(
-                            width: MyTheme.marginMedium,
+                            width: ThemeColors.marginMedium,
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +171,7 @@ class KitStatusItemWidget extends StatelessWidget {
                         ],
                       ),
                       SizedBox(
-                        height: MyTheme.marginMedium,
+                        height: ThemeColors.marginMedium,
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -184,7 +184,7 @@ class KitStatusItemWidget extends StatelessWidget {
                             width: 40,
                           ),
                           SizedBox(
-                            width: MyTheme.marginMedium,
+                            width: ThemeColors.marginMedium,
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,7 +205,7 @@ class KitStatusItemWidget extends StatelessWidget {
                         ],
                       ),
                       SizedBox(
-                        height: MyTheme.marginMedium,
+                        height: ThemeColors.marginMedium,
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -218,7 +218,7 @@ class KitStatusItemWidget extends StatelessWidget {
                             width: 40,
                           ),
                           SizedBox(
-                            width: MyTheme.marginMedium,
+                            width: ThemeColors.marginMedium,
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -239,7 +239,7 @@ class KitStatusItemWidget extends StatelessWidget {
                         ],
                       ),
                       SizedBox(
-                        height: MyTheme.marginMedium,
+                        height: ThemeColors.marginMedium,
                       ),
                     ],
                   ),

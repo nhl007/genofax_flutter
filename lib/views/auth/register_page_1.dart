@@ -3,7 +3,7 @@ import 'package:genofax_flutter/views/auth/register_page_2.dart';
 import 'package:genofax_flutter/views/shop/public_shop_page.dart';
 import 'package:get/get.dart';
 
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import 'login_page.dart';
 
 class RegisterPage1 extends StatelessWidget {
@@ -12,7 +12,7 @@ class RegisterPage1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 25),
         child: Column(
@@ -30,7 +30,7 @@ class RegisterPage1 extends StatelessWidget {
                   return const RegisterPage2();
                 }));
               },
-              color: MyTheme.colorBackground,
+              color: ThemeColors.colorBackground,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(4),
               ),
@@ -38,7 +38,7 @@ class RegisterPage1 extends StatelessWidget {
               height: 45,
               child: Text(
                 "Register A Kit".toUpperCase(),
-                style: TextStyle(color: MyTheme.colorTextDark, fontSize: MyTheme.textSizeSmall),
+                style: TextStyle(color: ThemeColors.colorTextPrimary, fontSize: ThemeColors.textSizeSmall),
               ),
             ),
             const SizedBox(

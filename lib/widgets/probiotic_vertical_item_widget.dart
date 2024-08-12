@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
 
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class ProbioticVerticalItemWidget extends StatelessWidget {
   ProbioticBacterium probioticBacterium;
@@ -15,8 +15,8 @@ class ProbioticVerticalItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        vertical: MyTheme.marginExtraSmall,
-        horizontal: MyTheme.marginRegular,
+        vertical: ThemeColors.marginExtraSmall,
+        horizontal: ThemeColors.marginRegular,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,8 +30,8 @@ class ProbioticVerticalItemWidget extends StatelessWidget {
                   probioticBacterium.name,
                   maxLines: 3,
                   style: TextStyle(
-                    fontSize: MyTheme.textSizeLarge,
-                    color: MyTheme.colorSecondary,
+                    fontSize: ThemeColors.textSizeLarge,
+                    color: ThemeColors.colorSecondary,
                   ),
                 ),
               ),
@@ -39,18 +39,18 @@ class ProbioticVerticalItemWidget extends StatelessWidget {
                 height: 8,
                 width: 8,
                 decoration: BoxDecoration(
-                  color: MyTheme.colorSafe,
+                  color: ThemeColors.colorSafe,
                   shape: BoxShape.circle,
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginExtraSmall,
+                width: ThemeColors.marginExtraSmall,
               ),
               Text(
                 probioticBacterium.result,
                 textAlign: TextAlign.center,
                 style: textStyleRegular.copyWith(
-                  color: MyTheme.colorSafe,
+                  color: ThemeColors.colorSafe,
                 ),
               )
             ],

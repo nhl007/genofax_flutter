@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -11,11 +11,11 @@ class FaqCategoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "FAQ",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -25,19 +25,19 @@ class FaqCategoryPage extends StatelessWidget {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         height: double.infinity,
         width: double.infinity,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginRegular,
+            horizontal: ThemeColors.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
@@ -45,7 +45,7 @@ class FaqCategoryPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               CustomCard(
                 child: Column(
@@ -58,7 +58,7 @@ class FaqCategoryPage extends StatelessWidget {
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginExtraSmall,
+                      height: ThemeColors.marginExtraSmall,
                     ),
                     Text(
                       "We’re dedicated to providing exceptional service and support. If you have questions, feedback, or need assistance, we’re here to help.",
@@ -68,7 +68,7 @@ class FaqCategoryPage extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
                 "Order & Registration",
@@ -83,7 +83,7 @@ class FaqCategoryPage extends StatelessWidget {
                 },
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
                 "Sampling & Questionnaire",
@@ -98,7 +98,7 @@ class FaqCategoryPage extends StatelessWidget {
                 },
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
                 "Report & Results",
@@ -113,7 +113,7 @@ class FaqCategoryPage extends StatelessWidget {
                 },
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
                 "General Info",

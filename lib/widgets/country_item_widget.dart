@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/country.dart';
 
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class CountryItemWidget extends StatelessWidget {
   Country country;
@@ -19,14 +19,14 @@ class CountryItemWidget extends StatelessWidget {
         Text(
           "${country.name} (${country.countryCode})",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorTextDark,
+            color: ThemeColors.colorTextPrimary,
           ),
         ),
         const Spacer(),
         Text(
           country.dialCode,
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorTextDark,
+            color: ThemeColors.colorTextPrimary,
           ),
         )
       ],

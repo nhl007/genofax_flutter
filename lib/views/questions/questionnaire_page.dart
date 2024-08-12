@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/answer_item.dart';
 import 'package:genofax_flutter/model/question_item.dart';
 import 'package:genofax_flutter/model/question_module_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/custom_stack.dart';
@@ -96,11 +96,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Questionnaires",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -110,18 +109,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: SizedBox(
         height: MediaQuery.of(context).size.height,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginRegular,
+            horizontal: ThemeColors.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
@@ -138,9 +136,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       width: MediaQuery.of(context).size.width,
                       child: Center(
                         child: CircularProgressIndicator(
-                          backgroundColor: MyTheme.colorPrimary,
+                          backgroundColor: ThemeColors.colorPrimary,
                           strokeWidth: 5,
-                          color: MyTheme.colorItemBackground,
+                          color: ThemeColors.colorItemBackground,
                         ),
                       ),
                     );
@@ -155,7 +153,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          height: MyTheme.marginRegular,
+                          height: ThemeColors.marginRegular,
                         ),
                         CustomCard(
                           child: Column(
@@ -168,7 +166,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 ),
                               ),
                               SizedBox(
-                                height: MyTheme.marginExtraSmall,
+                                height: ThemeColors.marginExtraSmall,
                               ),
                               Text(
                                 widget.questionModule.shortDetails,
@@ -177,7 +175,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 ),
                               ),
                               SizedBox(
-                                height: MyTheme.marginExtraSmall,
+                                height: ThemeColors.marginExtraSmall,
                               ),
                               Text(
                                 widget.questionModule.details,
@@ -187,21 +185,21 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                           ),
                         ),
                         SizedBox(
-                          height: MyTheme.marginRegular,
+                          height: ThemeColors.marginRegular,
                         ),
                         ProgressbarWithText(
                           percentage:
                               (currentQuestionPos / totalQuestions) * 100,
                         ),
                         SizedBox(
-                          height: MyTheme.marginRegular,
+                          height: ThemeColors.marginRegular,
                         ),
                         CustomCard(
                           padding: EdgeInsets.symmetric(
-                            horizontal: MyTheme.marginSmall,
-                            vertical: MyTheme.marginExtraSmall,
+                            horizontal: ThemeColors.marginSmall,
+                            vertical: ThemeColors.marginExtraSmall,
                           ),
-                          backgroundColor: MyTheme.colorFocusBackground,
+                          backgroundColor: ThemeColors.colorFocusBackground,
                           child: Text(
                             "Question ${currentQuestionPos + 1}",
                             textAlign: TextAlign.center,
@@ -211,7 +209,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                           ),
                         ),
                         SizedBox(
-                          height: MyTheme.marginRegular,
+                          height: ThemeColors.marginRegular,
                         ),
                         CustomCard(
                           child: Column(
@@ -227,7 +225,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                     child: Text(
                                       questionList.isNotEmpty ? "*" : "",
                                       style: textStyleSmall.copyWith(
-                                        color: MyTheme.colorDanger,
+                                        color: ThemeColors.colorDanger,
                                         fontWeight: FontWeight.w400,
                                       ),
                                     ),
@@ -250,7 +248,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         .optionalSubtitle !=
                                     null,
                                 child: SizedBox(
-                                  height: MyTheme.marginExtraSmall,
+                                  height: ThemeColors.marginExtraSmall,
                                 ),
                               ),
                               Visibility(
@@ -270,7 +268,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 ),
                               ),
                               SizedBox(
-                                height: MyTheme.marginRegular,
+                                height: ThemeColors.marginRegular,
                               ),
                               _showOptionsOrInput(
                                 questionList[currentQuestionPos],
@@ -279,7 +277,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                           ),
                         ),
                         SizedBox(
-                          height: MyTheme.marginRegular,
+                          height: ThemeColors.marginRegular,
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
@@ -288,18 +286,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               child: MaterialButton(
                                 elevation: questionStack.isEmpty
                                     ? 0
-                                    : MyTheme.cardElevationRegular,
+                                    : ThemeColors.cardElevationRegular,
                                 hoverElevation: 0,
                                 focusElevation: 0,
                                 highlightElevation: 0,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(
-                                    MyTheme.cornerRadiusRegular,
+                                    ThemeColors.cornerRadiusRegular,
                                   ),
                                 ),
                                 color: questionStack.isEmpty
-                                    ? MyTheme.colorDisabledBackground
-                                    : MyTheme.colorTagBackground,
+                                    ? ThemeColors.colorDisabledBackground
+                                    : ThemeColors.colorTagBackground,
                                 onPressed: () {
                                   if (questionStack.isEmpty) return;
                                   setState(() {
@@ -327,24 +325,24 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                   textAlign: TextAlign.center,
                                   style: textStyleSmall.copyWith(
                                     color: questionStack.isEmpty
-                                        ? MyTheme.colorItemDisabled
-                                        : MyTheme.colorTextDark,
+                                        ? ThemeColors.colorItemDisabled
+                                        : ThemeColors.colorTextPrimary,
                                   ),
                                 ),
                               ),
                             ),
                             SizedBox(
-                              width: MyTheme.marginSmall,
+                              width: ThemeColors.marginSmall,
                             ),
                             Expanded(
                               child: MaterialButton(
-                                elevation: MyTheme.cardElevationRegular,
+                                elevation: ThemeColors.cardElevationRegular,
                                 hoverElevation: 0,
                                 focusElevation: 0,
                                 highlightElevation: 0,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(
-                                    MyTheme.cornerRadiusRegular,
+                                    ThemeColors.cornerRadiusRegular,
                                   ),
                                 ),
                                 onPressed: () {
@@ -662,12 +660,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                     }
                                   });
                                 },
-                                color: MyTheme.colorMenuBackground,
+                                color: ThemeColors.colorMenuBackground,
                                 child: Text(
                                   isQuestionsEnd ? "Submit" : "Next",
                                   textAlign: TextAlign.center,
                                   style: textStyleSmall.copyWith(
-                                    color: MyTheme.white,
+                                    color: ThemeColors.white,
                                   ),
                                 ),
                               ),
@@ -689,7 +687,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                             "image"
                     : false,
                 child: SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
               ),
               Visibility(
@@ -703,7 +701,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     : false,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginRegular,
+                    horizontal: ThemeColors.marginRegular,
                   ),
                   child: Text(
                     "Reprinted with permission from the Rome Foundation; all rights reserved.",
@@ -720,7 +718,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         .questionnaireList[currentQuestionPos].hasCopyright
                     : false,
                 child: SizedBox(
-                  height: MyTheme.marginSmall,
+                  height: ThemeColors.marginSmall,
                 ),
               ),
               Visibility(
@@ -730,7 +728,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     : false,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginRegular,
+                    horizontal: ThemeColors.marginRegular,
                   ),
                   child: Text(
                     "Copyright (or ©) 2016 Rome Foundation, Inc. All Rights Reserved.",
@@ -742,7 +740,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
             ],
           ),
@@ -770,12 +768,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.all(
-            MyTheme.marginSmall,
+            ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: MyTheme.white,
+            color: ThemeColors.white,
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.1,
             ),
           ),
@@ -795,16 +793,16 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          height: MyTheme.marginExtraSmall,
+          height: ThemeColors.marginExtraSmall,
         ),
         Container(
           padding: EdgeInsets.all(
-            MyTheme.marginSmall,
+            ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: MyTheme.white,
+            color: ThemeColors.white,
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.1,
             ),
           ),
@@ -824,17 +822,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          height: MyTheme.marginExtraSmall,
+          height: ThemeColors.marginExtraSmall,
         ),
         Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.all(
-            MyTheme.marginSmall,
+            ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: MyTheme.white,
+            color: ThemeColors.white,
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.1,
             ),
           ),
@@ -865,13 +863,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginMedium,
-        vertical: MyTheme.marginSmall,
+        horizontal: ThemeColors.marginMedium,
+        vertical: ThemeColors.marginSmall,
       ),
       decoration: BoxDecoration(
-        color: MyTheme.white,
+        color: ThemeColors.white,
         border: Border.all(
-          color: MyTheme.colorSecondary,
+          color: ThemeColors.colorSecondary,
           width: 0.1,
         ),
       ),
@@ -900,15 +898,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-          color: MyTheme.white,
+          color: ThemeColors.white,
           border: Border.all(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             width: 0.1,
           )),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginMedium,
-          vertical: MyTheme.marginSmall,
+          horizontal: ThemeColors.marginMedium,
+          vertical: ThemeColors.marginSmall,
         ),
         child: TextField(
           keyboardType: TextInputType.number,
@@ -957,13 +955,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginMedium,
-            vertical: MyTheme.marginSmall,
+            horizontal: ThemeColors.marginMedium,
+            vertical: ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: MyTheme.white,
+            color: ThemeColors.white,
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.1,
             ),
           ),
@@ -975,13 +973,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             iconSize: 25,
             icon: Icon(
               Icons.keyboard_arrow_down_outlined,
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
             ),
             value: selectedItem,
             hint: Text(
               "Please select an option",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorHintText,
+                color: ThemeColors.colorHintText,
               ),
             ),
             items: questionItem.options.map((optionItem) {
@@ -1008,27 +1006,27 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          height: MyTheme.marginSmall,
+          height: ThemeColors.marginSmall,
         ),
         Visibility(
           visible: selectedItem?.extraInfo == "text box",
           child: Container(
             width: MediaQuery.of(context).size.width,
             decoration: BoxDecoration(
-              color: MyTheme.white,
+              color: ThemeColors.white,
               borderRadius: BorderRadius.all(
                 Radius.circular(
-                  MyTheme.cornerRadiusRegular,
+                  ThemeColors.cornerRadiusRegular,
                 ),
               ),
               border: Border.all(
-                color: MyTheme.colorAccent,
+                color: ThemeColors.colorAccent,
                 width: 0.5,
               ),
             ),
             child: Padding(
               padding: EdgeInsets.all(
-                MyTheme.marginSmall,
+                ThemeColors.marginSmall,
               ),
               child: TextField(
                 keyboardType: TextInputType.text,
@@ -1094,25 +1092,25 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          height: MyTheme.marginSmall,
+          height: ThemeColors.marginSmall,
         ),
         Text(
           questionItem.document?.note ?? "",
           style: textStyleSmall,
         ),
         SizedBox(
-          height: MyTheme.marginSmall,
+          height: ThemeColors.marginSmall,
         ),
         Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginMedium,
-            vertical: MyTheme.marginSmall,
+            horizontal: ThemeColors.marginMedium,
+            vertical: ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: MyTheme.white,
+            color: ThemeColors.white,
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.1,
             ),
           ),
@@ -1124,12 +1122,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             iconSize: 25,
             icon: Icon(
               Icons.keyboard_arrow_down_outlined,
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
             ),
             hint: Text(
               "Please select an option",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorHintText,
+                color: ThemeColors.colorHintText,
               ),
             ),
             items: questionItem.options.map((optionItem) {
@@ -1168,13 +1166,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginMedium,
-        vertical: MyTheme.marginSmall,
+        horizontal: ThemeColors.marginMedium,
+        vertical: ThemeColors.marginSmall,
       ),
       decoration: BoxDecoration(
-        color: MyTheme.white,
+        color: ThemeColors.white,
         border: Border.all(
-          color: MyTheme.colorSecondary,
+          color: ThemeColors.colorSecondary,
           width: 0.1,
         ),
       ),
@@ -1186,12 +1184,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         iconSize: 25,
         icon: Icon(
           Icons.keyboard_arrow_down_outlined,
-          color: MyTheme.colorSecondary,
+          color: ThemeColors.colorSecondary,
         ),
         hint: Text(
           "Please select an option",
           style: textStyleSmall.copyWith(
-            color: MyTheme.colorHintText,
+            color: ThemeColors.colorHintText,
           ),
         ),
         items: Constants.countryList.map((optionItem) {
@@ -1235,15 +1233,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: 70,
           decoration: BoxDecoration(
-            color: MyTheme.white,
+            color: ThemeColors.white,
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.1,
             ),
           ),
           child: Padding(
             padding: EdgeInsets.all(
-              MyTheme.marginSmall,
+              ThemeColors.marginSmall,
             ),
             child: TextField(
               keyboardType: TextInputType.number,
@@ -1263,24 +1261,24 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          width: MyTheme.marginExtraSmall,
+          width: ThemeColors.marginExtraSmall,
         ),
         Text(
           "Feet",
           style: textStyleSmall,
         ),
         SizedBox(
-          width: MyTheme.marginMedium,
+          width: ThemeColors.marginMedium,
         ),
         Container(
           width: 70,
           padding: EdgeInsets.all(
-            MyTheme.marginSmall,
+            ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: MyTheme.white,
+            color: ThemeColors.white,
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.1,
             ),
           ),
@@ -1301,7 +1299,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          width: MyTheme.marginExtraSmall,
+          width: ThemeColors.marginExtraSmall,
         ),
         Text(
           "Inches",
@@ -1333,13 +1331,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Expanded(
           child: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
-              vertical: MyTheme.marginSmall,
+              horizontal: ThemeColors.marginMedium,
+              vertical: ThemeColors.marginSmall,
             ),
             decoration: BoxDecoration(
-              color: MyTheme.white,
+              color: ThemeColors.white,
               border: Border.all(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 width: 0.1,
               ),
             ),
@@ -1359,18 +1357,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          width: MyTheme.marginExtraSmall,
+          width: ThemeColors.marginExtraSmall,
         ),
         Container(
           height: 41,
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginMedium,
-            vertical: MyTheme.marginSmall,
+            horizontal: ThemeColors.marginMedium,
+            vertical: ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: MyTheme.white,
+            color: ThemeColors.white,
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.1,
             ),
           ),
@@ -1381,7 +1379,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             iconSize: 25,
             icon: Icon(
               Icons.keyboard_arrow_down_outlined,
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
             ),
             value: answerType,
             items: labels.map((optionItem) {
@@ -1419,16 +1417,16 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: MyTheme.white,
+        color: ThemeColors.white,
         border: Border.all(
-          color: MyTheme.colorSecondary,
+          color: ThemeColors.colorSecondary,
           width: 0.1,
         ),
       ),
       child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginMedium,
-            vertical: MyTheme.marginSmall,
+            horizontal: ThemeColors.marginMedium,
+            vertical: ThemeColors.marginSmall,
           ),
           child: Row(
             children: [
@@ -1442,7 +1440,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 onTap: _getDateFromUser,
                 child: Icon(
                   Icons.calendar_month_outlined,
-                  color: MyTheme.colorSecondary,
+                  color: ThemeColors.colorSecondary,
                   size: 20,
                 ),
               ),
@@ -1530,13 +1528,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
           value: optionMap[option.title!.trim()] ?? false,
-          activeColor: MyTheme.colorPrimary,
+          activeColor: ThemeColors.colorPrimary,
           dense: true,
           side: BorderSide(
             color: selectedItem?.extraInfo == "deselector" &&
                     selectedItem?.title != option.title
-                ? MyTheme.colorItemDisabled
-                : MyTheme.colorTextDark,
+                ? ThemeColors.colorItemDisabled
+                : ThemeColors.colorTextPrimary,
             width: 1.0,
           ),
           onChanged: (bool? isChecked) {
@@ -1641,8 +1639,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             style: textStyleSmall.copyWith(
               color: selectedItem?.extraInfo == "deselector" &&
                       selectedItem?.title != option.title
-                  ? MyTheme.colorItemDisabled
-                  : MyTheme.colorTextDark,
+                  ? ThemeColors.colorItemDisabled
+                  : ThemeColors.colorTextPrimary,
             ),
           ),
           subtitle: (option.extraInfo == "text box" &&
@@ -1689,7 +1687,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             final controller = entry.value;
             return Padding(
               padding: EdgeInsets.only(
-                bottom: MyTheme.marginSmall,
+                bottom: ThemeColors.marginSmall,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -1697,15 +1695,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(
-                        color: MyTheme.white,
+                        color: ThemeColors.white,
                         border: Border.all(
-                          color: MyTheme.colorSecondary,
+                          color: ThemeColors.colorSecondary,
                           width: 0.1,
                         ),
                       ),
                       child: Padding(
                         padding: EdgeInsets.all(
-                          MyTheme.marginSmall,
+                          ThemeColors.marginSmall,
                         ),
                         child: TextField(
                           obscureText: false,
@@ -1730,7 +1728,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       },
                       child: Padding(
                         padding: EdgeInsets.all(
-                          MyTheme.marginExtraSmall,
+                          ThemeColors.marginExtraSmall,
                         ),
                         child: Image.asset(
                           "assets/icons/ic_remove_rounded.png",
@@ -1754,7 +1752,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       },
                       child: Padding(
                         padding: EdgeInsets.all(
-                          MyTheme.marginExtraSmall,
+                          ThemeColors.marginExtraSmall,
                         ),
                         child: Image.asset(
                           "assets/icons/ic_faq_expand.png",
@@ -1838,20 +1836,20 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         horizontalMargin: 0,
         columnSpacing: 0,
         headingRowColor: WidgetStateProperty.all<Color>(
-          MyTheme.colorItemBackground,
+          ThemeColors.colorItemBackground,
         ),
         border: TableBorder.all(
           borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusLarge,
+            ThemeColors.cornerRadiusLarge,
           ),
-          color: MyTheme.colorItemBackground,
+          color: ThemeColors.colorItemBackground,
         ),
         columns: [
           for (var header in colHeadingList)
             DataColumn(
               label: Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginMedium,
+                  horizontal: ThemeColors.marginMedium,
                 ),
                 child: Text(
                   header,
@@ -1867,11 +1865,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               DataCell(
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginMedium,
+                    horizontal: ThemeColors.marginMedium,
                   ),
                   width: double.infinity,
                   height: double.infinity,
-                  color: MyTheme.colorCardBackground,
+                  color: ThemeColors.colorCardBackground,
                   child: Text(
                     rowHeadingList[rowIndex],
                     style: textStyleSmall,
@@ -1886,10 +1884,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 DataCell(
                   Center(
                     child: Checkbox(
-                      activeColor: MyTheme.colorPrimary,
+                      activeColor: ThemeColors.colorPrimary,
                       value: tableAnswer[rowIndex][colIndex],
                       side: BorderSide(
-                        color: MyTheme.colorTextDark,
+                        color: ThemeColors.colorTextPrimary,
                         width: 1.0,
                       ),
                       shape: questionItem.maxSelect == null

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/tree/tree_node.dart';
 
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 
 class TreeDiagram extends StatelessWidget {
   final String parentText;
@@ -27,7 +27,7 @@ class TreeDiagram extends StatelessWidget {
             top: 0,
             child: TreeNode(
               text: parentText,
-              color: MyTheme.colorHigh,
+              color: ThemeColors.colorHigh,
             ),
           ),
           Positioned(
@@ -45,7 +45,7 @@ class TreeDiagram extends StatelessWidget {
             top: 41,
             child: TreeNode(
               text: child1Text,
-              color: MyTheme.colorAverage,
+              color: ThemeColors.colorAverage,
             ),
           ),
           Positioned(
@@ -53,7 +53,7 @@ class TreeDiagram extends StatelessWidget {
             top: 83,
             child: TreeNode(
               text: child2Text,
-              color: MyTheme.colorAverage,
+              color: ThemeColors.colorAverage,
             ),
           ),
           Positioned(
@@ -61,7 +61,7 @@ class TreeDiagram extends StatelessWidget {
             top: 125,
             child: TreeNode(
               text: child3Text,
-              color: MyTheme.colorAverage,
+              color: ThemeColors.colorAverage,
             ),
           ),
         ],

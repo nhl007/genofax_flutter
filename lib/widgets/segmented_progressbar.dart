@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class SegmentedProgressbar extends StatefulWidget {
   final num progress;
@@ -72,7 +72,7 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
       child: ClipRRect(
         borderRadius: BorderRadius.circular(30.0), // Apply border radius to entire bar
         child: Container(
-          color: MyTheme.colorBackground, // Background color for the bar
+          color: ThemeColors.colorBackground, // Background color for the bar
           child: Row(
             children: List.generate(widget.segments, (index) {
               return Expanded(
@@ -122,7 +122,7 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: MyTheme.white,
+                  color: ThemeColors.white,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: _getColor(),
@@ -133,7 +133,7 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
                   child: Text(
                     _animation.value.toStringAsFixed(0),
                     style: textStyleExtraSmall.copyWith(
-                      color: MyTheme.colorAccent,
+                      color: ThemeColors.colorAccent,
                     ),
                   ),
                 ),
@@ -150,21 +150,21 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
     double greenThreshold = (widget.averageMax / 100) * widget.segments;
 
     if (index < redThreshold) {
-      return !widget.isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
+      return !widget.isReversed ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
     } else if (index < greenThreshold) {
-      return MyTheme.colorSafe;
+      return ThemeColors.colorSafe;
     } else {
-      return !widget.isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+      return !widget.isReversed ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
     }
   }
 
   Color _getColor() {
     if (widget.progress <= widget.lowMax) {
-      return !widget.isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
+      return !widget.isReversed ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
     } else if (widget.lowMax < widget.progress && widget.progress <= widget.averageMax) {
-      return MyTheme.colorSafe;
+      return ThemeColors.colorSafe;
     } else {
-      return !widget.isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+      return !widget.isReversed ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
     }
   }
 

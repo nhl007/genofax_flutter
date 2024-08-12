@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/individual_item_widget.dart';
@@ -29,11 +29,10 @@ class _IndividualListPageState extends State<IndividualListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Add Member",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -43,17 +42,16 @@ class _IndividualListPageState extends State<IndividualListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: Container(
         height: double.infinity,
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -61,17 +59,17 @@ class _IndividualListPageState extends State<IndividualListPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               Text(
                 "Family Members",
                 style: textStyleSubHeading.copyWith(
-                  color: MyTheme.colorMenuBackground,
+                  color: ThemeColors.colorMenuBackground,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               SizedBox(
                 width: double.infinity,
@@ -83,10 +81,10 @@ class _IndividualListPageState extends State<IndividualListPage> {
                         individual: null,
                       );
                     },
-                    color: MyTheme.colorMenuBackground,
+                    color: ThemeColors.colorMenuBackground,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        MyTheme.cornerRadiusRegular,
+                        ThemeColors.cornerRadiusRegular,
                       ),
                     ),
                     minWidth: 150,
@@ -95,14 +93,14 @@ class _IndividualListPageState extends State<IndividualListPage> {
                       "Add Member",
                       style: textStyleSmall.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: MyTheme.white,
+                        color: ThemeColors.white,
                       ),
                     ),
                   ),
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               Container(
                 constraints: BoxConstraints(
@@ -115,7 +113,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                             width: MediaQuery.of(context).size.width,
                             child: Center(
                               child: CircularProgressIndicator(
-                                color: MyTheme.colorPrimary,
+                                color: ThemeColors.colorPrimary,
                                 backgroundColor: Colors.white,
                               ),
                             ),
@@ -145,7 +143,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                 },
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
             ],
           ),
@@ -168,12 +166,12 @@ class _IndividualListPageState extends State<IndividualListPage> {
           content: Container(
             width: MediaQuery.of(context).size.width * 0.9,
             padding: EdgeInsets.all(
-              MyTheme.marginMedium,
+              ThemeColors.marginMedium,
             ),
             decoration: BoxDecoration(
-              color: MyTheme.colorBackground,
+              color: ThemeColors.colorBackground,
               borderRadius: BorderRadius.circular(
-                MyTheme.cornerRadiusRegular,
+                ThemeColors.cornerRadiusRegular,
               ),
             ),
             child: Column(
@@ -203,7 +201,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ],
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 InputField(
                   title: "Name",
@@ -213,7 +211,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   isEnabled: true,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 Container(
                   width: double.infinity,
@@ -224,34 +222,34 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraSmall,
+                  height: ThemeColors.marginExtraSmall,
                 ),
                 Container(
                   width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
-                    color: MyTheme.colorTagBackground,
+                    color: ThemeColors.colorTagBackground,
                     borderRadius: BorderRadius.all(
                       Radius.circular(
-                        MyTheme.cornerRadiusRegular,
+                        ThemeColors.cornerRadiusRegular,
                       ),
                     ),
                     border: Border.all(
-                      color: MyTheme.colorSecondary,
+                      color: ThemeColors.colorSecondary,
                       width: 0.5,
                     ),
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: MyTheme.marginSmall,
+                      horizontal: ThemeColors.marginSmall,
                       vertical: 0,
                     ),
                     child: DropdownButton(
                       icon: Icon(
                         Icons.keyboard_arrow_down_outlined,
                         size: 25,
-                        color: MyTheme.colorSecondary,
+                        color: ThemeColors.colorSecondary,
                       ),
-                      dropdownColor: MyTheme.colorTagBackground,
+                      dropdownColor: ThemeColors.colorTagBackground,
                       underline: const SizedBox(),
                       isExpanded: true,
                       value: selectedRelation,
@@ -279,7 +277,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: ThemeColors.marginExtraLarge,
                 ),
                 MaterialButton(
                   elevation: 0,
@@ -288,10 +286,10 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   highlightElevation: 0,
                   minWidth: 100,
                   height: 40,
-                  color: MyTheme.colorMenuBackground,
+                  color: ThemeColors.colorMenuBackground,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                      MyTheme.cornerRadiusRegular,
+                      ThemeColors.cornerRadiusRegular,
                     ),
                   ),
                   onPressed: () {
@@ -312,7 +310,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   child: Text(
                     "Save",
                     style: textStyleSmall.copyWith(
-                      color: MyTheme.white,
+                      color: ThemeColors.white,
                     ),
                   ),
                 )

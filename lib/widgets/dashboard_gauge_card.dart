@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/homepage_response.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/gauge_chart_with_image.dart';
 
@@ -13,7 +13,7 @@ class DashboardGaugeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        right: MyTheme.marginRegular,
+        right: ThemeColors.marginRegular,
       ),
       width: 250,
       child: CustomCard(
@@ -22,12 +22,12 @@ class DashboardGaugeCard extends StatelessWidget {
             Text(
               reportItem.name!,
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.w700,
               ),
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: ThemeColors.marginMedium,
             ),
             GaugeChartWithImages(
               value: reportItem.position!,

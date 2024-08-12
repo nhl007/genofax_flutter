@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
@@ -23,11 +23,10 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Report Download",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -37,17 +36,16 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: Container(
         height: double.infinity,
         margin: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -55,7 +53,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
             mainAxisSize: MainAxisSize.max,
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               CustomCard(
                 child: Column(
@@ -68,7 +66,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginMedium,
+                      height: ThemeColors.marginMedium,
                     ),
                     InputField(
                       hint: "Your Email Address",
@@ -77,7 +75,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                       textEditingController: _emailInputController,
                     ),
                     SizedBox(
-                      height: MyTheme.marginMedium,
+                      height: ThemeColors.marginMedium,
                     ),
                     SizedBox(
                       width: double.infinity,
@@ -98,10 +96,10 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                               }
                             }
                           },
-                          color: MyTheme.colorMenuBackground,
+                          color: ThemeColors.colorMenuBackground,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
+                              ThemeColors.cornerRadiusRegular,
                             ),
                           ),
                           elevation: 1,
@@ -112,7 +110,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                                   height: 20,
                                   child: CircularProgressIndicator(
                                     backgroundColor:
-                                        MyTheme.colorMenuBackground,
+                                        ThemeColors.colorMenuBackground,
                                     strokeWidth: 3,
                                     color: Colors.white,
                                   ),
@@ -121,7 +119,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                                   "Send Report",
                                   style: textStyleSmall.copyWith(
                                     fontWeight: FontWeight.bold,
-                                    color: MyTheme.white,
+                                    color: ThemeColors.white,
                                   ),
                                 ),
                         ),
@@ -131,7 +129,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               CustomCard(
                 child: Text(
@@ -156,36 +154,36 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
         return Dialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              ThemeColors.cornerRadiusRegular,
             ),
           ),
-          backgroundColor: MyTheme.colorDialogBackground,
+          backgroundColor: ThemeColors.colorDialogBackground,
           // Use your desired background color
           child: Padding(
             padding: EdgeInsets.all(
-              MyTheme.marginRegular,
+              ThemeColors.marginRegular,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   Icons.check_circle,
-                  color: MyTheme.colorSuccess,
+                  color: ThemeColors.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: MyTheme.marginRegular),
+                SizedBox(height: ThemeColors.marginRegular),
                 Text(
                   "We are preparing your report. Will send the report to your email soon.",
                   textAlign: TextAlign.center,
                   style: textStyleSmall,
                 ),
-                SizedBox(height: MyTheme.marginLarge),
+                SizedBox(height: ThemeColors.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
                   },
-                  color: MyTheme.colorButtonBackground,
+                  color: ThemeColors.colorButtonBackground,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
                   ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
@@ -16,10 +16,10 @@ class OthersKitStatusItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        top: MyTheme.marginSmall,
+        top: ThemeColors.marginSmall,
       ),
       child: CustomCard(
-        borderColor: MyTheme.colorSecondary,
+        borderColor: ThemeColors.colorSecondary,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -39,13 +39,13 @@ class OthersKitStatusItemWidget extends StatelessWidget {
                     "assets/icons/ic_arrow_down.png",
                     height: 14,
                     width: 14,
-                    color: MyTheme.colorAccent,
+                    color: ThemeColors.colorAccent,
                   ),
                 )
               ],
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: ThemeColors.marginSmall,
             ),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,

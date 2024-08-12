@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 
 import '../model/nutrition_page_response.dart';
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class FoodItemVerticalWidget extends StatefulWidget {
   Food food;
@@ -19,20 +19,20 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(
-        bottom: MyTheme.marginExtraSmall,
+        bottom: ThemeColors.marginExtraSmall,
       ),
       padding: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginExtraSmall,
-        vertical: MyTheme.marginSmall,
+        horizontal: ThemeColors.marginExtraSmall,
+        vertical: ThemeColors.marginSmall,
       ),
       decoration: BoxDecoration(
-        color: MyTheme.colorCardBackground,
+        color: ThemeColors.colorCardBackground,
         border: Border.all(
-          color: MyTheme.colorAverage,
+          color: ThemeColors.colorAverage,
           width: 0.5,
         ),
         borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
+          ThemeColors.cornerRadiusRegular,
         ),
       ),
       child: Column(
@@ -61,7 +61,7 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: ThemeColors.marginSmall,
               ),
               Expanded(
                 child: Column(
@@ -70,7 +70,7 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
                     Text(
                       widget.food.name,
                       style: textStyleSmall.copyWith(
-                        color: MyTheme.colorSecondary,
+                        color: ThemeColors.colorSecondary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -80,7 +80,7 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
                       style: {
                         "body": htmlTextStyle.copyWith(
                           fontSize: FontSize(
-                            MyTheme.textSizeSmall,
+                            ThemeColors.textSizeSmall,
                           ),
                         ),
                       },

@@ -7,7 +7,7 @@ import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import '../../widgets/bullet_point_text.dart';
 import '../../widgets/question_module_item_widget.dart';
 
@@ -42,11 +42,10 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Questionnaires",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -56,16 +55,15 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(
@@ -79,7 +77,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -92,7 +90,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               ),
                             ),
                             SizedBox(
-                              height: MyTheme.marginSmall,
+                              height: ThemeColors.marginSmall,
                             ),
                             Text(
                               "Track your Genofax kit and complete our tailored questionnaire for personalized health insights. Find kit details, status updates, and helpful FAQs all in one convenient place.",
@@ -102,11 +100,11 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _kitSelectionDropdown(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -119,7 +117,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               ),
                             ),
                             SizedBox(
-                              height: MyTheme.marginSmall,
+                              height: ThemeColors.marginSmall,
                             ),
                             Text(
                               "Your personal and health data are important for us to provide you with a detailed personal Gut Status report. We employ cutting-edge data security protocols to guarantee that your data is safe with us.",
@@ -139,7 +137,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                     ],
                   )
@@ -192,9 +190,9 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           width: MediaQuery.of(context).size.width,
                           child: Center(
                             child: CircularProgressIndicator(
-                              backgroundColor: MyTheme.colorPrimary,
+                              backgroundColor: ThemeColors.colorPrimary,
                               strokeWidth: 5,
-                              color: MyTheme.colorItemBackground,
+                              color: ThemeColors.colorItemBackground,
                             ),
                           ),
                         );
@@ -210,27 +208,27 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           children: [
                             Padding(
                               padding: EdgeInsets.symmetric(
-                                  horizontal: MyTheme.marginRegular),
+                                  horizontal: ThemeColors.marginRegular),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   SizedBox(
-                                    height: MyTheme.marginMedium,
+                                    height: ThemeColors.marginMedium,
                                   ),
                                   Text(
                                     "Followup Module",
                                     style: textStyleSubHeading,
                                   ),
                                   SizedBox(
-                                    height: MyTheme.marginExtraSmall,
+                                    height: ThemeColors.marginExtraSmall,
                                   ),
                                   Container(
                                     width: 60,
                                     height: 1.5,
-                                    color: MyTheme.colorSecondary,
+                                    color: ThemeColors.colorSecondary,
                                   ),
                                   SizedBox(
-                                    height: MyTheme.marginMedium,
+                                    height: ThemeColors.marginMedium,
                                   ),
                                 ],
                               ),
@@ -267,7 +265,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               },
                             ),
                             SizedBox(
-                              height: MyTheme.marginExtraLarge,
+                              height: ThemeColors.marginExtraLarge,
                             ),
                           ],
                         )
@@ -284,28 +282,28 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
   Widget _kitSelectionDropdown() {
     return Container(
       decoration: BoxDecoration(
-        color: MyTheme.colorTagBackground,
+        color: ThemeColors.colorTagBackground,
         borderRadius: BorderRadius.all(
           Radius.circular(
-            MyTheme.cornerRadiusRegular,
+            ThemeColors.cornerRadiusRegular,
           ),
         ),
         border: Border.all(
-          color: MyTheme.colorSecondary,
+          color: ThemeColors.colorSecondary,
           width: 0.5,
         ),
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginMedium,
+          horizontal: ThemeColors.marginMedium,
         ),
         child: DropdownButton(
           icon: Icon(
             Icons.keyboard_arrow_down_outlined,
             size: 25,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
-          dropdownColor: MyTheme.colorTagBackground,
+          dropdownColor: ThemeColors.colorTagBackground,
           value: selectedKit,
           underline: const SizedBox(),
           isExpanded: true,

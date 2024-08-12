@@ -3,7 +3,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/others_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/kit/report/bacterial_function_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/dashboard_gauge_card.dart';
@@ -60,16 +60,14 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Home",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: GetX<AuthController>(
         builder: (controller) {
           if (authController.hasReport && !isApiCalled) {
@@ -78,7 +76,7 @@ class _HomePageState extends State<HomePage> {
           }
           return Container(
             margin: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginRegular,
+              horizontal: ThemeColors.marginRegular,
             ),
             child: CustomScrollView(
               physics: const BouncingScrollPhysics(
@@ -89,15 +87,15 @@ class _HomePageState extends State<HomePage> {
                   delegate: SliverChildListDelegate(
                     [
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _kitInfoCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _healthMeterCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: GetX<KitController>(
@@ -112,14 +110,14 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                 ),
                                 SizedBox(
-                                  height: MyTheme.marginExtraSmall,
+                                  height: ThemeColors.marginExtraSmall,
                                 ),
                                 Html(
                                   data: kitController.gutHealthText.value,
                                   style: {
                                     "body": htmlTextStyle.copyWith(
                                         fontSize: FontSize(
-                                      MyTheme.textSizeSmall,
+                                      ThemeColors.textSizeSmall,
                                     )),
                                   },
                                 ),
@@ -129,7 +127,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -152,14 +150,14 @@ class _HomePageState extends State<HomePage> {
                                   child: Text(
                                     "See All",
                                     style: textStyleSmall.copyWith(
-                                      color: MyTheme.colorAverage,
+                                      color: ThemeColors.colorAverage,
                                     ),
                                   ),
                                 )
                               ],
                             ),
                             SizedBox(
-                              height: MyTheme.marginSmall,
+                              height: ThemeColors.marginSmall,
                             ),
                             GetX<KitController>(
                               builder: (controller) {
@@ -184,7 +182,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -207,14 +205,14 @@ class _HomePageState extends State<HomePage> {
                                   child: Text(
                                     "See All",
                                     style: textStyleSmall.copyWith(
-                                      color: MyTheme.colorAverage,
+                                      color: ThemeColors.colorAverage,
                                     ),
                                   ),
                                 )
                               ],
                             ),
                             SizedBox(
-                              height: MyTheme.marginSmall,
+                              height: ThemeColors.marginSmall,
                             ),
                             GetX<KitController>(
                               builder: (controller) {
@@ -240,7 +238,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -254,18 +252,18 @@ class _HomePageState extends State<HomePage> {
                             ),
                             Container(
                               margin: EdgeInsets.symmetric(
-                                vertical: MyTheme.marginExtraSmall,
+                                vertical: ThemeColors.marginExtraSmall,
                               ),
                               padding: EdgeInsets.symmetric(
-                                horizontal: MyTheme.marginSmall,
+                                horizontal: ThemeColors.marginSmall,
                               ),
                               decoration: BoxDecoration(
-                                color: MyTheme.colorTagBackground,
+                                color: ThemeColors.colorTagBackground,
                               ),
                               child: Column(
                                 children: [
                                   SizedBox(
-                                    height: MyTheme.marginSmall,
+                                    height: ThemeColors.marginSmall,
                                   ),
                                   Row(
                                     children: [
@@ -274,7 +272,7 @@ class _HomePageState extends State<HomePage> {
                                           "Top 5 Bacterial Genera",
                                           style: textStyleSmall.copyWith(
                                             fontWeight: FontWeight.w700,
-                                            color: MyTheme.colorSecondary,
+                                            color: ThemeColors.colorSecondary,
                                           ),
                                         ),
                                       ),
@@ -286,14 +284,14 @@ class _HomePageState extends State<HomePage> {
                                           "Level",
                                           style: textStyleSmall.copyWith(
                                             fontWeight: FontWeight.w700,
-                                            color: MyTheme.colorSecondary,
+                                            color: ThemeColors.colorSecondary,
                                           ),
                                         ),
                                       ),
                                     ],
                                   ),
                                   SizedBox(
-                                    height: MyTheme.marginSmall,
+                                    height: ThemeColors.marginSmall,
                                   ),
                                   GetX<KitController>(
                                     builder: (controller) {
@@ -322,7 +320,7 @@ class _HomePageState extends State<HomePage> {
                                               child: Center(
                                                 child:
                                                     CircularProgressIndicator(
-                                                  color: MyTheme.colorPrimary,
+                                                  color: ThemeColors.colorPrimary,
                                                 ),
                                               ),
                                             );
@@ -338,7 +336,7 @@ class _HomePageState extends State<HomePage> {
                               child: Text(
                                 "Learn more",
                                 style: textStyleSmall.copyWith(
-                                  color: MyTheme.colorSecondary,
+                                  color: ThemeColors.colorSecondary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -347,19 +345,19 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _gutMicrobiomeProfileCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _gutFoodAssociatedBacteriaCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _reportDownloadCard(),
                       SizedBox(
-                        height: MyTheme.marginExtraLarge,
+                        height: ThemeColors.marginExtraLarge,
                       ),
                     ],
                   ),
@@ -400,15 +398,15 @@ class _HomePageState extends State<HomePage> {
             return RawScrollbar(
               thickness: 6,
               radius: Radius.circular(
-                MyTheme.cornerRadiusRegular,
+                ThemeColors.cornerRadiusRegular,
               ),
-              thumbColor: MyTheme.colorSecondary,
+              thumbColor: ThemeColors.colorSecondary,
               controller: _scrollController,
               thumbVisibility: true,
               scrollbarOrientation: ScrollbarOrientation.bottom,
               child: Padding(
                 padding: EdgeInsets.only(
-                  bottom: MyTheme.marginRegular,
+                  bottom: ThemeColors.marginRegular,
                 ),
                 child: ListView.builder(
                   controller: _scrollController,
@@ -431,7 +429,7 @@ class _HomePageState extends State<HomePage> {
               height: context.height * 0.7,
               child: Center(
                 child: CircularProgressIndicator(
-                  color: MyTheme.colorPrimary,
+                  color: ThemeColors.colorPrimary,
                 ),
               ),
             );
@@ -457,19 +455,19 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: ThemeColors.marginExtraSmall,
             ),
             Text(
               "Discover the diverse roles and functions of gut bacteria across various phyla defining their evolutionary connections.",
               style: textStyleSmall,
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: ThemeColors.marginExtraSmall,
             ),
             Text(
               "Learn more",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             )
@@ -495,19 +493,19 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: ThemeColors.marginExtraSmall,
             ),
             Text(
               "Long-term diet influences gut bacteria, with Bacteroides, Prevotella, and Ruminococcus linked to meat, vegetable, and fiber-rich diets. Learn your gut’s unique combination of food-associated bacteria.",
               style: textStyleSmall,
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: ThemeColors.marginExtraSmall,
             ),
             Text(
               "Learn more",
               style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             )
@@ -521,29 +519,29 @@ class _HomePageState extends State<HomePage> {
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
+          ThemeColors.cornerRadiusRegular,
         ),
       ),
-      color: MyTheme.colorCardBackground,
-      elevation: MyTheme.cardElevationRegular,
+      color: ThemeColors.colorCardBackground,
+      elevation: ThemeColors.cardElevationRegular,
       child: GestureDetector(
         onTap: () {
           Get.to(() => const KitReportDownloadPage());
         },
         child: Container(
           decoration: BoxDecoration(
-            color: MyTheme.colorTagBackground,
+            color: ThemeColors.colorTagBackground,
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              ThemeColors.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.5,
             ),
           ),
           width: double.infinity,
           padding: EdgeInsets.all(
-            MyTheme.marginMedium,
+            ThemeColors.marginMedium,
           ),
           child: Row(
             children: [
@@ -569,7 +567,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _kitInfoCard() {
     return CustomCard(
-      borderColor: MyTheme.colorSecondary,
+      borderColor: ThemeColors.colorSecondary,
       child: GetX<KitController>(builder: (controller) {
         return controller.kitList.isNotEmpty
             ? Row(
@@ -580,7 +578,7 @@ class _HomePageState extends State<HomePage> {
                         kitController.kitList.first.userRegisteredAt!,
                       )})",
                       style: textStyleSmall.copyWith(
-                        color: MyTheme.colorAverage,
+                        color: ThemeColors.colorAverage,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

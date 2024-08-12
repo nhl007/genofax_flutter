@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 
 class SegmentedProgressBarPainter extends CustomPainter {
   final num segment1End;
@@ -24,9 +24,9 @@ class SegmentedProgressBarPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     // Paint for the segments
-    final segmentPaint1 = Paint()..color = !isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
-    final segmentPaint2 = Paint()..color = MyTheme.colorSafe;
-    final segmentPaint3 = Paint()..color = !isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+    final segmentPaint1 = Paint()..color = !isReversed ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
+    final segmentPaint2 = Paint()..color = ThemeColors.colorSafe;
+    final segmentPaint3 = Paint()..color = !isReversed ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
 
     // Draw the segments
     double segment1Width = segment1End / 100 * size.width;
@@ -48,7 +48,7 @@ class SegmentedProgressBarPainter extends CustomPainter {
       text: TextSpan(
         text: label1,
         style: textStyleExtraSmall.copyWith(
-          color: MyTheme.white,
+          color: ThemeColors.white,
           fontWeight: FontWeight.w400,
         ),
       ),
@@ -64,7 +64,7 @@ class SegmentedProgressBarPainter extends CustomPainter {
       text: TextSpan(
         text: label2,
         style: textStyleExtraSmall.copyWith(
-          color: MyTheme.colorTextDark,
+          color: ThemeColors.colorTextPrimary,
           fontWeight: FontWeight.w400,
         ),
       ),
@@ -79,7 +79,7 @@ class SegmentedProgressBarPainter extends CustomPainter {
       text: TextSpan(
         text: label3,
         style: textStyleExtraSmall.copyWith(
-          color: MyTheme.white,
+          color: ThemeColors.white,
           fontWeight: FontWeight.w400,
         ),
       ),

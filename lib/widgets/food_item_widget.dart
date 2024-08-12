@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class FoodItemWidget extends StatelessWidget {
   Food food;
@@ -12,7 +12,7 @@ class FoodItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(MyTheme.marginExtraSmall),
+      padding: EdgeInsets.all(ThemeColors.marginExtraSmall),
       child: InkWell(
         onTap: () {
           onClicked(food);
@@ -20,7 +20,7 @@ class FoodItemWidget extends StatelessWidget {
         child: Ink(
           decoration: BoxDecoration(
             border: Border.all(
-              color: MyTheme.colorViewBackground,
+              color: ThemeColors.colorViewBackground,
               width: 1.5,
             ),
             borderRadius: const BorderRadius.all(Radius.circular(4)),
@@ -48,12 +48,12 @@ class FoodItemWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginSmall,
+                  height: ThemeColors.marginSmall,
                 ),
                 Text(
                   food.name,
                   style: textStyleRegular.copyWith(
-                    color: MyTheme.colorTextDark,
+                    color: ThemeColors.colorTextPrimary,
                   ),
                 ),
               ],

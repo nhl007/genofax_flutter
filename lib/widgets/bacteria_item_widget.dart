@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
 
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class BacteriaItemWidget extends StatelessWidget {
   final ProbioticBacterium probioticBacterium;
@@ -14,11 +14,11 @@ class BacteriaItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(MyTheme.marginExtraSmall),
+      padding: EdgeInsets.all(ThemeColors.marginExtraSmall),
       child: Container(
         decoration: BoxDecoration(
           border: Border.all(
-            color: MyTheme.colorViewBackground,
+            color: ThemeColors.colorViewBackground,
             width: 1.5,
           ),
           borderRadius: const BorderRadius.all(Radius.circular(4)),
@@ -33,13 +33,13 @@ class BacteriaItemWidget extends StatelessWidget {
                   probioticBacterium.name,
                   maxLines: 3,
                   style: TextStyle(
-                    fontSize: MyTheme.textSizeLarge,
-                    color: MyTheme.colorSecondary,
+                    fontSize: ThemeColors.textSizeLarge,
+                    color: ThemeColors.colorSecondary,
                   ),
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginSmall,
+                height: ThemeColors.marginSmall,
               ),
               Row(
                 mainAxisSize: MainAxisSize.max,
@@ -50,18 +50,18 @@ class BacteriaItemWidget extends StatelessWidget {
                     height: 8,
                     width: 8,
                     decoration: BoxDecoration(
-                      color: MyTheme.colorSafe,
+                      color: ThemeColors.colorSafe,
                       shape: BoxShape.circle,
                     ),
                   ),
                   SizedBox(
-                    width: MyTheme.marginExtraSmall,
+                    width: ThemeColors.marginExtraSmall,
                   ),
                   Text(
                     probioticBacterium.result,
                     textAlign: TextAlign.center,
                     style: textStyleRegular.copyWith(
-                      color: MyTheme.colorSafe,
+                      color: ThemeColors.colorSafe,
                     ),
                   )
                 ],

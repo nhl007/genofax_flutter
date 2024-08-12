@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class ReportStatusItem extends StatelessWidget {
   ReportItem reportItem;
@@ -11,7 +11,7 @@ class ReportStatusItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(
-        bottom: MyTheme.marginExtraSmall,
+        bottom: ThemeColors.marginExtraSmall,
       ),
       child: Row(
         children: [
@@ -39,14 +39,14 @@ class ReportStatusItem extends StatelessWidget {
   Color _getColor(num position, num lowMax, num averageMax) {
     if (position <= lowMax) {
       return !reportItem.isReversed!
-          ? MyTheme.colorDanger
-          : MyTheme.colorSecondary;
+          ? ThemeColors.colorDanger
+          : ThemeColors.colorSecondary;
     } else if (lowMax < position && position <= averageMax) {
-      return MyTheme.colorSuccess;
+      return ThemeColors.colorSuccess;
     } else {
       return !reportItem.isReversed!
-          ? MyTheme.colorSecondary
-          : MyTheme.colorDanger;
+          ? ThemeColors.colorSecondary
+          : ThemeColors.colorDanger;
     }
   }
 }

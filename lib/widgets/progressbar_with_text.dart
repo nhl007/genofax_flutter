@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class ProgressbarWithText extends StatelessWidget {
   final double percentage;
@@ -18,7 +18,7 @@ class ProgressbarWithText extends StatelessWidget {
             width: constraints.maxWidth,
             height: 20,
             decoration: BoxDecoration(
-              color: MyTheme.colorCardBackground,
+              color: ThemeColors.colorCardBackground,
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
@@ -36,7 +36,7 @@ class ProgressbarWithText extends StatelessWidget {
               width: progressWidth,
               height: 20,
               decoration: BoxDecoration(
-                color: MyTheme.colorDisabledBackground,
+                color: ThemeColors.colorDisabledBackground,
                 borderRadius: BorderRadius.circular(30),
               ),
             ),

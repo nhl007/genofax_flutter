@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class InputFieldWithIcon extends StatelessWidget {
   final String? title;
@@ -39,7 +39,7 @@ class InputFieldWithIcon extends StatelessWidget {
         Container(
           margin: title != null
               ? EdgeInsets.only(
-                  top: MyTheme.marginExtraSmall,
+                  top: ThemeColors.marginExtraSmall,
                 )
               : EdgeInsets.zero,
           padding: const EdgeInsets.only(
@@ -48,12 +48,12 @@ class InputFieldWithIcon extends StatelessWidget {
           height: 45,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: isEnabled ? MyTheme.white : MyTheme.colorDisabledBackground,
+            color: isEnabled ? ThemeColors.white : ThemeColors.colorDisabledBackground,
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              ThemeColors.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.5,
             ),
           ),
@@ -66,7 +66,7 @@ class InputFieldWithIcon extends StatelessWidget {
                   readOnly: widget != null,
                   autofocus: false,
                   obscureText: isPassword,
-                  cursorColor: MyTheme.colorTextDark,
+                  cursorColor: ThemeColors.colorTextPrimary,
                   controller: textEditingController,
                   keyboardType: isPhone ? TextInputType.number : TextInputType.text,
                   style: textStyleSmall,
@@ -80,7 +80,7 @@ class InputFieldWithIcon extends StatelessWidget {
               widget != null
                   ? Container(
                       margin: EdgeInsets.only(
-                        right: MyTheme.marginSmall,
+                        right: ThemeColors.marginSmall,
                       ),
                       child: widget,
                     )

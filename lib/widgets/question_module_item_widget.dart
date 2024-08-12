@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 import '../model/question_module_item.dart';
@@ -20,7 +20,7 @@ class QuestionModuleItemWidget extends StatelessWidget {
       onTap: onClicked,
       child: Container(
         margin: EdgeInsets.only(
-          bottom: MyTheme.marginMedium,
+          bottom: ThemeColors.marginMedium,
         ),
         child: CustomCard(
           child: Row(
@@ -45,13 +45,13 @@ class QuestionModuleItemWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: ThemeColors.marginSmall,
               ),
               Container(
                 width: 25,
                 height: 25,
                 decoration: BoxDecoration(
-                  color: MyTheme.colorAverage,
+                  color: ThemeColors.colorAverage,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -59,7 +59,7 @@ class QuestionModuleItemWidget extends StatelessWidget {
                       ? Icons.check
                       : Icons.arrow_forward_ios,
                   size: 16,
-                  color: MyTheme.white,
+                  color: ThemeColors.white,
                 ),
               )
             ],

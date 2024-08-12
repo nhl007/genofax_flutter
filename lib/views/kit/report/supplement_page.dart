@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:get/get.dart';
 
 import '../../../controller/others_controller.dart';
@@ -28,7 +28,7 @@ class _SupplementPageState extends State<SupplementPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
@@ -45,15 +45,15 @@ class _SupplementPageState extends State<SupplementPage> {
                     Navigator.pop(context);
                   },
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
+                    padding: EdgeInsets.symmetric(horizontal: ThemeColors.marginMedium),
                     child: Row(
                       children: [
                         const Icon(Icons.keyboard_arrow_left),
                         Text(
                           "Supplements",
                           style: TextStyle(
-                            fontSize: MyTheme.textSizeExtraLarge,
-                            color: MyTheme.colorTextDark,
+                            fontSize: ThemeColors.textSizeExtraLarge,
+                            color: ThemeColors.colorTextPrimary,
                           ),
                         )
                       ],
@@ -61,10 +61,10 @@ class _SupplementPageState extends State<SupplementPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                  padding: EdgeInsets.symmetric(horizontal: ThemeColors.marginRegular),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -73,20 +73,20 @@ class _SupplementPageState extends State<SupplementPage> {
                         style: textStyleHeadingSmall,
                       ),
                       SizedBox(
-                        height: MyTheme.marginSmall,
+                        height: ThemeColors.marginSmall,
                       ),
                       const Divider(
                         thickness: 1.5,
                       ),
                       SizedBox(
-                        height: MyTheme.marginSmall,
+                        height: ThemeColors.marginSmall,
                       ),
                       Text(
                         "We recommend Personalized Probiotics™ that are formulated with the combination of probiotic bacterial strains required for your optimal gut health. In oppose to the over-the-counter generic probiotics, we select right probiotic strains for you and manufacture highly stable probiotic strains targeting your unique microbiome and health. Not only the Personalized Probiotics™, we also include Personalized Prebiotics that help to promote the growth and persistence of probiotic bacteria in your gut.",
                         style: textStyleRegular,
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                     ],
                   ),
@@ -96,12 +96,12 @@ class _SupplementPageState extends State<SupplementPage> {
           ),
           SliverToBoxAdapter(
             child: Card(
-              color: MyTheme.white,
+              color: ThemeColors.white,
               elevation: 3.0,
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: 12,
-                  vertical: MyTheme.marginMedium,
+                  vertical: ThemeColors.marginMedium,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +111,7 @@ class _SupplementPageState extends State<SupplementPage> {
                       style: textStyleTitle,
                     ),
                     SizedBox(
-                      height: MyTheme.marginRegular,
+                      height: ThemeColors.marginRegular,
                     ),
                     SizedBox(
                       height: 110,
@@ -146,11 +146,11 @@ class _SupplementPageState extends State<SupplementPage> {
             delegate: SliverChildListDelegate(
               [
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: ThemeColors.marginExtraLarge,
                 ),
                 Container(
                   margin: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginSmall,
+                    horizontal: ThemeColors.marginSmall,
                   ),
                   child: GetX<OthersController>(
                     builder: (controller) {
@@ -170,7 +170,7 @@ class _SupplementPageState extends State<SupplementPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: ThemeColors.marginExtraLarge,
                 )
               ],
             ),

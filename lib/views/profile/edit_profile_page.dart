@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 
 import '../../controller/auth_controller.dart';
 import '../../model/country.dart';
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
 import '../../widgets/input_field.dart';
@@ -56,11 +56,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Profile",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -70,18 +70,18 @@ class _EditProfilePageState extends State<EditProfilePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
         actionsIconTheme: IconThemeData(
-          color: MyTheme.colorSecondary,
+          color: ThemeColors.colorSecondary,
         ),
         actions: <Widget>[
           PopupMenuButton<String>(
-            surfaceTintColor: MyTheme.colorBackground,
-            color: MyTheme.colorBackground,
+            surfaceTintColor: ThemeColors.colorBackground,
+            color: ThemeColors.colorBackground,
             padding: EdgeInsets.zero,
             onSelected: choiceAction,
             itemBuilder: (BuildContext context) {
@@ -98,7 +98,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           )
         ],
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: GetX<AuthController>(
         builder: (controller) {
           _nameController.text = authController.userName;
@@ -106,35 +106,35 @@ class _EditProfilePageState extends State<EditProfilePage> {
           _phoneController.text = authController.userPhone;
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginRegular,
+              horizontal: ThemeColors.marginRegular,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 _headingCard("Profile Information"),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 _profileUpdateSection(),
                 SizedBox(
-                  height: MyTheme.marginLarge,
+                  height: ThemeColors.marginLarge,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 _headingCard("Change Password"),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 _passwordChangeSection(),
                 SizedBox(
-                  height: MyTheme.marginLarge,
+                  height: ThemeColors.marginLarge,
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: ThemeColors.marginExtraLarge,
                 ),
               ],
             ),
@@ -278,13 +278,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
-              vertical: MyTheme.marginExtraSmall,
+              horizontal: ThemeColors.marginMedium,
+              vertical: ThemeColors.marginExtraSmall,
             ),
             decoration: BoxDecoration(
-              color: MyTheme.colorBackground,
+              color: ThemeColors.colorBackground,
               borderRadius: BorderRadius.circular(
-                MyTheme.cornerRadiusRegular,
+                ThemeColors.cornerRadiusRegular,
               ),
             ),
             width: MediaQuery.of(context).size.width * 0.8,
@@ -293,7 +293,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SizedBox(
-                  height: MyTheme.marginExtraSmall,
+                  height: ThemeColors.marginExtraSmall,
                 ),
                 Text(
                   "Delete Account",
@@ -302,14 +302,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 Text(
                   "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
                   style: textStyleSmall,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 InputField(
                   hint: 'Enter your password',
@@ -318,10 +318,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   textEditingController: _passwordController,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: ThemeColors.marginRegular,
                 ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -334,13 +334,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       highlightElevation: 0,
                       minWidth: 100,
                       height: 40,
-                      color: MyTheme.colorBackground,
+                      color: ThemeColors.colorBackground,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
+                          ThemeColors.cornerRadiusRegular,
                         ),
                         side: BorderSide(
-                          color: MyTheme.colorDisabledBackground,
+                          color: ThemeColors.colorDisabledBackground,
                           width: 0.5,
                         ),
                       ),
@@ -350,12 +350,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       child: Text(
                         "Cancel",
                         style: textStyleSmall.copyWith(
-                          color: MyTheme.colorItemDisabled,
+                          color: ThemeColors.colorItemDisabled,
                         ),
                       ),
                     ),
                     SizedBox(
-                      width: MyTheme.marginExtraSmall,
+                      width: ThemeColors.marginExtraSmall,
                     ),
                     MaterialButton(
                       elevation: 0,
@@ -364,10 +364,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       highlightElevation: 0,
                       minWidth: 100,
                       height: 40,
-                      color: MyTheme.colorDanger,
+                      color: ThemeColors.colorDanger,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
+                          ThemeColors.cornerRadiusRegular,
                         ),
                       ),
                       onPressed: () {
@@ -376,7 +376,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       child: Text(
                         "Delete",
                         style: textStyleSmall.copyWith(
-                          color: MyTheme.white,
+                          color: ThemeColors.white,
                         ),
                       ),
                     ),
@@ -417,13 +417,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
-              vertical: MyTheme.marginMedium,
+              horizontal: ThemeColors.marginMedium,
+              vertical: ThemeColors.marginMedium,
             ),
             decoration: BoxDecoration(
-              color: MyTheme.colorBackground,
+              color: ThemeColors.colorBackground,
               borderRadius: BorderRadius.circular(
-                MyTheme.cornerRadiusRegular,
+                ThemeColors.cornerRadiusRegular,
               ),
             ),
             width: MediaQuery.of(context).size.width * 0.7,
@@ -439,7 +439,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                   ListView(
                     physics: const NeverScrollableScrollPhysics(),
@@ -556,7 +556,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           textEditingController: _nameController,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: ThemeColors.marginRegular,
         ),
         InputFieldWithIcon(
           title: "Email",
@@ -570,23 +570,23 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       "Verified",
                       style: textStyleSmall.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: MyTheme.colorSuccess,
+                        color: ThemeColors.colorSuccess,
                       ),
                     ),
                     SizedBox(
-                      width: MyTheme.marginExtraSmall,
+                      width: ThemeColors.marginExtraSmall,
                     ),
                     Icon(
                       Icons.check_circle,
                       size: 18,
-                      color: MyTheme.colorSuccess,
+                      color: ThemeColors.colorSuccess,
                     )
                   ],
                 )
               : null,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: ThemeColors.marginRegular,
         ),
         Visibility(
           visible: authController.userPhone.isNotEmpty,
@@ -602,16 +602,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   "Verified",
                   style: textStyleSmall.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: MyTheme.colorSuccess,
+                    color: ThemeColors.colorSuccess,
                   ),
                 ),
                 SizedBox(
-                  width: MyTheme.marginExtraSmall,
+                  width: ThemeColors.marginExtraSmall,
                 ),
                 Icon(
                   Icons.check_circle,
                   size: 18,
-                  color: MyTheme.colorSuccess,
+                  color: ThemeColors.colorSuccess,
                 )
               ],
             )
@@ -641,7 +641,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         Visibility(
           visible: authController.userPhone.isEmpty,
           child: SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
         ),
         Visibility(
@@ -657,10 +657,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4),
                     border: Border.all(
-                      color: MyTheme.colorSecondary,
+                      color: ThemeColors.colorSecondary,
                       width: 0.5,
                     ),
-                    color: MyTheme.white,
+                    color: ThemeColors.white,
                   ),
                   height: 45,
                   width: 100,
@@ -673,7 +673,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: ThemeColors.marginSmall,
               ),
               Expanded(
                 child: InputField(
@@ -687,16 +687,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ),
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: ThemeColors.marginRegular,
         ),
         MaterialButton(
           onPressed: () {
             if (!_isLoading) _updateUserProfile();
           },
-          color: MyTheme.colorMenuBackground,
+          color: ThemeColors.colorMenuBackground,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              ThemeColors.cornerRadiusRegular,
             ),
           ),
           elevation: 0,
@@ -710,7 +710,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                    backgroundColor: MyTheme.colorMenuBackground,
+                    backgroundColor: ThemeColors.colorMenuBackground,
                     strokeWidth: 3,
                     color: Colors.white,
                   ),
@@ -719,7 +719,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   "Save",
                   style: textStyleSmall.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: MyTheme.white,
+                    color: ThemeColors.white,
                   ),
                 ),
         )
@@ -737,7 +737,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: ThemeColors.marginRegular,
         ),
         InputField(
           textEditingController: _newPasswordController,
@@ -746,7 +746,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: ThemeColors.marginRegular,
         ),
         InputField(
           textEditingController: _confirmPasswordController,
@@ -755,16 +755,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: ThemeColors.marginRegular,
         ),
         MaterialButton(
           onPressed: () {
             if (!_isPasswordUpdating) _updatePassword();
           },
-          color: MyTheme.colorMenuBackground,
+          color: ThemeColors.colorMenuBackground,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              ThemeColors.cornerRadiusRegular,
             ),
           ),
           elevation: 1,
@@ -775,7 +775,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                    backgroundColor: MyTheme.colorMenuBackground,
+                    backgroundColor: ThemeColors.colorMenuBackground,
                     strokeWidth: 3,
                     color: Colors.white,
                   ),
@@ -784,15 +784,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   "Change Password",
                   style: textStyleSmall.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: MyTheme.white,
+                    color: ThemeColors.white,
                   ),
                 ),
         ),
         SizedBox(
-          height: MyTheme.marginLarge,
+          height: ThemeColors.marginLarge,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: ThemeColors.marginRegular,
         ),
       ],
     );

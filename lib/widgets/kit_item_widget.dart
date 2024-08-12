@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 import '../model/kit_info.dart';
 
@@ -27,7 +27,7 @@ class KitItemWidget extends StatelessWidget {
                     Text(
                       kitInfo.productType.name,
                       style: TextStyle(
-                          fontSize: MyTheme.textSizeExtraLarge,
+                          fontSize: ThemeColors.textSizeExtraLarge,
                           fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(
@@ -36,14 +36,14 @@ class KitItemWidget extends StatelessWidget {
                     Text(
                       kitInfo.code,
                       style:
-                          textStyleRegular.apply(color: MyTheme.colorTextLight),
+                          textStyleRegular.apply(color: ThemeColors.colorTextLight),
                     )
                   ],
                 ),
               ),
               Image.asset(
                 "assets/icons/ic_arrow_right.png",
-                color: MyTheme.colorTextLight,
+                color: ThemeColors.colorTextLight,
               ),
             ],
           ),

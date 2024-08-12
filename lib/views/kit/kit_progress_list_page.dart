@@ -4,7 +4,7 @@ import 'package:genofax_flutter/views/questions/question_module_page.dart';
 import 'package:get/get.dart';
 
 import '../../controller/kit_controller.dart';
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import '../../widgets/others_kit_status_item_widget.dart';
 
 class KitProgressListPage extends StatefulWidget {
@@ -29,7 +29,7 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: MyTheme.colorPrimary,
+          backgroundColor: ThemeColors.colorPrimary,
           title: const Text(
             "My Kits",
             style: TextStyle(
@@ -43,16 +43,16 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
             splashRadius: 20,
             icon: Icon(
               Icons.arrow_back,
-              color: MyTheme.white,
+              color: ThemeColors.white,
             ),
           ),
           bottom: TabBar(
-            unselectedLabelColor: MyTheme.textFieldGrey,
+            unselectedLabelColor: ThemeColors.textFieldGrey,
             labelStyle: textStyleLarge.copyWith(
               color: Colors.white,
             ),
             indicatorSize: TabBarIndicatorSize.tab,
-            indicatorColor: MyTheme.white,
+            indicatorColor: ThemeColors.white,
             tabs: const [
               Tab(
                 text: "Kits In My Journey",
@@ -63,7 +63,7 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
             ],
           ),
         ),
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         body: TabBarView(
           children: [
             SingleChildScrollView(
@@ -98,7 +98,7 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
                               height: context.height * 0.7,
                               child: Center(
                                 child: CircularProgressIndicator(
-                                  color: MyTheme.colorPrimary,
+                                  color: ThemeColors.colorPrimary,
                                 ),
                               ),
                             )
@@ -138,7 +138,7 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
                               height: context.height * 0.7,
                               child: Center(
                                 child: CircularProgressIndicator(
-                                  color: MyTheme.colorPrimary,
+                                  color: ThemeColors.colorPrimary,
                                 ),
                               ),
                             )
@@ -166,14 +166,14 @@ class _KitProgressListPageState extends State<KitProgressListPage> {
             width: 150,
           ),
           SizedBox(
-            height: MyTheme.marginSmall,
+            height: ThemeColors.marginSmall,
           ),
           Text(
             "Nothing to show",
             style: textStyleRegular,
           ),
           SizedBox(
-            height: MyTheme.marginExtraLarge,
+            height: ThemeColors.marginExtraLarge,
           ),
         ],
       ),

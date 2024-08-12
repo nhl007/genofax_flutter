@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/views/kit/add_kit/individual_list_page.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -42,11 +43,10 @@ class _AddKitPageState extends State<AddKitPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Add Kit",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -56,13 +56,12 @@ class _AddKitPageState extends State<AddKitPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: widget.isScanning
           ? MobileScanner(
               allowDuplicates: false,
@@ -86,13 +85,13 @@ class _AddKitPageState extends State<AddKitPage> {
               })
           : SingleChildScrollView(
               padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginRegular,
+                horizontal: ThemeColors.marginRegular,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
                   Text(
                     "Welcome to Genofax!",
@@ -101,31 +100,31 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                   Text(
                     "Let’s get started on your journey to better health. Please add your kit details to unlock the full potential of our services.",
                     style: textStyleSmall,
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      color: MyTheme.colorTagBackground,
+                      color: ThemeColors.colorTagBackground,
                       borderRadius: BorderRadius.all(
                         Radius.circular(
-                          MyTheme.cornerRadiusRegular,
+                          ThemeColors.cornerRadiusRegular,
                         ),
                       ),
                       border: Border.all(
-                        color: MyTheme.colorSecondary,
+                        color: ThemeColors.colorSecondary,
                         width: 0.5,
                       ),
                     ),
                     child: Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: MyTheme.marginMedium,
+                        horizontal: ThemeColors.marginMedium,
                       ),
                       child: GetX<KitController>(
                         builder: (controller) {
@@ -134,9 +133,9 @@ class _AddKitPageState extends State<AddKitPage> {
                                   icon: Icon(
                                     Icons.keyboard_arrow_down_outlined,
                                     size: 25,
-                                    color: MyTheme.colorSecondary,
+                                    color: ThemeColors.colorSecondary,
                                   ),
-                                  dropdownColor: MyTheme.colorTagBackground,
+                                  dropdownColor: ThemeColors.colorTagBackground,
                                   underline: const SizedBox(),
                                   isExpanded: true,
                                   value: selectedIndividual,
@@ -160,7 +159,7 @@ class _AddKitPageState extends State<AddKitPage> {
                                   },
                                 )
                               : LinearProgressIndicator(
-                                  color: MyTheme.colorPrimary,
+                                  color: ThemeColors.colorPrimary,
                                   backgroundColor: Colors.transparent,
                                 );
                         },
@@ -168,55 +167,36 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
-                  Card(
-                    color: MyTheme.colorCardBackground,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        MyTheme.cornerRadiusRegular,
-                      ),
-                    ),
-                    elevation: MyTheme.cardElevationRegular,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: MyTheme.colorCardBackground,
-                        borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
-                        ),
-                      ),
-                      width: double.infinity,
-                      padding: EdgeInsets.all(
-                        MyTheme.marginMedium,
-                      ),
-                      child: GestureDetector(
-                        onTap: () {
-                          selectedIndividual = null;
-                          Get.to(() => const IndividualListPage());
-                        },
-                        child: RichText(
-                          text: TextSpan(
-                            text: "To add a kit for a family member, please add them to your account first. ",
-                            style: textStyleSmall,
-                            children: <TextSpan>[
-                              TextSpan(
-                                text: ' Click here ',
-                                style: TextStyle(
-                                  color: MyTheme.colorAccent,
-                                ),
+                  CustomCard(
+                    child: GestureDetector(
+                      onTap: () {
+                        selectedIndividual = null;
+                        Get.to(() => const IndividualListPage());
+                      },
+                      child: RichText(
+                        text: TextSpan(
+                          text: "To add a kit for a family member, please add them to your account first. ",
+                          style: textStyleSmall,
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: ' Click here ',
+                              style: TextStyle(
+                                color: ThemeColors.colorAccent,
                               ),
-                              const TextSpan(
-                                text: ' to add your family member.',
-                              ),
-                            ],
-                          ),
-                          textAlign: TextAlign.center,
+                            ),
+                            const TextSpan(
+                              text: ' to add your family member.',
+                            ),
+                          ],
                         ),
+                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
                   InputField(
                     hint: 'Locate the unique ID on your Genofax kit.',
@@ -224,7 +204,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     textEditingController: _kitCodeController,
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
                   MaterialButton(
                     onPressed: () {
@@ -232,14 +212,14 @@ class _AddKitPageState extends State<AddKitPage> {
                         widget.isScanning = true;
                       });
                     },
-                    color: MyTheme.colorFocusBackground,
+                    color: ThemeColors.colorFocusBackground,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        MyTheme.cornerRadiusRegular,
+                        ThemeColors.cornerRadiusRegular,
                       ),
                     ),
                     minWidth: double.infinity,
-                    elevation: MyTheme.cardElevationRegular,
+                    elevation: ThemeColors.cardElevationRegular,
                     height: 40,
                     child: Text(
                       "Scan Kit Code",
@@ -249,7 +229,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -275,15 +255,15 @@ class _AddKitPageState extends State<AddKitPage> {
                             }
                           }
                         },
-                        color: MyTheme.colorMenuBackground,
+                        color: ThemeColors.colorMenuBackground,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
+                            ThemeColors.cornerRadiusRegular,
                           ),
                         ),
                         minWidth: 150,
                         height: 40,
-                        elevation: MyTheme.cardElevationRegular,
+                        elevation: ThemeColors.cardElevationRegular,
                         child: _isLoading
                             ? const SizedBox(
                                 width: 20,
@@ -297,20 +277,20 @@ class _AddKitPageState extends State<AddKitPage> {
                                 "Register Kit",
                                 style: textStyleSmall.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: MyTheme.white,
+                                  color: ThemeColors.white,
                                 ),
                               ),
                       ),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: ThemeColors.marginExtraLarge,
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: ThemeColors.marginExtraLarge,
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: ThemeColors.marginExtraLarge,
                   ),
                   ContactUsCard(
                     onTap: () {
@@ -318,7 +298,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     },
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: ThemeColors.marginExtraLarge,
                   ),
                 ],
               ),

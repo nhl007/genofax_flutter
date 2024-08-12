@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
 
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class TopBacteriaItem extends StatelessWidget {
   final ProbioticBacterium bacterium;
@@ -12,7 +12,7 @@ class TopBacteriaItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(
-        bottom: MyTheme.marginExtraSmall,
+        bottom: ThemeColors.marginExtraSmall,
       ),
       child: Row(
         children: [
@@ -21,7 +21,7 @@ class TopBacteriaItem extends StatelessWidget {
               bacterium.name,
               style: textStyleSmall.copyWith(
                 fontWeight: FontWeight.w400,
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -32,7 +32,7 @@ class TopBacteriaItem extends StatelessWidget {
               bacterium.result,
               style: textStyleSmall.copyWith(
                 fontWeight: FontWeight.w400,
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
               ),
             ),
           ),

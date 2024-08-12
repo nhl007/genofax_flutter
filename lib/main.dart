@@ -6,12 +6,14 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/firebase_options.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/theme.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/intro/splash_screen.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'controller/theme_controller.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -38,29 +40,26 @@ void main() async {
       return true;
     };
   }
-  runApp(const MyApp());
+  runApp(MyApp());
   Variables.sharedPreferences = await SharedPreferences.getInstance();
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  MyApp({super.key});
 
-  // This widget is the root of your application.
+  final ThemeController themeController = Get.put(ThemeController());
+
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      title: Constants.APP_NAME,
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primaryColor: MyTheme.colorPrimary,
-        canvasColor: MyTheme.colorBackground,
-        appBarTheme: const AppBarTheme(
-          iconTheme: IconThemeData(
-            color: Colors.white, // Set the color to white or any other light color
-          ),
-        ),
+    return Obx(
+      () => GetMaterialApp(
+        title: Constants.APP_NAME,
+        debugShowCheckedModeBanner: false,
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        themeMode: themeController.currentTheme,
+        home: const SplashScreen(),
       ),
-      home: const SplashScreen(),
     );
   }
 }

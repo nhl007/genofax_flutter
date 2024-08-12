@@ -3,7 +3,7 @@ import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/widgets/kit_progress_item_widget.dart';
 import 'package:get/get.dart';
 
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 
 class TrackKitProgressPage extends StatefulWidget {
   const TrackKitProgressPage({Key? key}) : super(key: key);
@@ -24,7 +24,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
@@ -41,11 +41,11 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 30),
                           child: Card(
-                            color: MyTheme.white,
+                            color: ThemeColors.white,
                             child: Container(
                               width: double.infinity,
                               padding: EdgeInsets.only(
-                                  left: MyTheme.marginRegular, right: MyTheme.marginRegular, top: 10, bottom: 40),
+                                  left: ThemeColors.marginRegular, right: ThemeColors.marginRegular, top: 10, bottom: 40),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -57,7 +57,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                                     style: textStyleSubHeadingLarge,
                                   ),
                                   SizedBox(
-                                    height: MyTheme.marginSmall,
+                                    height: ThemeColors.marginSmall,
                                   ),
                                   Image.asset(
                                     "assets/icons/ic_line_decor.png",
@@ -65,7 +65,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                                     height: 6,
                                   ),
                                   SizedBox(
-                                    height: MyTheme.marginExtraSmall,
+                                    height: ThemeColors.marginExtraSmall,
                                   ),
                                 ],
                               ),
@@ -80,9 +80,9 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                                 Navigator.pop(context);
                               },
                               child: Container(
-                                decoration: BoxDecoration(color: MyTheme.colorAccent, shape: BoxShape.circle),
+                                decoration: BoxDecoration(color: ThemeColors.colorAccent, shape: BoxShape.circle),
                                 child: Padding(
-                                  padding: EdgeInsets.all(MyTheme.marginExtraSmall),
+                                  padding: EdgeInsets.all(ThemeColors.marginExtraSmall),
                                   child: const Icon(
                                     Icons.arrow_back,
                                     size: 25,
@@ -101,7 +101,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
           SliverToBoxAdapter(
             child: Container(
               padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginMedium,
+                horizontal: ThemeColors.marginMedium,
               ),
               child: GetX<KitController>(
                 builder: (controller) {
@@ -122,7 +122,7 @@ class _TrackKitProgressPageState extends State<TrackKitProgressPage> {
                           height: context.height * 0.7,
                           child: Center(
                             child: CircularProgressIndicator(
-                              color: MyTheme.colorPrimary,
+                              color: ThemeColors.colorPrimary,
                             ),
                           ),
                         );

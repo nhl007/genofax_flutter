@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/blog.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class BlogWidget extends StatelessWidget {
@@ -17,7 +17,7 @@ class BlogWidget extends StatelessWidget {
       onTap: onClicked,
       child: Container(
         margin: EdgeInsets.symmetric(
-          vertical: MyTheme.marginSmall,
+          vertical: ThemeColors.marginSmall,
         ),
         child: CustomCard(
           padding: EdgeInsets.zero,
@@ -27,10 +27,10 @@ class BlogWidget extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    ThemeColors.cornerRadiusRegular,
                   ),
                   topRight: Radius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    ThemeColors.cornerRadiusRegular,
                   ),
                 ),
                 child: CachedNetworkImage(
@@ -50,7 +50,7 @@ class BlogWidget extends StatelessWidget {
               ),
               Container(
                 padding: EdgeInsets.all(
-                  MyTheme.marginMedium,
+                  ThemeColors.marginMedium,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,16 +62,16 @@ class BlogWidget extends StatelessWidget {
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginExtraSmall,
+                      height: ThemeColors.marginExtraSmall,
                     ),
                     Html(
                       data: blog.details!.length > 200 ? "${blog.details!.substring(0, 200)}..." : blog.details!,
                       style: {
                         "body": htmlTextStyle.copyWith(
                           fontSize: FontSize(
-                            MyTheme.textSizeSmall,
+                            ThemeColors.textSizeSmall,
                           ),
-                          color: MyTheme.colorTextDark,
+                          color: ThemeColors.colorTextPrimary,
                         ),
                       },
                     ),

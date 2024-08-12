@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:get/get.dart';
 
 import '../../repository/auth_repository.dart';
@@ -26,7 +26,7 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorPrimary,
+        backgroundColor: ThemeColors.colorPrimary,
         title: const Text(
           "Change Password",
           style: TextStyle(
@@ -40,17 +40,17 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
           splashRadius: 20,
           icon: Icon(
             Icons.arrow_back,
-            color: MyTheme.white,
+            color: ThemeColors.white,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+          padding: EdgeInsets.symmetric(horizontal: ThemeColors.marginRegular),
           child: Column(
             children: [
               SizedBox(
-                height: MyTheme.marginExtraLarge,
+                height: ThemeColors.marginExtraLarge,
               ),
               InputField(
                 title: "Current Password",
@@ -60,7 +60,7 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
                 isEnabled: true,
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               InputField(
                 title: "New Password",
@@ -70,7 +70,7 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
                 isEnabled: true,
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               InputField(
                 title: "Password Confirmation",
@@ -80,13 +80,13 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
                 isEnabled: true,
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               MaterialButton(
                 onPressed: () {
                   if (!_isLoading) _updatePassword();
                 },
-                color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+                color: _isLoading ? ThemeColors.darkGrey : ThemeColors.colorPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -105,8 +105,8 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
                     : Text(
                         "Change Password",
                         style: TextStyle(
-                          color: MyTheme.white,
-                          fontSize: MyTheme.textSizeRegular,
+                          color: ThemeColors.white,
+                          fontSize: ThemeColors.textSizeRegular,
                         ),
                       ),
               )

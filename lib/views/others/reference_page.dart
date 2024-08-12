@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class ReferencePage extends StatelessWidget {
@@ -9,11 +9,11 @@ class ReferencePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Reference",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -23,25 +23,25 @@ class ReferencePage extends StatelessWidget {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SizedBox(
         height: double.infinity,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginRegular,
+            horizontal: ThemeColors.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: ThemeColors.marginRegular,
               ),
               CustomCard(
                 child: Column(
@@ -52,77 +52,77 @@ class ReferencePage extends StatelessWidget {
                       "Vijay A. et al. Role of the gut microbiome in chronic diseases: a narrative review. Eur J Clin Nutr. 2022 Apr;76(4):489-501.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       " 2. ",
                       "Dethlefsen L. et al. Incomplete recovery and individualized responses of the human distal gut microbiota to repeated antibiotic perturbation. Proc Natl Acad Sci USA. 2011 Mar 15;108 Suppl 1(Suppl 1):4554-61.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       " 3. ",
                       "Manor O. et al. Health and disease markers correlate with gut microbiome composition across thousands of people. Nat Commun. 2020 Oct 15;11(1):5206.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       " 4. ",
                       "Calatayud M. et al. Comparative Effect of 22 Dietary Sources of Fiber on Gut Microbiota of Healthy Humans in vitro. Front Nutr. 2021 Jul 2;8:700571.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       " 5. ",
                       "Wang X. et al. Dietary Polyphenol, Gut Microbiota, and Health Benefits. Antioxidants (Fruits and Vegetables). 2022 Jun 20;11(6):1212.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       " 6. ",
                       "Food and Agricultural Organization of the United Nations and World Health Organization. Health and nutritional properties of probiotics in food including powder milk with live lactic acid bacteria. World Health Organization, (2001).",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       " 7. ",
                       "Hill C. et al. Expert consensus document. The International Scientific Association for Probiotics and Prebiotics consensus statement on the scope and appropriate use of the term probiotic. Nat Rev Gastroenterol Hepatol. 2014 Aug;11(8):506-14.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       " 8. ",
                       "Siddiqui MT. et al. The Immunomodulatory Functions of Butyrate. J Inflamm Res. 2021 Nov 18;14:6025-6041.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       " 9. ",
                       "Arumugam M. et al. Enterotypes of the human gut microbiome. Nature. 2011 May 12;473(7346):174-80.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       "10. ",
                       "Wu GD. et al. Linking long-term dietary patterns with gut microbial enterotypes. Science. 2011 Oct 7;334(6052):105-8.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       "11. ",
                       "Christensen L, et al. Microbial enterotypes in personalized nutrition and obesity management. Am J Clin Nutr. 2018 Oct 1;108(4):645-651.",
                     ),
                     SizedBox(
-                      height: MyTheme.marginSmall,
+                      height: ThemeColors.marginSmall,
                     ),
                     _referenceItemWidget(
                       "12. ",
@@ -132,7 +132,7 @@ class ReferencePage extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginExtraLarge,
+                height: ThemeColors.marginExtraLarge,
               ),
             ],
           ),
@@ -152,7 +152,7 @@ class ReferencePage extends StatelessWidget {
           ),
         ),
         SizedBox(
-          width: MyTheme.marginExtraSmall,
+          width: ThemeColors.marginExtraSmall,
         ),
         Expanded(
           child: Text(

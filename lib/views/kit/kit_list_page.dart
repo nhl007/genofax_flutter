@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/kit_item_widget.dart';
 import 'package:get/get.dart';
 
@@ -25,10 +25,10 @@ class _KitListPageState extends State<KitListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorPrimary,
+        backgroundColor: ThemeColors.colorPrimary,
         title: const Text("Your Kits"),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: Column(
         children: [
           Expanded(

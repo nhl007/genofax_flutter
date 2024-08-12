@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class GaugeChartWithImages extends StatefulWidget {
   final num value;
@@ -79,7 +79,7 @@ class _GaugeChartWithImagesState extends State<GaugeChartWithImages> with Single
           child: Text(
             widget.label,
             style: textStyleSmall.copyWith(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               fontWeight: FontWeight.w400,
             ),
           ),

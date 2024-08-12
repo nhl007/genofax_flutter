@@ -4,7 +4,7 @@ import 'package:genofax_flutter/widgets/bacteria_item_vertical_widget.dart';
 import 'package:get/get.dart';
 
 import '../../../controller/others_controller.dart';
-import '../../../my_theme.dart';
+import '../../../theme/style.dart';
 import '../../../widgets/faq_item_widget.dart';
 
 class ProbioticBacteriaPage extends StatefulWidget {
@@ -28,7 +28,7 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
@@ -45,15 +45,15 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                     Navigator.pop(context);
                   },
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
+                    padding: EdgeInsets.symmetric(horizontal: ThemeColors.marginMedium),
                     child: Row(
                       children: [
                         const Icon(Icons.keyboard_arrow_left),
                         Text(
                           "Probiotic Bacteria",
                           style: TextStyle(
-                            fontSize: MyTheme.textSizeExtraLarge,
-                            color: MyTheme.colorTextDark,
+                            fontSize: ThemeColors.textSizeExtraLarge,
+                            color: ThemeColors.colorTextPrimary,
                           ),
                         )
                       ],
@@ -61,10 +61,10 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginLarge,
+                  height: ThemeColors.marginLarge,
                 ),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: MyTheme.marginRegular),
+                  padding: EdgeInsets.symmetric(horizontal: ThemeColors.marginRegular),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -73,20 +73,20 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                         style: textStyleHeadingSmall,
                       ),
                       SizedBox(
-                        height: MyTheme.marginSmall,
+                        height: ThemeColors.marginSmall,
                       ),
                       const Divider(
                         thickness: 1.5,
                       ),
                       SizedBox(
-                        height: MyTheme.marginSmall,
+                        height: ThemeColors.marginSmall,
                       ),
                       Text(
                         "Your gut is full of good or beneficial bacteria  playing critical roles in food digestion, stimulating immune system, synthesizing essential metabolites etc. It’s important to have a balanced gut microbiome with plenty of beneficial bacteria. Here is the list of beneficial bacteria in your gut and their abundances indicated as Low, Average and High based on the expected abundances in healthy individuals.",
                         style: textStyleRegular,
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -97,7 +97,7 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                             width: 18,
                           ),
                           SizedBox(
-                            width: MyTheme.marginSmall,
+                            width: ThemeColors.marginSmall,
                           ),
                           Expanded(
                             child: Text(
@@ -108,14 +108,14 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                         ],
                       ),
                       SizedBox(
-                        height: MyTheme.marginMedium,
+                        height: ThemeColors.marginMedium,
                       ),
                       Text(
                         "High levels of beneficial and probiotic bacteria maintain vitamin and butyrate synthesis, support immune health, and help protect against inflammation.",
                         style: textStyleRegular,
                       ),
                       SizedBox(
-                        height: MyTheme.marginMedium,
+                        height: ThemeColors.marginMedium,
                       ),
                     ],
                   ),
@@ -144,11 +144,11 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
             delegate: SliverChildListDelegate(
               [
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: ThemeColors.marginExtraLarge,
                 ),
                 Container(
                   margin: EdgeInsets.symmetric(
-                    horizontal: MyTheme.marginExtraSmall,
+                    horizontal: ThemeColors.marginExtraSmall,
                   ),
                   child: GetX<OthersController>(
                     builder: (controller) {
@@ -168,7 +168,7 @@ class _ProbioticBacteriaPageState extends State<ProbioticBacteriaPage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: ThemeColors.marginExtraLarge,
                 )
               ],
             ),

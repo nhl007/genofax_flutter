@@ -3,7 +3,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/widgets/gradient_progressbar.dart';
 
 import '../model/report_item.dart';
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class NutritionReportProgress extends StatelessWidget {
   Score? score;
@@ -24,10 +24,10 @@ class NutritionReportProgress extends StatelessWidget {
                       style: {
                         "body": htmlTextStyle.copyWith(
                           fontSize: FontSize(
-                            MyTheme.textSizeSmall,
+                            ThemeColors.textSizeSmall,
                           ),
                           fontWeight: FontWeight.bold,
-                          color: MyTheme.colorTextDark,
+                          color: ThemeColors.colorTextPrimary,
                         ),
                       },
                     ),
@@ -35,12 +35,12 @@ class NutritionReportProgress extends StatelessWidget {
                   Icon(
                     Icons.arrow_forward_ios,
                     size: 14,
-                    color: MyTheme.colorAccent,
+                    color: ThemeColors.colorAccent,
                   )
                 ],
               ),
               SizedBox(
-                height: MyTheme.marginMedium,
+                height: ThemeColors.marginMedium,
               ),
               GradientProgressbar(
                 progress: score!.position,

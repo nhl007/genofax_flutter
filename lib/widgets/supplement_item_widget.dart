@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 
 class SupplementItemWidget extends StatelessWidget {
   Supplement supplement;
@@ -11,12 +11,12 @@ class SupplementItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.all(
-        MyTheme.marginExtraSmall,
+        ThemeColors.marginExtraSmall,
       ),
       child: Container(
         decoration: BoxDecoration(
           border: Border.all(
-            color: MyTheme.colorViewBackground,
+            color: ThemeColors.colorViewBackground,
             width: 1.5,
           ),
           borderRadius: const BorderRadius.all(
@@ -31,17 +31,17 @@ class SupplementItemWidget extends StatelessWidget {
               Text(
                 supplement.name,
                 style: TextStyle(
-                  fontSize: MyTheme.textSizeLarge,
-                  color: MyTheme.colorSecondary,
+                  fontSize: ThemeColors.textSizeLarge,
+                  color: ThemeColors.colorSecondary,
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginSmall,
+                height: ThemeColors.marginSmall,
               ),
               Text(
                 supplement.capsule_count,
                 style: textStyleRegular.copyWith(
-                  color: MyTheme.colorTextLight,
+                  color: ThemeColors.colorTextLight,
                 ),
               )
             ],

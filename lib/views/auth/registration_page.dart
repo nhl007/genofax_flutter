@@ -11,7 +11,7 @@ import 'package:get/get.dart';
 
 import '../../model/country.dart';
 import '../../model/user.dart';
-import '../../my_theme.dart';
+import '../../theme/style.dart';
 import '../../widgets/input_field.dart';
 
 class RegistrationPage extends StatefulWidget {
@@ -103,13 +103,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -117,27 +117,27 @@ class _RegistrationPageState extends State<RegistrationPage> {
           mainAxisSize: MainAxisSize.max,
           children: [
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: ThemeColors.marginExtraLarge,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginLarge,
+                horizontal: ThemeColors.marginLarge,
               ),
               child: Column(
                 children: [
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
                   Image.asset(
                     "assets/images/ic_genofax_horizontal.png",
                     width: 250,
-                    color: MyTheme.colorMenuBackground,
+                    color: ThemeColors.colorMenuBackground,
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
                   Row(
                     children: [
@@ -149,7 +149,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         ),
                       ),
                       SizedBox(
-                        width: MyTheme.marginSmall,
+                        width: ThemeColors.marginSmall,
                       ),
                       Flexible(
                         child: InputField(
@@ -161,7 +161,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ],
                   ),
                   SizedBox(
-                    height: MyTheme.marginMedium,
+                    height: ThemeColors.marginMedium,
                   ),
                   InputField(
                     title: "Email",
@@ -169,7 +169,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     textEditingController: _emailController,
                   ),
                   SizedBox(
-                    height: MyTheme.marginMedium,
+                    height: ThemeColors.marginMedium,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -179,7 +179,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -191,11 +191,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
+                              ThemeColors.cornerRadiusRegular,
                             ),
-                            color: MyTheme.white,
+                            color: ThemeColors.white,
                             border: Border.all(
-                              color: MyTheme.colorSecondary,
+                              color: ThemeColors.colorSecondary,
                               width: 0.5,
                             ),
                           ),
@@ -210,7 +210,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         ),
                       ),
                       SizedBox(
-                        width: MyTheme.marginSmall,
+                        width: ThemeColors.marginSmall,
                       ),
                       Expanded(
                         child: InputField(
@@ -222,7 +222,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ],
                   ),
                   SizedBox(
-                    height: MyTheme.marginMedium,
+                    height: ThemeColors.marginMedium,
                   ),
                   InputField(
                     title: "Password",
@@ -236,106 +236,106 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     child: Column(
                       children: [
                         SizedBox(
-                          height: MyTheme.marginSmall,
+                          height: ThemeColors.marginSmall,
                         ),
                         Row(
                           children: [
                             Icon(
                               _isPasswordEightCharacters ? Icons.check : Icons.close,
-                              color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                              color: _isPasswordEightCharacters ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
-                              width: MyTheme.marginSmall,
+                              width: ThemeColors.marginSmall,
                             ),
                             Text(
                               "8 characters minimum",
                               style: textStyleSmall.copyWith(
-                                color: _isPasswordEightCharacters ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                color: _isPasswordEightCharacters ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               ),
                             )
                           ],
                         ),
                         SizedBox(
-                          height: MyTheme.marginSmall,
+                          height: ThemeColors.marginSmall,
                         ),
                         Row(
                           children: [
                             Icon(
                               _hasPasswordOneLowercase ? Icons.check : Icons.close,
-                              color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                              color: _hasPasswordOneLowercase ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
-                              width: MyTheme.marginSmall,
+                              width: ThemeColors.marginSmall,
                             ),
                             Text(
                               "One lowercase character",
                               style: textStyleSmall.copyWith(
-                                color: _hasPasswordOneLowercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                color: _hasPasswordOneLowercase ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               ),
                             )
                           ],
                         ),
                         SizedBox(
-                          height: MyTheme.marginSmall,
+                          height: ThemeColors.marginSmall,
                         ),
                         Row(
                           children: [
                             Icon(
                               _hasPasswordOneUppercase ? Icons.check : Icons.close,
-                              color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                              color: _hasPasswordOneUppercase ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
-                              width: MyTheme.marginSmall,
+                              width: ThemeColors.marginSmall,
                             ),
                             Text(
                               "One uppercase character",
                               style: textStyleSmall.copyWith(
-                                color: _hasPasswordOneUppercase ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                color: _hasPasswordOneUppercase ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               ),
                             )
                           ],
                         ),
                         SizedBox(
-                          height: MyTheme.marginSmall,
+                          height: ThemeColors.marginSmall,
                         ),
                         Row(
                           children: [
                             Icon(
                               _hasPasswordOneNumber ? Icons.check : Icons.close,
-                              color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                              color: _hasPasswordOneNumber ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
-                              width: MyTheme.marginSmall,
+                              width: ThemeColors.marginSmall,
                             ),
                             Text(
                               "One number",
                               style: textStyleSmall.copyWith(
-                                color: _hasPasswordOneNumber ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                color: _hasPasswordOneNumber ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               ),
                             )
                           ],
                         ),
                         SizedBox(
-                          height: MyTheme.marginSmall,
+                          height: ThemeColors.marginSmall,
                         ),
                         Row(
                           children: [
                             Icon(
                               _hasPasswordOnSpacialChar ? Icons.check : Icons.close,
-                              color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                              color: _hasPasswordOnSpacialChar ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               size: 18,
                             ),
                             SizedBox(
-                              width: MyTheme.marginSmall,
+                              width: ThemeColors.marginSmall,
                             ),
                             Text(
                               "One special character",
                               style: textStyleSmall.copyWith(
-                                color: _hasPasswordOnSpacialChar ? MyTheme.colorPrimary : MyTheme.colorDanger,
+                                color: _hasPasswordOnSpacialChar ? ThemeColors.colorPrimary : ThemeColors.colorDanger,
                               ),
                             )
                           ],
@@ -344,7 +344,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginMedium,
+                    height: ThemeColors.marginMedium,
                   ),
                   InputField(
                     title: "Password Confirmation",
@@ -353,20 +353,20 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     textEditingController: _confirmPasswordController,
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                 ],
               ),
             ),
             Container(
               margin: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginMedium,
+                horizontal: ThemeColors.marginMedium,
               ),
               child: Column(
                 children: [
                   Theme(
                     data: ThemeData(
-                      unselectedWidgetColor: MyTheme.colorBorder,
+                      unselectedWidgetColor: ThemeColors.colorBorder,
                     ),
                     child: CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
@@ -377,8 +377,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       ),
                       dense: true,
                       value: _isCheckedPrivacyPolicy,
-                      activeColor: MyTheme.colorPrimary,
-                      checkColor: MyTheme.white,
+                      activeColor: ThemeColors.colorPrimary,
+                      checkColor: ThemeColors.white,
                       onChanged: (isChecked) {
                         if (isChecked == true) {
                           showPrivacyPolicyDialog(context, true);
@@ -392,7 +392,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   ),
                   Theme(
                     data: ThemeData(
-                      unselectedWidgetColor: MyTheme.colorBorder,
+                      unselectedWidgetColor: ThemeColors.colorBorder,
                     ),
                     child: CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
@@ -400,8 +400,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       title: Text("I have read and agree to the Terms and Conditions", style: textStyleSmall),
                       dense: true,
                       value: _isCheckedTermsAndConditions,
-                      activeColor: MyTheme.colorPrimary,
-                      checkColor: MyTheme.white,
+                      activeColor: ThemeColors.colorPrimary,
+                      checkColor: ThemeColors.white,
                       onChanged: (isChecked) {
                         if (isChecked == true) {
                           showPrivacyPolicyDialog(context, false);
@@ -417,11 +417,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: ThemeColors.marginMedium,
             ),
             Container(
               margin: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginLarge,
+                horizontal: ThemeColors.marginLarge,
               ),
               child: Column(
                 children: [
@@ -429,10 +429,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     onPressed: () {
                       if (!_isLoading) _registerUser();
                     },
-                    color: MyTheme.colorButtonBackground,
+                    color: ThemeColors.colorButtonBackground,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        MyTheme.cornerRadiusRegular,
+                        ThemeColors.cornerRadiusRegular,
                       ),
                     ),
                     elevation: 1,
@@ -443,9 +443,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(
-                              backgroundColor: MyTheme.colorBackground,
+                              backgroundColor: ThemeColors.colorBackground,
                               strokeWidth: 3,
-                              color: MyTheme.colorTextDark,
+                              color: ThemeColors.colorTextPrimary,
                             ),
                           )
                         : Text(
@@ -456,7 +456,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: ThemeColors.marginRegular,
                   ),
                   Row(
                     mainAxisSize: MainAxisSize.max,
@@ -465,10 +465,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     children: [
                       Text(
                         "Already have an account?",
-                        style: textStyleRegular.copyWith(color: MyTheme.white),
+                        style: textStyleRegular.copyWith(color: ThemeColors.white),
                       ),
                       SizedBox(
-                        width: MyTheme.marginExtraSmall,
+                        width: ThemeColors.marginExtraSmall,
                       ),
                       GestureDetector(
                         onTap: () {
@@ -478,7 +478,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         child: Text(
                           "Log in",
                           style: textStyleRegular.copyWith(
-                            color: MyTheme.white,
+                            color: ThemeColors.white,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -489,7 +489,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
           ],
         ),
@@ -635,13 +635,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 width: MediaQuery.of(context).size.width * 0.9,
                 height: MediaQuery.of(context).size.height * 0.7,
                 padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginMedium,
-                  vertical: MyTheme.marginExtraSmall,
+                  horizontal: ThemeColors.marginMedium,
+                  vertical: ThemeColors.marginExtraSmall,
                 ),
                 decoration: BoxDecoration(
-                  color: MyTheme.colorBackground,
+                  color: ThemeColors.colorBackground,
                   borderRadius: BorderRadius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    ThemeColors.cornerRadiusRegular,
                   ),
                 ),
                 child: Column(
@@ -654,7 +654,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             data: privacyPolicyContent,
                             style: {
                               "body": htmlTextStyle.copyWith(
-                                color: MyTheme.colorTextDark,
+                                color: ThemeColors.colorTextPrimary,
                               ),
                             },
                           ),
@@ -672,13 +672,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           highlightElevation: 0,
                           minWidth: 100,
                           height: 40,
-                          color: MyTheme.colorBackground,
+                          color: ThemeColors.colorBackground,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
+                              ThemeColors.cornerRadiusRegular,
                             ),
                             side: BorderSide(
-                              color: MyTheme.colorDisabledBackground,
+                              color: ThemeColors.colorDisabledBackground,
                               width: 0.5,
                             ),
                           ),
@@ -688,12 +688,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           child: Text(
                             "Decline",
                             style: textStyleSmall.copyWith(
-                              color: MyTheme.colorItemDisabled,
+                              color: ThemeColors.colorItemDisabled,
                             ),
                           ),
                         ),
                         SizedBox(
-                          width: MyTheme.marginExtraSmall,
+                          width: ThemeColors.marginExtraSmall,
                         ),
                         MaterialButton(
                           elevation: 0,
@@ -702,10 +702,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           highlightElevation: 0,
                           minWidth: 100,
                           height: 40,
-                          color: MyTheme.colorMenuBackground,
+                          color: ThemeColors.colorMenuBackground,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
+                              ThemeColors.cornerRadiusRegular,
                             ),
                           ),
                           onPressed: () {
@@ -721,7 +721,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           child: Text(
                             "Accept",
                             style: textStyleSmall.copyWith(
-                              color: MyTheme.white,
+                              color: ThemeColors.white,
                             ),
                           ),
                         ),
@@ -749,13 +749,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
-              vertical: MyTheme.marginMedium,
+              horizontal: ThemeColors.marginMedium,
+              vertical: ThemeColors.marginMedium,
             ),
             decoration: BoxDecoration(
-              color: MyTheme.colorBackground,
+              color: ThemeColors.colorBackground,
               borderRadius: BorderRadius.circular(
-                MyTheme.cornerRadiusRegular,
+                ThemeColors.cornerRadiusRegular,
               ),
             ),
             width: MediaQuery.of(context).size.width * 0.7,
@@ -771,7 +771,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: ThemeColors.marginSmall,
                   ),
                   ListView(
                     physics: const NeverScrollableScrollPhysics(),
@@ -823,35 +823,35 @@ class _RegistrationPageState extends State<RegistrationPage> {
         return Dialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              ThemeColors.cornerRadiusRegular,
             ),
           ),
-          backgroundColor: MyTheme.colorDialogBackground,
+          backgroundColor: ThemeColors.colorDialogBackground,
           child: Padding(
             padding: EdgeInsets.all(
-              MyTheme.marginRegular,
+              ThemeColors.marginRegular,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   Icons.check_circle,
-                  color: MyTheme.colorSuccess,
+                  color: ThemeColors.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: MyTheme.marginRegular),
+                SizedBox(height: ThemeColors.marginRegular),
                 Text(
                   'Account registered successfully. An email has been sent to verify your account. Please follow up the email to continue.',
                   textAlign: TextAlign.center,
                   style: textStyleSmall,
                 ),
-                SizedBox(height: MyTheme.marginLarge),
+                SizedBox(height: ThemeColors.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
                   },
-                  color: MyTheme.colorButtonBackground,
+                  color: ThemeColors.colorButtonBackground,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
                   ),

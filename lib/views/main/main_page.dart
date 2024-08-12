@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/main/home_page.dart';
 import 'package:genofax_flutter/views/main/microbiome_page.dart';
@@ -69,10 +69,10 @@ class _MainPageState extends State<MainPage> {
           _loadUserProfile();
         }
         return Scaffold(
-          backgroundColor: MyTheme.colorBackground,
+          backgroundColor: ThemeColors.colorBackground,
           body: Center(
             child: CircularProgressIndicator(
-              color: MyTheme.colorPrimary,
+              color: ThemeColors.colorPrimary,
             ),
           ),
         );
@@ -103,11 +103,11 @@ class _MainPageState extends State<MainPage> {
           ),
           bottomNavigationBar: BottomNavigationBar(
             currentIndex: index,
-            selectedItemColor: MyTheme.colorAccent,
-            unselectedItemColor: MyTheme.white,
-            backgroundColor: MyTheme.colorMenuBackground,
-            selectedFontSize: MyTheme.textSizeExtraSmall,
-            unselectedFontSize: MyTheme.textSizeExtraSmall,
+            selectedItemColor: ThemeColors.colorAccent,
+            unselectedItemColor: ThemeColors.white,
+            backgroundColor: ThemeColors.colorMenuBackground,
+            selectedFontSize: ThemeColors.textSizeExtraSmall,
+            unselectedFontSize: ThemeColors.textSizeExtraSmall,
             type: BottomNavigationBarType.fixed,
             items: _getBottomNavigationItems(),
             onTap: (index) {
@@ -148,8 +148,8 @@ class _MainPageState extends State<MainPage> {
       BottomNavigationBarItem(
         icon: Padding(
           padding: EdgeInsets.only(
-            top: MyTheme.marginExtraSmall,
-            bottom: MyTheme.marginExtraSmall,
+            top: ThemeColors.marginExtraSmall,
+            bottom: ThemeColors.marginExtraSmall,
           ),
           child: const ImageIcon(
             AssetImage("assets/icons/ic_home.png"),
@@ -162,16 +162,16 @@ class _MainPageState extends State<MainPage> {
       BottomNavigationBarItem(
         icon: Padding(
           padding: EdgeInsets.only(
-            top: MyTheme.marginExtraSmall,
-            bottom: MyTheme.marginExtraSmall,
+            top: ThemeColors.marginExtraSmall,
+            bottom: ThemeColors.marginExtraSmall,
           ),
           child: ImageIcon(
             const AssetImage("assets/icons/ic_scores.png"),
             color: navigationController.selectedNavigation.value == 1
-                ? MyTheme.colorAccent
+                ? ThemeColors.colorAccent
                 : Variables.hasReport != true
-                    ? MyTheme.colorItemDisabled
-                    : MyTheme.white,
+                    ? ThemeColors.colorItemDisabled
+                    : ThemeColors.white,
           ),
         ),
         label: "Scores",
@@ -181,8 +181,8 @@ class _MainPageState extends State<MainPage> {
       BottomNavigationBarItem(
         icon: Padding(
           padding: EdgeInsets.only(
-            top: MyTheme.marginExtraSmall,
-            bottom: MyTheme.marginExtraSmall,
+            top: ThemeColors.marginExtraSmall,
+            bottom: ThemeColors.marginExtraSmall,
           ),
           child: const ImageIcon(
             AssetImage("assets/icons/ic_kits.png"),
@@ -195,16 +195,16 @@ class _MainPageState extends State<MainPage> {
       BottomNavigationBarItem(
         icon: Padding(
           padding: EdgeInsets.only(
-            top: MyTheme.marginExtraSmall,
-            bottom: MyTheme.marginExtraSmall,
+            top: ThemeColors.marginExtraSmall,
+            bottom: ThemeColors.marginExtraSmall,
           ),
           child: ImageIcon(
             const AssetImage("assets/icons/ic_microbiome.png"),
             color: navigationController.selectedNavigation.value == 3
-                ? MyTheme.colorAccent
+                ? ThemeColors.colorAccent
                 : Variables.hasReport != true
-                    ? MyTheme.colorItemDisabled
-                    : MyTheme.white,
+                    ? ThemeColors.colorItemDisabled
+                    : ThemeColors.white,
           ),
         ),
         label: "Microbiome",
@@ -214,8 +214,8 @@ class _MainPageState extends State<MainPage> {
       BottomNavigationBarItem(
         icon: Padding(
           padding: EdgeInsets.only(
-            top: MyTheme.marginExtraSmall,
-            bottom: MyTheme.marginExtraSmall,
+            top: ThemeColors.marginExtraSmall,
+            bottom: ThemeColors.marginExtraSmall,
           ),
           child: const ImageIcon(
             AssetImage("assets/icons/ic_more.png"),

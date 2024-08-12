@@ -4,7 +4,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 import '../model/product_item.dart';
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class ProductItemWidget extends StatelessWidget {
   final Product product;
@@ -30,7 +30,7 @@ class ProductItemWidget extends StatelessWidget {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: ThemeColors.marginSmall,
             ),
             CachedNetworkImage(
               height: 200,
@@ -49,7 +49,7 @@ class ProductItemWidget extends StatelessWidget {
                   Image.asset("assets/images/image_placeholder.png"),
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: ThemeColors.marginSmall,
             ),
             Html(
               data: product.node.descriptionHtml,
@@ -63,7 +63,7 @@ class ProductItemWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  width: MyTheme.marginExtraSmall,
+                  width: ThemeColors.marginExtraSmall,
                 ),
                 Text(
                   "${product.node.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${product.node.compareAtPriceRange.minVariantPrice.amount}",
@@ -78,7 +78,7 @@ class ProductItemWidget extends StatelessWidget {
               style: textStyleExtraSmall,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: ThemeColors.marginSmall,
             ),
             SizedBox(
               width: double.infinity,
@@ -98,8 +98,8 @@ class ProductItemWidget extends StatelessWidget {
                   child: Text(
                     "Order Now",
                     style: TextStyle(
-                      color: MyTheme.white,
-                      fontSize: MyTheme.textSizeSmall,
+                      color: ThemeColors.white,
+                      fontSize: ThemeColors.textSizeSmall,
                     ),
                   ),
                 ),

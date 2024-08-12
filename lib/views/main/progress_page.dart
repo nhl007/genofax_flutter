@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -40,35 +40,35 @@ class _ProgressPageState extends State<ProgressPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
+        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Progress",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
+      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: ThemeColors.marginRegular,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             Text(
               "Welcome!",
               style: textStyleSubHeading.copyWith(
-                color: MyTheme.colorSecondary,
+                color: ThemeColors.colorSecondary,
                 fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: ThemeColors.marginSmall,
             ),
             GetX<AuthController>(
               builder: (controller) {
@@ -91,7 +91,7 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             GetX<KitController>(
               builder: (controller) {
@@ -107,19 +107,19 @@ class _ProgressPageState extends State<ProgressPage> {
                     children: [
                       _buildKitSelectionDropdown(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _buildKitStatusCard(
                         selectedKit ?? kitController.kitList.last,
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       KitProgressItemWidget(
                         kitInfo: selectedKit ?? kitController.kitList.last,
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: ThemeColors.marginRegular,
                       ),
                       _buildQuestionnaireCard(),
                     ],
@@ -128,11 +128,11 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: ThemeColors.marginRegular,
             ),
             _buildAddKitCard(),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: ThemeColors.marginMedium,
             ),
             ContactUsCard(
               onTap: () {
@@ -140,7 +140,7 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: ThemeColors.marginMedium,
             ),
           ],
         ),
@@ -151,28 +151,28 @@ class _ProgressPageState extends State<ProgressPage> {
   _buildKitSelectionDropdown() {
     return Container(
       decoration: BoxDecoration(
-        color: MyTheme.colorTagBackground,
+        color: ThemeColors.colorTagBackground,
         borderRadius: BorderRadius.all(
           Radius.circular(
-            MyTheme.cornerRadiusRegular,
+            ThemeColors.cornerRadiusRegular,
           ),
         ),
         border: Border.all(
-          color: MyTheme.colorSecondary,
+          color: ThemeColors.colorSecondary,
           width: 0.5,
         ),
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginMedium,
+          horizontal: ThemeColors.marginMedium,
         ),
         child: DropdownButton(
           icon: Icon(
             Icons.keyboard_arrow_down_outlined,
             size: 25,
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
           ),
-          dropdownColor: MyTheme.colorTagBackground,
+          dropdownColor: ThemeColors.colorTagBackground,
           value: selectedKit,
           underline: const SizedBox(),
           isExpanded: true,
@@ -210,7 +210,7 @@ class _ProgressPageState extends State<ProgressPage> {
           Text(
             "Progress",
             style: textStyleRegular.copyWith(
-              color: MyTheme.colorTextDark,
+              color: ThemeColors.colorTextPrimary,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -218,11 +218,11 @@ class _ProgressPageState extends State<ProgressPage> {
           Text(
             kitInfo.progress,
             style: textStyleExtraSmall.copyWith(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
             ),
           ),
           SizedBox(
-            width: MyTheme.marginSmall,
+            width: ThemeColors.marginSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -233,7 +233,7 @@ class _ProgressPageState extends State<ProgressPage> {
             child: Icon(
               Icons.keyboard_arrow_right,
               size: 25,
-              color: kitInfo.resultPublishedAt != null ? MyTheme.colorSecondary : MyTheme.colorItemDisabled,
+              color: kitInfo.resultPublishedAt != null ? ThemeColors.colorSecondary : ThemeColors.colorItemDisabled,
             ),
           )
         ],
@@ -252,7 +252,7 @@ class _ProgressPageState extends State<ProgressPage> {
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           Text(
             "Your report is shaping up! To enhance its accuracy and personalization, please complete our brief health questionnaire. Your insights await!",
@@ -260,7 +260,7 @@ class _ProgressPageState extends State<ProgressPage> {
             textAlign: TextAlign.center,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: ThemeColors.marginMedium,
           ),
           MaterialButton(
             elevation: 0,
@@ -282,8 +282,8 @@ class _ProgressPageState extends State<ProgressPage> {
             child: Text(
               "Click Here to Start",
               style: TextStyle(
-                color: MyTheme.white,
-                fontSize: MyTheme.textSizeSmall,
+                color: ThemeColors.white,
+                fontSize: ThemeColors.textSizeSmall,
               ),
             ),
           ),
@@ -303,7 +303,7 @@ class _ProgressPageState extends State<ProgressPage> {
             ),
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: ThemeColors.marginExtraSmall,
           ),
           Text(
             "Considering another kit for yourself or a loved one? Add it now and amplify your wellness journey.",
@@ -311,7 +311,7 @@ class _ProgressPageState extends State<ProgressPage> {
             textAlign: TextAlign.center,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: ThemeColors.marginMedium,
           ),
           MaterialButton(
             elevation: 0,
@@ -329,8 +329,8 @@ class _ProgressPageState extends State<ProgressPage> {
             child: Text(
               "Register Kit",
               style: TextStyle(
-                color: MyTheme.white,
-                fontSize: MyTheme.textSizeSmall,
+                color: ThemeColors.white,
+                fontSize: ThemeColors.textSizeSmall,
               ),
             ),
           ),

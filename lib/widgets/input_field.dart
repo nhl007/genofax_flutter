@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../my_theme.dart';
+import '../theme/style.dart';
 
 class InputField extends StatefulWidget {
   final String? title;
@@ -55,7 +55,7 @@ class _InputFieldState extends State<InputField> {
         Container(
           margin: widget.title != null
               ? EdgeInsets.only(
-                  top: MyTheme.marginExtraSmall,
+                  top: ThemeColors.marginExtraSmall,
                 )
               : EdgeInsets.zero,
           padding: const EdgeInsets.only(
@@ -65,13 +65,13 @@ class _InputFieldState extends State<InputField> {
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              ThemeColors.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: ThemeColors.colorSecondary,
               width: 0.5,
             ),
-            color: widget.isEnabled ? MyTheme.white : MyTheme.colorDisabledBackground,
+            color: widget.isEnabled ? Theme.of(context).canvasColor : ThemeColors.colorDisabledBackground,
           ),
           child: TextFormField(
             onChanged: (value) {
@@ -82,7 +82,7 @@ class _InputFieldState extends State<InputField> {
             enabled: widget.isEnabled,
             autofocus: false,
             obscureText: widget.isPassword && _isObscureText,
-            cursorColor: MyTheme.colorTextDark,
+            cursorColor: ThemeColors.colorTextPrimary,
             keyboardType: widget.isPhone ? TextInputType.number : TextInputType.text,
             controller: widget.textEditingController,
             style: textStyleSmall,
@@ -98,7 +98,7 @@ class _InputFieldState extends State<InputField> {
                         child: Icon(
                           _isObscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
                           size: 24,
-                          color: MyTheme.colorHintText,
+                          color: ThemeColors.colorHintText,
                         ),
                       ),
                     )

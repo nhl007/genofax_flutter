@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/widgets/bacteria_item_widget.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -41,16 +41,14 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Microbiome",
           style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
+            color: ThemeColors.colorSecondary,
             fontWeight: FontWeight.bold,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
@@ -58,17 +56,17 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             delegate: SliverChildListDelegate([
               Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: MyTheme.marginRegular,
+                  horizontal: ThemeColors.marginRegular,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
-                      height: MyTheme.marginRegular,
+                      height: ThemeColors.marginRegular,
                     ),
                     _overviewCard(),
                     SizedBox(
-                      height: MyTheme.marginRegular,
+                      height: ThemeColors.marginRegular,
                     ),
                     SizedBox(
                       width: double.infinity,
@@ -91,7 +89,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginRegular,
+                      height: ThemeColors.marginRegular,
                     ),
                     CustomCard(
                       child: Text(
@@ -100,7 +98,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginRegular,
+                      height: ThemeColors.marginRegular,
                     ),
                     CustomCard(
                       child: Row(
@@ -124,7 +122,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       ),
                     ),
                     SizedBox(
-                      height: MyTheme.marginRegular,
+                      height: ThemeColors.marginRegular,
                     ),
                     _phylumListWithGenera(),
                     ContactUsCard(
@@ -133,7 +131,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       },
                     ),
                     SizedBox(
-                      height: MyTheme.marginRegular,
+                      height: ThemeColors.marginRegular,
                     ),
                   ],
                 ),
@@ -153,7 +151,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
     }
     return Scrollbar(
       child: Padding(
-        padding: EdgeInsets.only(bottom: MyTheme.marginSmall),
+        padding: EdgeInsets.only(bottom: ThemeColors.marginSmall),
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
           itemCount: _supplementList.length,
@@ -172,7 +170,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
     if (_bacteriaList.isNotEmpty) {
       return Scrollbar(
         child: Padding(
-          padding: EdgeInsets.only(bottom: MyTheme.marginSmall),
+          padding: EdgeInsets.only(bottom: ThemeColors.marginSmall),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: _bacteriaList.length,
@@ -192,7 +190,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
     if (_foodList.isNotEmpty) {
       return Scrollbar(
         child: Padding(
-          padding: EdgeInsets.only(bottom: MyTheme.marginSmall),
+          padding: EdgeInsets.only(bottom: ThemeColors.marginSmall),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: _foodList.length,
@@ -227,14 +225,14 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
       builder: (BuildContext context) {
         return Container(
           decoration: BoxDecoration(
-            color: MyTheme.colorBackground,
+            color: ThemeColors.colorBackground,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(30.0),
               topRight: Radius.circular(30.0),
             ),
           ),
           child: Padding(
-            padding: EdgeInsets.all(MyTheme.marginRegular),
+            padding: EdgeInsets.all(ThemeColors.marginRegular),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -272,16 +270,16 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginMedium,
+                  height: ThemeColors.marginMedium,
                 ),
                 Text(
                   food.name,
                   style: textStyleExtraLarge.copyWith(
-                    color: MyTheme.colorTextDark,
+                    color: ThemeColors.colorTextPrimary,
                   ),
                 ),
                 SizedBox(
-                  height: MyTheme.marginSmall,
+                  height: ThemeColors.marginSmall,
                 ),
                 Html(
                   data: food.description,
@@ -290,7 +288,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                   },
                 ),
                 SizedBox(
-                  height: MyTheme.marginSmall,
+                  height: ThemeColors.marginSmall,
                 ),
               ],
             ),
@@ -309,11 +307,11 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             "Overview of Your Gut Microbiome",
             style: textStyleRegular.copyWith(
               fontWeight: FontWeight.bold,
-              color: MyTheme.colorMenuBackground,
+              color: ThemeColors.colorMenuBackground,
             ),
           ),
           SizedBox(
-            height: MyTheme.marginSmall,
+            height: ThemeColors.marginSmall,
           ),
           Text(
             "Taxonomic classification is the grouping of organisms based on shared characteristics or evolutionary relatedness. Organisms are ranked by hierarchical grouping of decreasing similarity. The common ranks in the bacterial taxonomy are shown here in descending order.",
@@ -337,7 +335,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
           ),
         ),
         SizedBox(
-          width: MyTheme.marginExtraSmall,
+          width: ThemeColors.marginExtraSmall,
         ),
         Text(
           level,
@@ -350,13 +348,13 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   Color getColorByLevel(String level) {
     switch (level) {
       case 'Low':
-        return MyTheme.colorLow;
+        return ThemeColors.colorLow;
       case 'Average':
-        return MyTheme.colorAverage;
+        return ThemeColors.colorAverage;
       case 'High':
-        return MyTheme.colorHigh;
+        return ThemeColors.colorHigh;
       default:
-        return MyTheme.colorAverage;
+        return ThemeColors.colorAverage;
     }
   }
 
@@ -366,11 +364,11 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         if (kitController.phylumList.isEmpty) {
           return Container(
             margin: EdgeInsets.all(
-              MyTheme.marginRegular,
+              ThemeColors.marginRegular,
             ),
             child: Center(
               child: CircularProgressIndicator(
-                color: MyTheme.colorPrimary,
+                color: ThemeColors.colorPrimary,
               ),
             ),
           );
@@ -383,7 +381,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             itemBuilder: (context, index) {
               return Container(
                 margin: EdgeInsets.only(
-                  bottom: MyTheme.marginRegular,
+                  bottom: ThemeColors.marginRegular,
                 ),
                 height: 195,
                 child: TreeDiagram(
@@ -406,11 +404,11 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         if (kitController.phylumList.isEmpty) {
           return Container(
             margin: EdgeInsets.all(
-              MyTheme.marginRegular,
+              ThemeColors.marginRegular,
             ),
             child: Center(
               child: CircularProgressIndicator(
-                color: MyTheme.colorPrimary,
+                color: ThemeColors.colorPrimary,
               ),
             ),
           );
@@ -425,7 +423,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                   trackColor: const Color(0xFFE3F6F9),
                   xValueMapper: (ChartData data, _) => data.x,
                   yValueMapper: (ChartData data, _) => data.y,
-                  trackBorderColor: MyTheme.white,
+                  trackBorderColor: ThemeColors.white,
                   trackBorderWidth: 3,
                   maximumValue: 100,
                   dataLabelSettings: DataLabelSettings(
