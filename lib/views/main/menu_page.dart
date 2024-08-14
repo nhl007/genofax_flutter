@@ -71,9 +71,7 @@ class _MenuPageState extends State<MenuPage> {
                 children: [
                   Text(
                     "Dark Mode",
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const Spacer(),
                   Obx(() => Switch(
@@ -169,7 +167,9 @@ class _MenuPageState extends State<MenuPage> {
     if (Platform.isAndroid || Platform.isIOS) {
       final appId = Platform.isAndroid ? 'com.genofax.app' : '1582401116';
       final url = Uri.parse(
-        Platform.isAndroid ? "market://details?id=$appId" : "https://apps.apple.com/au/app/genofax/id1659824945",
+        Platform.isAndroid
+            ? "market://details?id=$appId"
+            : "https://apps.apple.com/au/app/genofax/id1659824945",
       );
       launchUrl(
         url,
@@ -185,9 +185,7 @@ class _MenuPageState extends State<MenuPage> {
         children: [
           Text(
             "Your Account",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -201,7 +199,9 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Your Questionnaires",
               style: textStyleSmall.copyWith(
-                color: Variables.hasKit ? ThemeColors.colorSecondary : ThemeColors.colorItemDisabled,
+                color: Variables.hasKit
+                    ? ThemeColors.colorSecondary
+                    : ThemeColors.colorItemDisabled,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -218,7 +218,9 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Download Your Report",
               style: textStyleSmall.copyWith(
-                color: Variables.hasReport ? ThemeColors.colorSecondary : ThemeColors.colorItemDisabled,
+                color: Variables.hasReport
+                    ? ThemeColors.colorSecondary
+                    : ThemeColors.colorItemDisabled,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -235,9 +237,7 @@ class _MenuPageState extends State<MenuPage> {
         children: [
           Text(
             "Tests & Supplements",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -299,9 +299,7 @@ class _MenuPageState extends State<MenuPage> {
         children: [
           Text(
             "Help",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -345,9 +343,7 @@ class _MenuPageState extends State<MenuPage> {
         children: [
           Text(
             "Legal",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -395,16 +391,14 @@ class _MenuPageState extends State<MenuPage> {
           children: [
             Text(
               "Frequently Asked Questions",
-              style: textStyleRegular.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             SizedBox(
               height: ThemeColors.marginExtraSmall,
             ),
             RichText(
               text: TextSpan(
-                style: textStyleSmall,
+                style: Theme.of(context).textTheme.bodyMedium,
                 children: [
                   const TextSpan(
                     text:
@@ -429,7 +423,7 @@ class _MenuPageState extends State<MenuPage> {
   Widget _contactUsCard() {
     return GestureDetector(
       onTap: () {
-        _launchUrl(Uri.parse("https://genofax.com/contact-us"));
+        Get.to(() => const ContactUsPage());
       },
       child: CustomCard(
         backgroundColor: ThemeColors.colorWarningBackground,
@@ -503,10 +497,7 @@ class _MenuPageState extends State<MenuPage> {
                   Expanded(
                     child: Text(
                       authController.userName,
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: ThemeColors.colorMenuBackground,
-                      ),
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
                   GestureDetector(
@@ -523,9 +514,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
               Text(
                 authController.userEmail,
-                style: textStyleSmall.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.titleSmall,
               ),
             ],
           );

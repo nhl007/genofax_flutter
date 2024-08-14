@@ -69,7 +69,6 @@ class _MainPageState extends State<MainPage> {
           _loadUserProfile();
         }
         return Scaffold(
-          backgroundColor: ThemeColors.colorBackground,
           body: Center(
             child: CircularProgressIndicator(
               color: ThemeColors.colorPrimary,

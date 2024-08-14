@@ -2,7 +2,9 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 class ThemeController extends GetxController {
-  var themeMode = ThemeMode.light.obs;
+  var themeMode = ThemeMode.system.obs;
+
+  ThemeMode get currentTheme => themeMode.value;
 
   void toggleThemeMode() {
     if (themeMode.value == ThemeMode.light) {
@@ -21,6 +23,4 @@ class ThemeController extends GetxController {
     }
     update();
   }
-
-  ThemeMode get currentTheme => themeMode.value;
 }

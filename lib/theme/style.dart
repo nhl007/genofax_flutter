@@ -83,7 +83,7 @@ class ThemeColors {
   //Dark theme colors
   static Color colorBackgroundDark = const Color(0xFF1B1B1B);
   static Color colorTextPrimaryDark = const Color(0xFFFFFFFF);
-  static Color colorCardBackgroundDark = const Color(0xFF292929);
+  static Color colorCardBackgroundDark = const Color(0xFF333333);
 
   // Text size
   static double textSizeExtraSmall = 12.0;

@@ -17,8 +17,17 @@ ThemeData lightTheme = ThemeData(
     titleLarge: TextStyle(
       color: ThemeColors.colorTextPrimary,
     ),
+    titleMedium: textStyleRegular.copyWith(
+      fontWeight: FontWeight.w700,
+    ),
+    titleSmall: textStyleSmall.copyWith(
+      fontWeight: FontWeight.w700,
+    ),
     bodyLarge: TextStyle(
       color: ThemeColors.colorTextPrimary,
+    ),
+    bodyMedium: textStyleSmall.copyWith(
+      fontWeight: FontWeight.w400,
     ),
   ),
 );
@@ -36,11 +45,21 @@ ThemeData darkTheme = ThemeData(
     ),
   ),
   textTheme: TextTheme(
-    titleLarge: TextStyle(
+    titleLarge: textStyleRegular.copyWith(
       color: ThemeColors.colorTextPrimaryDark,
+      fontWeight: FontWeight.w700,
     ),
-    bodyLarge: TextStyle(
+    titleMedium: textStyleRegular.copyWith(
       color: ThemeColors.colorTextPrimaryDark,
+      fontWeight: FontWeight.w700,
+    ),
+    titleSmall: textStyleSmall.copyWith(
+      color: ThemeColors.colorTextPrimaryDark,
+      fontWeight: FontWeight.w700,
+    ),
+    bodyMedium: textStyleSmall.copyWith(
+      color: ThemeColors.colorTextPrimaryDark,
+      fontWeight: FontWeight.w400,
     ),
   ),
 );
