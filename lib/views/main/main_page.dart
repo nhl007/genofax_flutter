@@ -64,63 +64,98 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (authController.userName.isEmpty) {
-        if (authController.isLoading.value == false) {
+      if (_isUserNameEmpty()) {
+        if (!_isLoading()) {
           _loadUserProfile();
         }
-        return Scaffold(
-          body: Center(
-            child: CircularProgressIndicator(
-              color: ThemeColors.colorPrimary,
-            ),
-          ),
-        );
+        return _buildLoadingScreen();
       } else {
-        if (_pages.isEmpty) _buildPages();
-        var index = 0;
-        if (navigationController.selectedNavigation.value == -1) {
-          index = 0;
-          _pages.remove(homepage);
-          if (!_pages.contains(progressPage)) _pages.insert(0, progressPage);
-        } else if (Variables.hasReport && _pages.contains(progressPage)) {
-          _pages.remove(progressPage);
-          if (!_pages.contains(homepage)) _pages.insert(0, homepage);
-          index = navigationController.selectedNavigation.value;
-        } else {
-          index = navigationController.selectedNavigation.value;
-        }
-        return Scaffold(
-          body: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 250),
-            child: _pages[index],
-            transitionBuilder: (child, animation) {
-              return FadeTransition(
-                opacity: animation,
-                child: child,
-              );
-            },
-          ),
-          bottomNavigationBar: BottomNavigationBar(
-            currentIndex: index,
-            selectedItemColor: ThemeColors.colorAccent,
-            unselectedItemColor: ThemeColors.white,
-            backgroundColor: ThemeColors.colorMenuBackground,
-            selectedFontSize: ThemeColors.textSizeExtraSmall,
-            unselectedFontSize: ThemeColors.textSizeExtraSmall,
-            type: BottomNavigationBarType.fixed,
-            items: _getBottomNavigationItems(),
-            onTap: (index) {
-              changeTab(index);
-            },
-          ),
-        );
+        _initializePagesIfNeeded();
+        int index = _getPageIndex();
+        return _buildScaffold(index);
       }
     });
   }
 
+  bool _isUserNameEmpty() {
+    return authController.userName.isEmpty;
+  }
+
+  bool _isLoading() {
+    return authController.isLoading.value;
+  }
+
+  Widget _buildLoadingScreen() {
+    return Scaffold(
+      body: Center(
+        child: CircularProgressIndicator(
+          color: ThemeColors.colorPrimary,
+        ),
+      ),
+    );
+  }
+
+  void _initializePagesIfNeeded() {
+    if (_pages.isEmpty) _buildPages();
+    if (_shouldShowProgressPage()) {
+      _replaceHomePageWithProgressPage();
+    } else if (_shouldShowHomePage()) {
+      _replaceProgressPageWithHomePage();
+    }
+  }
+
+  bool _shouldShowProgressPage() {
+    return navigationController.selectedNavigation.value == -1;
+  }
+
+  bool _shouldShowHomePage() {
+    return Variables.hasReport && _pages.contains(progressPage);
+  }
+
+  void _replaceHomePageWithProgressPage() {
+    _pages.remove(homepage);
+    if (!_pages.contains(progressPage)) _pages.insert(0, progressPage);
+  }
+
+  void _replaceProgressPageWithHomePage() {
+    _pages.remove(progressPage);
+    if (!_pages.contains(homepage)) _pages.insert(0, homepage);
+  }
+
+  int _getPageIndex() {
+    return navigationController.selectedNavigation.value == -1
+        ? 0
+        : navigationController.selectedNavigation.value;
+  }
+
+  Widget _buildScaffold(int index) {
+    return Scaffold(
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 250),
+        child: _pages[index],
+        transitionBuilder: (child, animation) {
+          return FadeTransition(
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: index,
+        selectedItemColor: ThemeColors.colorAccent,
+        unselectedItemColor: ThemeColors.white,
+        backgroundColor: ThemeColors.colorMenuBackground,
+        selectedFontSize: ThemeColors.textSizeExtraSmall,
+        unselectedFontSize: ThemeColors.textSizeExtraSmall,
+        type: BottomNavigationBarType.fixed,
+        items: _getBottomNavigationItems(),
+        onTap: changeTab,
+      ),
+    );
+  }
+
   void changeTab(int index) {
-    if (!Variables.hasReport && (index == 1 || index == 3)) {
-    } else {
+    if (Variables.hasReport || (index != 1 && index != 2)) {
       navigationController.selectedNavigation.value = index;
     }
   }
@@ -129,121 +164,91 @@ class _MainPageState extends State<MainPage> {
     await AuthRepository().saveFcmToken(token: token);
   }
 
-  _buildPages() {
-    if (Variables.hasReport) {
-      _pages.add(homepage);
-    } else {
-      _pages.add(progressPage);
-    }
-    _pages.add(const ScorePage());
-    _pages.add(const MyKitsPage());
-    _pages.add(const MicrobiomePage());
-    _pages.add(const MenuPage());
+  void _buildPages() {
+    _pages.add(Variables.hasReport ? homepage : progressPage);
+    _pages.addAll([
+      const ScorePage(),
+      const MicrobiomePage(),
+      const MyKitsPage(),
+      const MenuPage(),
+    ]);
   }
 
-  _getBottomNavigationItems() {
-    var navigationItems = <BottomNavigationBarItem>[];
-    navigationItems.add(
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: EdgeInsets.only(
-            top: ThemeColors.marginExtraSmall,
-            bottom: ThemeColors.marginExtraSmall,
-          ),
-          child: const ImageIcon(
-            AssetImage("assets/icons/ic_home.png"),
-          ),
-        ),
+  List<BottomNavigationBarItem> _getBottomNavigationItems() {
+    return [
+      _buildBottomNavigationBarItem(
+        iconPath: "assets/icons/ic_home.png",
         label: "Home",
       ),
-    );
-    navigationItems.add(
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: EdgeInsets.only(
-            top: ThemeColors.marginExtraSmall,
-            bottom: ThemeColors.marginExtraSmall,
-          ),
-          child: ImageIcon(
-            const AssetImage("assets/icons/ic_scores.png"),
-            color: navigationController.selectedNavigation.value == 1
-                ? ThemeColors.colorAccent
-                : Variables.hasReport != true
-                    ? ThemeColors.colorItemDisabled
-                    : ThemeColors.white,
-          ),
-        ),
+      _buildBottomNavigationBarItem(
+        iconPath: "assets/icons/ic_scores.png",
         label: "Scores",
+        isDisabled: !Variables.hasReport,
+        index: 1,
       ),
-    );
-    navigationItems.add(
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: EdgeInsets.only(
-            top: ThemeColors.marginExtraSmall,
-            bottom: ThemeColors.marginExtraSmall,
-          ),
-          child: const ImageIcon(
-            AssetImage("assets/icons/ic_kits.png"),
-          ),
-        ),
+      _buildBottomNavigationBarItem(
+        iconPath: "assets/icons/ic_microbiome.png",
+        label: "Microbiome",
+        isDisabled: !Variables.hasReport,
+        index: 2,
+      ),
+      _buildBottomNavigationBarItem(
+        iconPath: "assets/icons/ic_kits.png",
         label: "My Kits",
       ),
-    );
-    navigationItems.add(
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: EdgeInsets.only(
-            top: ThemeColors.marginExtraSmall,
-            bottom: ThemeColors.marginExtraSmall,
-          ),
-          child: ImageIcon(
-            const AssetImage("assets/icons/ic_microbiome.png"),
-            color: navigationController.selectedNavigation.value == 3
-                ? ThemeColors.colorAccent
-                : Variables.hasReport != true
-                    ? ThemeColors.colorItemDisabled
-                    : ThemeColors.white,
-          ),
-        ),
-        label: "Microbiome",
-      ),
-    );
-    navigationItems.add(
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: EdgeInsets.only(
-            top: ThemeColors.marginExtraSmall,
-            bottom: ThemeColors.marginExtraSmall,
-          ),
-          child: const ImageIcon(
-            AssetImage("assets/icons/ic_more.png"),
-          ),
-        ),
+      _buildBottomNavigationBarItem(
+        iconPath: "assets/icons/ic_more.png",
         label: "More",
       ),
-    );
-    return navigationItems;
+    ];
   }
 
-  _loadUserProfile() async {
+  BottomNavigationBarItem _buildBottomNavigationBarItem({
+    required String iconPath,
+    required String label,
+    bool isDisabled = false,
+    int? index,
+  }) {
+    return BottomNavigationBarItem(
+      icon: Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: ThemeColors.marginExtraSmall,
+        ),
+        child: ImageIcon(
+          AssetImage(iconPath),
+          color: _getIconColor(isDisabled, index),
+        ),
+      ),
+      label: label,
+    );
+  }
+
+  Color? _getIconColor(bool isDisabled, int? index) {
+    if (index != null && navigationController.selectedNavigation.value == index) {
+      return ThemeColors.colorAccent;
+    } else if (isDisabled) {
+      return ThemeColors.colorItemDisabled;
+    } else {
+      return null;
+    }
+  }
+
+  void _loadUserProfile() async {
     var response = await AuthRepository().getUserProfile();
     if (response.statusCode != 200) {
       _logoutUser();
     }
   }
 
-  _logoutUser() async {
+  void _logoutUser() async {
     Variables.authToken = "";
     await Variables.sharedPreferences.remove(Constants.KEY_AUTH_TOKEN);
     if (context.mounted) {
-      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
-        builder: (context) {
-          Variables.hasKit = false;
-          Variables.hasReport = false;
-          return const OnBoardingPage();
-        },
-      ), (route) => false);
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const OnBoardingPage()),
+            (route) => false,
+      );
     }
   }
 }

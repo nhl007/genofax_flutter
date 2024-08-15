@@ -67,7 +67,6 @@ class ThemeColors {
     const Color(0xFF75C5B5),
   ];
 
-  /*If you are not a developer, do not change the bottom colors*/
   static Color shimmerBase = Colors.grey.shade50;
   static Color shimmerHighlighted = Colors.grey.shade200;
   static Color white = const Color.fromRGBO(255, 255, 255, 1);
