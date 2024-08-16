@@ -33,7 +33,6 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           widget.reportItem.name,
           style: textStyleRegular.copyWith(
@@ -53,7 +52,6 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: Container(

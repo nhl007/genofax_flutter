@@ -105,9 +105,8 @@ class _HomePageState extends State<HomePage> {
                               children: [
                                 Text(
                                   "Your Status",
-                                  style: textStyleRegular.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
                                 ),
                                 SizedBox(
                                   height: ThemeColors.marginExtraSmall,
@@ -116,9 +115,10 @@ class _HomePageState extends State<HomePage> {
                                   data: kitController.gutHealthText.value,
                                   style: {
                                     "body": htmlTextStyle.copyWith(
-                                        fontSize: FontSize(
-                                      ThemeColors.textSizeSmall,
-                                    )),
+                                      fontSize: FontSize(
+                                        ThemeColors.textSizeSmall,
+                                      ),
+                                    ),
                                   },
                                 ),
                               ],
@@ -320,7 +320,8 @@ class _HomePageState extends State<HomePage> {
                                               child: Center(
                                                 child:
                                                     CircularProgressIndicator(
-                                                  color: ThemeColors.colorPrimary,
+                                                  color:
+                                                      ThemeColors.colorPrimary,
                                                 ),
                                               ),
                                             );

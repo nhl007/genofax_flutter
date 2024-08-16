@@ -276,7 +276,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
           insetPadding: EdgeInsets.zero,
           content: Container(
             decoration: BoxDecoration(
-              color: ThemeColors.colorBackground,
+              color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(
                 ThemeColors.cornerRadiusRegular,
               ),
