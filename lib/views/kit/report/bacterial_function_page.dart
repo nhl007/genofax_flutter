@@ -27,7 +27,6 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Bacterial Function",
           style: textStyleRegular.copyWith(
@@ -47,7 +46,6 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
           ),
         ),
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           horizontal: ThemeColors.marginRegular,

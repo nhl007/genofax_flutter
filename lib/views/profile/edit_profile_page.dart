@@ -56,7 +56,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Profile",
           style: textStyleRegular.copyWith(
@@ -98,7 +97,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
           )
         ],
       ),
-      backgroundColor: ThemeColors.colorBackground,
       body: GetX<AuthController>(
         builder: (controller) {
           _nameController.text = authController.userName;
