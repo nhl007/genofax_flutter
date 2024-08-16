@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/password_reset_page.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
@@ -264,13 +265,13 @@ class _LoginPageState extends State<LoginPage> {
     var email = _emailController.text.toString();
     var password = _passwordController.text.toString();
     if (email == "") {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Email required", message: "Please enter your email address");
     } else if (password == "") {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Password required", message: "Please enter your password");
     } else if (password.length < 8) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Invalid password",
           message: "Password must be at least 8 characters");
     } else {
@@ -318,31 +319,9 @@ class _LoginPageState extends State<LoginPage> {
           _isLoading = false;
           errorMessage = message;
         });
-        //_showSnackBar(title: "Error", message: message);
+        //context.showSnackBar(title: "Error", message: message);
       }
     }
-  }
-
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 
   void _saveUserToken(String accessToken) async {

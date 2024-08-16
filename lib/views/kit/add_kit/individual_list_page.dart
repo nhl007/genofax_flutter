@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/individual_item_widget.dart';
 import 'package:get/get.dart';
@@ -128,7 +129,8 @@ class _IndividualListPageState extends State<IndividualListPage> {
                                 individual: controller.individualList[index],
                                 onClicked: () {
                                   showAddIndividualDialog(
-                                    individual: controller.individualList[index],
+                                    individual:
+                                        controller.individualList[index],
                                   );
                                 },
                               );
@@ -182,7 +184,9 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        individual == null ? "Add Family Member" : "Update Family Member",
+                        individual == null
+                            ? "Add Family Member"
+                            : "Update Family Member",
                         style: textStyleRegular.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -257,7 +261,15 @@ class _IndividualListPageState extends State<IndividualListPage> {
                         "Select Relation",
                         style: textStyleSmall,
                       ),
-                      items: ["Spouse", "Son", "Daughter", "Father", "Mother", "Brother", "Sister"].map((relation) {
+                      items: [
+                        "Spouse",
+                        "Son",
+                        "Daughter",
+                        "Father",
+                        "Mother",
+                        "Brother",
+                        "Sister"
+                      ].map((relation) {
                         return DropdownMenuItem(
                           value: relation,
                           child: Text(
@@ -294,16 +306,21 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ),
                   onPressed: () {
                     if (selectedRelation == null) {
-                      _showSnackBar(title: "Error", message: "Select relation");
+                      context.showSnackBar(title: "Error", message: "Select relation");
                     } else if (_nameController.text.trim().isEmpty) {
-                      _showSnackBar(title: "Error", message: "Enter name");
+                      context.showSnackBar(title: "Error", message: "Enter name");
                     } else {
                       Navigator.pop(context);
                       setState(() {
                         _isLoading = true;
                         individual == null
-                            ? addFamilyMember(name: _nameController.text, relation: selectedRelation!)
-                            : updateFamilyMember(id: individual.id, name: _nameController.text, relation: selectedRelation!);
+                            ? addFamilyMember(
+                                name: _nameController.text,
+                                relation: selectedRelation!)
+                            : updateFamilyMember(
+                                id: individual.id,
+                                name: _nameController.text,
+                                relation: selectedRelation!);
                       });
                     }
                   },
@@ -323,11 +340,15 @@ class _IndividualListPageState extends State<IndividualListPage> {
   }
 
   void addFamilyMember({required String name, required String relation}) async {
-    var response = await KitRepository().storeIndividual(name: name, relation: relation);
+    var response =
+        await KitRepository().storeIndividual(name: name, relation: relation);
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        _showSnackBar(title: "Success", message: "Family member profile has been added", isSuccess: true);
+        context.showSnackBar(
+            title: "Success",
+            message: "Family member profile has been added",
+            isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
@@ -338,12 +359,17 @@ class _IndividualListPageState extends State<IndividualListPage> {
     }
   }
 
-  void updateFamilyMember({required int id, required String name, required String relation}) async {
-    var response = await KitRepository().updateIndividual(id: id, name: name, relation: relation);
+  void updateFamilyMember(
+      {required int id, required String name, required String relation}) async {
+    var response = await KitRepository()
+        .updateIndividual(id: id, name: name, relation: relation);
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        _showSnackBar(title: "Success", message: "Family member profile has been updated", isSuccess: true);
+        context.showSnackBar(
+            title: "Success",
+            message: "Family member profile has been updated",
+            isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
@@ -377,25 +403,6 @@ class _IndividualListPageState extends State<IndividualListPage> {
         message = errorMessage.toString();
       }
     }
-    _showSnackBar(title: "Error", message: message);
-  }
-
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
+    context.showSnackBar(title: "Error", message: message);
   }
 }

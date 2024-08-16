@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
@@ -85,7 +86,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                             if (!_isLoading) {
                               var email = _emailInputController.text.toString();
                               if (email == "") {
-                                _showSnackBar(
+                                context.showSnackBar(
                                     title: "Email required",
                                     message: "Please enter email address");
                               } else {
@@ -223,29 +224,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
       } else {
         message = responseBody['data'].toString();
       }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: message);
     }
-  }
-
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 }

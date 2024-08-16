@@ -6,6 +6,7 @@ import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/views/kit/add_kit/individual_list_page.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -70,7 +71,7 @@ class _AddKitPageState extends State<AddKitPage> {
                   widget.isScanning = false;
                 });
                 if (barcode.rawValue == null) {
-                  _showSnackBar(title: "Error", message: "Failed to scan Barcode");
+                  context.showSnackBar(title: "Error", message: "Failed to scan Barcode");
                 } else {
                   final String code = barcode.rawValue!;
                   if (code.length > 9 && code.length < 20) {
@@ -79,7 +80,7 @@ class _AddKitPageState extends State<AddKitPage> {
                       //_addKit(code.trim());
                     });
                   } else {
-                    _showSnackBar(title: "Error", message: "Invalid kit code");
+                    context.showSnackBar(title: "Error", message: "Invalid kit code");
                   }
                 }
               })
@@ -240,7 +241,7 @@ class _AddKitPageState extends State<AddKitPage> {
                           if (!_isLoading) {
                             var kitCode = _kitCodeController.text.toString();
                             if (kitCode == "") {
-                              _showSnackBar(
+                              context.showSnackBar(
                                 title: "Kit code required",
                                 message: "Please enter your kit code",
                               );
@@ -312,7 +313,7 @@ class _AddKitPageState extends State<AddKitPage> {
       individualId: selectedIndividual!.id,
     );
     if (response.statusCode == 200) {
-      _showSnackBar(
+      context.showSnackBar(
         title: "Success",
         message: "Kit added successfully",
         isSuccess: true,
@@ -347,30 +348,7 @@ class _AddKitPageState extends State<AddKitPage> {
           message = errorMessage.toString();
         }
       }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: message);
     }
-  }
-
-  void _showSnackBar({
-    required String title,
-    required String message,
-    bool isSuccess = false,
-  }) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 }

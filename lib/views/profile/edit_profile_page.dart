@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/views/profile/phone_verification_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/input_field_with_icon.dart';
@@ -146,9 +147,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
     var name = _nameController.text.toString();
     var phone = _newPhoneController.text.toString();
     if (name == "") {
-      _showSnackBar(title: "Name required", message: "Please enter your name");
+      context.showSnackBar(
+          title: "Name required", message: "Please enter your name");
     } else if (authController.userPhone.isEmpty && phone.length < 4) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Phone number required",
           message: "Please enter valid phone number");
     } else {
@@ -163,7 +165,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       if (response.statusCode == 200) {
         setState(() {
           authController.fetchUserProfile();
-          _showSnackBar(
+          context.showSnackBar(
             title: "Success",
             message: "Profile updated successfully",
             isSuccess: true,
@@ -196,7 +198,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: message);
       }
     }
   }
@@ -237,30 +239,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
           message = errorMessage.toString();
         }
       }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: message);
     }
-  }
-
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_circle,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 
   void choiceAction(String choice) {
@@ -484,7 +464,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Future<void> deleteUserAccount() async {
     var password = _passwordController.text.toString();
     if (password == "") {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Password required", message: "Please enter your password");
     } else {
       Navigator.pop(context);
@@ -494,7 +474,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       var response =
           await AuthRepository().deleteUserAccount(password: password);
       if (response.statusCode == 200) {
-        _showSnackBar(
+        context.showSnackBar(
           title: "Success",
           message:
               "We have received your request to delete your account. We will send you an email with a deletion link.",
@@ -529,7 +509,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: message);
       }
     }
   }
@@ -595,24 +575,24 @@ class _EditProfilePageState extends State<EditProfilePage> {
             textEditingController: _phoneController,
             widget: authController.isPhoneVerified
                 ? Row(
-              children: [
-                Text(
-                  "Verified",
-                  style: textStyleSmall.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ThemeColors.colorSuccess,
-                  ),
-                ),
-                SizedBox(
-                  width: ThemeColors.marginExtraSmall,
-                ),
-                Icon(
-                  Icons.check_circle,
-                  size: 18,
-                  color: ThemeColors.colorSuccess,
-                )
-              ],
-            )
+                    children: [
+                      Text(
+                        "Verified",
+                        style: textStyleSmall.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: ThemeColors.colorSuccess,
+                        ),
+                      ),
+                      SizedBox(
+                        width: ThemeColors.marginExtraSmall,
+                      ),
+                      Icon(
+                        Icons.check_circle,
+                        size: 18,
+                        color: ThemeColors.colorSuccess,
+                      )
+                    ],
+                  )
                 : GestureDetector(
                     onTap: () {
                       _requestOTP();
@@ -801,26 +781,26 @@ class _EditProfilePageState extends State<EditProfilePage> {
     var newPassword = _newPasswordController.text.toString();
     var confirmPassword = _confirmPasswordController.text.toString();
     if (currentPassword.isEmpty) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Current Password required",
           message: "Enter your current password");
     } else if (currentPassword.length < 7) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Current Password required",
           message: "Current password must be at least 8 characters");
     } else if (newPassword.isEmpty) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "New Password required", message: "Enter new password");
     } else if (newPassword.length < 7) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "New Password required",
           message: "New password must be at least 8 characters");
     } else if (confirmPassword.isEmpty) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Password confirmation required",
           message: "Confirm your password");
     } else if (newPassword != confirmPassword) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Password Mismatched",
           message: "Confirmation password does not match with new password");
     } else {
@@ -833,7 +813,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         passwordConfirmation: confirmPassword,
       );
       if (response.statusCode == 200) {
-        _showSnackBar(
+        context.showSnackBar(
           title: "Success",
           message: "Password changed successfully",
           isSuccess: true,
@@ -867,7 +847,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: message);
       }
     }
   }

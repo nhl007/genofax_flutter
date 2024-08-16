@@ -10,6 +10,7 @@ import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/custom_stack.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/views/questions/answer_submitted_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/progressbar_with_text.dart';
@@ -366,7 +367,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           currentQuestion?.maxSelect != null &&
                                           !isAtLeastOneCheckedInAllRows(
                                               tableAnswer)) {
-                                        _showSnackBar(
+                                        context.showSnackBar(
                                           title: "Answer Required",
                                           message:
                                               "Please select any of the options from each row.",
@@ -376,7 +377,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           (currentQuestion?.maxSelect ??
                                                   answerItemList.length) >
                                               answerItemList.length) {
-                                        _showSnackBar(
+                                        context.showSnackBar(
                                           title: "Answer Required",
                                           message:
                                               "Please select at least ${currentQuestion?.maxSelect} options",
@@ -416,12 +417,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                             .trim();
 
                                         if (firstName.isEmpty) {
-                                          _showSnackBar(
+                                          context.showSnackBar(
                                             title: "First name required",
                                             message: "Please enter first name",
                                           );
                                         } else if (lastName.isEmpty) {
-                                          _showSnackBar(
+                                          context.showSnackBar(
                                             title: "Last name required",
                                             message: "Please enter last name",
                                           );
@@ -445,20 +446,20 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         var inch = inchEditingController.text
                                             .toString();
                                         if (feet.isEmpty || inch.isEmpty) {
-                                          _showSnackBar(
+                                          context.showSnackBar(
                                             title: "Answer Required",
                                             message: "Please type your answer",
                                           );
                                         } else if (int.parse(feet) < 1 ||
                                             int.parse(feet) > 10) {
-                                          _showSnackBar(
+                                          context.showSnackBar(
                                             title: "Error",
                                             message:
                                                 "Feet value must be less then or equal to 10",
                                           );
                                         } else if (int.parse(inch) < 0 ||
                                             int.parse(inch) > 11) {
-                                          _showSnackBar(
+                                          context.showSnackBar(
                                             title: "Error",
                                             message:
                                                 "Inch value must be less then or equal to 11",
@@ -482,7 +483,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         answer = answerEditingController.text
                                             .toString();
                                         if (answer.isEmpty) {
-                                          _showSnackBar(
+                                          context.showSnackBar(
                                             title: "Answer Required",
                                             message:
                                                 "Please type / or select your answer",
@@ -514,7 +515,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         tableAnswer.clear();
                                         optionTextList.clear();
                                         /*if (otherEditingController.text.toString().isEmpty) {
-                                              _showSnackBar(
+                                              context.showSnackBar(
                                                 title: "Answer Required",
                                                 message: "Please specify in the text box",
                                               );
@@ -532,7 +533,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       /*else if (currentQuestion?.type == "multiple" &&
                                               isOtherChecked &&
                                               otherValue.isEmpty) {
-                                            _showSnackBar(
+                                            context.showSnackBar(
                                               title: "Answer Required",
                                               message: "Please specify in the text box",
                                             );
@@ -542,7 +543,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           (currentQuestion?.maxSelect ??
                                                   answerItemList.length) >
                                               answerItemList.length) {
-                                        _showSnackBar(
+                                        context.showSnackBar(
                                           title: "Answer Required",
                                           message:
                                               "Please select at least ${currentQuestion?.maxSelect} options",
@@ -552,7 +553,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           currentQuestion?.maxSelect != null &&
                                           !isAtLeastOneCheckedInAllRows(
                                               tableAnswer)) {
-                                        _showSnackBar(
+                                        context.showSnackBar(
                                           title: "Answer Required",
                                           message:
                                               "Please select any of the options from each row.",
@@ -560,7 +561,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       } else if (currentQuestion?.type ==
                                           "multiple-line") {
                                         if (_isRowTextValueEmpty()) {
-                                          _showSnackBar(
+                                          context.showSnackBar(
                                             title: "Answer Required",
                                             message: "All fields are required",
                                           );
@@ -579,7 +580,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         }
                                       } else if (answer.isEmpty &&
                                           answerItemList.isEmpty) {
-                                        _showSnackBar(
+                                        context.showSnackBar(
                                           title: "Answer Required",
                                           message:
                                               "Please type / or select your answer",
@@ -612,7 +613,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       } else if (currentQuestion?.type ==
                                           "multiple-line") {
                                         if (_isRowTextValueEmpty()) {
-                                          _showSnackBar(
+                                          context.showSnackBar(
                                             title: "Answer Required",
                                             message: "All fields are required",
                                           );
@@ -632,7 +633,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           currentQuestion?.maxSelect != null &&
                                           !isAtLeastOneCheckedInAllRows(
                                               tableAnswer)) {
-                                        _showSnackBar(
+                                        context.showSnackBar(
                                           title: "Answer Required",
                                           message:
                                               "Please select any of the options from each row.",
@@ -640,7 +641,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                       } else if (answer.isEmpty &&
                                           answerItemList.isEmpty) {
                                         isQuestionsEnd = true;
-                                        _showSnackBar(
+                                        context.showSnackBar(
                                           title: "Answer Required",
                                           message:
                                               "Please type / or select your answer",
@@ -2107,7 +2108,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     var response =
         await QuestionnaireRepository().submitAnswers(answers: answersJson);
     if (response.statusCode == 200) {
-      //_showSnackBar(title: "Success", message: "Answers submitted successfully", isSuccess: true);
+      //context.showSnackBar(title: "Success", message: "Answers submitted successfully", isSuccess: true);
       if (context.mounted) {
         Navigator.of(context).pop({'isSubmitted': true});
         Get.to(() => AnswerSubmittedPage(
@@ -2126,29 +2127,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       } else {
         message = responseBody['data'].toString();
       }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: message);
     }
-  }
-
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
@@ -124,7 +125,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                   if (otp.length > 5) {
                     if (!_isLoading) _verifyOTP();
                   } else {
-                    _showSnackBar(
+                    context.showSnackBar(
                         title: "OTP Required", message: "Enter valid OTP");
                   }
                 },
@@ -246,7 +247,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
     });
     var response = await AuthRepository().verifyOTP(otp: otp);
     if (response.statusCode == 200) {
-      _showSnackBar(
+      context.showSnackBar(
         title: "Success",
         message: "Phone number successfully verified",
         isSuccess: true,
@@ -281,7 +282,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
           message = errorMessage.toString();
         }
       }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: message);
     }
   }
 
@@ -291,7 +292,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
     });
     var response = await AuthRepository().requestOTP();
     if (response.statusCode == 200) {
-      _showSnackBar(
+      context.showSnackBar(
         title: "Success",
         message: "An OTP sent to your phone number",
         isSuccess: true,
@@ -328,29 +329,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
           message = errorMessage.toString();
         }
       }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: message);
     }
-  }
-
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.error_outline,
-              color: Colors.red,
-            ),
-    );
   }
 }
