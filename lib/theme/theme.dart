@@ -1,65 +1,118 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/light_colors.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'dark_colors.dart';
 
 ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
-  primaryColor: ThemeColors.colorPrimary,
-  canvasColor: ThemeColors.colorBackground,
-  scaffoldBackgroundColor: ThemeColors.colorBackground,
-  cardColor: ThemeColors.colorCardBackground,
+  primaryColor: LightColors.colorTertiary,
+  canvasColor: LightColors.colorBackgroundPrimary,
+  scaffoldBackgroundColor: LightColors.colorBackgroundPrimary,
+  cardColor: LightColors.colorBackgroundSecondary,
   appBarTheme: AppBarTheme(
-    backgroundColor: ThemeColors.colorBackground,
+    backgroundColor: LightColors.colorBackgroundPrimary,
     iconTheme: const IconThemeData(
       color: Colors.white, // Set the color to white or any other light color
     ),
   ),
   textTheme: TextTheme(
-    titleLarge: TextStyle(
-      color: ThemeColors.colorTextPrimary,
+    titleMedium: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeRegular,
+        fontWeight: FontWeight.w700,
+        color: LightColors.colorTextTitle,
+        height: 1.5,
+      ),
     ),
-    titleMedium: textStyleRegular.copyWith(
-      fontWeight: FontWeight.w700,
+    titleSmall: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeSmall,
+        fontWeight: FontWeight.w700,
+        color: LightColors.colorTextTitle,
+        height: 1.5,
+      ),
     ),
-    titleSmall: textStyleSmall.copyWith(
-      fontWeight: FontWeight.w700,
+    bodyLarge: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeRegular,
+        fontWeight: FontWeight.w400,
+        color: LightColors.colorTextBody,
+        height: 1.5,
+      ),
     ),
-    bodyLarge: TextStyle(
-      color: ThemeColors.colorTextPrimary,
+    bodyMedium: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeSmall,
+        fontWeight: FontWeight.w400,
+        color: LightColors.colorTextBody,
+        height: 1.5,
+      ),
     ),
-    bodyMedium: textStyleSmall.copyWith(
-      fontWeight: FontWeight.w400,
+    bodySmall: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeExtraSmall,
+        fontWeight: FontWeight.w400,
+        color: LightColors.colorTextBody,
+        height: 1.5,
+      ),
     ),
   ),
 );
 
 ThemeData darkTheme = ThemeData(
-  brightness: Brightness.dark,
-  primaryColor: ThemeColors.colorPrimary,
-  canvasColor: ThemeColors.colorBackgroundDark,
-  scaffoldBackgroundColor: ThemeColors.colorBackgroundDark,
-  cardColor: ThemeColors.colorCardBackgroundDark,
+  brightness: Brightness.light,
+  primaryColor: DarkColors.colorTertiary,
+  canvasColor: DarkColors.colorBackgroundPrimary,
+  scaffoldBackgroundColor: DarkColors.colorBackgroundPrimary,
+  cardColor: DarkColors.colorBackgroundSecondary,
   appBarTheme: AppBarTheme(
-    backgroundColor: ThemeColors.colorBackgroundDark,
+    backgroundColor: DarkColors.colorBackgroundPrimary,
     iconTheme: const IconThemeData(
-      color: Colors.black, // Set the color to white or any other light color
+      color: Colors.white, // Set the color to white or any other light color
     ),
   ),
   textTheme: TextTheme(
-    titleLarge: textStyleRegular.copyWith(
-      color: ThemeColors.colorTextPrimaryDark,
-      fontWeight: FontWeight.w700,
+    titleMedium: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeRegular,
+        fontWeight: FontWeight.w700,
+        color: DarkColors.colorTextTitle,
+        height: 1.5,
+      ),
     ),
-    titleMedium: textStyleRegular.copyWith(
-      color: ThemeColors.colorTextPrimaryDark,
-      fontWeight: FontWeight.w700,
+    titleSmall: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeSmall,
+        fontWeight: FontWeight.w700,
+        color: DarkColors.colorTextTitle,
+        height: 1.5,
+      ),
     ),
-    titleSmall: textStyleSmall.copyWith(
-      color: ThemeColors.colorTextPrimaryDark,
-      fontWeight: FontWeight.w700,
+    bodyLarge: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeRegular,
+        fontWeight: FontWeight.w400,
+        color: DarkColors.colorTextBody,
+        height: 1.5,
+      ),
     ),
-    bodyMedium: textStyleSmall.copyWith(
-      color: ThemeColors.colorTextPrimaryDark,
-      fontWeight: FontWeight.w400,
+    bodyMedium: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeSmall,
+        fontWeight: FontWeight.w400,
+        color: DarkColors.colorTextBody,
+        height: 1.5,
+      ),
+    ),
+    bodySmall: GoogleFonts.roboto(
+      textStyle: TextStyle(
+        fontSize: ThemeColors.textSizeExtraSmall,
+        fontWeight: FontWeight.w400,
+        color: DarkColors.colorTextBody,
+        height: 1.5,
+      ),
     ),
   ),
 );

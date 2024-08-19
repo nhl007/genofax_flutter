@@ -31,10 +31,7 @@ class ReportItemWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     reportItem.name!,
-                    style: textStyleSmall.copyWith(
-                      color: ThemeColors.colorMenuBackground,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
                 Icon(
@@ -49,14 +46,13 @@ class ReportItemWidget extends StatelessWidget {
             ),
             Text(
               reportItem.group!,
-              style: TextStyle(
-                fontSize: ThemeColors.textSizeExtraSmall,
-                color: _getColor(
-                  reportItem.position!,
-                  reportItem.lowMax!,
-                  reportItem.averageMax!,
-                ),
-              ),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: _getColor(
+                      reportItem.position!,
+                      reportItem.lowMax!,
+                      reportItem.averageMax!,
+                    ),
+                  ),
             ),
             SegmentedProgressbar(
               progress: reportItem.position!,
@@ -72,15 +68,11 @@ class ReportItemWidget extends StatelessWidget {
 
   _getColor(num position, num lowMax, num highMax) {
     if (position <= lowMax) {
-      return !reportItem.isReversed!
-          ? ThemeColors.colorDanger
-          : ThemeColors.colorExcellent;
+      return !reportItem.isReversed! ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
     } else if (lowMax < position && position <= highMax) {
       return ThemeColors.colorSuccess;
     } else {
-      return !reportItem.isReversed!
-          ? ThemeColors.colorExcellent
-          : ThemeColors.colorDanger;
+      return !reportItem.isReversed! ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
     }
   }
 }

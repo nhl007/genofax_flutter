@@ -88,17 +88,14 @@ class _ScorePageState extends State<ScorePage> {
         children: [
           Text(
             "Your Gut Status™ Scores",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-              color: ThemeColors.colorMenuBackground,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
           ),
           Text(
             "From your gut microbiome data, we generated 10+ scores on microbiome composition, function, and recommended a list of foods to promote your healthy gut microbiome.",
-            style: textStyleSmall,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
         ],
       ),
@@ -112,17 +109,14 @@ class _ScorePageState extends State<ScorePage> {
         children: [
           Text(
             "Microbiome Features",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-              color: ThemeColors.colorMenuBackground,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
           ),
           Text(
             "This set of scores represents a holistic evaluation of your gut microbial health and composition. Your scores are compared with the healthy and unhealthy individuals in our database.",
-            style: textStyleSmall,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           GetX<KitController>(
             builder: (controller) {
@@ -176,17 +170,14 @@ class _ScorePageState extends State<ScorePage> {
         children: [
           Text(
             "Functions of microbiome",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.w700,
-              color: ThemeColors.colorMenuBackground,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
           ),
           Text(
             "Bacteria in your gut perform specific functions which can be interpreted from their presence and abundance. Know the functions of your gut bacteria from our functional scores.",
-            style: textStyleSmall,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           GetX<KitController>(
             builder: (controller) {
