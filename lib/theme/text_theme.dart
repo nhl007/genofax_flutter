@@ -17,6 +17,12 @@ TextTheme get lightTextTheme {
       color: LightColors.colorTextSubtitle,
       height: 1.5,
     ),
+    headlineLarge: TextStyle(
+      fontSize: ThemeColors.textSizeSubHeading,
+      fontWeight: FontWeight.w700,
+      color: LightColors.colorPrimary,
+      height: 1.5,
+    ),
     headlineSmall: TextStyle(
       fontSize: ThemeColors.textSizeSmall,
       fontWeight: FontWeight.w700,
@@ -68,6 +74,12 @@ TextTheme get darkTextTheme {
       fontSize: ThemeColors.textSizeSmall,
       fontWeight: FontWeight.w700,
       color: DarkColors.colorTextSubtitle,
+      height: 1.5,
+    ),
+    headlineLarge: TextStyle(
+      fontSize: ThemeColors.textSizeSubHeading,
+      fontWeight: FontWeight.w700,
+      color: DarkColors.colorPrimary,
       height: 1.5,
     ),
     headlineSmall: TextStyle(

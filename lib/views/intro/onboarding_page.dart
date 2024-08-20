@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/views/shop/public_shop_page.dart';
@@ -75,10 +76,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                           Text(
                             contents[i].title,
                             textAlign: TextAlign.center,
-                            style: textStyleSubHeading.copyWith(
-                              color: ThemeColors.colorTextPrimary,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineLarge,
                           ),
                           SizedBox(
                             height: ThemeColors.marginSmall,
@@ -86,9 +84,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                           Text(
                             contents[i].description,
                             textAlign: TextAlign.center,
-                            style: textStyleSmall.copyWith(
-                              color: ThemeColors.colorTextPrimary,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           SizedBox(
                             height: ThemeColors.marginRegular,
@@ -160,13 +156,10 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 ),
                 minWidth: 150,
                 height: 50,
-                color: ThemeColors.colorButtonBackground,
+                color: Theme.of(context).colorScheme.tertiaryContainer,
                 child: Text(
                   "Log In",
-                  style: textStyleSmall.copyWith(
-                    color: ThemeColors.colorTextPrimary,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
             ),
@@ -178,9 +171,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               children: [
                 Text(
                   "New to Genofax®?",
-                  style: textStyleSmall.copyWith(
-                    color: ThemeColors.colorTextPrimary,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 GestureDetector(
                   onTap: () {
@@ -188,10 +179,9 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   },
                   child: Text(
                     " Register",
-                    style: textStyleRegular.copyWith(
-                      color: ThemeColors.colorTextPrimary,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.tertiaryContainer,
+                        ),
                   ),
                 ),
               ],
@@ -212,9 +202,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
       margin: const EdgeInsets.only(right: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: currentIndex == index
-            ? ThemeColors.colorPrimary
-            : ThemeColors.colorViewBackground,
+        color: currentIndex == index ? ThemeColors.colorPrimary : ThemeColors.colorViewBackground,
       ),
     );
   }

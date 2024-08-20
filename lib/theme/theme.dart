@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/light_colors.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'dark_colors.dart';
 
 ThemeData lightTheme = ThemeData(
@@ -22,6 +23,7 @@ ThemeData lightTheme = ThemeData(
     primary: LightColors.colorPrimary,
     secondary: LightColors.colorSecondary,
     tertiary: LightColors.colorTertiary,
+    tertiaryContainer: LightColors.colorBackgroundTertiary,
   ),
 );
 
@@ -44,5 +46,6 @@ ThemeData darkTheme = ThemeData(
     primary: DarkColors.colorPrimary,
     secondary: DarkColors.colorSecondary,
     tertiary: DarkColors.colorTertiary,
+    tertiaryContainer: DarkColors.colorBackgroundTertiary,
   ),
 );

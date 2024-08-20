@@ -4,7 +4,6 @@ import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/others_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/theme/dark_colors.dart';
-import 'package:genofax_flutter/theme/light_colors.dart';
 import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/kit/report/bacterial_function_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
