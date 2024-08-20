@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 
 import '../theme/style.dart';
@@ -69,10 +70,12 @@ class _InputFieldState extends State<InputField> {
               ThemeColors.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: Theme.of(context).colorScheme.tertiary,
+              color: Theme.of(context).colorScheme.colorTertiary,
               width: 0.5,
             ),
-            color: widget.isEnabled ? Theme.of(context).canvasColor : Theme.of(context).colorScheme.colorBackgroundDisabled,
+            color: widget.isEnabled
+                ? Theme.of(context).colorScheme.colorTextInverse
+                : Theme.of(context).colorScheme.colorBackgroundDisabled,
           ),
           child: TextFormField(
             onChanged: (value) {
@@ -83,13 +86,15 @@ class _InputFieldState extends State<InputField> {
             enabled: widget.isEnabled,
             autofocus: false,
             obscureText: widget.isPassword && _isObscureText,
-            cursorColor: Theme.of(context).canvasColor,
+            cursorColor: Theme.of(context).colorScheme.colorTextBody,
             keyboardType: widget.isPhone ? TextInputType.number : TextInputType.text,
             controller: widget.textEditingController,
             style: Theme.of(context).textTheme.bodyMedium,
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.colorTextDisabled),
+              hintStyle: CommonTextStyle.bodyMedium.copyWith(
+                color: Theme.of(context).colorScheme.colorTextDisabled,
+              ),
               border: InputBorder.none,
               suffixIcon: widget.isPassword
                   ? Padding(

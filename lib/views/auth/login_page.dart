@@ -220,9 +220,7 @@ class _LoginPageState extends State<LoginPage> {
                   },
                   child: Text(
                     " Create Here",
-                    style: CommonTextStyle.titleSmall.copyWith(
-                      color: Theme.of(context).colorScheme.colorBackgroundTertiary,
-                    ),
+                    style: CommonTextStyle.titleSmall,
                   ),
                 ),
               ],

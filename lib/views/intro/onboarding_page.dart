@@ -179,9 +179,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   },
                   child: Text(
                     " Register",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.colorBackgroundTertiary,
-                        ),
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
               ],

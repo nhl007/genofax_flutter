@@ -25,7 +25,7 @@ class DarkColors {
   static Color colorBackgroundDisabled = const Color(0xFF505050);
   static Color colorBackgroundHelp = const Color(0xFF33312F);
   static Color colorBackgroundWarning = const Color(0xFF322F2E);
-  static Color colorBackgroundSuccess = const Color(0xFFEEF8F2);
+  static Color colorBackgroundSuccess = const Color(0xFF282C2B);
   static Color colorBackgroundButton = const Color(0xFF3E4343);
   static Color colorBackgroundFocus = const Color(0xFFC5F5FF);
 }
