@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/light_colors.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
-import 'package:genofax_flutter/utils/color_extension.dart';
 import 'dark_colors.dart';
 
 ThemeData lightTheme = ThemeData(
@@ -24,13 +23,14 @@ ThemeData lightTheme = ThemeData(
     secondary: LightColors.colorSecondary,
     tertiary: LightColors.colorTertiary,
     tertiaryContainer: LightColors.colorBackgroundTertiary,
+    inversePrimary: LightColors.colorTextInverse,
   ),
 );
 
 ThemeData darkTheme = ThemeData(
   useMaterial3: true,
   fontFamily: 'Roboto',
-  brightness: Brightness.light,
+  brightness: Brightness.dark,
   primaryColor: DarkColors.colorTertiary,
   canvasColor: DarkColors.colorBackgroundPrimary,
   scaffoldBackgroundColor: DarkColors.colorBackgroundPrimary,
@@ -42,10 +42,11 @@ ThemeData darkTheme = ThemeData(
     ),
   ),
   textTheme: darkTextTheme,
-  colorScheme: ColorScheme.light(
+  colorScheme: ColorScheme.dark(
     primary: DarkColors.colorPrimary,
     secondary: DarkColors.colorSecondary,
     tertiary: DarkColors.colorTertiary,
     tertiaryContainer: DarkColors.colorBackgroundTertiary,
+    inversePrimary: DarkColors.colorTextInverse,
   ),
 );

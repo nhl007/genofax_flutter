@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/utils/variables.dart';
@@ -63,15 +65,12 @@ class _LoginPageState extends State<LoginPage> {
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
-              color: ThemeColors.colorMenuBackground,
+              color: Theme.of(context).colorScheme.colorTextBody,
             ),
             const Spacer(),
             Text(
               "Gut Status Test Login",
-              style: textStyleRegular.copyWith(
-                color: ThemeColors.colorTextPrimary,
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             SizedBox(
               height: ThemeColors.marginRegular,
@@ -111,7 +110,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     Text(
                       "Remember me",
-                      style: textStyleSmall,
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],
                 ),
@@ -122,7 +121,7 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     child: Text(
                       "Forgot your password?",
-                      style: textStyleSmall,
+                      style: Theme.of(context).textTheme.bodyMedium,
                       textAlign: TextAlign.end,
                     ),
                   ),
@@ -170,8 +169,8 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     Text(
                       errorMessage,
-                      style: textStyleSmall.copyWith(
-                        color: ThemeColors.colorDanger,
+                      style: CommonTextStyle.bodyMedium.copyWith(
+                        color: Theme.of(context).colorScheme.colorTextWarning,
                       ),
                     )
                   ],
@@ -185,7 +184,7 @@ class _LoginPageState extends State<LoginPage> {
               onPressed: () {
                 if (!_isLoading) _loginUser();
               },
-              color: ThemeColors.colorButtonBackground,
+              color: Theme.of(context).colorScheme.colorBackgroundButton,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(5),
               ),
@@ -197,16 +196,14 @@ class _LoginPageState extends State<LoginPage> {
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: ThemeColors.colorBackground,
+                        backgroundColor: Theme.of(context).canvasColor,
                         strokeWidth: 3,
-                        color: ThemeColors.colorTextPrimary,
+                        color: Theme.of(context).primaryColor,
                       ),
                     )
                   : Text(
                       "Log In",
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
             ),
             const Spacer(),
@@ -215,9 +212,7 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 Text(
                   "Don’t have any account?",
-                  style: textStyleSmall.copyWith(
-                    color: ThemeColors.colorTextPrimary,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 GestureDetector(
                   onTap: () {
@@ -225,9 +220,8 @@ class _LoginPageState extends State<LoginPage> {
                   },
                   child: Text(
                     " Create Here",
-                    style: textStyleRegular.copyWith(
-                      color: ThemeColors.colorTextPrimary,
-                      fontWeight: FontWeight.bold,
+                    style: CommonTextStyle.titleSmall.copyWith(
+                      color: Theme.of(context).colorScheme.colorBackgroundTertiary,
                     ),
                   ),
                 ),
@@ -239,14 +233,10 @@ class _LoginPageState extends State<LoginPage> {
                 _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
               },
               child: Html(
-                data:
-                    "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
+                data: "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
                 style: {
-                  "body": htmlTextStyle.copyWith(
-                    color: ThemeColors.colorTextPrimary,
-                    fontSize: FontSize(
-                      ThemeColors.textSizeSmall,
-                    ),
+                  "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                    color: Theme.of(context).colorScheme.colorTextBody,
                     textAlign: TextAlign.center,
                   ),
                 },
@@ -265,21 +255,16 @@ class _LoginPageState extends State<LoginPage> {
     var email = _emailController.text.toString();
     var password = _passwordController.text.toString();
     if (email == "") {
-      context.showSnackBar(
-          title: "Email required", message: "Please enter your email address");
+      context.showSnackBar(title: "Email required", message: "Please enter your email address");
     } else if (password == "") {
-      context.showSnackBar(
-          title: "Password required", message: "Please enter your password");
+      context.showSnackBar(title: "Password required", message: "Please enter your password");
     } else if (password.length < 8) {
-      context.showSnackBar(
-          title: "Invalid password",
-          message: "Password must be at least 8 characters");
+      context.showSnackBar(title: "Invalid password", message: "Password must be at least 8 characters");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var response =
-          await AuthRepository().loginUser(email: email, password: password);
+      var response = await AuthRepository().loginUser(email: email, password: password);
       if (response.statusCode == 200) {
         var authResponse = authResponseFromJson(response.body);
         Variables.authToken = authResponse.access_token!;
@@ -287,8 +272,7 @@ class _LoginPageState extends State<LoginPage> {
           _saveUserToken(authResponse.access_token!);
         }
         if (context.mounted) {
-          Navigator.pushAndRemoveUntil(context,
-              MaterialPageRoute(builder: (context) {
+          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) {
             return const MainPage();
           }), (route) => false);
         }
@@ -325,8 +309,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _saveUserToken(String accessToken) async {
-    await Variables.sharedPreferences
-        .setString(Constants.KEY_AUTH_TOKEN, accessToken);
+    await Variables.sharedPreferences.setString(Constants.KEY_AUTH_TOKEN, accessToken);
   }
 
   Future<void> _launchUrl(url) async {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/theme/style.dart';
 import 'dark_colors.dart';
 import 'light_colors.dart';
@@ -119,4 +120,41 @@ TextTheme get darkTextTheme {
       height: 1.5,
     ),
   );
+}
+
+class CommonTextStyle {
+  static TextStyle get titleSmall {
+    return TextStyle(
+      fontSize: ThemeColors.textSizeSmall,
+      fontWeight: FontWeight.w700,
+      color: DarkColors.colorTextBody,
+      height: 1.5,
+    );
+  }
+
+  static TextStyle get bodyMedium {
+    return TextStyle(
+      fontSize: ThemeColors.textSizeSmall,
+      fontWeight: FontWeight.w400,
+      color: DarkColors.colorTextBody,
+      height: 1.5,
+    );
+  }
+
+  static Style get htmlBodyMedium {
+    return Style(
+      margin: Margins(
+        bottom: Margin.zero(),
+        left: Margin.zero(),
+        top: Margin.zero(),
+        right: Margin.zero(),
+      ),
+      padding: HtmlPaddings.zero,
+      fontSize: FontSize(
+        ThemeColors.textSizeSmall,
+      ),
+      color: DarkColors.colorTextBody,
+      lineHeight: const LineHeight(1.5),
+    );
+  }
 }

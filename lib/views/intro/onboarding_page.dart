@@ -156,7 +156,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 ),
                 minWidth: 150,
                 height: 50,
-                color: Theme.of(context).colorScheme.tertiaryContainer,
+                color: Theme.of(context).colorScheme.colorBackgroundButton,
                 child: Text(
                   "Log In",
                   style: Theme.of(context).textTheme.titleSmall,
@@ -180,7 +180,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   child: Text(
                     " Register",
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.tertiaryContainer,
+                          color: Theme.of(context).colorScheme.colorBackgroundTertiary,
                         ),
                   ),
                 ),

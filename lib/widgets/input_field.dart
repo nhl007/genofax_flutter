@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 import '../theme/style.dart';
 
@@ -48,7 +49,7 @@ class _InputFieldState extends State<InputField> {
                 ),
                 child: Text(
                   widget.title!,
-                  style: textStyleSmall,
+                  style: Theme.of(context).textTheme.titleSmall,
                 ),
               )
             : Container(),
@@ -68,10 +69,10 @@ class _InputFieldState extends State<InputField> {
               ThemeColors.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: ThemeColors.colorSecondary,
+              color: Theme.of(context).colorScheme.tertiary,
               width: 0.5,
             ),
-            color: widget.isEnabled ? Theme.of(context).canvasColor : ThemeColors.colorDisabledBackground,
+            color: widget.isEnabled ? Theme.of(context).canvasColor : Theme.of(context).colorScheme.colorBackgroundDisabled,
           ),
           child: TextFormField(
             onChanged: (value) {
@@ -82,13 +83,13 @@ class _InputFieldState extends State<InputField> {
             enabled: widget.isEnabled,
             autofocus: false,
             obscureText: widget.isPassword && _isObscureText,
-            cursorColor: ThemeColors.colorTextPrimary,
+            cursorColor: Theme.of(context).canvasColor,
             keyboardType: widget.isPhone ? TextInputType.number : TextInputType.text,
             controller: widget.textEditingController,
-            style: textStyleSmall,
+            style: Theme.of(context).textTheme.bodyMedium,
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: hintTextStyle,
+              hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.colorTextDisabled),
               border: InputBorder.none,
               suffixIcon: widget.isPassword
                   ? Padding(
@@ -98,7 +99,7 @@ class _InputFieldState extends State<InputField> {
                         child: Icon(
                           _isObscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
                           size: 24,
-                          color: ThemeColors.colorHintText,
+                          color: Theme.of(context).colorScheme.colorTextDisabled,
                         ),
                       ),
                     )
