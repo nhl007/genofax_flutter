@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
-import 'package:get/get.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 
 import '../../theme/style.dart';
 import '../../widgets/input_field.dart';
@@ -181,7 +181,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
   void _sendPasswordResetLink() async {
     var email = _emailController.text.toString();
     if (email.isEmpty) {
-      _showSnackBar(
+      context.showSnackBar(
           title: "Email required",
           message: "Please enter your registered email address");
     } else {
@@ -221,30 +221,8 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: message);
       }
     }
-  }
-
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 }

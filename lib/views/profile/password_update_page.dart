@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
-import 'package:get/get.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 
 import '../../repository/auth_repository.dart';
 import '../../widgets/input_field.dart';
@@ -18,9 +18,11 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
   bool _isLoading = false;
 
   //controllers
-  final TextEditingController _currentPasswordController = TextEditingController();
+  final TextEditingController _currentPasswordController =
+      TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +88,9 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
                 onPressed: () {
                   if (!_isLoading) _updatePassword();
                 },
-                color: _isLoading ? ThemeColors.darkGrey : ThemeColors.colorPrimary,
+                color: _isLoading
+                    ? ThemeColors.darkGrey
+                    : ThemeColors.colorPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -120,17 +124,28 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
     var newPassword = _newPasswordController.text.toString();
     var confirmPassword = _confirmPasswordController.text.toString();
     if (currentPassword.isEmpty) {
-      _showSnackBar(title: "Current Password required", message: "Enter your current password");
+      context.showSnackBar(
+          title: "Current Password required",
+          message: "Enter your current password");
     } else if (currentPassword.length < 7) {
-      _showSnackBar(title: "Current Password required", message: "Current password must be at least 8 characters");
+      context.showSnackBar(
+          title: "Current Password required",
+          message: "Current password must be at least 8 characters");
     } else if (newPassword.isEmpty) {
-      _showSnackBar(title: "New Password required", message: "Enter new password");
+      context.showSnackBar(
+          title: "New Password required", message: "Enter new password");
     } else if (newPassword.length < 7) {
-      _showSnackBar(title: "New Password required", message: "New password must be at least 8 characters");
+      context.showSnackBar(
+          title: "New Password required",
+          message: "New password must be at least 8 characters");
     } else if (confirmPassword.isEmpty) {
-      _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
+      context.showSnackBar(
+          title: "Password confirmation required",
+          message: "Confirm your password");
     } else if (newPassword != confirmPassword) {
-      _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with new password");
+      context.showSnackBar(
+          title: "Password Mismatched",
+          message: "Confirmation password does not match with new password");
     } else {
       setState(() {
         _isLoading = true;
@@ -141,7 +156,7 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
         passwordConfirmation: confirmPassword,
       );
       if (response.statusCode == 200) {
-        _showSnackBar(
+        context.showSnackBar(
           title: "Success",
           message: "Password changed successfully",
           isSuccess: true,
@@ -175,27 +190,8 @@ class _PasswordUpdatePageState extends State<PasswordUpdatePage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: message);
       }
     }
-  }
-
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 }

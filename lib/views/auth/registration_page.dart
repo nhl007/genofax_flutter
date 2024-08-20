@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/constants.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/login_page.dart';
 import 'package:get/get.dart';
@@ -503,27 +504,27 @@ class _RegistrationPageState extends State<RegistrationPage> {
     var confirmPassword = _confirmPasswordController.text.toString();
 
     if (firstname.isEmpty) {
-      _showSnackBar(title: "First name required", message: "Enter your first name");
+      context.showSnackBar(title: "First name required", message: "Enter your first name");
     } else if (lastname.isEmpty) {
-      _showSnackBar(title: "Last name required", message: "Enter your last name");
+      context.showSnackBar(title: "Last name required", message: "Enter your last name");
     } else if (email.isEmpty) {
-      _showSnackBar(title: "Email required", message: "Enter your email address");
+      context.showSnackBar(title: "Email required", message: "Enter your email address");
     } else if (phone.isEmpty) {
-      _showSnackBar(title: "Phone number required", message: "Enter your phone number");
+      context.showSnackBar(title: "Phone number required", message: "Enter your phone number");
     } else if (password.isEmpty) {
-      _showSnackBar(title: "Password required", message: "Enter password");
+      context.showSnackBar(title: "Password required", message: "Enter password");
     } else if (password.length < 8) {
-      _showSnackBar(title: "Password required", message: "Password must be at least 8 characters");
+      context.showSnackBar(title: "Password required", message: "Password must be at least 8 characters");
     } else if (!_isPasswordValid) {
-      _showSnackBar(title: "Valid password required", message: "Please enter valid password");
+      context.showSnackBar(title: "Valid password required", message: "Please enter valid password");
     } else if (confirmPassword.isEmpty) {
-      _showSnackBar(title: "Password confirmation required", message: "Confirm your password");
+      context.showSnackBar(title: "Password confirmation required", message: "Confirm your password");
     } else if (password != confirmPassword) {
-      _showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with password");
+      context.showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with password");
     } else if (!_isCheckedPrivacyPolicy) {
-      _showSnackBar(title: "Attention required", message: "You have to accept our privacy policy");
+      context.showSnackBar(title: "Attention required", message: "You have to accept our privacy policy");
     } else if (!_isCheckedTermsAndConditions) {
-      _showSnackBar(title: "Attention required", message: "You have to accept our terms & conditions");
+      context.showSnackBar(title: "Attention required", message: "You have to accept our terms & conditions");
     } else {
       setState(() {
         _isLoading = true;
@@ -568,28 +569,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: message);
       }
     }
-  }
-
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.error_outline,
-              color: Colors.red,
-            ),
-    );
   }
 
   void prepareCountryPicker() {

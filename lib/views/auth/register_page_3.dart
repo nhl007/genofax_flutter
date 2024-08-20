@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/widgets/input_field.dart';
 import 'package:get/get.dart';
@@ -51,7 +52,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                   _isScanning = false;
                 });
                 if (barcode.rawValue == null) {
-                  _showSnackBar(
+                  context.showSnackBar(
                       title: "Error", message: "Failed to scan Barcode");
                 } else {
                   final String code = barcode.rawValue!;
@@ -63,7 +64,8 @@ class _RegisterPage3State extends State<RegisterPage3> {
                       },
                     );
                   } else {
-                    _showSnackBar(title: "Error", message: "Invalid kit code");
+                    context.showSnackBar(
+                        title: "Error", message: "Invalid kit code");
                   }
                 }
               },
@@ -121,7 +123,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                             if (!_isLoading) {
                               var kitCode = _kitCodeController.text.toString();
                               if (kitCode == "") {
-                                _showSnackBar(
+                                context.showSnackBar(
                                     title: "Kit code required",
                                     message: "Please enter your kit");
                               } else {
@@ -275,7 +277,7 @@ class _RegisterPage3State extends State<RegisterPage3> {
                         OutlinedButton(
                           onPressed: () {
                             Navigator.pop(context);
-                            _showSnackBar(
+                            context.showSnackBar(
                               title: "Error",
                               message:
                                   "Registration cannot proceed without agreeing to our terms and conditions.",
@@ -343,31 +345,8 @@ class _RegisterPage3State extends State<RegisterPage3> {
           message = errorMessage.toString();
         }
       }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: message);
     }
-  }
-
-  void _showSnackBar({
-    required String title,
-    required String message,
-    bool isSuccess = false,
-  }) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 
   Future<void> _launchUrl(url) async {

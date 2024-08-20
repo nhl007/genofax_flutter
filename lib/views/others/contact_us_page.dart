@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/repository/others_repository.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/input_field.dart';
-import 'package:get/get.dart';
 
 import '../../theme/style.dart';
 import '../../widgets/custom_card.dart';
@@ -189,13 +189,15 @@ class _ContactUsPageState extends State<ContactUsPage> {
     var message = _messageController.text.toString();
 
     if (name.isEmpty) {
-      _showSnackBar(title: "Name required", message: "Enter your name");
+      context.showSnackBar(title: "Name required", message: "Enter your name");
     } else if (email.isEmpty) {
-      _showSnackBar(title: "Email required", message: "Enter your email address");
+      context.showSnackBar(
+          title: "Email required", message: "Enter your email address");
     } else if (subject.isEmpty) {
-      _showSnackBar(title: "Subject required", message: "Enter subject");
+      context.showSnackBar(title: "Subject required", message: "Enter subject");
     } else if (message.isEmpty) {
-      _showSnackBar(title: "Message text required", message: "Enter your message");
+      context.showSnackBar(
+          title: "Message text required", message: "Enter your message");
     } else {
       setState(() {
         _isLoading = true;
@@ -239,28 +241,9 @@ class _ContactUsPageState extends State<ContactUsPage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: message);
       }
     }
-  }
-
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.error_outline,
-              color: Colors.red,
-            ),
-    );
   }
 
   void _showSuccessDialog(BuildContext context) {

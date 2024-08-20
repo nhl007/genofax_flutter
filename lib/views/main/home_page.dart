@@ -64,7 +64,10 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text(
           "Home",
-          style: Theme.of(context).textTheme.displayMedium,
+          style: textStyleRegular.copyWith(
+            color: ThemeColors.colorSecondary,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
       body: GetX<AuthController>(
