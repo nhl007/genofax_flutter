@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
 extension Capitalize on String {
   String get capitalized {
@@ -36,5 +39,37 @@ extension SnackBarExtension on BuildContext {
               color: Colors.red,
             ),
     );
+  }
+}
+
+extension HttpResponseErrorHandling on http.Response {
+  String getErrorMessage() {
+    var responseBody = jsonDecode(body);
+    if (responseBody['message'] != null) {
+      return responseBody['message'].toString();
+    } else if (responseBody['data'] != null) {
+      return _parseErrorMessage(responseBody['data']);
+    } else {
+      return "An unknown error occurred.";
+    }
+  }
+
+  String _parseErrorMessage(dynamic data) {
+    String message = "";
+    try {
+      var errorMap = data as Map<String, dynamic>;
+      errorMap.forEach((key, value) {
+        if (value is Iterable) {
+          for (var error in value) {
+            message += "$error\n";
+          }
+        } else {
+          message += "$value\n";
+        }
+      });
+      return message.trim();
+    } catch (e) {
+      return data.toString();
+    }
   }
 }

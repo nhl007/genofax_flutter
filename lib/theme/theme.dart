@@ -11,10 +11,11 @@ ThemeData lightTheme = ThemeData(
   canvasColor: LightColors.colorBackgroundPrimary,
   scaffoldBackgroundColor: LightColors.colorBackgroundPrimary,
   cardColor: LightColors.colorBackgroundSecondary,
+  unselectedWidgetColor: LightColors.colorTertiary,
   appBarTheme: AppBarTheme(
     backgroundColor: LightColors.colorBackgroundPrimary,
-    iconTheme: const IconThemeData(
-      color: Colors.white, // Set the color to white or any other light color
+    iconTheme: IconThemeData(
+      color: LightColors.colorTextBody, // Set the color to white or any other light color
     ),
   ),
   textTheme: lightTextTheme,
@@ -35,10 +36,11 @@ ThemeData darkTheme = ThemeData(
   canvasColor: DarkColors.colorBackgroundPrimary,
   scaffoldBackgroundColor: DarkColors.colorBackgroundPrimary,
   cardColor: DarkColors.colorBackgroundSecondary,
+  unselectedWidgetColor: DarkColors.colorTertiary,
   appBarTheme: AppBarTheme(
     backgroundColor: DarkColors.colorBackgroundPrimary,
-    iconTheme: const IconThemeData(
-      color: Colors.white, // Set the color to white or any other light color
+    iconTheme: IconThemeData(
+      color: DarkColors.colorTextBody, // Set the color to white or any other light color
     ),
   ),
   textTheme: darkTextTheme,
