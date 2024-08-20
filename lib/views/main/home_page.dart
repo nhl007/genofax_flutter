@@ -3,6 +3,8 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/others_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
+import 'package:genofax_flutter/theme/dark_colors.dart';
+import 'package:genofax_flutter/theme/light_colors.dart';
 import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/views/kit/report/bacterial_function_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -62,10 +64,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text(
           "Home",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.displayMedium,
         ),
       ),
       body: GetX<AuthController>(
@@ -97,35 +96,7 @@ class _HomePageState extends State<HomePage> {
                       SizedBox(
                         height: ThemeColors.marginRegular,
                       ),
-                      CustomCard(
-                        child: GetX<KitController>(
-                          builder: (controller) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Your Status",
-                                  style: textStyleRegular.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: ThemeColors.marginExtraSmall,
-                                ),
-                                Html(
-                                  data: kitController.gutHealthText.value,
-                                  style: {
-                                    "body": htmlTextStyle.copyWith(
-                                        fontSize: FontSize(
-                                      ThemeColors.textSizeSmall,
-                                    )),
-                                  },
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
+                      _healthStatusCard(),
                       SizedBox(
                         height: ThemeColors.marginRegular,
                       ),
@@ -144,8 +115,7 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    navigationController
-                                        .selectedNavigation.value = 1;
+                                    navigationController.selectedNavigation.value = 1;
                                   },
                                   child: Text(
                                     "See All",
@@ -165,14 +135,10 @@ class _HomePageState extends State<HomePage> {
                                   padding: EdgeInsets.zero,
                                   physics: const NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
-                                  itemCount:
-                                      kitController.healthScores.length > 3
-                                          ? 3
-                                          : kitController.healthScores.length,
+                                  itemCount: kitController.healthScores.length > 3 ? 3 : kitController.healthScores.length,
                                   itemBuilder: (context, index) {
                                     return ReportStatusItem(
-                                      reportItem:
-                                          kitController.healthScores[index],
+                                      reportItem: kitController.healthScores[index],
                                     );
                                   },
                                 );
@@ -199,8 +165,7 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    navigationController
-                                        .selectedNavigation.value = 1;
+                                    navigationController.selectedNavigation.value = 1;
                                   },
                                   child: Text(
                                     "See All",
@@ -221,14 +186,10 @@ class _HomePageState extends State<HomePage> {
                                   physics: const NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
                                   itemCount:
-                                      kitController.functionalScores.length > 3
-                                          ? 3
-                                          : kitController
-                                              .functionalScores.length,
+                                      kitController.functionalScores.length > 3 ? 3 : kitController.functionalScores.length,
                                   itemBuilder: (context, index) {
                                     return ReportStatusItem(
-                                      reportItem:
-                                          kitController.functionalScores[index],
+                                      reportItem: kitController.functionalScores[index],
                                     );
                                   },
                                 );
@@ -277,9 +238,7 @@ class _HomePageState extends State<HomePage> {
                                         ),
                                       ),
                                       SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.18,
+                                        width: MediaQuery.of(context).size.width * 0.18,
                                         child: Text(
                                           "Level",
                                           style: textStyleSmall.copyWith(
@@ -299,18 +258,11 @@ class _HomePageState extends State<HomePage> {
                                           ? ListView.builder(
                                               padding: EdgeInsets.zero,
                                               shrinkWrap: true,
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              itemCount: controller
-                                                          .bacteriaList.length >
-                                                      5
-                                                  ? 5
-                                                  : controller
-                                                      .bacteriaList.length,
+                                              physics: const NeverScrollableScrollPhysics(),
+                                              itemCount: controller.bacteriaList.length > 5 ? 5 : controller.bacteriaList.length,
                                               itemBuilder: (context, index) {
                                                 return TopBacteriaItem(
-                                                  bacterium: controller
-                                                      .bacteriaList[index],
+                                                  bacterium: controller.bacteriaList[index],
                                                 );
                                               },
                                             )
@@ -318,8 +270,7 @@ class _HomePageState extends State<HomePage> {
                                               width: context.width,
                                               height: context.height * 0.7,
                                               child: Center(
-                                                child:
-                                                    CircularProgressIndicator(
+                                                child: CircularProgressIndicator(
                                                   color: ThemeColors.colorPrimary,
                                                 ),
                                               ),
@@ -567,7 +518,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _kitInfoCard() {
     return CustomCard(
-      borderColor: ThemeColors.colorSecondary,
+      borderColor: Theme.of(context).colorScheme.tertiary,
       child: GetX<KitController>(builder: (controller) {
         return controller.kitList.isNotEmpty
             ? Row(
@@ -577,10 +528,7 @@ class _HomePageState extends State<HomePage> {
                       "${kitController.kitList.first.individual.name} (${DateFormat("MMM/y").format(
                         kitController.kitList.first.userRegisteredAt!,
                       )})",
-                      style: textStyleSmall.copyWith(
-                        color: ThemeColors.colorAverage,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.displaySmall,
                     ),
                   ),
                   GestureDetector(
@@ -597,6 +545,38 @@ class _HomePageState extends State<HomePage> {
               )
             : Container();
       }),
+    );
+  }
+
+  Widget _healthStatusCard() {
+    return CustomCard(
+      child: GetX<KitController>(
+        builder: (controller) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Your Status",
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              SizedBox(
+                height: ThemeColors.marginExtraSmall,
+              ),
+              Html(
+                data: kitController.gutHealthText.value,
+                style: {
+                  "body": htmlTextStyle.copyWith(
+                    fontSize: FontSize(
+                      ThemeColors.textSizeSmall,
+                    ),
+                    color: DarkColors.colorTextBody,
+                  ),
+                },
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }

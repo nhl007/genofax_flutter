@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/light_colors.dart';
-import 'package:genofax_flutter/theme/style.dart';
-import 'package:google_fonts/google_fonts.dart';
-
+import 'package:genofax_flutter/theme/text_theme.dart';
 import 'dark_colors.dart';
 
 ThemeData lightTheme = ThemeData(
+  useMaterial3: true,
+  fontFamily: 'Roboto',
   brightness: Brightness.light,
   primaryColor: LightColors.colorTertiary,
   canvasColor: LightColors.colorBackgroundPrimary,
@@ -17,51 +17,17 @@ ThemeData lightTheme = ThemeData(
       color: Colors.white, // Set the color to white or any other light color
     ),
   ),
-  textTheme: TextTheme(
-    titleMedium: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeRegular,
-        fontWeight: FontWeight.w700,
-        color: LightColors.colorTextTitle,
-        height: 1.5,
-      ),
-    ),
-    titleSmall: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeSmall,
-        fontWeight: FontWeight.w700,
-        color: LightColors.colorTextTitle,
-        height: 1.5,
-      ),
-    ),
-    bodyLarge: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeRegular,
-        fontWeight: FontWeight.w400,
-        color: LightColors.colorTextBody,
-        height: 1.5,
-      ),
-    ),
-    bodyMedium: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeSmall,
-        fontWeight: FontWeight.w400,
-        color: LightColors.colorTextBody,
-        height: 1.5,
-      ),
-    ),
-    bodySmall: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeExtraSmall,
-        fontWeight: FontWeight.w400,
-        color: LightColors.colorTextBody,
-        height: 1.5,
-      ),
-    ),
+  textTheme: lightTextTheme,
+  colorScheme: ColorScheme.light(
+    primary: LightColors.colorPrimary,
+    secondary: LightColors.colorSecondary,
+    tertiary: LightColors.colorTertiary,
   ),
 );
 
 ThemeData darkTheme = ThemeData(
+  useMaterial3: true,
+  fontFamily: 'Roboto',
   brightness: Brightness.light,
   primaryColor: DarkColors.colorTertiary,
   canvasColor: DarkColors.colorBackgroundPrimary,
@@ -73,46 +39,10 @@ ThemeData darkTheme = ThemeData(
       color: Colors.white, // Set the color to white or any other light color
     ),
   ),
-  textTheme: TextTheme(
-    titleMedium: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeRegular,
-        fontWeight: FontWeight.w700,
-        color: DarkColors.colorTextTitle,
-        height: 1.5,
-      ),
-    ),
-    titleSmall: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeSmall,
-        fontWeight: FontWeight.w700,
-        color: DarkColors.colorTextTitle,
-        height: 1.5,
-      ),
-    ),
-    bodyLarge: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeRegular,
-        fontWeight: FontWeight.w400,
-        color: DarkColors.colorTextBody,
-        height: 1.5,
-      ),
-    ),
-    bodyMedium: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeSmall,
-        fontWeight: FontWeight.w400,
-        color: DarkColors.colorTextBody,
-        height: 1.5,
-      ),
-    ),
-    bodySmall: GoogleFonts.roboto(
-      textStyle: TextStyle(
-        fontSize: ThemeColors.textSizeExtraSmall,
-        fontWeight: FontWeight.w400,
-        color: DarkColors.colorTextBody,
-        height: 1.5,
-      ),
-    ),
+  textTheme: darkTextTheme,
+  colorScheme: ColorScheme.light(
+    primary: DarkColors.colorPrimary,
+    secondary: DarkColors.colorSecondary,
+    tertiary: DarkColors.colorTertiary,
   ),
 );

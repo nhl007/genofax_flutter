@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -77,7 +75,6 @@ class ThemeColors {
   static Color grey153 = const Color.fromRGBO(153, 153, 153, 1);
   static Color fontGrey = const Color.fromRGBO(73, 73, 73, 1);
   static Color textFieldGrey = const Color.fromRGBO(209, 209, 209, 1);
-
 
   //Dark theme colors
   static Color colorBackgroundDark = const Color(0xFF1B1B1B);

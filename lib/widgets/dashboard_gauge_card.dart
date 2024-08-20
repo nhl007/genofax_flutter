@@ -21,10 +21,7 @@ class DashboardGaugeCard extends StatelessWidget {
           children: [
             Text(
               reportItem.name!,
-              style: textStyleSmall.copyWith(
-                color: ThemeColors.colorSecondary,
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.titleSmall,
             ),
             SizedBox(
               height: ThemeColors.marginMedium,
