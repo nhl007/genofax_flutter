@@ -60,6 +60,14 @@ extension CustomColorScheme on ColorScheme {
     }
   }
 
+  Color get colorFocus {
+    if (brightness == Brightness.light) {
+      return LightColors.colorFocus;
+    } else {
+      return DarkColors.colorFocus;
+    }
+  }
+
   Color get colorTextBody {
     if (brightness == Brightness.light) {
       return LightColors.colorTextBody;

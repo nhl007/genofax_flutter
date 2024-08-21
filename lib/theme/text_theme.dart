@@ -141,6 +141,15 @@ class CommonTextStyle {
     );
   }
 
+  static TextStyle get bodySmall {
+    return TextStyle(
+      fontSize: ThemeColors.textSizeExtraSmall,
+      fontWeight: FontWeight.w400,
+      color: DarkColors.colorTextBody,
+      height: 1.5,
+    );
+  }
+
   static Style get htmlBodyMedium {
     return Style(
       margin: Margins(

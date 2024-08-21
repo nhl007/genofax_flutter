@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 import '../theme/style.dart';
 
@@ -19,21 +21,16 @@ class TopBacteriaItem extends StatelessWidget {
           Expanded(
             child: Text(
               bacterium.name,
-              style: textStyleSmall.copyWith(
-                fontWeight: FontWeight.w400,
-                color: ThemeColors.colorSecondary,
-                fontStyle: FontStyle.italic,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontStyle: FontStyle.italic,
+                  ),
             ),
           ),
           SizedBox(
             width: MediaQuery.of(context).size.width * 0.18,
             child: Text(
               bacterium.result,
-              style: textStyleSmall.copyWith(
-                fontWeight: FontWeight.w400,
-                color: ThemeColors.colorSecondary,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
         ],

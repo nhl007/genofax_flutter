@@ -9,6 +9,7 @@ class DarkColors {
   static Color colorHelp = const Color(0xFFF2AA52);
   static Color colorWarning = const Color(0xFFFF0000);
   static Color colorSuccess = const Color(0xFF47B881);
+  static Color colorFocus = const Color(0xFF00DBB8);
 
   static Color colorTextBody = const Color(0xFFFFFFFF);
   static Color colorTextTitle = const Color(0xFFD9EFEC);

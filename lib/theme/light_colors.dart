@@ -9,6 +9,7 @@ class LightColors {
   static Color colorHelp = const Color(0xFFF2AA52);
   static Color colorWarning = const Color(0xFFFF0000);
   static Color colorSuccess = const Color(0xFF47B881);
+  static Color colorFocus = const Color(0xFF115D59);
 
   static Color colorTextBody = const Color(0xFF000000);
   static Color colorTextTitle = const Color(0xFF15282E);
