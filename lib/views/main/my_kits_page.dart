@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -10,9 +11,7 @@ import 'package:intl/intl.dart';
 import '../../controller/kit_controller.dart';
 import '../../widgets/others_kit_status_item_widget.dart';
 import '../kit/add_kit/add_kit_page.dart';
-import '../kit/report/kit_report_download_page.dart';
 import '../others/contact_us_page.dart';
-import '../questions/question_module_page.dart';
 
 class MyKitsPage extends StatefulWidget {
   const MyKitsPage({super.key});
@@ -140,7 +139,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 labelPadding: EdgeInsets.zero,
                 indicatorPadding: EdgeInsets.zero,
                 unselectedLabelColor: theme.colorScheme.colorTextDisabled,
-                labelColor: theme.colorScheme.colorTextBody,
+                labelColor: theme.colorScheme.colorTextInverse,
                 tabs: const [
                   Tab(text: "Kits in My Journey"),
                   Tab(text: "Kits Given to Others"),
@@ -245,13 +244,16 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
             "assets/icons/ic_no_data.png",
             height: 100,
             width: 100,
+            color: Theme.of(context).colorScheme.colorBackgroundDisabled,
           ),
           SizedBox(
             height: ThemeColors.marginSmall,
           ),
           Text(
             "Nothing to show",
-            style: textStyleSmall,
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: Theme.of(context).colorScheme.colorTextDisabled,
+            ),
           ),
         ],
       ),
