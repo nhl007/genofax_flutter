@@ -43,12 +43,12 @@ class ReportStatusItem extends StatelessWidget {
     if (position <= lowMax) {
       return !reportItem.isReversed!
           ? colorScheme.colorWarning
-          : colorScheme.colorFocus;
+          : colorScheme.colorTextFocus;
     } else if (lowMax < position && position <= averageMax) {
       return colorScheme.colorSuccess;
     } else {
       return !reportItem.isReversed!
-          ? colorScheme.colorFocus
+          ? colorScheme.colorTextFocus
           : colorScheme.colorWarning;
     }
   }

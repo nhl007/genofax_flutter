@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/report_item.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/segmented_progressbar.dart';
 
 class ReportItemWidget extends StatelessWidget {
@@ -37,7 +39,7 @@ class ReportItemWidget extends StatelessWidget {
                 Icon(
                   Icons.arrow_forward_ios,
                   size: 14,
-                  color: ThemeColors.colorAccent,
+                  color: Theme.of(context).colorScheme.colorHighlight,
                 )
               ],
             ),
@@ -46,13 +48,14 @@ class ReportItemWidget extends StatelessWidget {
             ),
             Text(
               reportItem.group!,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: _getColor(
-                      reportItem.position!,
-                      reportItem.lowMax!,
-                      reportItem.averageMax!,
-                    ),
-                  ),
+              style: CommonTextStyle.bodySmall.copyWith(
+                color: _getColor(
+                  Theme.of(context).colorScheme,
+                  reportItem.position!,
+                  reportItem.lowMax!,
+                  reportItem.averageMax!,
+                ),
+              ),
             ),
             SegmentedProgressbar(
               progress: reportItem.position!,
@@ -66,13 +69,13 @@ class ReportItemWidget extends StatelessWidget {
     );
   }
 
-  _getColor(num position, num lowMax, num highMax) {
+  _getColor(ColorScheme colorScheme, num position, num lowMax, num highMax) {
     if (position <= lowMax) {
-      return !reportItem.isReversed! ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
+      return !reportItem.isReversed! ? colorScheme.colorWarning : colorScheme.colorTextFocus;
     } else if (lowMax < position && position <= highMax) {
-      return ThemeColors.colorSuccess;
+      return colorScheme.colorSuccess;
     } else {
-      return !reportItem.isReversed! ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
+      return !reportItem.isReversed! ? colorScheme.colorTextFocus : colorScheme.colorWarning;
     }
   }
 }

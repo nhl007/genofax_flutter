@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_progress.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
@@ -18,6 +20,7 @@ class NutritionReportItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onClicked,
       child: Column(
@@ -25,10 +28,7 @@ class NutritionReportItemWidget extends StatelessWidget {
         children: [
           Text(
             reportItem.name,
-            style: textStyleRegular.copyWith(
-              color: ThemeColors.colorMenuBackground,
-              fontWeight: FontWeight.bold,
-            ),
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -36,10 +36,8 @@ class NutritionReportItemWidget extends StatelessWidget {
           Html(
             data: reportItem.description,
             style: {
-              "body": htmlTextStyle.copyWith(
-                fontSize: FontSize(
-                  ThemeColors.textSizeSmall,
-                ),
+              "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                color: theme.colorScheme.colorTextBody,
               ),
             },
           ),
@@ -64,8 +62,7 @@ class NutritionReportItemWidget extends StatelessWidget {
           Visibility(
             visible: reportItem.scores.length == 3,
             child: NutritionReportProgress(
-              score:
-                  reportItem.scores.length == 3 ? reportItem.scores[2] : null,
+              score: reportItem.scores.length == 3 ? reportItem.scores[2] : null,
             ),
           ),
           SizedBox(

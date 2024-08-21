@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+
+import '../theme/style.dart';
 
 class GradientProgressbar extends StatefulWidget {
   final num progress;
@@ -63,16 +66,17 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
   }
 
   Widget _buildGradientBar() {
+    final colorScheme = Theme.of(context).colorScheme;
     return Center(
       child: Container(
         height: 14,
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF00DBB8), // Starting color
-              Color(0xFF15282E), // Ending color
+              colorScheme.colorHighlight, // Starting color
+              colorScheme.colorPrimary, // Ending color
             ],
           ),
           borderRadius: BorderRadius.circular(
@@ -84,6 +88,7 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
   }
 
   Widget _buildCircularIndicator(BuildContext context) {
+    final theme = Theme.of(context);
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
@@ -93,7 +98,7 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: ThemeColors.colorSecondary.withOpacity(0.60),
+              color: theme.colorScheme.colorFocus.withOpacity(0.60),
               shape: BoxShape.circle,
             ),
             child: Center(
@@ -101,18 +106,18 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: ThemeColors.white,
+                  color: theme.colorScheme.colorBackgroundSecondary,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: ThemeColors.colorSecondary,
+                    color: theme.colorScheme.colorFocus,
                     width: 2.5,
                   ),
                 ),
                 child: Center(
                   child: Text(
                     _animation.value.toStringAsFixed(0),
-                    style: textStyleExtraSmall.copyWith(
-                      color: ThemeColors.colorAccent,
+                    style: CommonTextStyle.bodySmall.copyWith(
+                      color: theme.colorScheme.colorTextSuccess,
                     ),
                   ),
                 ),

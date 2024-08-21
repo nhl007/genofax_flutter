@@ -132,6 +132,14 @@ extension CustomColorScheme on ColorScheme {
     }
   }
 
+  Color get colorTextFocus {
+    if (brightness == Brightness.light) {
+      return LightColors.colorTextFocus;
+    } else {
+      return DarkColors.colorTextFocus;
+    }
+  }
+
   Color get colorBackgroundPrimary {
     if (brightness == Brightness.light) {
       return LightColors.colorBackgroundPrimary;

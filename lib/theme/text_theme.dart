@@ -123,6 +123,15 @@ TextTheme get darkTextTheme {
 }
 
 class CommonTextStyle {
+  static TextStyle get titleMedium {
+    return TextStyle(
+      fontSize: ThemeColors.textSizeRegular,
+      fontWeight: FontWeight.w700,
+      color: DarkColors.colorTextBody,
+      height: 1.5,
+    );
+  }
+
   static TextStyle get titleSmall {
     return TextStyle(
       fontSize: ThemeColors.textSizeSmall,

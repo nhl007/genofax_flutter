@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/others/reference_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_item_widget.dart';
@@ -260,48 +262,51 @@ class _ScorePageState extends State<ScorePage> {
   }
 
   _footerTexts() {
+    final textStyle = CommonTextStyle.bodySmall.copyWith(
+      color: Theme.of(context).colorScheme.colorPrimary,
+    );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           "Suboptimal",
-          style: textStyleSmall,
+          style: textStyle,
         ),
         Text(
           "Normal",
-          style: textStyleSmall,
+          style: textStyle,
         ),
         Text(
           "Ideal",
-          style: textStyleSmall,
+          style: textStyle,
         ),
       ],
     );
   }
 
   _referenceCard() {
+    final colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: () {
         Get.to(() => const ReferencePage());
       },
       child: CustomCard(
-        backgroundColor: ThemeColors.colorTagBackground,
-        borderColor: ThemeColors.colorSecondary,
+        backgroundColor: colorScheme.colorBackgroundButton,
+        borderColor: colorScheme.colorTertiary,
         child: Row(
           children: [
             Expanded(
               child: Text(
                 "Reference",
-                style: textStyleRegular.copyWith(
-                  color: ThemeColors.colorAccent,
-                  fontWeight: FontWeight.bold,
+                style: CommonTextStyle.titleMedium.copyWith(
+                  color: colorScheme.colorHighlight,
                 ),
               ),
             ),
             Icon(
               Icons.arrow_forward_ios,
               size: 16,
-              color: ThemeColors.colorAccent,
+              color: colorScheme.colorHighlight,
             )
           ],
         ),

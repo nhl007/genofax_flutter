@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 class SegmentedProgressbar extends StatefulWidget {
   final num progress;
@@ -72,13 +73,13 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
       child: ClipRRect(
         borderRadius: BorderRadius.circular(30.0), // Apply border radius to entire bar
         child: Container(
-          color: ThemeColors.colorBackground, // Background color for the bar
+          color: Theme.of(context).canvasColor, // Background color for the bar
           child: Row(
             children: List.generate(widget.segments, (index) {
               return Expanded(
                 child: Container(
                   height: 14,
-                  color: _getSegmentColor(index),
+                  color: _getSegmentColor(Theme.of(context).colorScheme, index),
                 ),
               );
             }),
@@ -114,7 +115,7 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: _getColor().withOpacity(0.60),
+              color: _getColor(Theme.of(context).colorScheme).withOpacity(0.60),
               shape: BoxShape.circle,
             ),
             child: Center(
@@ -122,18 +123,18 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: ThemeColors.white,
+                  color: Theme.of(context).colorScheme.colorBackgroundSecondary,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: _getColor(),
+                    color: _getColor(Theme.of(context).colorScheme),
                     width: 2.5,
                   ),
                 ),
                 child: Center(
                   child: Text(
                     _animation.value.toStringAsFixed(0),
-                    style: textStyleExtraSmall.copyWith(
-                      color: ThemeColors.colorAccent,
+                    style: CommonTextStyle.bodySmall.copyWith(
+                      color: Theme.of(context).colorScheme.colorHighlight,
                     ),
                   ),
                 ),
@@ -145,26 +146,26 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
     );
   }
 
-  Color _getSegmentColor(int index) {
+  Color _getSegmentColor(ColorScheme colorScheme, int index) {
     double redThreshold = (widget.lowMax / 100) * widget.segments;
     double greenThreshold = (widget.averageMax / 100) * widget.segments;
 
     if (index < redThreshold) {
-      return !widget.isReversed ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
+      return !widget.isReversed ? colorScheme.colorWarning : colorScheme.colorFocus;
     } else if (index < greenThreshold) {
-      return ThemeColors.colorSafe;
+      return colorScheme.colorBackgroundFocus;
     } else {
-      return !widget.isReversed ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
+      return !widget.isReversed ? colorScheme.colorFocus : colorScheme.colorWarning;
     }
   }
 
-  Color _getColor() {
+  Color _getColor(ColorScheme colorScheme) {
     if (widget.progress <= widget.lowMax) {
-      return !widget.isReversed ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
+      return !widget.isReversed ? colorScheme.colorWarning : colorScheme.colorFocus;
     } else if (widget.lowMax < widget.progress && widget.progress <= widget.averageMax) {
-      return ThemeColors.colorSafe;
+      return colorScheme.colorBackgroundFocus;
     } else {
-      return !widget.isReversed ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
+      return !widget.isReversed ? colorScheme.colorFocus : colorScheme.colorWarning;
     }
   }
 
