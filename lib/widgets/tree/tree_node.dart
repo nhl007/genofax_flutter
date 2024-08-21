@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
 
 class TreeNode extends StatelessWidget {
   final String text;
@@ -22,8 +23,8 @@ class TreeNode extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: textStyleExtraSmall.copyWith(
-          color: ThemeColors.white,
+        style: CommonTextStyle.bodySmall.copyWith(
+          color: Colors.white,
         ),
       ),
     );

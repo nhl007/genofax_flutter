@@ -23,7 +23,7 @@ class TreeDiagram extends StatelessWidget {
             top: 0,
             child: TreeNode(
               text: parentText,
-              color: colorScheme.colorTertiary,
+              color: colorScheme.colorFocus,
             ),
           ),
           Positioned(
