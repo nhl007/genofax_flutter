@@ -33,10 +33,7 @@ class _ScorePageState extends State<ScorePage> {
       appBar: AppBar(
         title: Text(
           "Scores",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.displayMedium,
         ),
       ),
       body: Container(

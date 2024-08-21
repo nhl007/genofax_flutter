@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/bacteria_item_widget.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -39,14 +41,12 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Microbiome",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
       ),
       body: CustomScrollView(
@@ -85,7 +85,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                     CustomCard(
                       child: Text(
                         "A phylum is a higher taxonomic rank that represents the high-level composition of the microbiome of your gut. These are the top five most abundant phyla in your gut. Each phylum is represented in percentiles relative to the reference database.",
-                        style: textStyleSmall,
+                        style: theme.textTheme.bodyMedium,
                       ),
                     ),
                     SizedBox(
@@ -94,7 +94,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                     CustomCard(
                       child: Text(
                         "A genus is ranked between family and species. Microbial genera have different levels of abundance depending on an individuals’ age, health, and nutritional status. Here we present three key genera per phyla with their relative abundances.",
-                        style: textStyleSmall,
+                        style: theme.textTheme.bodyMedium,
                       ),
                     ),
                     SizedBox(
@@ -106,7 +106,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                           Expanded(
                             child: Text(
                               "Bacterial Abundance",
-                              style: textStyleExtraSmall,
+                              style: theme.textTheme.bodySmall,
                             ),
                           ),
                           /*_bacterialLevel("Low"),
@@ -274,9 +274,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                 ),
                 Text(
                   food.name,
-                  style: textStyleExtraLarge.copyWith(
-                    color: ThemeColors.colorTextPrimary,
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
                 SizedBox(
                   height: ThemeColors.marginSmall,
@@ -284,7 +282,9 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                 Html(
                   data: food.description,
                   style: {
-                    "body": htmlTextStyle,
+                    "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                      color: Theme.of(context).colorScheme.colorTextBody,
+                    ),
                   },
                 ),
                 SizedBox(
@@ -299,23 +299,21 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   }
 
   _overviewCard() {
+    final textTheme = Theme.of(context).textTheme;
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Overview of Your Gut Microbiome",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-              color: ThemeColors.colorMenuBackground,
-            ),
+            style: textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginSmall,
           ),
           Text(
             "Taxonomic classification is the grouping of organisms based on shared characteristics or evolutionary relatedness. Organisms are ranked by hierarchical grouping of decreasing similarity. The common ranks in the bacterial taxonomy are shown here in descending order.",
-            style: textStyleSmall,
+            style: textTheme.bodyMedium,
           ),
         ],
       ),
@@ -346,15 +344,16 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   }
 
   Color getColorByLevel(String level) {
+    final colorScheme = Theme.of(context).colorScheme;
     switch (level) {
       case 'Low':
-        return ThemeColors.colorLow;
+        return colorScheme.colorHighlight;
       case 'Average':
-        return ThemeColors.colorAverage;
+        return colorScheme.colorTextFocus;
       case 'High':
-        return ThemeColors.colorHigh;
+        return colorScheme.colorTertiary;
       default:
-        return ThemeColors.colorAverage;
+        return colorScheme.colorTextFocus;
     }
   }
 
@@ -399,6 +398,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   }
 
   Widget _phylumListChart() {
+    final colorScheme = Theme.of(context).colorScheme;
     return GetX<KitController>(
       builder: (controller) {
         if (kitController.phylumList.isEmpty) {
@@ -420,15 +420,15 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                 RadialBarSeries<ChartData, String>(
                   dataSource: kitController.chartList,
                   gap: "0%",
-                  trackColor: const Color(0xFFE3F6F9),
+                  trackColor: colorScheme.colorBackgroundTertiary,
                   xValueMapper: (ChartData data, _) => data.x,
                   yValueMapper: (ChartData data, _) => data.y,
-                  trackBorderColor: ThemeColors.white,
+                  trackBorderColor: colorScheme.colorBackgroundSecondary,
                   trackBorderWidth: 3,
                   maximumValue: 100,
                   dataLabelSettings: DataLabelSettings(
                     isVisible: true,
-                    textStyle: textStyleExtraSmall,
+                    textStyle: Theme.of(context).textTheme.bodySmall!,
                   ),
                   pointColorMapper: (ChartData data, _) => data.pointColor,
                   dataLabelMapper: (ChartData data, _) => "${data.x} : ${data.text}",

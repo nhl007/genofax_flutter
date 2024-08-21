@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 import '../theme/style.dart';
@@ -10,24 +12,27 @@ class ContactUsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: onTap,
       child: CustomCard(
-        backgroundColor: ThemeColors.colorWarningBackground,
-        borderColor: ThemeColors.colorWarning,
+        backgroundColor: colorScheme.colorBackgroundHelp,
+        borderColor: colorScheme.colorHelp,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              "Can’t find what you’re looking for? Write to us.",
-              style: textStyleExtraSmall.copyWith(
-                fontWeight: FontWeight.bold,
-                color: ThemeColors.colorWarning,
+            Expanded(
+              child: Text(
+                "Can’t find what you’re looking for? Write to us.",
+                style: CommonTextStyle.bodySmall.copyWith(
+                  color: colorScheme.colorHelp,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             Container(
               decoration: BoxDecoration(
-                color: ThemeColors.white,
+                color: colorScheme.colorTextInverse,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Padding(
