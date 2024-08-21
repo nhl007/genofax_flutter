@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/repository/others_repository.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/input_field.dart';
 
@@ -24,14 +26,12 @@ class _ContactUsPageState extends State<ContactUsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Contact Us",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -41,7 +41,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -74,23 +74,21 @@ class _ContactUsPageState extends State<ContactUsPage> {
   }
 
   Widget _headerCard() {
+    final textTheme = Theme.of(context).textTheme;
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Reach Out to Genofax® Support",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.w700,
-              color: ThemeColors.colorMenuBackground,
-            ),
+            style: textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
           ),
           Text(
             "We’re committed to delivering outstanding service and support. If you have questions, feedback, or need a helping hand, we’re always here to assist you.",
-            style: textStyleSmall,
+            style: textTheme.bodyMedium,
           ),
         ],
       ),
@@ -98,15 +96,14 @@ class _ContactUsPageState extends State<ContactUsPage> {
   }
 
   Widget _contactUsForm() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "If you got any questions \nPlease do not hesitate to send us a message.",
-            style: textStyleSmall.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: theme.textTheme.titleSmall,
           ),
           SizedBox(
             height: ThemeColors.marginMedium,
@@ -137,7 +134,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
             textEditingController: _messageController,
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: ThemeColors.marginRegular,
           ),
           SizedBox(
             width: double.infinity,
@@ -149,7 +146,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
                     _sendMessage();
                   }
                 },
-                color: ThemeColors.colorMenuBackground,
+                color: theme.colorScheme.colorPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
                     ThemeColors.cornerRadiusRegular,
@@ -159,19 +156,19 @@ class _ContactUsPageState extends State<ContactUsPage> {
                 height: 40,
                 elevation: ThemeColors.cardElevationRegular,
                 child: _isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
+                          backgroundColor: theme.colorScheme.colorBackgroundPrimary,
                           strokeWidth: 3,
-                          color: Colors.white,
+                          color: theme.colorScheme.colorTextBody,
                         ),
                       )
                     : Text(
                         "Send Message",
-                        style: textStyleSmall.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: ThemeColors.white,
+                        style: CommonTextStyle.titleSmall.copyWith(
+                          color: theme.colorScheme.colorTextInverse,
                         ),
                       ),
               ),
@@ -191,13 +188,11 @@ class _ContactUsPageState extends State<ContactUsPage> {
     if (name.isEmpty) {
       context.showSnackBar(title: "Name required", message: "Enter your name");
     } else if (email.isEmpty) {
-      context.showSnackBar(
-          title: "Email required", message: "Enter your email address");
+      context.showSnackBar(title: "Email required", message: "Enter your email address");
     } else if (subject.isEmpty) {
       context.showSnackBar(title: "Subject required", message: "Enter subject");
     } else if (message.isEmpty) {
-      context.showSnackBar(
-          title: "Message text required", message: "Enter your message");
+      context.showSnackBar(title: "Message text required", message: "Enter your message");
     } else {
       setState(() {
         _isLoading = true;

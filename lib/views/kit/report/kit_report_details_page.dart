@@ -11,26 +11,13 @@ import '../../../widgets/progressbar/segmented_progressbar_labeled.dart';
 class ReportDetailsPage extends StatefulWidget {
   final ReportItem reportItem;
 
-  const ReportDetailsPage({Key? key, required this.reportItem})
-      : super(key: key);
+  const ReportDetailsPage({Key? key, required this.reportItem}) : super(key: key);
 
   @override
   State<ReportDetailsPage> createState() => _ReportDetailsPageState();
 }
 
 class _ReportDetailsPageState extends State<ReportDetailsPage> {
-  var _isAnimated = false;
-
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(const Duration(milliseconds: 50), () {
-      setState(() {
-        _isAnimated = true;
-      });
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -211,17 +198,14 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 Container(
                                   width: 5,
                                   height: 50,
-                                  color: !widget.reportItem.isReversed!
-                                      ? ThemeColors.colorDanger
-                                      : ThemeColors.colorExcellent,
+                                  color: !widget.reportItem.isReversed! ? ThemeColors.colorDanger : ThemeColors.colorExcellent,
                                 ),
                                 SizedBox(
                                   width: ThemeColors.marginSmall,
                                 ),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "${widget.reportItem.firstLabel}: ${widget.reportItem.minValue!.toInt()} - ${widget.reportItem.lowMax!.toInt()}",
@@ -256,13 +240,11 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 ),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "${widget.reportItem.secondLabel}: ${widget.reportItem.lowMax!.toInt() + 1} - ${widget.reportItem.averageMax!.toInt()}",
-                                        style: textStyleExtraSmall.copyWith(
-                                            fontWeight: FontWeight.w700),
+                                        style: textStyleExtraSmall.copyWith(fontWeight: FontWeight.w700),
                                       ),
                                       Text(
                                         "Nearly ${widget.reportItem.avgPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
@@ -284,17 +266,14 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 Container(
                                   width: 5,
                                   height: 50,
-                                  color: !widget.reportItem.isReversed!
-                                      ? ThemeColors.colorExcellent
-                                      : ThemeColors.colorDanger,
+                                  color: !widget.reportItem.isReversed! ? ThemeColors.colorExcellent : ThemeColors.colorDanger,
                                 ),
                                 SizedBox(
                                   width: ThemeColors.marginSmall,
                                 ),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "${widget.reportItem.thirdLabel}: ${widget.reportItem.averageMax!.toInt() + 1} - ${widget.reportItem.maxValue!.toInt()}",
@@ -366,15 +345,11 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
 
   Color _getColor(num position, num lowMax, num averageMax) {
     if (position <= lowMax) {
-      return !widget.reportItem.isReversed!
-          ? ThemeColors.colorDanger
-          : ThemeColors.colorExcellent;
+      return !widget.reportItem.isReversed! ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
     } else if (lowMax < position && position <= averageMax) {
       return ThemeColors.colorSafe;
     } else {
-      return !widget.reportItem.isReversed!
-          ? ThemeColors.colorExcellent
-          : ThemeColors.colorDanger;
+      return !widget.reportItem.isReversed! ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
     }
   }
 
