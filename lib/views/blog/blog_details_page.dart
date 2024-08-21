@@ -4,6 +4,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/blog.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../theme/style.dart';
@@ -20,14 +22,12 @@ class BlogDetailsPage extends StatefulWidget {
 class _BlogDetailsPageState extends State<BlogDetailsPage> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Blog Details",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -37,7 +37,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -87,9 +87,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                   children: [
                     Text(
                       widget.blog.title!,
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
                       height: ThemeColors.marginSmall,
@@ -97,7 +95,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                     Container(
                       width: double.infinity,
                       height: 1.5,
-                      color: ThemeColors.colorViewBackground,
+                      color: theme.colorScheme.colorTextDisabled,
                     ),
                     SizedBox(
                       height: ThemeColors.marginSmall,
@@ -105,11 +103,8 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                     Html(
                       data: widget.blog.details!,
                       style: {
-                        "body": htmlTextStyle.copyWith(
-                          fontSize: FontSize(
-                            ThemeColors.textSizeSmall,
-                          ),
-                          color: ThemeColors.colorTextPrimary,
+                        "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextBody,
                         ),
                       },
                     ),
@@ -125,7 +120,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                         style: ButtonStyle(
                           side: WidgetStateProperty.all(
                             BorderSide(
-                              color: ThemeColors.colorBorder,
+                              color: theme.colorScheme.colorTextDisabled,
                               width: 1.5,
                             ), // Border color and width
                           ),
@@ -139,7 +134,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                         ),
                         child: Text(
                           "Social Share",
-                          style: textStyleSmall,
+                          style: theme.textTheme.bodyMedium,
                         ),
                       ),
                     ),

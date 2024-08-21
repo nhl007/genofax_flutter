@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/blog/blog_details_page.dart';
 import 'package:genofax_flutter/widgets/blog_widget.dart';
 import 'package:get/get.dart';
@@ -24,14 +25,12 @@ class _BlogListPageState extends State<BlogListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Blogs",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -41,7 +40,7 @@ class _BlogListPageState extends State<BlogListPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),

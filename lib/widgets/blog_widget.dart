@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/blog.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class BlogWidget extends StatelessWidget {
@@ -13,6 +15,7 @@ class BlogWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onClicked,
       child: Container(
@@ -57,9 +60,7 @@ class BlogWidget extends StatelessWidget {
                   children: [
                     Text(
                       blog.title!,
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
                       height: ThemeColors.marginExtraSmall,
@@ -67,11 +68,8 @@ class BlogWidget extends StatelessWidget {
                     Html(
                       data: blog.details!.length > 200 ? "${blog.details!.substring(0, 200)}..." : blog.details!,
                       style: {
-                        "body": htmlTextStyle.copyWith(
-                          fontSize: FontSize(
-                            ThemeColors.textSizeSmall,
-                          ),
-                          color: ThemeColors.colorTextPrimary,
+                        "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextBody,
                         ),
                       },
                     ),
