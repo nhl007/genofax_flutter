@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/blog/blog_list_page.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
@@ -41,14 +43,12 @@ class _MenuPageState extends State<MenuPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "More",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
       ),
       body: SingleChildScrollView(
@@ -117,7 +117,7 @@ class _MenuPageState extends State<MenuPage> {
               onPressed: () {
                 _logoutUser();
               },
-              color: ThemeColors.colorMenuBackground,
+              color: theme.colorScheme.colorBackgroundButton,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(
                   ThemeColors.cornerRadiusRegular,
@@ -128,9 +128,8 @@ class _MenuPageState extends State<MenuPage> {
               height: 50,
               child: Text(
                 "Log Out",
-                style: textStyleSmall.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: ThemeColors.white,
+                style: CommonTextStyle.titleSmall.copyWith(
+                  color: theme.colorScheme.colorTextBody,
                 ),
               ),
             ),
@@ -167,9 +166,7 @@ class _MenuPageState extends State<MenuPage> {
     if (Platform.isAndroid || Platform.isIOS) {
       final appId = Platform.isAndroid ? 'com.genofax.app' : '1582401116';
       final url = Uri.parse(
-        Platform.isAndroid
-            ? "market://details?id=$appId"
-            : "https://apps.apple.com/au/app/genofax/id1659824945",
+        Platform.isAndroid ? "market://details?id=$appId" : "https://apps.apple.com/au/app/genofax/id1659824945",
       );
       launchUrl(
         url,
@@ -179,13 +176,14 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   _accountSectionCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Your Account",
-            style: Theme.of(context).textTheme.titleMedium,
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -198,11 +196,8 @@ class _MenuPageState extends State<MenuPage> {
             },
             child: Text(
               "Your Questionnaires",
-              style: textStyleSmall.copyWith(
-                color: Variables.hasKit
-                    ? ThemeColors.colorSecondary
-                    : ThemeColors.colorItemDisabled,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorHighlight,
               ),
             ),
           ),
@@ -217,11 +212,8 @@ class _MenuPageState extends State<MenuPage> {
             },
             child: Text(
               "Download Your Report",
-              style: textStyleSmall.copyWith(
-                color: Variables.hasReport
-                    ? ThemeColors.colorSecondary
-                    : ThemeColors.colorItemDisabled,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorHighlight,
               ),
             ),
           ),
@@ -231,13 +223,14 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   _testAndSupplementSectionCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Tests & Supplements",
-            style: Theme.of(context).textTheme.titleMedium,
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -248,9 +241,8 @@ class _MenuPageState extends State<MenuPage> {
             },
             child: Text(
               "Register a Kit",
-              style: textStyleSmall.copyWith(
-                color: ThemeColors.colorSecondary,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorHighlight,
               ),
             ),
           ),
@@ -263,9 +255,8 @@ class _MenuPageState extends State<MenuPage> {
             },
             child: Text(
               "Track Your Sample",
-              style: textStyleSmall.copyWith(
-                color: ThemeColors.colorSecondary,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorHighlight,
               ),
             ),
           ),
@@ -280,9 +271,8 @@ class _MenuPageState extends State<MenuPage> {
               },
               child: Text(
                 "Shop Tests, Plans & Supplements",
-                style: textStyleSmall.copyWith(
-                  color: ThemeColors.colorSecondary,
-                  fontWeight: FontWeight.bold,
+                style: CommonTextStyle.titleSmall.copyWith(
+                  color: theme.colorScheme.colorHighlight,
                 ),
               ),
             ),
@@ -293,13 +283,14 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   _helpSectionCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Help",
-            style: Theme.of(context).textTheme.titleMedium,
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -310,9 +301,8 @@ class _MenuPageState extends State<MenuPage> {
             },
             child: Text(
               "Blogs",
-              style: textStyleSmall.copyWith(
-                color: ThemeColors.colorSecondary,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorHighlight,
               ),
             ),
           ),
@@ -325,9 +315,8 @@ class _MenuPageState extends State<MenuPage> {
             },
             child: Text(
               "Contact Support",
-              style: textStyleSmall.copyWith(
-                color: ThemeColors.colorSecondary,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorHighlight,
               ),
             ),
           ),
@@ -337,13 +326,14 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   _legalSectionCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Legal",
-            style: Theme.of(context).textTheme.titleMedium,
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
@@ -354,9 +344,8 @@ class _MenuPageState extends State<MenuPage> {
             },
             child: Text(
               "Terms of Services",
-              style: textStyleSmall.copyWith(
-                color: ThemeColors.colorSecondary,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorHighlight,
               ),
             ),
           ),
@@ -369,9 +358,8 @@ class _MenuPageState extends State<MenuPage> {
             },
             child: Text(
               "Privacy Policy",
-              style: textStyleSmall.copyWith(
-                color: ThemeColors.colorSecondary,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorHighlight,
               ),
             ),
           ),
@@ -381,6 +369,7 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   _faqSectionCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: GestureDetector(
         onTap: () {
@@ -391,14 +380,14 @@ class _MenuPageState extends State<MenuPage> {
           children: [
             Text(
               "Frequently Asked Questions",
-              style: Theme.of(context).textTheme.titleMedium,
+              style: theme.textTheme.titleMedium,
             ),
             SizedBox(
               height: ThemeColors.marginExtraSmall,
             ),
             RichText(
               text: TextSpan(
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: theme.textTheme.bodyMedium,
                 children: [
                   const TextSpan(
                     text:
@@ -406,9 +395,8 @@ class _MenuPageState extends State<MenuPage> {
                   ),
                   TextSpan(
                     text: " Frequently Asked Questions",
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: ThemeColors.colorSecondary,
+                    style: CommonTextStyle.titleSmall.copyWith(
+                      color: theme.colorScheme.colorHighlight,
                     ),
                   )
                 ],
@@ -421,6 +409,7 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   Widget _contactUsCard() {
+    final colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: () {
         Get.to(() => const ContactUsPage());
@@ -436,16 +425,16 @@ class _MenuPageState extends State<MenuPage> {
               children: [
                 Text(
                   "Can’t find an answer? Contact us directly",
-                  style: textStyleExtraSmall.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: ThemeColors.colorWarning,
+                  style: CommonTextStyle.bodySmall.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.colorHelp,
                   ),
                 ),
                 RichText(
                   text: TextSpan(
-                    style: textStyleExtraSmall.copyWith(
-                      color: ThemeColors.colorWarning,
-                      fontWeight: FontWeight.bold,
+                    style: CommonTextStyle.bodySmall.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colorScheme.colorHelp,
                     ),
                     children: [
                       const TextSpan(
@@ -453,9 +442,9 @@ class _MenuPageState extends State<MenuPage> {
                       ),
                       TextSpan(
                         text: " support@genofax.com",
-                        style: textStyleExtraSmall.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: ThemeColors.colorMenuBackground,
+                        style: CommonTextStyle.bodySmall.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: colorScheme.colorHighlight,
                         ),
                       )
                     ],
@@ -465,7 +454,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
             Container(
               decoration: BoxDecoration(
-                color: ThemeColors.white,
+                color: colorScheme.colorTextInverse,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Padding(
@@ -476,6 +465,7 @@ class _MenuPageState extends State<MenuPage> {
                   "assets/icons/ic_contact_us.png",
                   height: 20,
                   width: 20,
+                  color: colorScheme.colorHelp,
                 ),
               ),
             )
@@ -486,6 +476,7 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   Widget _userInfoSectionCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: GetX<AuthController>(
         builder: (controller) {
@@ -497,7 +488,7 @@ class _MenuPageState extends State<MenuPage> {
                   Expanded(
                     child: Text(
                       authController.userName,
-                      style: Theme.of(context).textTheme.titleMedium,
+                      style: theme.textTheme.titleMedium,
                     ),
                   ),
                   GestureDetector(
@@ -508,13 +499,14 @@ class _MenuPageState extends State<MenuPage> {
                       "assets/icons/ic_profile_update.png",
                       height: 20,
                       width: 20,
+                      color: theme.colorScheme.colorPrimary,
                     ),
                   )
                 ],
               ),
               Text(
                 authController.userEmail,
-                style: Theme.of(context).textTheme.titleSmall,
+                style: theme.textTheme.titleSmall,
               ),
             ],
           );
