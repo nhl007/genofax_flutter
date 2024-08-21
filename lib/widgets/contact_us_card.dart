@@ -43,6 +43,7 @@ class ContactUsCard extends StatelessWidget {
                   "assets/icons/ic_contact_us.png",
                   height: 15,
                   width: 15,
+                  color: colorScheme.colorHelp,
                 ),
               ),
             )
