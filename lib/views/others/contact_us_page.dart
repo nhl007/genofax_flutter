@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/repository/others_repository.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
@@ -214,29 +212,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
         setState(() {
           _isLoading = false;
         });
-        var responseBody = jsonDecode(response.body);
-        var message = "";
-        if (responseBody['message'] != null) {
-          message = responseBody['message'].toString();
-        } else {
-          var errorMessage = responseBody['data'];
-          try {
-            var errorMap = responseBody['data'] as Map<String, dynamic>;
-            errorMap.forEach((key, value) {
-              if (value is Iterable) {
-                for (var data in value) {
-                  message += "$data\n";
-                }
-              } else {
-                message += "$value\n";
-              }
-            });
-            message = message.substring(0, message.length - 1);
-          } catch (e) {
-            message = errorMessage.toString();
-          }
-        }
-        context.showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: response.getErrorMessage());
       }
     }
   }
@@ -252,7 +228,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
               ThemeColors.cornerRadiusRegular,
             ),
           ),
-          backgroundColor: ThemeColors.colorDialogBackground,
+          backgroundColor: Theme.of(context).colorScheme.colorBackgroundSuccess,
           child: Padding(
             padding: EdgeInsets.all(
               ThemeColors.marginRegular,
@@ -262,14 +238,14 @@ class _ContactUsPageState extends State<ContactUsPage> {
               children: [
                 Icon(
                   Icons.check_circle,
-                  color: ThemeColors.colorSuccess,
+                  color: Theme.of(context).colorScheme.colorSuccess,
                   size: 50,
                 ),
                 SizedBox(height: ThemeColors.marginRegular),
                 Text(
                   "Your message has been successfully sent. Please follow up the email to continue.",
                   textAlign: TextAlign.center,
-                  style: textStyleSmall,
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 SizedBox(height: ThemeColors.marginLarge),
                 MaterialButton(
@@ -277,7 +253,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
                   },
-                  color: ThemeColors.colorButtonBackground,
+                  color: Theme.of(context).colorScheme.colorBackgroundButton,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
                   ),
@@ -286,9 +262,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
                   height: 50,
                   child: Text(
                     "Close",
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
               ],

@@ -408,6 +408,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
         _showSuccessDialog(context);
       }
     } else {
+      setState(() {
+        _isLoading = false;
+      });
       _showError("Error", response.getErrorMessage());
     }
   }
