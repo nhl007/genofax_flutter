@@ -2,9 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
-import 'package:get/get.dart';
 
 import '../../../repository/kit_repository.dart';
 import '../../../widgets/input_field.dart';
@@ -22,14 +23,12 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Report Download",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.w700,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -39,7 +38,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -62,9 +61,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                   children: [
                     Text(
                       "Send My Reports",
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
                       height: ThemeColors.marginMedium,
@@ -86,9 +83,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                             if (!_isLoading) {
                               var email = _emailInputController.text.toString();
                               if (email == "") {
-                                context.showSnackBar(
-                                    title: "Email required",
-                                    message: "Please enter email address");
+                                context.showSnackBar(title: "Email required", message: "Please enter email address");
                               } else {
                                 setState(() {
                                   _isLoading = true;
@@ -97,7 +92,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                               }
                             }
                           },
-                          color: ThemeColors.colorMenuBackground,
+                          color: theme.colorScheme.colorPrimary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
                               ThemeColors.cornerRadiusRegular,
@@ -110,17 +105,15 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                                   width: 20,
                                   height: 20,
                                   child: CircularProgressIndicator(
-                                    backgroundColor:
-                                        ThemeColors.colorMenuBackground,
+                                    backgroundColor: theme.colorScheme.colorBackgroundPrimary,
                                     strokeWidth: 3,
-                                    color: Colors.white,
+                                    color: theme.colorScheme.colorTextBody,
                                   ),
                                 )
                               : Text(
                                   "Send Report",
-                                  style: textStyleSmall.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: ThemeColors.white,
+                                  style: CommonTextStyle.titleSmall.copyWith(
+                                    color: theme.colorScheme.colorTextInverse,
                                   ),
                                 ),
                         ),
@@ -135,9 +128,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
               CustomCard(
                 child: Text(
                   "By choosing to make your Genofax® report public, you are actively deciding to expose your private health records and data and take full accountability for it. Our app ensures the protection of your personal data by storing it in a secure environment. Your personal information comprises your registration details, sample data, self-reported information, and any other form of personally identifiable information that falls under the Genofax® Privacy Policy.",
-                  style: textStyleSmall.copyWith(
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: theme.textTheme.bodyMedium,
                 ),
               ),
             ],
