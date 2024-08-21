@@ -32,10 +32,7 @@ class _PublicShopPageState extends State<PublicShopPage> {
       appBar: AppBar(
         title: Text(
           "Shop",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -65,16 +62,14 @@ class _PublicShopPageState extends State<PublicShopPage> {
                   children: [
                     Text(
                       "Gut Status™ ANY TIME",
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
                     SizedBox(
                       height: ThemeColors.marginExtraSmall,
                     ),
                     Text(
                       "Choose any plan ANY TIME",
-                      style: textStyleSmall,
+                      style: Theme.of(context).textTheme.bodyMedium,
                     )
                   ],
                 ),
@@ -85,57 +80,54 @@ class _PublicShopPageState extends State<PublicShopPage> {
               SizedBox(
                 child: isLoading
                     ? SizedBox(
-                  height: context.height * 0.6,
-                  width: context.width,
-                  child: Center(
-                    child: CircularProgressIndicator(
-                      color: ThemeColors.colorPrimary,
-                    ),
-                  ),
-                )
-                    : productList.isNotEmpty
-                    ? ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.zero,
-                  itemCount: productList.length,
-                  itemBuilder: (context, index) {
-                    return ProductItemWidget(
-                      product: productList[index],
-                      onClicked: () {
-                        Get.to(
-                              () => ProductDetailsPage(
-                            productHandle:
-                            productList[index].node.handle,
+                        height: context.height * 0.6,
+                        width: context.width,
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: Theme.of(context).primaryColor,
                           ),
-                        );
-                      },
-                    );
-                  },
-                )
-                    : SizedBox(
-                  height: context.height * 0.6,
-                  width: context.width,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        "assets/icons/ic_no_data.png",
-                        height: 130,
-                      ),
-                      SizedBox(
-                        height: ThemeColors.marginSmall,
-                      ),
-                      Text(
-                        "No products available",
-                        style: textStyleRegular.copyWith(
-                          color: ThemeColors.colorTextLight,
                         ),
                       )
-                    ],
-                  ),
-                ),
+                    : productList.isNotEmpty
+                        ? ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.zero,
+                            itemCount: productList.length,
+                            itemBuilder: (context, index) {
+                              return ProductItemWidget(
+                                product: productList[index],
+                                onClicked: () {
+                                  Get.to(
+                                    () => ProductDetailsPage(
+                                      productHandle: productList[index].node.handle,
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                          )
+                        : SizedBox(
+                            height: context.height * 0.6,
+                            width: context.width,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  "assets/icons/ic_no_data.png",
+                                  height: 130,
+                                ),
+                                SizedBox(
+                                  height: ThemeColors.marginSmall,
+                                ),
+                                Text(
+                                  "No products available",
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                )
+                              ],
+                            ),
+                          ),
               ),
               SizedBox(
                 height: ThemeColors.marginExtraLarge,
@@ -148,8 +140,7 @@ class _PublicShopPageState extends State<PublicShopPage> {
   }
 
   void fetchProductList() async {
-    var productListResponse =
-        await ShopRepository().getProductList(locale: Variables.userLocale);
+    var productListResponse = await ShopRepository().getProductList(locale: Variables.userLocale);
     setState(() {
       productList = productListResponse.products;
       isLoading = false;
