@@ -128,7 +128,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 padding: EdgeInsets.zero,
                 controller: _tabController,
                 indicator: BoxDecoration(
-                  color: theme.colorScheme.colorTertiary,
+                  color: theme.colorScheme.colorPrimary,
                   borderRadius: BorderRadius.circular(
                     ThemeColors.cornerRadiusRegular,
                   ),

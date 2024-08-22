@@ -74,12 +74,14 @@ class _MenuPageState extends State<MenuPage> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const Spacer(),
-                  Obx(() => Switch(
-                        value: themeController.currentTheme == ThemeMode.dark,
-                        onChanged: (value) {
-                          themeController.changeThemeMode(value);
-                        },
-                      )),
+                  Obx(
+                    () => Switch(
+                      value: themeController.currentTheme == ThemeMode.dark,
+                      onChanged: (value) {
+                        themeController.changeThemeMode(value);
+                      },
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -197,7 +199,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Your Questionnaires",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorHighlight,
+                color: theme.colorScheme.colorTextSubtitle,
               ),
             ),
           ),
@@ -213,7 +215,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Download Your Report",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorHighlight,
+                color: theme.colorScheme.colorTextSubtitle,
               ),
             ),
           ),
@@ -242,7 +244,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Register a Kit",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorHighlight,
+                color: theme.colorScheme.colorTextSubtitle,
               ),
             ),
           ),
@@ -256,7 +258,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Track Your Sample",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorHighlight,
+                color: theme.colorScheme.colorTextSubtitle,
               ),
             ),
           ),
@@ -272,7 +274,7 @@ class _MenuPageState extends State<MenuPage> {
               child: Text(
                 "Shop Tests, Plans & Supplements",
                 style: CommonTextStyle.titleSmall.copyWith(
-                  color: theme.colorScheme.colorHighlight,
+                  color: theme.colorScheme.colorTextSubtitle,
                 ),
               ),
             ),
@@ -302,7 +304,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Blogs",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorHighlight,
+                color: theme.colorScheme.colorTextSubtitle,
               ),
             ),
           ),
@@ -316,7 +318,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Contact Support",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorHighlight,
+                color: theme.colorScheme.colorTextSubtitle,
               ),
             ),
           ),
@@ -345,7 +347,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Terms of Services",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorHighlight,
+                color: theme.colorScheme.colorTextSubtitle,
               ),
             ),
           ),
@@ -359,7 +361,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Privacy Policy",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorHighlight,
+                color: theme.colorScheme.colorTextSubtitle,
               ),
             ),
           ),
@@ -396,7 +398,7 @@ class _MenuPageState extends State<MenuPage> {
                   TextSpan(
                     text: " Frequently Asked Questions",
                     style: CommonTextStyle.titleSmall.copyWith(
-                      color: theme.colorScheme.colorHighlight,
+                      color: theme.colorScheme.colorTextSubtitle,
                     ),
                   )
                 ],
@@ -444,7 +446,7 @@ class _MenuPageState extends State<MenuPage> {
                         text: " support@genofax.com",
                         style: CommonTextStyle.bodySmall.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: colorScheme.colorHighlight,
+                          color: colorScheme.colorTextSubtitle,
                         ),
                       )
                     ],
