@@ -207,7 +207,7 @@ class _HomePageState extends State<HomePage> {
   Widget _gutMicrobiomeProfileCard() {
     return GestureDetector(
       onTap: () {
-        navigationController.selectedNavigation.value = 3;
+        navigationController.selectedNavigation.value = 2;
       },
       child: CustomCard(
         child: Column(
