@@ -99,16 +99,15 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
               onPressed: () {
                 Get.to(() => AddKitPage());
               },
-              color: theme.colorScheme.colorBackgroundButton,
+              color: theme.colorScheme.colorPrimary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(4),
               ),
               height: 40,
               child: Text(
                 "Add Kit",
-                style: TextStyle(
-                  color: ThemeColors.white,
-                  fontSize: ThemeColors.textSizeSmall,
+                style: CommonTextStyle.titleSmall.copyWith(
+                  color: theme.colorScheme.colorTextInverse,
                 ),
               ),
             ),
