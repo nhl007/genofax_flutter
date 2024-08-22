@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 import '../model/nutrition_page_response.dart';
 import '../theme/style.dart';
@@ -17,6 +19,7 @@ class FoodItemVerticalWidget extends StatefulWidget {
 class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
         bottom: ThemeColors.marginExtraSmall,
@@ -26,9 +29,9 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
         vertical: ThemeColors.marginSmall,
       ),
       decoration: BoxDecoration(
-        color: ThemeColors.colorCardBackground,
+        color: theme.colorScheme.colorBackgroundSecondary,
         border: Border.all(
-          color: ThemeColors.colorAverage,
+          color: theme.colorScheme.colorTextFocus,
           width: 0.5,
         ),
         borderRadius: BorderRadius.circular(
@@ -54,10 +57,8 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
                       ),
                     ),
                   ),
-                  placeholder: (context, url) =>
-                      Image.asset("assets/images/image_placeholder.png"),
-                  errorWidget: (context, url, error) =>
-                      Image.asset("assets/images/image_placeholder.png"),
+                  placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
+                  errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
                 ),
               ),
               SizedBox(
@@ -69,19 +70,14 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
                   children: [
                     Text(
                       widget.food.name,
-                      style: textStyleSmall.copyWith(
-                        color: ThemeColors.colorSecondary,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleSmall,
                     ),
                     Html(
                       shrinkWrap: true,
                       data: widget.food.description,
                       style: {
-                        "body": htmlTextStyle.copyWith(
-                          fontSize: FontSize(
-                            ThemeColors.textSizeSmall,
-                          ),
+                        "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextBody,
                         ),
                       },
                     )
