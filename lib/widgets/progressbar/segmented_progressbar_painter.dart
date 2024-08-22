@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
 
 import '../../theme/style.dart';
 
@@ -33,22 +34,16 @@ class SegmentedProgressBarPainter extends CustomPainter {
     double segment2Width = (segment2End - segment1End) / 100 * size.width;
     double segment3Width = (100 - segment2End) / 100 * size.width;
 
-    canvas.drawRect(
-        Rect.fromLTWH(0, 0, segment1Width, segmentHeight), segmentPaint1);
-    canvas.drawRect(
-        Rect.fromLTWH(segment1Width, 0, segment2Width, segmentHeight),
-        segmentPaint2);
-    canvas.drawRect(
-        Rect.fromLTWH(
-            segment1Width + segment2Width, 0, segment3Width, segmentHeight),
-        segmentPaint3);
+    canvas.drawRect(Rect.fromLTWH(0, 0, segment1Width, segmentHeight), segmentPaint1);
+    canvas.drawRect(Rect.fromLTWH(segment1Width, 0, segment2Width, segmentHeight), segmentPaint2);
+    canvas.drawRect(Rect.fromLTWH(segment1Width + segment2Width, 0, segment3Width, segmentHeight), segmentPaint3);
 
     // Draw the labels
     final label1Painter = TextPainter(
       text: TextSpan(
         text: label1,
-        style: textStyleExtraSmall.copyWith(
-          color: ThemeColors.white,
+        style: CommonTextStyle.bodySmall.copyWith(
+          color: Colors.white,
           fontWeight: FontWeight.w400,
         ),
       ),
@@ -63,8 +58,8 @@ class SegmentedProgressBarPainter extends CustomPainter {
     final label2Painter = TextPainter(
       text: TextSpan(
         text: label2,
-        style: textStyleExtraSmall.copyWith(
-          color: ThemeColors.colorTextPrimary,
+        style: CommonTextStyle.bodySmall.copyWith(
+          color: Colors.black,
           fontWeight: FontWeight.w400,
         ),
       ),
@@ -72,14 +67,13 @@ class SegmentedProgressBarPainter extends CustomPainter {
       textDirection: TextDirection.ltr,
     );
     label2Painter.layout();
-    label2Painter.paint(canvas,
-        Offset(segment1Width + (segment2Width - label2Painter.width) / 2, 0));
+    label2Painter.paint(canvas, Offset(segment1Width + (segment2Width - label2Painter.width) / 2, 0));
 
     final label3Painter = TextPainter(
       text: TextSpan(
         text: label3,
-        style: textStyleExtraSmall.copyWith(
-          color: ThemeColors.white,
+        style: CommonTextStyle.bodySmall.copyWith(
+          color: Colors.white,
           fontWeight: FontWeight.w400,
         ),
       ),

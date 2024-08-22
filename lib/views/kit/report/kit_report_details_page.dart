@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/others/reference_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -20,14 +22,12 @@ class ReportDetailsPage extends StatefulWidget {
 class _ReportDetailsPageState extends State<ReportDetailsPage> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Score Details",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -37,7 +37,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -60,9 +60,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                       CustomCard(
                         child: Text(
                           widget.reportItem.name!,
-                          style: textStyleRegular.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: theme.textTheme.titleMedium,
                         ),
                       ),
                       SizedBox(
@@ -84,6 +82,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                       ),
                       CustomCard(
                         backgroundColor: _getColor(
+                          theme.colorScheme,
                           widget.reportItem.position!,
                           widget.reportItem.lowMax!,
                           widget.reportItem.averageMax!,
@@ -109,9 +108,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           children: [
                             Text(
                               "Insight and Recommendation",
-                              style: textStyleRegular.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                              style: theme.textTheme.titleMedium,
                             ),
                             SizedBox(
                               height: ThemeColors.marginExtraSmall,
@@ -119,11 +116,8 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                             Html(
                               data: widget.reportItem.insights ?? "",
                               style: {
-                                "body": htmlTextStyle.copyWith(
-                                  fontSize: FontSize(
-                                    ThemeColors.textSizeSmall,
-                                  ),
-                                  color: ThemeColors.colorTextPrimary,
+                                "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                                  color: theme.colorScheme.colorTextBody,
                                 ),
                               },
                             ),
@@ -139,9 +133,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           children: [
                             Text(
                               "Interpretation",
-                              style: textStyleRegular.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                              style: theme.textTheme.titleMedium,
                             ),
                             SizedBox(
                               height: ThemeColors.marginExtraSmall,
@@ -149,11 +141,8 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                             Html(
                               data: widget.reportItem.interpretation ?? "",
                               style: {
-                                "body": htmlTextStyle.copyWith(
-                                  fontSize: FontSize(
-                                    ThemeColors.textSizeSmall,
-                                  ),
-                                  color: ThemeColors.colorTextPrimary,
+                                "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                                  color: theme.colorScheme.colorTextBody,
                                 ),
                               },
                             ),
@@ -169,25 +158,21 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           children: [
                             Text(
                               "Score Distribution",
-                              style: textStyleRegular.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                              style: theme.textTheme.titleMedium,
                             ),
                             SizedBox(
                               height: ThemeColors.marginExtraSmall,
                             ),
                             Text(
                               "Approximately ${widget.reportItem.lowPopText}% of our clients are in the Suboptimal range, ${widget.reportItem.avgPopText}% are in the Normal range, and the remaining ${widget.reportItem.highPopText}% are in the Ideal range.",
-                              style: textStyleSmall,
+                              style: theme.textTheme.bodyMedium,
                             ),
                             SizedBox(
                               height: ThemeColors.marginSmall,
                             ),
                             Text(
                               "Score Ranges",
-                              style: textStyleSmall.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                              style: theme.textTheme.titleSmall,
                             ),
                             SizedBox(
                               height: ThemeColors.marginSmall,
@@ -197,7 +182,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               children: [
                                 Container(
                                   width: 5,
-                                  height: 50,
+                                  height: 70,
                                   color: !widget.reportItem.isReversed! ? ThemeColors.colorDanger : ThemeColors.colorExcellent,
                                 ),
                                 SizedBox(
@@ -209,15 +194,13 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                     children: [
                                       Text(
                                         "${widget.reportItem.firstLabel}: ${widget.reportItem.minValue!.toInt()} - ${widget.reportItem.lowMax!.toInt()}",
-                                        style: textStyleExtraSmall.copyWith(
+                                        style: CommonTextStyle.bodySmall.copyWith(
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                       Text(
                                         "Nearly ${widget.reportItem.lowPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                        style: textStyleExtraSmall.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                        ),
+                                        style: theme.textTheme.bodySmall,
                                       ),
                                     ],
                                   ),
@@ -232,7 +215,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               children: [
                                 Container(
                                   width: 5,
-                                  height: 50,
+                                  height: 70,
                                   color: ThemeColors.colorLow,
                                 ),
                                 SizedBox(
@@ -244,13 +227,13 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                     children: [
                                       Text(
                                         "${widget.reportItem.secondLabel}: ${widget.reportItem.lowMax!.toInt() + 1} - ${widget.reportItem.averageMax!.toInt()}",
-                                        style: textStyleExtraSmall.copyWith(fontWeight: FontWeight.w700),
+                                        style: CommonTextStyle.bodySmall.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                       ),
                                       Text(
                                         "Nearly ${widget.reportItem.avgPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                        style: textStyleExtraSmall.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                        ),
+                                        style: theme.textTheme.bodySmall,
                                       ),
                                     ],
                                   ),
@@ -265,7 +248,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               children: [
                                 Container(
                                   width: 5,
-                                  height: 50,
+                                  height: 70,
                                   color: !widget.reportItem.isReversed! ? ThemeColors.colorExcellent : ThemeColors.colorDanger,
                                 ),
                                 SizedBox(
@@ -277,15 +260,13 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                     children: [
                                       Text(
                                         "${widget.reportItem.thirdLabel}: ${widget.reportItem.averageMax!.toInt() + 1} - ${widget.reportItem.maxValue!.toInt()}",
-                                        style: textStyleExtraSmall.copyWith(
+                                        style: CommonTextStyle.bodySmall.copyWith(
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                       Text(
                                         "Nearly ${widget.reportItem.highPopText!}% of our individuals belong to this range including both Healthy and Un-Healthy individuals",
-                                        style: textStyleExtraSmall.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                        ),
+                                        style: theme.textTheme.bodySmall,
                                       ),
                                     ],
                                   ),
@@ -314,28 +295,28 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
   }
 
   _referenceCard() {
+    final colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: () {
         Get.to(() => const ReferencePage());
       },
       child: CustomCard(
-        backgroundColor: ThemeColors.colorTagBackground,
-        borderColor: ThemeColors.colorSecondary,
+        backgroundColor: colorScheme.colorBackgroundButton,
+        borderColor: colorScheme.colorTertiary,
         child: Row(
           children: [
             Expanded(
               child: Text(
                 "Reference",
-                style: textStyleRegular.copyWith(
-                  color: ThemeColors.colorAccent,
-                  fontWeight: FontWeight.bold,
+                style: CommonTextStyle.titleMedium.copyWith(
+                  color: colorScheme.colorHighlight,
                 ),
               ),
             ),
             Icon(
               Icons.arrow_forward_ios,
               size: 16,
-              color: ThemeColors.colorAccent,
+              color: colorScheme.colorHighlight,
             )
           ],
         ),
@@ -343,23 +324,23 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
     );
   }
 
-  Color _getColor(num position, num lowMax, num averageMax) {
+  Color _getColor(ColorScheme colorScheme, num position, num lowMax, num averageMax) {
     if (position <= lowMax) {
-      return !widget.reportItem.isReversed! ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
+      return !widget.reportItem.isReversed! ? colorScheme.colorWarning : colorScheme.colorFocus;
     } else if (lowMax < position && position <= averageMax) {
-      return ThemeColors.colorSafe;
+      return colorScheme.colorBackgroundFocus;
     } else {
-      return !widget.reportItem.isReversed! ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
+      return !widget.reportItem.isReversed! ? colorScheme.colorFocus : colorScheme.colorWarning;
     }
   }
 
   Color _getTextColor(num position, num lowMax, num averageMax) {
     if (position <= lowMax) {
-      return ThemeColors.white;
+      return Colors.white;
     } else if (lowMax < position && position <= averageMax) {
-      return ThemeColors.colorTextPrimary;
+      return Colors.black;
     } else {
-      return ThemeColors.white;
+      return Colors.white;
     }
   }
 }
