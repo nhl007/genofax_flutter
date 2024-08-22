@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
@@ -13,6 +15,7 @@ class BacterialFunctionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
         bottom: ThemeColors.marginRegular,
@@ -23,8 +26,8 @@ class BacterialFunctionWidget extends StatelessWidget {
           children: [
             Text(
               "$serialNo",
-              style: textStyleSmall.copyWith(
-                fontWeight: FontWeight.w400,
+              style: CommonTextStyle.bodyMedium.copyWith(
+                color: theme.colorScheme.colorTextBody,
               ),
             ),
             SizedBox(
@@ -35,8 +38,9 @@ class BacterialFunctionWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    bacterialFunction.name ?? "",
-                    style: textStyleSmall.copyWith(
+                    bacterialFunction.name,
+                    style: CommonTextStyle.bodyMedium.copyWith(
+                      color: theme.colorScheme.colorTextBody,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -53,11 +57,13 @@ class BacterialFunctionWidget extends StatelessWidget {
                           margin: const EdgeInsets.only(
                             right: 2,
                           ),
-                          color: ThemeColors.colorPercentile,
+                          color: theme.colorScheme.colorHighlight,
                           child: Text(
                             "${bacterialFunction.score}",
                             textAlign: TextAlign.center,
-                            style: textStyleSmall,
+                            style: CommonTextStyle.bodyMedium.copyWith(
+                              color: theme.colorScheme.colorTextInverse,
+                            ),
                           ),
                         ),
                       ),
@@ -69,11 +75,13 @@ class BacterialFunctionWidget extends StatelessWidget {
                           margin: const EdgeInsets.symmetric(
                             horizontal: 2,
                           ),
-                          color: ThemeColors.colorPopulationMean,
+                          color: theme.colorScheme.secondary,
                           child: Text(
                             "${bacterialFunction.populationMean}",
                             textAlign: TextAlign.center,
-                            style: textStyleSmall,
+                            style: CommonTextStyle.bodyMedium.copyWith(
+                              color: theme.colorScheme.colorTextInverse,
+                            ),
                           ),
                         ),
                       ),
@@ -85,11 +93,11 @@ class BacterialFunctionWidget extends StatelessWidget {
                           margin: const EdgeInsets.only(
                             left: 2,
                           ),
-                          color: ThemeColors.colorStatus,
+                          color: theme.colorScheme.colorBackgroundDisabled,
                           child: Text(
-                            "${bacterialFunction.group}",
+                            bacterialFunction.group,
                             textAlign: TextAlign.center,
-                            style: textStyleSmall,
+                            style: theme.textTheme.bodyMedium,
                           ),
                         ),
                       ),
@@ -99,8 +107,8 @@ class BacterialFunctionWidget extends StatelessWidget {
                     height: ThemeColors.marginSmall,
                   ),
                   Text(
-                    bacterialFunction.description!.removeNewlinesAndExtraSpaces(),
-                    style: textStyleSmall,
+                    bacterialFunction.description.removeNewlinesAndExtraSpaces(),
+                    style: theme.textTheme.bodyMedium,
                   )
                 ],
               ),

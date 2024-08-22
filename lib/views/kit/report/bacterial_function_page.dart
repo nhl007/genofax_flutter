@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/bacterial_function_widget.dart';
 import 'package:get/get.dart';
 
@@ -25,14 +27,12 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Bacterial Function",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -42,7 +42,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -79,23 +79,21 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
   }
 
   Widget _headingCard() {
+    final textTheme = Theme.of(context).textTheme;
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Your Gut Bacterial Community",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-              color: ThemeColors.colorMenuBackground,
-            ),
+            style: textTheme.titleMedium,
           ),
           SizedBox(
             height: ThemeColors.marginExtraSmall,
           ),
           Text(
             "A phylum is a higher-level taxonomic group which contains one or more bacterial genera. Here we list the top five most abundant bacterial phyla. Your status — High, Low or Average — indicates your ranges compared to the Genofax’s database.",
-            style: textStyleSmall,
+            style: textTheme.bodyMedium,
           ),
         ],
       ),
@@ -103,28 +101,25 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
   }
 
   Widget _abundantBacterialCard() {
+    final theme = Theme.of(context);
     return GetX<KitController>(builder: (controller) {
       return CustomCard(
         child: Column(
           children: [
             Text(
               "YOUR TOP 5 MOST ABUNDANT BACTERIAL PHYLA",
-              style: textStyleRegular.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: theme.textTheme.titleMedium,
             ),
             SizedBox(
               height: ThemeColors.marginSmall,
             ),
             CustomCard(
-              backgroundColor: ThemeColors.colorTagBackground,
+              backgroundColor: theme.colorScheme.colorBackgroundButton,
               child: Html(
                 data: kitController.healthScoreItem.isEmpty ? "" : kitController.healthScoreItem.first.highPhylumStatus,
                 style: {
-                  "body": htmlTextStyle.copyWith(
-                    fontSize: FontSize(
-                      ThemeColors.textSizeSmall,
-                    ),
+                  "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                    color: theme.colorScheme.colorTextBody,
                   ),
                 },
               ),
@@ -133,14 +128,12 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
               height: ThemeColors.marginMedium,
             ),
             CustomCard(
-              backgroundColor: ThemeColors.colorTagBackground,
+              backgroundColor: theme.colorScheme.colorBackgroundButton,
               child: Html(
                 data: kitController.healthScoreItem.isEmpty ? "" : kitController.healthScoreItem.first.lowPhylumStatus,
                 style: {
-                  "body": htmlTextStyle.copyWith(
-                    fontSize: FontSize(
-                      ThemeColors.textSizeSmall,
-                    ),
+                  "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                    color: theme.colorScheme.colorTextBody,
                   ),
                 },
               ),
@@ -152,31 +145,25 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
   }
 
   Widget _bacterialLegends() {
+    final colorScheme = Theme.of(context).colorScheme;
     return Column(
       children: [
         _legendItem(
-          color: ThemeColors.colorPhylum,
-          label: "Phylum",
-        ),
-        SizedBox(
-          height: ThemeColors.marginSmall,
-        ),
-        _legendItem(
-          color: ThemeColors.colorPercentile,
+          color: colorScheme.colorHighlight,
           label: "Percentile",
         ),
         SizedBox(
           height: ThemeColors.marginSmall,
         ),
         _legendItem(
-          color: ThemeColors.colorPopulationMean,
+          color: colorScheme.colorSecondary,
           label: "Population mean",
         ),
         SizedBox(
           height: ThemeColors.marginSmall,
         ),
         _legendItem(
-          color: ThemeColors.colorStatus,
+          color: colorScheme.colorBackgroundDisabled,
           label: "Status",
         ),
       ],
@@ -206,7 +193,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
         ),
         Text(
           label,
-          style: textStyleSmall,
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
       ],
     );
