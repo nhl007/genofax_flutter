@@ -12,6 +12,7 @@ class InputField extends StatefulWidget {
   final bool isPhone;
   final ValueChanged<String>? onTextChanged;
   final bool isEnabled;
+  final Color? borderColor;
 
   const InputField({
     Key? key,
@@ -22,6 +23,7 @@ class InputField extends StatefulWidget {
     this.isPhone = false,
     this.isEnabled = true,
     this.onTextChanged,
+    this.borderColor,
   }) : super(key: key);
 
   @override
@@ -69,7 +71,7 @@ class _InputFieldState extends State<InputField> {
               ThemeColors.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: theme.colorScheme.colorTertiary,
+              color: widget.borderColor ?? theme.colorScheme.colorTertiary,
               width: 0.5,
             ),
             color: widget.isEnabled ? theme.colorScheme.colorTextInverse : theme.colorScheme.colorBackgroundDisabled,

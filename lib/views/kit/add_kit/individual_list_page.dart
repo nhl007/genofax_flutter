@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/individual_item_widget.dart';
 import 'package:get/get.dart';
 
 import '../../../controller/kit_controller.dart';
+import '../../../theme/text_theme.dart';
 import '../../../widgets/input_field.dart';
 import '../../others/contact_us_page.dart';
 
@@ -28,14 +30,12 @@ class _IndividualListPageState extends State<IndividualListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Add Member",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -45,7 +45,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -64,10 +64,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
               ),
               Text(
                 "Family Members",
-                style: textStyleSubHeading.copyWith(
-                  color: ThemeColors.colorMenuBackground,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: theme.textTheme.headlineLarge,
               ),
               SizedBox(
                 height: ThemeColors.marginRegular,
@@ -82,7 +79,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                         individual: null,
                       );
                     },
-                    color: ThemeColors.colorMenuBackground,
+                    color: theme.colorScheme.colorPrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
                         ThemeColors.cornerRadiusRegular,
@@ -92,9 +89,8 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     height: 40,
                     child: Text(
                       "Add Member",
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: ThemeColors.white,
+                      style: CommonTextStyle.titleSmall.copyWith(
+                        color: theme.colorScheme.colorTextInverse,
                       ),
                     ),
                   ),
@@ -114,8 +110,8 @@ class _IndividualListPageState extends State<IndividualListPage> {
                             width: MediaQuery.of(context).size.width,
                             child: Center(
                               child: CircularProgressIndicator(
-                                color: ThemeColors.colorPrimary,
-                                backgroundColor: Colors.white,
+                                strokeWidth: 3,
+                                color: theme.colorScheme.colorTextInverse,
                               ),
                             ),
                           )
@@ -129,8 +125,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                                 individual: controller.individualList[index],
                                 onClicked: () {
                                   showAddIndividualDialog(
-                                    individual:
-                                        controller.individualList[index],
+                                    individual: controller.individualList[index],
                                   );
                                 },
                               );
@@ -155,6 +150,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
   }
 
   Future showAddIndividualDialog({Individual? individual}) async {
+    final theme = Theme.of(context);
     if (individual != null) {
       _nameController.text = individual.name;
       selectedRelation = individual.relation.capitalize;
@@ -171,9 +167,13 @@ class _IndividualListPageState extends State<IndividualListPage> {
               ThemeColors.marginMedium,
             ),
             decoration: BoxDecoration(
-              color: ThemeColors.colorBackground,
+              color: theme.colorScheme.colorTextInverse,
               borderRadius: BorderRadius.circular(
                 ThemeColors.cornerRadiusRegular,
+              ),
+              border: Border.all(
+                color: theme.colorScheme.colorHighlight,
+                width: 0.5,
               ),
             ),
             child: Column(
@@ -184,11 +184,9 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        individual == null
-                            ? "Add Family Member"
-                            : "Update Family Member",
-                        style: textStyleRegular.copyWith(
-                          fontWeight: FontWeight.w700,
+                        individual == null ? "Add Family Member" : "Update Family Member",
+                        style: CommonTextStyle.titleMedium.copyWith(
+                          color: theme.colorScheme.colorPrimary,
                         ),
                       ),
                     ),
@@ -213,6 +211,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   textEditingController: _nameController,
                   isPassword: false,
                   isEnabled: true,
+                  borderColor: theme.colorScheme.colorHighlight,
                 ),
                 SizedBox(
                   height: ThemeColors.marginRegular,
@@ -222,7 +221,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   padding: const EdgeInsets.only(left: 2),
                   child: Text(
                     "Relation",
-                    style: textStyleSmall,
+                    style: theme.textTheme.titleSmall,
                   ),
                 ),
                 SizedBox(
@@ -231,14 +230,14 @@ class _IndividualListPageState extends State<IndividualListPage> {
                 Container(
                   width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
-                    color: ThemeColors.colorTagBackground,
+                    color: theme.colorScheme.colorBackgroundSecondary,
                     borderRadius: BorderRadius.all(
                       Radius.circular(
                         ThemeColors.cornerRadiusRegular,
                       ),
                     ),
                     border: Border.all(
-                      color: ThemeColors.colorSecondary,
+                      color: theme.colorScheme.colorHighlight,
                       width: 0.5,
                     ),
                   ),
@@ -251,30 +250,26 @@ class _IndividualListPageState extends State<IndividualListPage> {
                       icon: Icon(
                         Icons.keyboard_arrow_down_outlined,
                         size: 25,
-                        color: ThemeColors.colorSecondary,
+                        color: theme.colorScheme.colorTertiary,
                       ),
-                      dropdownColor: ThemeColors.colorTagBackground,
+                      dropdownColor: theme.colorScheme.colorBackgroundSecondary,
                       underline: const SizedBox(),
                       isExpanded: true,
                       value: selectedRelation,
                       hint: Text(
                         "Select Relation",
-                        style: textStyleSmall,
+                        style: CommonTextStyle.bodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextDisabled,
+                        ),
                       ),
-                      items: [
-                        "Spouse",
-                        "Son",
-                        "Daughter",
-                        "Father",
-                        "Mother",
-                        "Brother",
-                        "Sister"
-                      ].map((relation) {
+                      items: ["Spouse", "Son", "Daughter", "Father", "Mother", "Brother", "Sister"].map((relation) {
                         return DropdownMenuItem(
                           value: relation,
                           child: Text(
                             relation,
-                            style: textStyleSmall,
+                            style: CommonTextStyle.bodyMedium.copyWith(
+                              color: theme.colorScheme.colorPrimary,
+                            ),
                           ),
                         );
                       }).toList(),
@@ -298,7 +293,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   highlightElevation: 0,
                   minWidth: 100,
                   height: 40,
-                  color: ThemeColors.colorMenuBackground,
+                  color: theme.colorScheme.colorPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       ThemeColors.cornerRadiusRegular,
@@ -314,20 +309,15 @@ class _IndividualListPageState extends State<IndividualListPage> {
                       setState(() {
                         _isLoading = true;
                         individual == null
-                            ? addFamilyMember(
-                                name: _nameController.text,
-                                relation: selectedRelation!)
-                            : updateFamilyMember(
-                                id: individual.id,
-                                name: _nameController.text,
-                                relation: selectedRelation!);
+                            ? addFamilyMember(name: _nameController.text, relation: selectedRelation!)
+                            : updateFamilyMember(id: individual.id, name: _nameController.text, relation: selectedRelation!);
                       });
                     }
                   },
                   child: Text(
                     "Save",
-                    style: textStyleSmall.copyWith(
-                      color: ThemeColors.white,
+                    style: CommonTextStyle.bodyMedium.copyWith(
+                      color: theme.colorScheme.colorTextInverse,
                     ),
                   ),
                 )
@@ -340,69 +330,34 @@ class _IndividualListPageState extends State<IndividualListPage> {
   }
 
   void addFamilyMember({required String name, required String relation}) async {
-    var response =
-        await KitRepository().storeIndividual(name: name, relation: relation);
+    var response = await KitRepository().storeIndividual(name: name, relation: relation);
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        context.showSnackBar(
-            title: "Success",
-            message: "Family member profile has been added",
-            isSuccess: true);
+        context.showSnackBar(title: "Success", message: "Family member profile has been added", isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
       setState(() {
         _isLoading = false;
-        formatErrorMessageAndShow(response.body);
       });
+      context.showSnackBar(title: "Error", message: response.getErrorMessage());
     }
   }
 
-  void updateFamilyMember(
-      {required int id, required String name, required String relation}) async {
-    var response = await KitRepository()
-        .updateIndividual(id: id, name: name, relation: relation);
+  void updateFamilyMember({required int id, required String name, required String relation}) async {
+    var response = await KitRepository().updateIndividual(id: id, name: name, relation: relation);
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
-        context.showSnackBar(
-            title: "Success",
-            message: "Family member profile has been updated",
-            isSuccess: true);
+        context.showSnackBar(title: "Success", message: "Family member profile has been updated", isSuccess: true);
         kitController.fetchIndividualList();
       });
     } else {
       setState(() {
         _isLoading = false;
-        formatErrorMessageAndShow(response.body);
       });
+      context.showSnackBar(title: "Error", message: response.getErrorMessage());
     }
-  }
-
-  void formatErrorMessageAndShow(String body) {
-    var responseBody = jsonDecode(body);
-    var message = "";
-    if (responseBody['message'] != null) {
-      message = responseBody['message'].toString();
-    } else {
-      var errorMessage = responseBody['data'];
-      try {
-        var errorMap = responseBody['data'] as Map<String, dynamic>;
-        errorMap.forEach((key, value) {
-          if (value is Iterable) {
-            for (var data in value) {
-              message += "$data\n";
-            }
-          } else {
-            message += "$value\n";
-          }
-        });
-        message = message.substring(0, message.length - 1);
-      } catch (e) {
-        message = errorMessage.toString();
-      }
-    }
-    context.showSnackBar(title: "Error", message: message);
   }
 }

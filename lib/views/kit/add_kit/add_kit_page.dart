@@ -213,7 +213,7 @@ class _AddKitPageState extends State<AddKitPage> {
                         widget.isScanning = true;
                       });
                     },
-                    color: theme.colorScheme.colorBackgroundFocus,
+                    color: theme.colorScheme.colorBackgroundTertiary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
                         ThemeColors.cornerRadiusRegular,
@@ -225,7 +225,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     child: Text(
                       "Scan Kit Code",
                       style: CommonTextStyle.titleSmall.copyWith(
-                        color: theme.colorScheme.colorTextInverse,
+                        color: theme.colorScheme.colorTextBody,
                       ),
                     ),
                   ),
