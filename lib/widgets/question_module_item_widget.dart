@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 import '../model/question_module_item.dart';
@@ -16,6 +17,7 @@ class QuestionModuleItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onClicked,
       child: Container(
@@ -33,13 +35,13 @@ class QuestionModuleItemWidget extends StatelessWidget {
                   children: [
                     Text(
                       questionModuleItem.name,
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: theme.colorScheme.colorPrimary,
                       ),
                     ),
                     Text(
                       questionModuleItem.details,
-                      style: textStyleExtraSmall,
+                      style: theme.textTheme.bodySmall,
                     )
                   ],
                 ),
@@ -51,15 +53,13 @@ class QuestionModuleItemWidget extends StatelessWidget {
                 width: 25,
                 height: 25,
                 decoration: BoxDecoration(
-                  color: ThemeColors.colorAverage,
+                  color: theme.colorScheme.colorSecondary,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  questionModuleItem.is_answered
-                      ? Icons.check
-                      : Icons.arrow_forward_ios,
+                  questionModuleItem.is_answered ? Icons.check : Icons.arrow_forward_ios,
                   size: 16,
-                  color: ThemeColors.white,
+                  color: theme.colorScheme.colorTextInverse,
                 ),
               )
             ],

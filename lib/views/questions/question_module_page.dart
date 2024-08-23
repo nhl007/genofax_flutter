@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/questionnaire_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/questions/questionnaire_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../theme/style.dart';
+import '../../theme/text_theme.dart';
 import '../../widgets/bullet_point_text.dart';
 import '../../widgets/question_module_item_widget.dart';
 
@@ -40,14 +42,12 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Questionnaires",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -57,7 +57,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -85,16 +85,14 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           children: [
                             Text(
                               "My Sampling Kits",
-                              style: textStyleRegular.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: theme.textTheme.titleMedium,
                             ),
                             SizedBox(
                               height: ThemeColors.marginSmall,
                             ),
                             Text(
                               "Track your Genofax kit and complete our tailored questionnaire for personalized health insights. Find kit details, status updates, and helpful FAQs all in one convenient place.",
-                              style: textStyleSmall,
+                              style: theme.textTheme.bodyMedium,
                             ),
                           ],
                         ),
@@ -112,24 +110,22 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           children: [
                             Text(
                               "Digestive Wellness Questionnaire",
-                              style: textStyleRegular.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: theme.textTheme.titleMedium,
                             ),
                             SizedBox(
                               height: ThemeColors.marginSmall,
                             ),
                             Text(
                               "Your personal and health data are important for us to provide you with a detailed personal Gut Status report. We employ cutting-edge data security protocols to guarantee that your data is safe with us.",
-                              style: textStyleSmall,
+                              style: theme.textTheme.bodyMedium,
                             ),
                             BulletPointText(
-                              textStyle: textStyleSmall,
+                              textStyle: theme.textTheme.bodyMedium,
                               text:
                                   'The more questions you answer, the more data we will get to make detailed personal recommendations for you',
                             ),
                             BulletPointText(
-                              textStyle: textStyleSmall,
+                              textStyle: theme.textTheme.bodyMedium,
                               text:
                                   'There are some questions we really need to know, these are marked with an asterisk (*).',
                             ),
@@ -217,7 +213,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                   ),
                                   Text(
                                     "Followup Module",
-                                    style: textStyleSubHeading,
+                                    style: theme.textTheme.titleMedium,
                                   ),
                                   SizedBox(
                                     height: ThemeColors.marginExtraSmall,
@@ -225,7 +221,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                   Container(
                                     width: 60,
                                     height: 1.5,
-                                    color: ThemeColors.colorSecondary,
+                                    color: theme.colorScheme.colorTertiary,
                                   ),
                                   SizedBox(
                                     height: ThemeColors.marginMedium,
@@ -280,16 +276,17 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
   }
 
   Widget _kitSelectionDropdown() {
+    final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: ThemeColors.colorTagBackground,
+        color: theme.colorScheme.colorBackgroundButton,
         borderRadius: BorderRadius.all(
           Radius.circular(
             ThemeColors.cornerRadiusRegular,
           ),
         ),
         border: Border.all(
-          color: ThemeColors.colorSecondary,
+          color: theme.colorScheme.colorTertiary,
           width: 0.5,
         ),
       ),
@@ -301,15 +298,17 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
           icon: Icon(
             Icons.keyboard_arrow_down_outlined,
             size: 25,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
-          dropdownColor: ThemeColors.colorTagBackground,
+          dropdownColor: theme.colorScheme.colorBackgroundButton,
           value: selectedKit,
           underline: const SizedBox(),
           isExpanded: true,
           hint: Text(
             dropDownHint,
-            style: textStyleSmall,
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: theme.colorScheme.colorPrimary,
+            ),
           ),
           items: kitList.map((kitItem) {
             return DropdownMenuItem(
@@ -318,7 +317,9 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                 "${kitItem.individual.name} (${DateFormat("MMM/y").format(
                   kitItem.userRegisteredAt!,
                 )})",
-                style: textStyleSmall,
+                style: CommonTextStyle.bodyMedium.copyWith(
+                  color: theme.colorScheme.colorPrimary,
+                ),
               ),
             );
           }).toList(),
