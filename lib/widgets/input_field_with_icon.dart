@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 import '../theme/style.dart';
 
@@ -24,6 +26,7 @@ class InputFieldWithIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -32,7 +35,7 @@ class InputFieldWithIcon extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 2),
                 child: Text(
                   title!,
-                  style: textStyleSmall,
+                  style: theme.textTheme.titleSmall,
                 ),
               )
             : Container(),
@@ -48,12 +51,12 @@ class InputFieldWithIcon extends StatelessWidget {
           height: 45,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: isEnabled ? ThemeColors.white : ThemeColors.colorDisabledBackground,
+            color: isEnabled ? theme.colorScheme.colorTextInverse : theme.colorScheme.colorBackgroundDisabled,
             borderRadius: BorderRadius.circular(
               ThemeColors.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: ThemeColors.colorSecondary,
+              color: theme.colorScheme.colorTertiary,
               width: 0.5,
             ),
           ),
@@ -66,14 +69,16 @@ class InputFieldWithIcon extends StatelessWidget {
                   readOnly: widget != null,
                   autofocus: false,
                   obscureText: isPassword,
-                  cursorColor: ThemeColors.colorTextPrimary,
+                  cursorColor: theme.colorScheme.colorTextBody,
                   controller: textEditingController,
                   keyboardType: isPhone ? TextInputType.number : TextInputType.text,
-                  style: textStyleSmall,
+                  style: theme.textTheme.bodyMedium,
                   decoration: InputDecoration(
                     hintText: hint,
                     border: InputBorder.none,
-                    hintStyle: hintTextStyle,
+                    hintStyle: CommonTextStyle.bodyMedium.copyWith(
+                      color: theme.colorScheme.colorTextDisabled,
+                    ),
                   ),
                 ),
               ),
