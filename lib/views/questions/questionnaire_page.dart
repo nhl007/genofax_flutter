@@ -606,7 +606,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   ),
                   child: Text(
                     "Reprinted with permission from the Rome Foundation; all rights reserved.",
-                    style: textStyleExtraSmall.copyWith(
+                    style: theme.textTheme.bodySmall?.copyWith(
                       fontStyle: FontStyle.italic,
                     ),
                     textAlign: TextAlign.center,
@@ -631,7 +631,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   ),
                   child: Text(
                     "Copyright (or ©) 2016 Rome Foundation, Inc. All Rights Reserved.",
-                    style: textStyleExtraSmall.copyWith(
+                    style: theme.textTheme.bodySmall?.copyWith(
                       fontStyle: FontStyle.italic,
                     ),
                     textAlign: TextAlign.center,
@@ -789,6 +789,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getNumberTypeInputField(QuestionItem questionItem) {
+    final theme = Theme.of(context);
     if (questionItem.answer != null) {
       answerEditingController.text = questionItem.answer!.answer;
     }
@@ -796,9 +797,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-          color: ThemeColors.white,
+          color: theme.colorScheme.colorTextInverse,
           border: Border.all(
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
             width: 0.1,
           )),
       child: Padding(
@@ -810,7 +811,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           keyboardType: TextInputType.number,
           obscureText: false,
           maxLines: 1,
-          style: textStyleSmall,
+          style: theme.textTheme.bodyMedium,
           controller: answerEditingController,
           onTap: () => answerEditingController.selection = TextSelection(
             baseOffset: 0,
@@ -1546,6 +1547,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getMultipleLineQuestion(QuestionItem questionItem) {
+    final theme = Theme.of(context);
     if (questionItem.answer != null && _multipleLineControllers.isEmpty) {
       var answerList = questionItem.answer!.answer.toString().split(";");
       for (var element in answerList) {
@@ -1576,9 +1578,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(
-                        color: ThemeColors.white,
+                        color: theme.colorScheme.colorTextInverse,
                         border: Border.all(
-                          color: ThemeColors.colorSecondary,
+                          color: theme.colorScheme.colorTertiary,
                           width: 0.1,
                         ),
                       ),
@@ -1589,7 +1591,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         child: TextField(
                           obscureText: false,
                           maxLines: 1,
-                          style: textStyleSmall,
+                          style: theme.textTheme.bodyMedium,
                           controller: controller,
                           decoration: const InputDecoration.collapsed(
                             hintText: "Type here",
@@ -1665,6 +1667,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getTableTypeInput(QuestionItem questionItem) {
+    final theme = Theme.of(context);
     final colHeadingList = <String>[];
     final rowHeadingList = <String>[];
 
@@ -1709,13 +1712,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         horizontalMargin: 0,
         columnSpacing: 0,
         headingRowColor: WidgetStateProperty.all<Color>(
-          ThemeColors.colorItemBackground,
+          theme.colorScheme.colorBackgroundTertiary,
         ),
         border: TableBorder.all(
           borderRadius: BorderRadius.circular(
             ThemeColors.cornerRadiusLarge,
           ),
-          color: ThemeColors.colorItemBackground,
+          color: theme.colorScheme.colorBackgroundDisabled,
         ),
         columns: [
           for (var header in colHeadingList)
@@ -1726,7 +1729,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
                 child: Text(
                   header,
-                  style: textStyleSmall,
+                  style: theme.textTheme.bodyMedium,
                 ),
               ),
             ),
@@ -1742,10 +1745,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   ),
                   width: double.infinity,
                   height: double.infinity,
-                  color: ThemeColors.colorCardBackground,
+                  color: theme.colorScheme.colorBackgroundTertiary,
                   child: Text(
                     rowHeadingList[rowIndex],
-                    style: textStyleSmall,
+                    style: theme.textTheme.bodyMedium,
                     maxLines: null,
                     overflow: TextOverflow.visible,
                   ),
@@ -1755,10 +1758,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 DataCell(
                   Center(
                     child: Checkbox(
-                      activeColor: ThemeColors.colorPrimary,
+                      activeColor: theme.colorScheme.colorTertiary,
                       value: tableAnswer[rowIndex][colIndex],
                       side: BorderSide(
-                        color: ThemeColors.colorTextPrimary,
+                        color: theme.colorScheme.colorTextDisabled,
                         width: 1.0,
                       ),
                       shape: questionItem.maxSelect == null
