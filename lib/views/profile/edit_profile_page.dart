@@ -323,7 +323,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     child: Text(
                       "Delete",
                       style: CommonTextStyle.bodyMedium.copyWith(
-                        color: theme.colorScheme.colorTextBody,
+                        color: Colors.white,
                       ),
                     ),
                   ),

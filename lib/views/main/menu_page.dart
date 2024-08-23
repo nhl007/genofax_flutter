@@ -199,7 +199,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Your Questionnaires",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorTextSubtitle,
+                color: Variables.hasKit ? theme.colorScheme.colorTextSubtitle : theme.colorScheme.colorTextDisabled,
               ),
             ),
           ),
@@ -215,7 +215,7 @@ class _MenuPageState extends State<MenuPage> {
             child: Text(
               "Download Your Report",
               style: CommonTextStyle.titleSmall.copyWith(
-                color: theme.colorScheme.colorTextSubtitle,
+                color: Variables.hasReport ? theme.colorScheme.colorTextSubtitle : theme.colorScheme.colorTextDisabled,
               ),
             ),
           ),
