@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/question_module_item.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/questions/questionnaire_page.dart';
 import 'package:get/get.dart';
 
@@ -44,6 +46,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       body: GetX<QuestionnaireController>(
         builder: (controller) {
@@ -51,7 +54,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
               questionnaireController.followupModuleList);
           return Padding(
             padding: EdgeInsets.all(
-              ThemeColors.marginExtraLarge,
+              ThemeColors.marginRegular,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -60,7 +63,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                 Icon(
                   Icons.check_circle,
                   size: 120,
-                  color: ThemeColors.colorSuccess,
+                  color: theme.colorScheme.colorSuccess,
                 ),
                 const SizedBox(
                   height: 50,
@@ -74,7 +77,8 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                       ),
                       TextSpan(
                         text: widget.finishedModule,
-                        style: textStyleSmall.copyWith(
+                        style: CommonTextStyle.bodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextBody,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -83,7 +87,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                             ". Please proceed to answering the remaining modules.",
                       )
                     ],
-                    style: textStyleSmall,
+                    style: theme.textTheme.bodyMedium,
                   ),
                 ),
                 const SizedBox(
@@ -103,16 +107,14 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                             ThemeColors.cornerRadiusRegular,
                           ),
                         ),
-                        color: ThemeColors.colorTagBackground,
+                        color: theme.colorScheme.colorBackgroundButton,
                         onPressed: () {
                           Navigator.of(context).pop({'isSubmitted': true});
                         },
                         child: Text(
                           "Back to Modules",
                           textAlign: TextAlign.center,
-                          style: textStyleSmall.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: theme.textTheme.titleSmall,
                         ),
                       ),
                     ),
@@ -149,13 +151,12 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                                   ));
                             }
                           },
-                          color: ThemeColors.colorMenuBackground,
+                          color: theme.colorScheme.colorPrimary,
                           child: Text(
                             "Go to Next Module",
                             textAlign: TextAlign.center,
-                            style: textStyleSmall.copyWith(
-                              color: ThemeColors.white,
-                              fontWeight: FontWeight.w700,
+                            style: CommonTextStyle.titleSmall.copyWith(
+                              color: theme.colorScheme.colorTextInverse,
                             ),
                           ),
                         ),
