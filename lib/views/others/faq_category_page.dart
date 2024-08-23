@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -9,14 +10,12 @@ class FaqCategoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "FAQ",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -26,7 +25,7 @@ class FaqCategoryPage extends StatelessWidget {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -51,16 +50,14 @@ class FaqCategoryPage extends StatelessWidget {
                   children: [
                     Text(
                       "Frequently Asked Questions",
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
                       height: ThemeColors.marginExtraSmall,
                     ),
                     Text(
                       "We’re dedicated to providing exceptional service and support. If you have questions, feedback, or need assistance, we’re here to help.",
-                      style: textStyleSmall,
+                      style: theme.textTheme.bodyMedium,
                     ),
                   ],
                 ),
@@ -69,6 +66,7 @@ class FaqCategoryPage extends StatelessWidget {
                 height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
+                theme.textTheme.titleSmall,
                 "Order & Registration",
                 "assets/icons/ic_order_registration.png",
                 () {
@@ -84,6 +82,7 @@ class FaqCategoryPage extends StatelessWidget {
                 height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
+                theme.textTheme.titleSmall,
                 "Sampling & Questionnaire",
                 "assets/icons/ic_sampling.png",
                 () {
@@ -99,6 +98,7 @@ class FaqCategoryPage extends StatelessWidget {
                 height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
+                theme.textTheme.titleSmall,
                 "Report & Results",
                 "assets/icons/ic_report_and_result.png",
                 () {
@@ -114,6 +114,7 @@ class FaqCategoryPage extends StatelessWidget {
                 height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
+                theme.textTheme.titleSmall,
                 "General Info",
                 "assets/icons/ic_general_info.png",
                 () {
@@ -132,7 +133,7 @@ class FaqCategoryPage extends StatelessWidget {
     );
   }
 
-  Widget _faqCardItem(String title, String image, VoidCallback onClick) {
+  Widget _faqCardItem(TextStyle? textStyle, String title, String image, VoidCallback onClick) {
     return GestureDetector(
       onTap: onClick,
       child: CustomCard(
@@ -142,9 +143,7 @@ class FaqCategoryPage extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: textStyleSmall.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: textStyle,
               ),
             ),
             Image.asset(
