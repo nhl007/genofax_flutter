@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/faq_item.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class FaqItemWidget extends StatefulWidget {
   FaqItem faqItem;
   bool isExpanded = false;
 
-  FaqItemWidget({Key? key, required this.faqItem, required this.isExpanded})
-      : super(key: key);
+  FaqItemWidget({Key? key, required this.faqItem, required this.isExpanded}) : super(key: key);
 
   @override
   State<FaqItemWidget> createState() => _FaqItemWidgetState();
@@ -18,10 +19,11 @@ class FaqItemWidget extends StatefulWidget {
 class _FaqItemWidgetState extends State<FaqItemWidget> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          ThemeColors.cornerRadiusLarge,
+          ThemeColors.cornerRadiusRegular,
         ),
       ),
       margin: EdgeInsets.only(
@@ -42,9 +44,21 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                 vertical: ThemeColors.marginSmall,
               ),
               decoration: BoxDecoration(
-                color: widget.isExpanded
-                    ? ThemeColors.colorHighlightBackground
-                    : ThemeColors.colorCardBackground,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(
+                    ThemeColors.cornerRadiusRegular,
+                  ),
+                  topRight: Radius.circular(
+                    ThemeColors.cornerRadiusRegular,
+                  ),
+                  bottomLeft: Radius.circular(
+                    widget.isExpanded ? 0 : ThemeColors.cornerRadiusRegular,
+                  ),
+                  bottomRight: Radius.circular(
+                    widget.isExpanded ? 0 : ThemeColors.cornerRadiusRegular,
+                  ),
+                ),
+                color: widget.isExpanded ? theme.colorScheme.colorBackgroundSecondary : theme.colorScheme.colorBackgroundHelp,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,13 +67,8 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                     child: Html(
                       data: widget.faqItem.title,
                       style: {
-                        "body": htmlTextStyle.copyWith(
-                          color: ThemeColors.colorTextPrimary,
-                          fontSize: FontSize(
-                            ThemeColors.textSizeSmall,
-                          ),
-                          lineHeight: const LineHeight(1.3),
-                          fontWeight: FontWeight.w400,
+                        "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextTitle,
                         ),
                       },
                     ),
@@ -68,9 +77,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                     width: ThemeColors.marginExtraSmall,
                   ),
                   Image.asset(
-                    widget.isExpanded
-                        ? "assets/icons/ic_faq_collapse.png"
-                        : "assets/icons/ic_faq_expand.png",
+                    widget.isExpanded ? "assets/icons/ic_faq_collapse.png" : "assets/icons/ic_faq_expand.png",
                     height: 20,
                     width: 20,
                   ),
@@ -84,7 +91,15 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
               vertical: ThemeColors.marginSmall,
             ),
             decoration: BoxDecoration(
-              color: ThemeColors.colorTagBackground,
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(
+                  ThemeColors.cornerRadiusRegular,
+                ),
+                bottomRight: Radius.circular(
+                  ThemeColors.cornerRadiusRegular,
+                ),
+              ),
+              color: theme.colorScheme.colorBackgroundButton,
             ),
             height: widget.isExpanded ? null : 0.0,
             child: AnimatedOpacity(
@@ -93,10 +108,8 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
               child: Html(
                 data: widget.faqItem.details,
                 style: {
-                  "body": htmlTextStyle.copyWith(
-                    fontSize: FontSize(
-                      ThemeColors.textSizeSmall,
-                    ),
+                  "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                    color: Theme.of(context).colorScheme.colorTextBody,
                   ),
                 },
                 onLinkTap: (url, _, __) {

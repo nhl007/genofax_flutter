@@ -196,9 +196,8 @@ class _LoginPageState extends State<LoginPage> {
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: Theme.of(context).canvasColor,
                         strokeWidth: 3,
-                        color: Theme.of(context).primaryColor,
+                        color: Theme.of(context).colorScheme.colorPrimary,
                       ),
                     )
                   : Text(

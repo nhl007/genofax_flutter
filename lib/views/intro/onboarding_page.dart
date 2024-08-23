@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
@@ -125,12 +126,11 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   ),
                 ),
                 minWidth: 150,
-                color: ThemeColors.colorMenuBackground,
+                color: Theme.of(context).colorScheme.colorPrimary,
                 child: Text(
                   "Shop Now",
-                  style: textStyleSmall.copyWith(
-                    color: ThemeColors.white,
-                    fontWeight: FontWeight.w700,
+                  style: CommonTextStyle.titleSmall.copyWith(
+                    color: Theme.of(context).colorScheme.colorTextInverse,
                   ),
                 ),
               ),
