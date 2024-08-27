@@ -165,7 +165,7 @@ class _HomePageState extends State<HomePage> {
               radius: Radius.circular(
                 ThemeColors.cornerRadiusRegular,
               ),
-              thumbColor: ThemeColors.colorSecondary,
+              thumbColor: Theme.of(context).colorScheme.colorTertiary,
               controller: _scrollController,
               thumbVisibility: true,
               scrollbarOrientation: ScrollbarOrientation.bottom,
@@ -194,7 +194,8 @@ class _HomePageState extends State<HomePage> {
               height: context.height * 0.7,
               child: Center(
                 child: CircularProgressIndicator(
-                  color: ThemeColors.colorPrimary,
+                  color: Theme.of(context).colorScheme.colorPrimary,
+                  strokeWidth: 3,
                 ),
               ),
             );
