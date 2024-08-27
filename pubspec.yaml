@@ -37,7 +37,7 @@ dependencies:
   firebase_crashlytics: ^4.0.1
   firebase_messaging: ^15.0.1
   share_plus: ^7.0.2
-  flutter_local_notifications: ^15.0.0
+  flutter_local_notifications: ^17.2.2
   path_provider: ^2.0.15
   flutter_otp_text_field: ^1.1.1
   flutter_native_timezone: ^2.0.0
