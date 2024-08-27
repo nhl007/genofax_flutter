@@ -10,6 +10,7 @@ import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/kit/add_kit/add_kit_page.dart';
 import 'package:genofax_flutter/views/others/contact_us_page.dart';
 import 'package:genofax_flutter/views/others/faq_category_page.dart';
+import 'package:genofax_flutter/views/settings/settings_page.dart';
 import 'package:genofax_flutter/views/profile/edit_profile_page.dart';
 import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -33,7 +34,6 @@ class MenuPage extends StatefulWidget {
 class _MenuPageState extends State<MenuPage> {
   var navigationController = Get.put(NavigationController());
   var authController = Get.put(AuthController());
-  final ThemeController themeController = Get.find<ThemeController>();
 
   @override
   void initState() {
@@ -50,6 +50,18 @@ class _MenuPageState extends State<MenuPage> {
           "More",
           style: theme.textTheme.displayMedium,
         ),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Get.to(() => const SettingsPage());
+            },
+            icon: Icon(
+              Icons.settings_outlined,
+              color: theme.colorScheme.colorPrimary,
+            ),
+            tooltip: "Settings",
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
@@ -63,28 +75,6 @@ class _MenuPageState extends State<MenuPage> {
               height: ThemeColors.marginRegular,
             ),
             _userInfoSectionCard(),
-            SizedBox(
-              height: ThemeColors.marginRegular,
-            ),
-            CustomCard(
-              child: Row(
-                children: [
-                  Text(
-                    "Dark Mode",
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const Spacer(),
-                  Obx(
-                    () => Switch(
-                      value: themeController.currentTheme == ThemeMode.dark,
-                      onChanged: (value) {
-                        themeController.changeThemeMode(value);
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
             SizedBox(
               height: ThemeColors.marginRegular,
             ),

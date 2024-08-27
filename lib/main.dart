@@ -30,16 +30,11 @@ void main() async {
     await Firebase.initializeApp();
   }
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  if (!kDebugMode) {
-    //for firebase crashlytics
-    FlutterError.onError = (errorDetails) {
-      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-    };
-    PlatformDispatcher.instance.onError = (error, stack) {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-      return true;
-    };
-  }
+
+  // Load theme mode
+  final ThemeController themeController = Get.put(ThemeController());
+  await themeController.loadThemeMode();
+
   runApp(MyApp());
   Variables.sharedPreferences = await SharedPreferences.getInstance();
 }
@@ -57,7 +52,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: lightTheme,
         darkTheme: darkTheme,
-        themeMode: themeController.currentTheme,
+        themeMode: themeController.themeMode.value,
         home: const SplashScreen(),
       ),
     );

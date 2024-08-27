@@ -11,6 +11,7 @@ class Constants {
 
   // Shared pref
   static const KEY_AUTH_TOKEN = "auth_token";
+  static const KEY_THEME_MODE = "theme_mode";
 
   // Menu
   static const String delete = 'Delete Account';
