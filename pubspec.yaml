@@ -20,7 +20,7 @@ dependencies:
   get: ^4.6.5
   shared_preferences: ^2.0.15
   shimmer: ^2.0.0
-  carousel_slider: ^4.0.0
+  carousel_slider: ^5.0.0
   webview_flutter: ^3.0.4
   mobile_scanner: ^2.0.0
   syncfusion_flutter_gauges: ^20.3.52
@@ -41,6 +41,7 @@ dependencies:
   path_provider: ^2.0.15
   flutter_otp_text_field: ^1.1.1
   flutter_native_timezone: ^2.0.0
+  win32: ^5.5.4
 
 dev_dependencies:
   flutter_test:

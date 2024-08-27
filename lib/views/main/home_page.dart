@@ -311,11 +311,21 @@ class _HomePageState extends State<HomePage> {
                   style: theme.textTheme.titleMedium,
                 ),
               ),
-              Image.asset(
-                "assets/icons/ic_download.png",
-                height: 30,
-                width: 30,
-              ),
+              Container(
+                padding: EdgeInsets.all(
+                  ThemeColors.marginExtraSmall,
+                ),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.colorTextInverse,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Image.asset(
+                  "assets/icons/ic_download.png",
+                  height: 15,
+                  width: 15,
+                  color: theme.colorScheme.colorPrimary,
+                ),
+              )
             ],
           ),
         ),
@@ -324,8 +334,9 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _kitInfoCard() {
+    final theme = Theme.of(context);
     return CustomCard(
-      borderColor: Theme.of(context).colorScheme.tertiary,
+      borderColor: theme.colorScheme.tertiary,
       child: GetX<KitController>(builder: (controller) {
         return controller.kitList.isNotEmpty
             ? Row(
@@ -335,17 +346,29 @@ class _HomePageState extends State<HomePage> {
                       "${kitController.kitList.first.individual.name} (${DateFormat("MMM/y").format(
                         kitController.kitList.first.userRegisteredAt!,
                       )})",
-                      style: Theme.of(context).textTheme.displaySmall,
+                      style: theme.textTheme.displaySmall,
                     ),
                   ),
                   GestureDetector(
                     onTap: () {
                       navigationController.selectedNavigation.value = -1;
                     },
-                    child: Image.asset(
-                      "assets/icons/ic_recycle.png",
+                    child: Container(
                       width: 30,
                       height: 30,
+                      padding: EdgeInsets.all(
+                        ThemeColors.marginExtraSmall,
+                      ),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.colorTextInverse,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Image.asset(
+                        "assets/icons/ic_swap.png",
+                        height: 15,
+                        width: 15,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
                   ),
                 ],

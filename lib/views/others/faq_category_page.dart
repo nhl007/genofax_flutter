@@ -66,7 +66,7 @@ class FaqCategoryPage extends StatelessWidget {
                 height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
-                theme.textTheme.titleSmall,
+                theme,
                 "Order & Registration",
                 "assets/icons/ic_order_registration.png",
                 () {
@@ -82,7 +82,7 @@ class FaqCategoryPage extends StatelessWidget {
                 height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
-                theme.textTheme.titleSmall,
+                theme,
                 "Sampling & Questionnaire",
                 "assets/icons/ic_sampling.png",
                 () {
@@ -98,7 +98,7 @@ class FaqCategoryPage extends StatelessWidget {
                 height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
-                theme.textTheme.titleSmall,
+                theme,
                 "Report & Results",
                 "assets/icons/ic_report_and_result.png",
                 () {
@@ -114,7 +114,7 @@ class FaqCategoryPage extends StatelessWidget {
                 height: ThemeColors.marginRegular,
               ),
               _faqCardItem(
-                theme.textTheme.titleSmall,
+                theme,
                 "General Info",
                 "assets/icons/ic_general_info.png",
                 () {
@@ -133,7 +133,7 @@ class FaqCategoryPage extends StatelessWidget {
     );
   }
 
-  Widget _faqCardItem(TextStyle? textStyle, String title, String image, VoidCallback onClick) {
+  Widget _faqCardItem(ThemeData theme, String title, String image, VoidCallback onClick) {
     return GestureDetector(
       onTap: onClick,
       child: CustomCard(
@@ -143,13 +143,25 @@ class FaqCategoryPage extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: textStyle,
+                style: theme.textTheme.titleSmall,
               ),
             ),
-            Image.asset(
-              image,
+            Container(
               height: 30,
               width: 30,
+              padding: EdgeInsets.all(
+                ThemeColors.marginExtraSmall,
+              ),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.colorTextInverse,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Image.asset(
+                image,
+                height: 15,
+                width: 15,
+                color: theme.colorScheme.colorPrimary,
+              ),
             ),
           ],
         ),

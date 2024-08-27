@@ -31,20 +31,18 @@ class ContactUsCard extends StatelessWidget {
               ),
             ),
             Container(
+              padding: EdgeInsets.all(
+                ThemeColors.marginExtraSmall,
+              ),
               decoration: BoxDecoration(
                 color: colorScheme.colorTextInverse,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: Padding(
-                padding: EdgeInsets.all(
-                  ThemeColors.marginExtraSmall,
-                ),
-                child: Image.asset(
-                  "assets/icons/ic_contact_us.png",
-                  height: 15,
-                  width: 15,
-                  color: colorScheme.colorHelp,
-                ),
+              child: Image.asset(
+                "assets/icons/ic_contact_us.png",
+                height: 15,
+                width: 15,
+                color: colorScheme.colorHelp,
               ),
             )
           ],
