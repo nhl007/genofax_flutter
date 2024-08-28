@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/answer_item.dart';
 import 'package:genofax_flutter/model/question_item.dart';
 import 'package:genofax_flutter/model/question_module_item.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
@@ -107,7 +107,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -117,7 +117,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         height: MediaQuery.of(context).size.height,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginRegular,
+            horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
@@ -149,7 +149,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          height: ThemeColors.marginRegular,
+                          height: Dimens.marginRegular,
                         ),
                         CustomCard(
                           child: Column(
@@ -160,14 +160,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 style: theme.textTheme.titleMedium,
                               ),
                               SizedBox(
-                                height: ThemeColors.marginExtraSmall,
+                                height: Dimens.marginExtraSmall,
                               ),
                               Text(
                                 widget.questionModule.shortDetails,
                                 style: theme.textTheme.titleSmall,
                               ),
                               SizedBox(
-                                height: ThemeColors.marginExtraSmall,
+                                height: Dimens.marginExtraSmall,
                               ),
                               Text(
                                 widget.questionModule.details,
@@ -177,18 +177,18 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                           ),
                         ),
                         SizedBox(
-                          height: ThemeColors.marginRegular,
+                          height: Dimens.marginRegular,
                         ),
                         ProgressbarWithText(
                           percentage: (currentQuestionPos / totalQuestions) * 100,
                         ),
                         SizedBox(
-                          height: ThemeColors.marginRegular,
+                          height: Dimens.marginRegular,
                         ),
                         CustomCard(
                           padding: EdgeInsets.symmetric(
-                            horizontal: ThemeColors.marginSmall,
-                            vertical: ThemeColors.marginExtraSmall,
+                            horizontal: Dimens.marginSmall,
+                            vertical: Dimens.marginExtraSmall,
                           ),
                           backgroundColor: theme.colorScheme.colorBackgroundTertiary,
                           child: Text(
@@ -200,7 +200,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                           ),
                         ),
                         SizedBox(
-                          height: ThemeColors.marginRegular,
+                          height: Dimens.marginRegular,
                         ),
                         CustomCard(
                           child: Column(
@@ -228,7 +228,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               Visibility(
                                 visible: questionList[currentQuestionPos].optionalSubtitle != null,
                                 child: SizedBox(
-                                  height: ThemeColors.marginExtraSmall,
+                                  height: Dimens.marginExtraSmall,
                                 ),
                               ),
                               Visibility(
@@ -242,7 +242,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 ),
                               ),
                               SizedBox(
-                                height: ThemeColors.marginRegular,
+                                height: Dimens.marginRegular,
                               ),
                               _showOptionsOrInput(
                                 questionList[currentQuestionPos],
@@ -251,20 +251,20 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                           ),
                         ),
                         SizedBox(
-                          height: ThemeColors.marginRegular,
+                          height: Dimens.marginRegular,
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             Expanded(
                               child: MaterialButton(
-                                elevation: questionStack.isEmpty ? 0 : ThemeColors.cardElevationRegular,
+                                elevation: questionStack.isEmpty ? 0 : Dimens.cardElevationRegular,
                                 hoverElevation: 0,
                                 focusElevation: 0,
                                 highlightElevation: 0,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(
-                                    ThemeColors.cornerRadiusRegular,
+                                    Dimens.cornerRadiusRegular,
                                   ),
                                 ),
                                 color: questionStack.isEmpty
@@ -300,17 +300,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               ),
                             ),
                             SizedBox(
-                              width: ThemeColors.marginSmall,
+                              width: Dimens.marginSmall,
                             ),
                             Expanded(
                               child: MaterialButton(
-                                elevation: ThemeColors.cardElevationRegular,
+                                elevation: Dimens.cardElevationRegular,
                                 hoverElevation: 0,
                                 focusElevation: 0,
                                 highlightElevation: 0,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(
-                                    ThemeColors.cornerRadiusRegular,
+                                    Dimens.cornerRadiusRegular,
                                   ),
                                 ),
                                 onPressed: () {
@@ -592,7 +592,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         questionnaireController.questionnaireList[currentQuestionPos].type == "image"
                     : false,
                 child: SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
               ),
               Visibility(
@@ -602,7 +602,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     : false,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: ThemeColors.marginRegular,
+                    horizontal: Dimens.marginRegular,
                   ),
                   child: Text(
                     "Reprinted with permission from the Rome Foundation; all rights reserved.",
@@ -618,7 +618,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     ? questionnaireController.questionnaireList[currentQuestionPos].hasCopyright
                     : false,
                 child: SizedBox(
-                  height: ThemeColors.marginSmall,
+                  height: Dimens.marginSmall,
                 ),
               ),
               Visibility(
@@ -627,7 +627,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     : false,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: ThemeColors.marginRegular,
+                    horizontal: Dimens.marginRegular,
                   ),
                   child: Text(
                     "Copyright (or ©) 2016 Rome Foundation, Inc. All Rights Reserved.",
@@ -639,7 +639,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 ),
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
             ],
           ),
@@ -667,7 +667,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.all(
-            ThemeColors.marginSmall,
+            Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.colorTextInverse,
@@ -692,11 +692,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          height: ThemeColors.marginExtraSmall,
+          height: Dimens.marginExtraSmall,
         ),
         Container(
           padding: EdgeInsets.all(
-            ThemeColors.marginSmall,
+            Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.colorTextInverse,
@@ -721,12 +721,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          height: ThemeColors.marginExtraSmall,
+          height: Dimens.marginExtraSmall,
         ),
         Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.all(
-            ThemeColors.marginSmall,
+            Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.colorTextInverse,
@@ -763,8 +763,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(
-        horizontal: ThemeColors.marginMedium,
-        vertical: ThemeColors.marginSmall,
+        horizontal: Dimens.marginMedium,
+        vertical: Dimens.marginSmall,
       ),
       decoration: BoxDecoration(
         color: theme.colorScheme.colorTextInverse,
@@ -806,8 +806,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           )),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginMedium,
-          vertical: ThemeColors.marginSmall,
+          horizontal: Dimens.marginMedium,
+          vertical: Dimens.marginSmall,
         ),
         child: TextField(
           keyboardType: TextInputType.number,
@@ -857,8 +857,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginMedium,
-            vertical: ThemeColors.marginSmall,
+            horizontal: Dimens.marginMedium,
+            vertical: Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.colorTextInverse,
@@ -905,7 +905,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          height: ThemeColors.marginSmall,
+          height: Dimens.marginSmall,
         ),
         Visibility(
           visible: selectedItem?.extraInfo == "text box",
@@ -915,7 +915,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               color: theme.colorScheme.colorTextInverse,
               borderRadius: BorderRadius.all(
                 Radius.circular(
-                  ThemeColors.cornerRadiusRegular,
+                  Dimens.cornerRadiusRegular,
                 ),
               ),
               border: Border.all(
@@ -925,7 +925,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ),
             child: Padding(
               padding: EdgeInsets.all(
-                ThemeColors.marginSmall,
+                Dimens.marginSmall,
               ),
               child: TextField(
                 keyboardType: TextInputType.text,
@@ -988,20 +988,20 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          height: ThemeColors.marginSmall,
+          height: Dimens.marginSmall,
         ),
         Text(
           questionItem.document?.note ?? "",
           style: theme.textTheme.bodyMedium,
         ),
         SizedBox(
-          height: ThemeColors.marginSmall,
+          height: Dimens.marginSmall,
         ),
         Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginMedium,
-            vertical: ThemeColors.marginSmall,
+            horizontal: Dimens.marginMedium,
+            vertical: Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.colorTextInverse,
@@ -1063,8 +1063,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(
-        horizontal: ThemeColors.marginMedium,
-        vertical: ThemeColors.marginSmall,
+        horizontal: Dimens.marginMedium,
+        vertical: Dimens.marginSmall,
       ),
       decoration: BoxDecoration(
         color: theme.colorScheme.colorTextInverse,
@@ -1136,7 +1136,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
           child: Padding(
             padding: EdgeInsets.all(
-              ThemeColors.marginSmall,
+              Dimens.marginSmall,
             ),
             child: TextField(
               keyboardType: TextInputType.number,
@@ -1156,19 +1156,19 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          width: ThemeColors.marginExtraSmall,
+          width: Dimens.marginExtraSmall,
         ),
         Text(
           "Feet",
           style: theme.textTheme.bodyMedium,
         ),
         SizedBox(
-          width: ThemeColors.marginMedium,
+          width: Dimens.marginMedium,
         ),
         Container(
           width: 70,
           padding: EdgeInsets.all(
-            ThemeColors.marginSmall,
+            Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.colorTextInverse,
@@ -1194,7 +1194,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          width: ThemeColors.marginExtraSmall,
+          width: Dimens.marginExtraSmall,
         ),
         Text(
           "Inches",
@@ -1224,8 +1224,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Expanded(
           child: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: ThemeColors.marginMedium,
-              vertical: ThemeColors.marginSmall,
+              horizontal: Dimens.marginMedium,
+              vertical: Dimens.marginSmall,
             ),
             decoration: BoxDecoration(
               color: theme.colorScheme.colorTextInverse,
@@ -1249,13 +1249,13 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           ),
         ),
         SizedBox(
-          width: ThemeColors.marginExtraSmall,
+          width: Dimens.marginExtraSmall,
         ),
         Container(
           height: 41,
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginMedium,
-            vertical: ThemeColors.marginSmall,
+            horizontal: Dimens.marginMedium,
+            vertical: Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.colorTextInverse,
@@ -1314,8 +1314,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       ),
       child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginMedium,
-            vertical: ThemeColors.marginSmall,
+            horizontal: Dimens.marginMedium,
+            vertical: Dimens.marginSmall,
           ),
           child: Row(
             children: [
@@ -1572,7 +1572,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             final controller = entry.value;
             return Padding(
               padding: EdgeInsets.only(
-                bottom: ThemeColors.marginSmall,
+                bottom: Dimens.marginSmall,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -1588,7 +1588,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       ),
                       child: Padding(
                         padding: EdgeInsets.all(
-                          ThemeColors.marginSmall,
+                          Dimens.marginSmall,
                         ),
                         child: TextField(
                           obscureText: false,
@@ -1612,7 +1612,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       },
                       child: Padding(
                         padding: EdgeInsets.all(
-                          ThemeColors.marginExtraSmall,
+                          Dimens.marginExtraSmall,
                         ),
                         child: Image.asset(
                           "assets/icons/ic_remove_rounded.png",
@@ -1633,7 +1633,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       },
                       child: Padding(
                         padding: EdgeInsets.all(
-                          ThemeColors.marginExtraSmall,
+                          Dimens.marginExtraSmall,
                         ),
                         child: Image.asset(
                           "assets/icons/ic_faq_expand.png",
@@ -1718,7 +1718,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
         border: TableBorder.all(
           borderRadius: BorderRadius.circular(
-            ThemeColors.cornerRadiusLarge,
+            Dimens.cornerRadiusLarge,
           ),
           color: theme.colorScheme.colorBackgroundDisabled,
         ),
@@ -1727,7 +1727,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             DataColumn(
               label: Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: ThemeColors.marginMedium,
+                  horizontal: Dimens.marginMedium,
                 ),
                 child: Text(
                   header,
@@ -1743,7 +1743,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               DataCell(
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: ThemeColors.marginMedium,
+                    horizontal: Dimens.marginMedium,
                   ),
                   width: double.infinity,
                   height: double.infinity,

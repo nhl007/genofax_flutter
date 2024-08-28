@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 
 class TreeNode extends StatelessWidget {
@@ -12,13 +12,13 @@ class TreeNode extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: ThemeColors.marginMedium,
-        vertical: ThemeColors.marginExtraSmall,
+        horizontal: Dimens.marginMedium,
+        vertical: Dimens.marginExtraSmall,
       ),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(
-          ThemeColors.cornerRadiusRegular,
+          Dimens.cornerRadiusRegular,
         ),
       ),
       child: Text(

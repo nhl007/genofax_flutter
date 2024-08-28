@@ -6,7 +6,7 @@ import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/faq_item_widget.dart';
 import 'package:get/get.dart';
 
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../theme/text_theme.dart';
 
 class FaqListPage extends StatefulWidget {
@@ -46,7 +46,7 @@ class _FaqListPageState extends State<FaqListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -56,13 +56,13 @@ class _FaqListPageState extends State<FaqListPage> {
         width: double.infinity,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginRegular,
+            horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               CustomCard(
                 child: Text(
@@ -120,7 +120,7 @@ class _FaqListPageState extends State<FaqListPage> {
             color: Theme.of(context).colorScheme.colorBackgroundDisabled,
           ),
           SizedBox(
-            height: ThemeColors.marginSmall,
+            height: Dimens.marginSmall,
           ),
           Text(
             "Nothing to show",

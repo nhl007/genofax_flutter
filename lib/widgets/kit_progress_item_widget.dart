@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -35,8 +35,8 @@ class KitProgressItemWidget extends StatelessWidget {
 
     return CustomCard(
       padding: EdgeInsets.symmetric(
-        horizontal: ThemeColors.marginSmall,
-        vertical: ThemeColors.marginMedium,
+        horizontal: Dimens.marginSmall,
+        vertical: Dimens.marginMedium,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,7 +44,7 @@ class KitProgressItemWidget extends StatelessWidget {
           Row(
             children: [
               SizedBox(
-                width: ThemeColors.marginSmall,
+                width: Dimens.marginSmall,
               ),
               Text(
                 "Week 1",
@@ -60,7 +60,7 @@ class KitProgressItemWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                width: ThemeColors.marginSmall,
+                width: Dimens.marginSmall,
               ),
             ],
           ),
@@ -99,14 +99,14 @@ class KitProgressItemWidget extends StatelessWidget {
                   top: 45,
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: ThemeColors.marginExtraSmall,
+                      horizontal: Dimens.marginExtraSmall,
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.colorBackgroundButton,
                       borderRadius: BorderRadius.all(
                         Radius.circular(
-                          ThemeColors.cornerRadiusRegular,
+                          Dimens.cornerRadiusRegular,
                         ),
                       ),
                       border: Border.all(

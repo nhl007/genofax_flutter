@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -44,17 +44,17 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             delegate: SliverChildListDelegate([
               Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: ThemeColors.marginRegular,
+                  horizontal: Dimens.marginRegular,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
-                      height: ThemeColors.marginRegular,
+                      height: Dimens.marginRegular,
                     ),
                     _overviewCard(),
                     SizedBox(
-                      height: ThemeColors.marginRegular,
+                      height: Dimens.marginRegular,
                     ),
                     SizedBox(
                       width: double.infinity,
@@ -77,7 +77,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       ),
                     ),
                     SizedBox(
-                      height: ThemeColors.marginRegular,
+                      height: Dimens.marginRegular,
                     ),
                     CustomCard(
                       child: Text(
@@ -86,7 +86,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       ),
                     ),
                     SizedBox(
-                      height: ThemeColors.marginRegular,
+                      height: Dimens.marginRegular,
                     ),
                     CustomCard(
                       child: Row(
@@ -110,7 +110,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       ),
                     ),
                     SizedBox(
-                      height: ThemeColors.marginRegular,
+                      height: Dimens.marginRegular,
                     ),
                     _phylumListWithGenera(),
                     ContactUsCard(
@@ -119,7 +119,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                       },
                     ),
                     SizedBox(
-                      height: ThemeColors.marginRegular,
+                      height: Dimens.marginRegular,
                     ),
                   ],
                 ),
@@ -142,7 +142,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             style: textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginSmall,
+            height: Dimens.marginSmall,
           ),
           Text(
             "Taxonomic classification is the grouping of organisms based on shared characteristics or evolutionary relatedness. Organisms are ranked by hierarchical grouping of decreasing similarity. The common ranks in the bacterial taxonomy are shown here in descending order.",
@@ -166,7 +166,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
           ),
         ),
         SizedBox(
-          width: ThemeColors.marginExtraSmall,
+          width: Dimens.marginExtraSmall,
         ),
         Text(
           level,
@@ -196,7 +196,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         if (kitController.phylumList.isEmpty) {
           return Container(
             margin: EdgeInsets.all(
-              ThemeColors.marginRegular,
+              Dimens.marginRegular,
             ),
             child: Center(
               child: CircularProgressIndicator(
@@ -213,7 +213,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             itemBuilder: (context, index) {
               return Container(
                 margin: EdgeInsets.only(
-                  bottom: ThemeColors.marginRegular,
+                  bottom: Dimens.marginRegular,
                 ),
                 height: 195,
                 child: TreeDiagram(
@@ -237,7 +237,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         if (kitController.phylumList.isEmpty) {
           return Container(
             margin: EdgeInsets.all(
-              ThemeColors.marginRegular,
+              Dimens.marginRegular,
             ),
             child: Center(
               child: CircularProgressIndicator(

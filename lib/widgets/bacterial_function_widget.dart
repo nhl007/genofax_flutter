@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
@@ -18,7 +18,7 @@ class BacterialFunctionWidget extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
-        bottom: ThemeColors.marginRegular,
+        bottom: Dimens.marginRegular,
       ),
       child: CustomCard(
         child: Row(
@@ -31,7 +31,7 @@ class BacterialFunctionWidget extends StatelessWidget {
               ),
             ),
             SizedBox(
-              width: ThemeColors.marginSmall,
+              width: Dimens.marginSmall,
             ),
             Expanded(
               child: Column(
@@ -45,14 +45,14 @@ class BacterialFunctionWidget extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   Row(
                     children: [
                       Expanded(
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            vertical: ThemeColors.marginExtraSmall,
+                            vertical: Dimens.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.only(
                             right: 2,
@@ -70,7 +70,7 @@ class BacterialFunctionWidget extends StatelessWidget {
                       Expanded(
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            vertical: ThemeColors.marginExtraSmall,
+                            vertical: Dimens.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.symmetric(
                             horizontal: 2,
@@ -88,7 +88,7 @@ class BacterialFunctionWidget extends StatelessWidget {
                       Expanded(
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            vertical: ThemeColors.marginExtraSmall,
+                            vertical: Dimens.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.only(
                             left: 2,
@@ -104,7 +104,7 @@ class BacterialFunctionWidget extends StatelessWidget {
                     ],
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   Text(
                     bacterialFunction.description.removeNewlinesAndExtraSpaces(),

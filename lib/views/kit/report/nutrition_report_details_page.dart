@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
@@ -46,7 +46,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -56,19 +56,19 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
         scrollDirection: Axis.vertical,
         child: Container(
           margin: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginRegular,
+            horizontal: Dimens.marginRegular,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               _headingSection(),
               _reportDetailsSection(),
               _foodSection(),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               ContactUsCard(
                 onTap: () {
@@ -76,7 +76,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                 },
               ),
               SizedBox(
-                height: ThemeColors.marginExtraLarge,
+                height: Dimens.marginExtraLarge,
               ),
             ],
           ),
@@ -96,7 +96,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
             style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Html(
             data: widget.reportItem.description,
@@ -126,7 +126,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
     final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
-        top: ThemeColors.marginRegular,
+        top: Dimens.marginRegular,
       ),
       child: CustomCard(
         child: Column(
@@ -141,13 +141,13 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
               },
             ),
             SizedBox(
-              height: ThemeColors.marginSmall,
+              height: Dimens.marginSmall,
             ),
             GradientProgressbar(
               progress: score.position,
             ),
             SizedBox(
-              height: ThemeColors.marginSmall,
+              height: Dimens.marginSmall,
             ),
             Html(
               data: score.desc,
@@ -174,14 +174,14 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
             style: textTheme.titleSmall,
           ),
           SizedBox(
-            height: ThemeColors.marginSmall,
+            height: Dimens.marginSmall,
           ),
           Text(
             "List of beneficial 1ouds based an the results of your Genofax® test. Adding them to your die can reduce your disease risks, strengthen your immune system and immure well-being",
             style: textTheme.bodyMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginSmall,
+            height: Dimens.marginSmall,
           ),
           SizedBox(
             height: 320,

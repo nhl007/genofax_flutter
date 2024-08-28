@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 
-import '../theme/style.dart';
+import '../theme/dimens.dart';
 
 class GradientProgressbar extends StatefulWidget {
   final num progress;
@@ -80,7 +80,7 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
             ],
           ),
           borderRadius: BorderRadius.circular(
-            ThemeColors.cornerRadiusLarge,
+            Dimens.cornerRadiusLarge,
           ),
         ),
       ),

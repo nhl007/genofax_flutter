@@ -6,7 +6,7 @@ import 'package:genofax_flutter/views/others/reference_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_item_widget.dart';
 import 'package:get/get.dart';
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/report_item_widget.dart';
 import '../kit/report/kit_report_details_page.dart';
 import '../kit/report/nutrition_report_details_page.dart';
@@ -38,7 +38,7 @@ class _ScorePageState extends State<ScorePage> {
       ),
       body: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(
@@ -49,27 +49,27 @@ class _ScorePageState extends State<ScorePage> {
               delegate: SliverChildListDelegate(
                 [
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _gutStatusScoreCard(),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _microbiomeFeaturesCard(),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _functionsOfMicrobiomeCard(),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _nutritionAndFoodReport(),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _referenceCard(),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                 ],
               ),
@@ -90,7 +90,7 @@ class _ScorePageState extends State<ScorePage> {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "From your gut microbiome data, we generated 10+ scores on microbiome composition, function, and recommended a list of foods to promote your healthy gut microbiome.",
@@ -111,7 +111,7 @@ class _ScorePageState extends State<ScorePage> {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "This set of scores represents a holistic evaluation of your gut microbial health and composition. Your scores are compared with the healthy and unhealthy individuals in our database.",
@@ -122,7 +122,7 @@ class _ScorePageState extends State<ScorePage> {
               if (kitController.healthScores.isEmpty) {
                 return Container(
                   margin: EdgeInsets.all(
-                    ThemeColors.marginRegular,
+                    Dimens.marginRegular,
                   ),
                   child: Center(
                     child: CircularProgressIndicator(
@@ -154,7 +154,7 @@ class _ScorePageState extends State<ScorePage> {
             },
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: Dimens.marginMedium,
           ),
           _footerTexts(),
         ],
@@ -172,7 +172,7 @@ class _ScorePageState extends State<ScorePage> {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "Bacteria in your gut perform specific functions which can be interpreted from their presence and abundance. Know the functions of your gut bacteria from our functional scores.",
@@ -183,7 +183,7 @@ class _ScorePageState extends State<ScorePage> {
               if (kitController.functionalScores.isEmpty) {
                 return Container(
                   margin: EdgeInsets.all(
-                    ThemeColors.marginRegular,
+                    Dimens.marginRegular,
                   ),
                   child: Center(
                     child: CircularProgressIndicator(
@@ -215,7 +215,7 @@ class _ScorePageState extends State<ScorePage> {
             },
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: Dimens.marginMedium,
           ),
           _footerTexts(),
         ],
@@ -250,7 +250,7 @@ class _ScorePageState extends State<ScorePage> {
             },
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: Dimens.marginMedium,
           ),
           _footerTexts(),
         ],

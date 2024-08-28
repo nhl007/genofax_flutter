@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/bacterial_function_widget.dart';
@@ -40,7 +40,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -48,29 +48,29 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(
           children: [
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _headingCard(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _abundantBacterialCard(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _bacterialLegends(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _bacteriaList(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
           ],
         ),
@@ -89,7 +89,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
             style: textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "A phylum is a higher-level taxonomic group which contains one or more bacterial genera. Here we list the top five most abundant bacterial phyla. Your status — High, Low or Average — indicates your ranges compared to the Genofax’s database.",
@@ -111,7 +111,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
               style: theme.textTheme.titleMedium,
             ),
             SizedBox(
-              height: ThemeColors.marginSmall,
+              height: Dimens.marginSmall,
             ),
             CustomCard(
               backgroundColor: theme.colorScheme.colorBackgroundButton,
@@ -125,7 +125,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginMedium,
+              height: Dimens.marginMedium,
             ),
             CustomCard(
               backgroundColor: theme.colorScheme.colorBackgroundButton,
@@ -153,14 +153,14 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
           label: "Percentile",
         ),
         SizedBox(
-          height: ThemeColors.marginSmall,
+          height: Dimens.marginSmall,
         ),
         _legendItem(
           color: colorScheme.colorSecondary,
           label: "Population mean",
         ),
         SizedBox(
-          height: ThemeColors.marginSmall,
+          height: Dimens.marginSmall,
         ),
         _legendItem(
           color: colorScheme.colorBackgroundDisabled,
@@ -175,7 +175,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Material(
-          elevation: ThemeColors.cardElevationRegular,
+          elevation: Dimens.cardElevationRegular,
           shape: const CircleBorder(),
           child: ClipOval(
             child: Container(
@@ -189,7 +189,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
           ),
         ),
         SizedBox(
-          width: ThemeColors.marginExtraSmall,
+          width: Dimens.marginExtraSmall,
         ),
         Text(
           label,
@@ -205,7 +205,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
         return kitController.bacteriaFunctionList.isNotEmpty
             ? ListView.builder(
                 padding: EdgeInsets.only(
-                  bottom: ThemeColors.marginExtraLarge,
+                  bottom: Dimens.marginExtraLarge,
                 ),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),

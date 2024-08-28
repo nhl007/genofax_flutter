@@ -10,7 +10,7 @@ import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/login_page.dart';
 import 'package:get/get.dart';
 import '../../model/country.dart';
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/input_field.dart';
 import '../../widgets/password_requirements.dart';
 
@@ -82,7 +82,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -95,19 +95,19 @@ class _RegistrationPageState extends State<RegistrationPage> {
           mainAxisSize: MainAxisSize.max,
           children: [
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: ThemeColors.marginLarge,
+                horizontal: Dimens.marginLarge,
               ),
               child: Column(
                 children: [
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   Image.asset(
                     "assets/images/ic_genofax_horizontal.png",
@@ -115,7 +115,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     color: theme.colorScheme.colorTextBody,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   Row(
                     children: [
@@ -127,7 +127,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         ),
                       ),
                       SizedBox(
-                        width: ThemeColors.marginSmall,
+                        width: Dimens.marginSmall,
                       ),
                       Flexible(
                         child: InputField(
@@ -139,7 +139,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ],
                   ),
                   SizedBox(
-                    height: ThemeColors.marginMedium,
+                    height: Dimens.marginMedium,
                   ),
                   InputField(
                     title: "Email",
@@ -147,7 +147,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     textEditingController: _emailController,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginMedium,
+                    height: Dimens.marginMedium,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -157,7 +157,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -169,7 +169,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
-                              ThemeColors.cornerRadiusRegular,
+                              Dimens.cornerRadiusRegular,
                             ),
                             color: theme.colorScheme.colorTextInverse,
                             border: Border.all(
@@ -188,7 +188,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         ),
                       ),
                       SizedBox(
-                        width: ThemeColors.marginSmall,
+                        width: Dimens.marginSmall,
                       ),
                       Expanded(
                         child: InputField(
@@ -200,7 +200,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ],
                   ),
                   SizedBox(
-                    height: ThemeColors.marginMedium,
+                    height: Dimens.marginMedium,
                   ),
                   InputField(
                     title: "Password",
@@ -210,7 +210,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     onTextChanged: onPasswordChanged,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraSmall,
+                    height: Dimens.marginExtraSmall,
                   ),
                   PasswordRequirements(
                     isPasswordValid: _isPasswordValid,
@@ -221,7 +221,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     hasPasswordOnSpacialChar: _hasPasswordOnSpacialChar,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   InputField(
                     title: "Password Confirmation",
@@ -230,14 +230,14 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     textEditingController: _confirmPasswordController,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                 ],
               ),
             ),
             Container(
               margin: EdgeInsets.symmetric(
-                horizontal: ThemeColors.marginMedium,
+                horizontal: Dimens.marginMedium,
               ),
               child: Column(
                 children: [
@@ -297,11 +297,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginMedium,
+              height: Dimens.marginMedium,
             ),
             Container(
               margin: EdgeInsets.symmetric(
-                horizontal: ThemeColors.marginLarge,
+                horizontal: Dimens.marginLarge,
               ),
               child: Column(
                 children: [
@@ -312,7 +312,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     color: theme.colorScheme.colorBackgroundButton,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        ThemeColors.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                     ),
                     elevation: 1,
@@ -334,7 +334,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   Row(
                     mainAxisSize: MainAxisSize.max,
@@ -346,7 +346,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         style: theme.textTheme.bodyMedium,
                       ),
                       SizedBox(
-                        width: ThemeColors.marginExtraSmall,
+                        width: Dimens.marginExtraSmall,
                       ),
                       GestureDetector(
                         onTap: () {
@@ -361,13 +361,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     ],
                   ),
                   SizedBox(
-                    height: ThemeColors.marginLarge,
+                    height: Dimens.marginLarge,
                   ),
                 ],
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
           ],
         ),
@@ -497,13 +497,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 width: MediaQuery.of(context).size.width * 0.9,
                 height: MediaQuery.of(context).size.height * 0.7,
                 padding: EdgeInsets.symmetric(
-                  horizontal: ThemeColors.marginMedium,
-                  vertical: ThemeColors.marginExtraSmall,
+                  horizontal: Dimens.marginMedium,
+                  vertical: Dimens.marginExtraSmall,
                 ),
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                 ),
                 child: Column(
@@ -537,7 +537,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           color: Theme.of(context).cardColor,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              ThemeColors.cornerRadiusRegular,
+                              Dimens.cornerRadiusRegular,
                             ),
                             side: BorderSide(
                               color: Theme.of(context).colorScheme.colorBackgroundDisabled,
@@ -555,7 +555,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           ),
                         ),
                         SizedBox(
-                          width: ThemeColors.marginExtraSmall,
+                          width: Dimens.marginExtraSmall,
                         ),
                         MaterialButton(
                           elevation: 0,
@@ -567,7 +567,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           color: Theme.of(context).colorScheme.colorTertiary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              ThemeColors.cornerRadiusRegular,
+                              Dimens.cornerRadiusRegular,
                             ),
                           ),
                           onPressed: () {
@@ -611,13 +611,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: ThemeColors.marginMedium,
-              vertical: ThemeColors.marginMedium,
+              horizontal: Dimens.marginMedium,
+              vertical: Dimens.marginMedium,
             ),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(
-                ThemeColors.cornerRadiusRegular,
+                Dimens.cornerRadiusRegular,
               ),
             ),
             width: MediaQuery.of(context).size.width * 0.7,
@@ -631,7 +631,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   ListView(
                     physics: const NeverScrollableScrollPhysics(),
@@ -681,13 +681,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
         return Dialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              ThemeColors.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
           backgroundColor: Theme.of(context).colorScheme.colorBackgroundSuccess,
           child: Padding(
             padding: EdgeInsets.all(
-              ThemeColors.marginRegular,
+              Dimens.marginRegular,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -697,13 +697,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   color: Theme.of(context).colorScheme.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: ThemeColors.marginRegular),
+                SizedBox(height: Dimens.marginRegular),
                 Text(
                   'Account registered successfully. An email has been sent to verify your account. Please follow up the email to continue.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                SizedBox(height: ThemeColors.marginLarge),
+                SizedBox(height: Dimens.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();

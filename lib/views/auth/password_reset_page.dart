@@ -5,7 +5,7 @@ import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/input_field.dart';
 
 class PasswordResetPage extends StatefulWidget {
@@ -30,7 +30,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
           elevation: 0,
           leading: IconButton(
             padding: EdgeInsets.only(
-              left: ThemeColors.marginRegular,
+              left: Dimens.marginRegular,
             ),
             icon: Image.asset(
               "assets/icons/ic_back_arrow.png",
@@ -47,10 +47,10 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
@@ -58,14 +58,14 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               color: Theme.of(context).colorScheme.colorTextBody,
             ),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             Text(
               "Forgot Password",
               style: Theme.of(context).textTheme.titleMedium,
             ),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             Text(
               "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
@@ -73,7 +73,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               textAlign: TextAlign.center,
             ),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             InputField(
               title: "Email",
@@ -82,7 +82,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
@@ -125,13 +125,13 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
         return Dialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              ThemeColors.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
           backgroundColor: Theme.of(context).colorScheme.colorBackgroundSuccess,
           child: Padding(
             padding: EdgeInsets.all(
-              ThemeColors.marginRegular,
+              Dimens.marginRegular,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -142,7 +142,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                   size: 50,
                 ),
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 Text(
                   'An email has been sent with password reset link to reset your password. Please follow up the email to continue.',
@@ -150,7 +150,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 SizedBox(
-                  height: ThemeColors.marginLarge,
+                  height: Dimens.marginLarge,
                 ),
                 MaterialButton(
                   onPressed: () {

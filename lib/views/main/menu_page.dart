@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/blog/blog_list_page.dart';
@@ -65,45 +65,45 @@ class _MenuPageState extends State<MenuPage> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         scrollDirection: Axis.vertical,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _userInfoSectionCard(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _accountSectionCard(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _testAndSupplementSectionCard(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _helpSectionCard(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _faqSectionCard(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _legalSectionCard(),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _contactUsCard(),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             MaterialButton(
               onPressed: () {
@@ -112,7 +112,7 @@ class _MenuPageState extends State<MenuPage> {
               color: theme.colorScheme.colorBackgroundButton,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(
-                  ThemeColors.cornerRadiusRegular,
+                  Dimens.cornerRadiusRegular,
                 ),
               ),
               elevation: 1,
@@ -126,7 +126,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
           ],
         ),
@@ -178,7 +178,7 @@ class _MenuPageState extends State<MenuPage> {
             style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -194,7 +194,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -225,7 +225,7 @@ class _MenuPageState extends State<MenuPage> {
             style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -239,7 +239,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -253,7 +253,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Visibility(
             visible: !Variables.isUserFromUSA,
@@ -285,7 +285,7 @@ class _MenuPageState extends State<MenuPage> {
             style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -299,7 +299,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -328,7 +328,7 @@ class _MenuPageState extends State<MenuPage> {
             style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -342,7 +342,7 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -375,7 +375,7 @@ class _MenuPageState extends State<MenuPage> {
               style: theme.textTheme.titleMedium,
             ),
             SizedBox(
-              height: ThemeColors.marginExtraSmall,
+              height: Dimens.marginExtraSmall,
             ),
             RichText(
               text: TextSpan(
@@ -451,7 +451,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
               child: Padding(
                 padding: EdgeInsets.all(
-                  ThemeColors.marginExtraSmall,
+                  Dimens.marginExtraSmall,
                 ),
                 child: Image.asset(
                   "assets/icons/ic_contact_us.png",

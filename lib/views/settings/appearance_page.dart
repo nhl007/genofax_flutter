@@ -4,7 +4,7 @@ import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
 import '../../controller/theme_controller.dart';
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 
 class AppearancePage extends StatefulWidget {
   const AppearancePage({super.key});
@@ -31,7 +31,7 @@ class _AppearancePageState extends State<AppearancePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -39,7 +39,7 @@ class _AppearancePageState extends State<AppearancePage> {
       ),
       body: Container(
         margin: EdgeInsets.all(
-          ThemeColors.marginRegular,
+          Dimens.marginRegular,
         ),
         child: Column(
           children: [
@@ -53,7 +53,7 @@ class _AppearancePageState extends State<AppearancePage> {
                       style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
-                      height: ThemeColors.marginMedium,
+                      height: Dimens.marginMedium,
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -106,7 +106,7 @@ class _AppearancePageState extends State<AppearancePage> {
           children: [
             Container(
               padding: EdgeInsets.all(
-                ThemeColors.marginSmall,
+                Dimens.marginSmall,
               ),
               decoration: BoxDecoration(
                 border: isSelected
@@ -116,7 +116,7 @@ class _AppearancePageState extends State<AppearancePage> {
                       )
                     : null,
                 borderRadius: BorderRadius.circular(
-                  ThemeColors.cornerRadiusLarge,
+                  Dimens.cornerRadiusLarge,
                 ),
                 color: Theme.of(context).cardColor,
               ),
@@ -126,7 +126,7 @@ class _AppearancePageState extends State<AppearancePage> {
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginMedium,
+              height: Dimens.marginMedium,
             ),
             Text(
               label,

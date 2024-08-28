@@ -1,4 +1,4 @@
-class ThemeColors {
+class Dimens {
   // Text size
   static double textSizeExtraSmall = 12.0;
   static double textSizeSmall = 14.0;

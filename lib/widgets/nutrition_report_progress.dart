@@ -5,7 +5,7 @@ import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/gradient_progressbar.dart';
 
 import '../model/report_item.dart';
-import '../theme/style.dart';
+import '../theme/dimens.dart';
 
 class NutritionReportProgress extends StatelessWidget {
   Score? score;
@@ -40,7 +40,7 @@ class NutritionReportProgress extends StatelessWidget {
                 ],
               ),
               SizedBox(
-                height: ThemeColors.marginMedium,
+                height: Dimens.marginMedium,
               ),
               GradientProgressbar(
                 progress: score!.position,

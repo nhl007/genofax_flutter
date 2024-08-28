@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
@@ -50,20 +50,20 @@ class _ProgressPageState extends State<ProgressPage> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Text(
               "Welcome!",
               style: theme.textTheme.headlineLarge,
             ),
             SizedBox(
-              height: ThemeColors.marginSmall,
+              height: Dimens.marginSmall,
             ),
             GetX<AuthController>(
               builder: (controller) {
@@ -86,7 +86,7 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             GetX<KitController>(
               builder: (controller) {
@@ -102,19 +102,19 @@ class _ProgressPageState extends State<ProgressPage> {
                     children: [
                       _buildKitSelectionDropdown(),
                       SizedBox(
-                        height: ThemeColors.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _buildKitStatusCard(
                         selectedKit ?? kitController.kitList.last,
                       ),
                       SizedBox(
-                        height: ThemeColors.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       KitProgressItemWidget(
                         kitInfo: selectedKit ?? kitController.kitList.last,
                       ),
                       SizedBox(
-                        height: ThemeColors.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _buildQuestionnaireCard(),
                     ],
@@ -123,11 +123,11 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _buildAddKitCard(),
             SizedBox(
-              height: ThemeColors.marginMedium,
+              height: Dimens.marginMedium,
             ),
             ContactUsCard(
               onTap: () {
@@ -135,7 +135,7 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: ThemeColors.marginMedium,
+              height: Dimens.marginMedium,
             ),
           ],
         ),
@@ -150,7 +150,7 @@ class _ProgressPageState extends State<ProgressPage> {
         color: theme.colorScheme.colorBackgroundButton,
         borderRadius: BorderRadius.all(
           Radius.circular(
-            ThemeColors.cornerRadiusRegular,
+            Dimens.cornerRadiusRegular,
           ),
         ),
         border: Border.all(
@@ -160,7 +160,7 @@ class _ProgressPageState extends State<ProgressPage> {
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginMedium,
+          horizontal: Dimens.marginMedium,
         ),
         child: DropdownButton(
           icon: Icon(
@@ -222,7 +222,7 @@ class _ProgressPageState extends State<ProgressPage> {
             ),
           ),
           SizedBox(
-            width: ThemeColors.marginSmall,
+            width: Dimens.marginSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -251,7 +251,7 @@ class _ProgressPageState extends State<ProgressPage> {
             style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "Your report is shaping up! To enhance its accuracy and personalization, please complete our brief health questionnaire. Your insights await!",
@@ -259,7 +259,7 @@ class _ProgressPageState extends State<ProgressPage> {
             textAlign: TextAlign.center,
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: Dimens.marginMedium,
           ),
           MaterialButton(
             elevation: 0,
@@ -300,7 +300,7 @@ class _ProgressPageState extends State<ProgressPage> {
             style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "Considering another kit for yourself or a loved one? Add it now and amplify your wellness journey.",
@@ -308,7 +308,7 @@ class _ProgressPageState extends State<ProgressPage> {
             textAlign: TextAlign.center,
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: Dimens.marginMedium,
           ),
           MaterialButton(
             elevation: 0,

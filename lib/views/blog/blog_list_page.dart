@@ -6,7 +6,7 @@ import 'package:genofax_flutter/widgets/blog_widget.dart';
 import 'package:get/get.dart';
 
 import '../../controller/others_controller.dart';
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 
 class BlogListPage extends StatefulWidget {
   const BlogListPage({super.key});
@@ -39,7 +39,7 @@ class _BlogListPageState extends State<BlogListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -49,13 +49,13 @@ class _BlogListPageState extends State<BlogListPage> {
         width: double.infinity,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginRegular,
+            horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               GetX<OthersController>(
                 builder: (controller) {
@@ -110,7 +110,7 @@ class _BlogListPageState extends State<BlogListPage> {
             color: theme.colorScheme.colorTextDisabled,
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: Dimens.marginMedium,
           ),
           Text(
             "Nothing to show",

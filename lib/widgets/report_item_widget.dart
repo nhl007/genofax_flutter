@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/segmented_progressbar.dart';
@@ -23,7 +23,7 @@ class ReportItemWidget extends StatelessWidget {
       onTap: onClicked,
       child: Padding(
         padding: EdgeInsets.only(
-          top: ThemeColors.marginMedium,
+          top: Dimens.marginMedium,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

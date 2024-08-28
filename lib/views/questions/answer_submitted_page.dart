@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/question_module_item.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/questions/questionnaire_page.dart';
@@ -54,7 +54,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
               questionnaireController.followupModuleList);
           return Padding(
             padding: EdgeInsets.all(
-              ThemeColors.marginRegular,
+              Dimens.marginRegular,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -98,13 +98,13 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                   children: [
                     Expanded(
                       child: MaterialButton(
-                        elevation: ThemeColors.cardElevationRegular,
+                        elevation: Dimens.cardElevationRegular,
                         hoverElevation: 0,
                         focusElevation: 0,
                         highlightElevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            ThemeColors.cornerRadiusRegular,
+                            Dimens.cornerRadiusRegular,
                           ),
                         ),
                         color: theme.colorScheme.colorBackgroundButton,
@@ -121,20 +121,20 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                     Visibility(
                       visible: !widget.isLastModule,
                       child: SizedBox(
-                        width: ThemeColors.marginRegular,
+                        width: Dimens.marginRegular,
                       ),
                     ),
                     Visibility(
                       visible: !widget.isLastModule,
                       child: Expanded(
                         child: MaterialButton(
-                          elevation: ThemeColors.cardElevationRegular,
+                          elevation: Dimens.cardElevationRegular,
                           hoverElevation: 0,
                           focusElevation: 0,
                           highlightElevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              ThemeColors.cornerRadiusRegular,
+                              Dimens.cornerRadiusRegular,
                             ),
                           ),
                           onPressed: () {

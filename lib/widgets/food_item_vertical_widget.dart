@@ -5,7 +5,7 @@ import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 
 import '../model/nutrition_page_response.dart';
-import '../theme/style.dart';
+import '../theme/dimens.dart';
 
 class FoodItemVerticalWidget extends StatefulWidget {
   Food food;
@@ -22,11 +22,11 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
     final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
-        bottom: ThemeColors.marginExtraSmall,
+        bottom: Dimens.marginExtraSmall,
       ),
       padding: EdgeInsets.symmetric(
-        horizontal: ThemeColors.marginExtraSmall,
-        vertical: ThemeColors.marginSmall,
+        horizontal: Dimens.marginExtraSmall,
+        vertical: Dimens.marginSmall,
       ),
       decoration: BoxDecoration(
         color: theme.colorScheme.colorBackgroundSecondary,
@@ -35,7 +35,7 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
           width: 0.5,
         ),
         borderRadius: BorderRadius.circular(
-          ThemeColors.cornerRadiusRegular,
+          Dimens.cornerRadiusRegular,
         ),
       ),
       child: Column(
@@ -62,7 +62,7 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
                 ),
               ),
               SizedBox(
-                width: ThemeColors.marginSmall,
+                width: Dimens.marginSmall,
               ),
               Expanded(
                 child: Column(

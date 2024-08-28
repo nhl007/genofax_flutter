@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/style.dart';
+import '../theme/dimens.dart';
 
 class CustomCard extends StatelessWidget {
   final Widget child;
@@ -22,15 +22,15 @@ class CustomCard extends StatelessWidget {
       color: Theme.of(context).cardColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          ThemeColors.cornerRadiusLarge,
+          Dimens.cornerRadiusLarge,
         ),
       ),
-      elevation: ThemeColors.cardElevationRegular,
+      elevation: Dimens.cardElevationRegular,
       child: Container(
         decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(
-              ThemeColors.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
             border: Border.all(color: borderColor, width: 0.5)),
         width: double.infinity,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 
-import '../theme/style.dart';
+import '../theme/dimens.dart';
 
 class PasswordRequirements extends StatelessWidget {
   final bool isPasswordValid;
@@ -25,7 +25,7 @@ class PasswordRequirements extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     const iconSize = 18.0;
-    final margin = ThemeColors.marginExtraSmall;
+    final margin = Dimens.marginExtraSmall;
     final requirements = [
       {
         'condition': isPasswordEightCharacters,

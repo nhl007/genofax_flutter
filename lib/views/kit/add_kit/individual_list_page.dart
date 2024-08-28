@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
@@ -43,7 +43,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -52,7 +52,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
       body: Container(
         height: double.infinity,
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -60,14 +60,14 @@ class _IndividualListPageState extends State<IndividualListPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               Text(
                 "Family Members",
                 style: theme.textTheme.headlineLarge,
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               SizedBox(
                 width: double.infinity,
@@ -82,7 +82,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     color: theme.colorScheme.colorPrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        ThemeColors.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                     ),
                     minWidth: 150,
@@ -97,7 +97,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                 ),
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               Container(
                 constraints: BoxConstraints(
@@ -140,7 +140,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                 },
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
             ],
           ),
@@ -164,12 +164,12 @@ class _IndividualListPageState extends State<IndividualListPage> {
           content: Container(
             width: MediaQuery.of(context).size.width * 0.9,
             padding: EdgeInsets.all(
-              ThemeColors.marginMedium,
+              Dimens.marginMedium,
             ),
             decoration: BoxDecoration(
               color: theme.colorScheme.colorTextInverse,
               borderRadius: BorderRadius.circular(
-                ThemeColors.cornerRadiusRegular,
+                Dimens.cornerRadiusRegular,
               ),
               border: Border.all(
                 color: theme.colorScheme.colorHighlight,
@@ -203,7 +203,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ],
                 ),
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 InputField(
                   title: "Name",
@@ -214,7 +214,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   borderColor: theme.colorScheme.colorHighlight,
                 ),
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 Container(
                   width: double.infinity,
@@ -225,7 +225,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ),
                 ),
                 SizedBox(
-                  height: ThemeColors.marginExtraSmall,
+                  height: Dimens.marginExtraSmall,
                 ),
                 Container(
                   width: MediaQuery.of(context).size.width,
@@ -233,7 +233,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     color: theme.colorScheme.colorBackgroundSecondary,
                     borderRadius: BorderRadius.all(
                       Radius.circular(
-                        ThemeColors.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                     ),
                     border: Border.all(
@@ -243,7 +243,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: ThemeColors.marginSmall,
+                      horizontal: Dimens.marginSmall,
                       vertical: 0,
                     ),
                     child: DropdownButton(
@@ -284,7 +284,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ),
                 ),
                 SizedBox(
-                  height: ThemeColors.marginExtraLarge,
+                  height: Dimens.marginExtraLarge,
                 ),
                 MaterialButton(
                   elevation: 0,
@@ -296,7 +296,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   color: theme.colorScheme.colorPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                      ThemeColors.cornerRadiusRegular,
+                      Dimens.cornerRadiusRegular,
                     ),
                   ),
                   onPressed: () {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -17,7 +17,7 @@ class OthersKitStatusItemWidget extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
-        top: ThemeColors.marginSmall,
+        top: Dimens.marginSmall,
       ),
       child: CustomCard(
         borderColor: theme.colorScheme.colorTertiary,
@@ -44,7 +44,7 @@ class OthersKitStatusItemWidget extends StatelessWidget {
               ],
             ),
             SizedBox(
-              height: ThemeColors.marginSmall,
+              height: Dimens.marginSmall,
             ),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
@@ -55,7 +55,7 @@ class _AddKitPageState extends State<AddKitPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -84,34 +84,34 @@ class _AddKitPageState extends State<AddKitPage> {
               })
           : SingleChildScrollView(
               padding: EdgeInsets.symmetric(
-                horizontal: ThemeColors.marginRegular,
+                horizontal: Dimens.marginRegular,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   Text(
                     "Welcome to Genofax!",
                     style: theme.textTheme.headlineLarge,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   Text(
                     "Let’s get started on your journey to better health. Please add your kit details to unlock the full potential of our services.",
                     style: theme.textTheme.bodyMedium,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   Container(
                     decoration: BoxDecoration(
                       color: theme.colorScheme.colorBackgroundButton,
                       borderRadius: BorderRadius.all(
                         Radius.circular(
-                          ThemeColors.cornerRadiusRegular,
+                          Dimens.cornerRadiusRegular,
                         ),
                       ),
                       border: Border.all(
@@ -121,7 +121,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                     child: Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: ThemeColors.marginMedium,
+                        horizontal: Dimens.marginMedium,
                       ),
                       child: GetX<KitController>(
                         builder: (controller) {
@@ -168,7 +168,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   CustomCard(
                     child: GestureDetector(
@@ -197,7 +197,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   InputField(
                     hint: 'Locate the unique ID on your Genofax kit.',
@@ -205,7 +205,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     textEditingController: _kitCodeController,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   MaterialButton(
                     onPressed: () {
@@ -216,11 +216,11 @@ class _AddKitPageState extends State<AddKitPage> {
                     color: theme.colorScheme.colorBackgroundTertiary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        ThemeColors.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                     ),
                     minWidth: double.infinity,
-                    elevation: ThemeColors.cardElevationRegular,
+                    elevation: Dimens.cardElevationRegular,
                     height: 40,
                     child: Text(
                       "Scan Kit Code",
@@ -230,7 +230,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -259,12 +259,12 @@ class _AddKitPageState extends State<AddKitPage> {
                         color: theme.colorScheme.colorPrimary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            ThemeColors.cornerRadiusRegular,
+                            Dimens.cornerRadiusRegular,
                           ),
                         ),
                         minWidth: 150,
                         height: 40,
-                        elevation: ThemeColors.cardElevationRegular,
+                        elevation: Dimens.cardElevationRegular,
                         child: _isLoading
                             ? SizedBox(
                                 width: 20,
@@ -284,13 +284,13 @@ class _AddKitPageState extends State<AddKitPage> {
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                   ContactUsCard(
                     onTap: () {
@@ -298,7 +298,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     },
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                 ],
               ),

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/main/home_page.dart';
@@ -145,8 +145,8 @@ class _MainPageState extends State<MainPage> {
         selectedItemColor: colorScheme.colorHighlight,
         unselectedItemColor: colorScheme.colorPrimary,
         backgroundColor: colorScheme.colorBackgroundTertiary,
-        selectedFontSize: ThemeColors.textSizeExtraSmall,
-        unselectedFontSize: ThemeColors.textSizeExtraSmall,
+        selectedFontSize: Dimens.textSizeExtraSmall,
+        unselectedFontSize: Dimens.textSizeExtraSmall,
         type: BottomNavigationBarType.fixed,
         items: _getBottomNavigationItems(),
         onTap: changeTab,
@@ -212,7 +212,7 @@ class _MainPageState extends State<MainPage> {
     return BottomNavigationBarItem(
       icon: Padding(
         padding: EdgeInsets.symmetric(
-          vertical: ThemeColors.marginExtraSmall,
+          vertical: Dimens.marginExtraSmall,
         ),
         child: ImageIcon(
           AssetImage(iconPath),

@@ -10,7 +10,7 @@ import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 
 import '../../controller/auth_controller.dart';
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../repository/auth_repository.dart';
 
 class PhoneVerificationPage extends StatefulWidget {
@@ -52,7 +52,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -60,7 +60,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
       ),
       body: Container(
         margin: EdgeInsets.all(
-          ThemeColors.marginRegular,
+          Dimens.marginRegular,
         ),
         child: CustomCard(
           child: Column(
@@ -76,14 +76,14 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 ),
               ),
               SizedBox(
-                height: ThemeColors.marginMedium,
+                height: Dimens.marginMedium,
               ),
               Text(
                 "OTP has been sent to your registered mobile number.",
                 style: theme.textTheme.bodyMedium,
               ),
               SizedBox(
-                height: ThemeColors.marginMedium,
+                height: Dimens.marginMedium,
               ),
               SizedBox(
                 width: double.infinity,
@@ -94,7 +94,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 ),
               ),
               SizedBox(
-                height: ThemeColors.marginMedium,
+                height: Dimens.marginMedium,
               ),
               OtpTextField(
                 textStyle: theme.textTheme.titleMedium,
@@ -111,10 +111,10 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 }, // end onSubmit
               ),
               SizedBox(
-                height: ThemeColors.marginMedium,
+                height: Dimens.marginMedium,
               ),
               MaterialButton(
-                elevation: ThemeColors.cardElevationRegular,
+                elevation: Dimens.cardElevationRegular,
                 onPressed: () {
                   if (otp.length > 5) {
                     if (!_isLoading) _verifyOTP();
@@ -125,7 +125,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 color: theme.colorScheme.colorPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                 ),
                 minWidth: 150,
@@ -146,7 +146,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                       ),
               ),
               SizedBox(
-                height: ThemeColors.marginMedium,
+                height: Dimens.marginMedium,
               ),
               Visibility(
                 visible: !_isResendEnabled,
@@ -158,7 +158,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
               Visibility(
                 visible: !_isResendEnabled,
                 child: SizedBox(
-                  height: ThemeColors.marginMedium,
+                  height: Dimens.marginMedium,
                 ),
               ),
               Text(
@@ -166,7 +166,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 style: theme.textTheme.bodyMedium,
               ),
               SizedBox(
-                height: ThemeColors.marginMedium,
+                height: Dimens.marginMedium,
               ),
               GestureDetector(
                 onTap: () {

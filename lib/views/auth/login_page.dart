@@ -16,7 +16,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/user.dart';
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/input_field.dart';
 
 class LoginPage extends StatefulWidget {
@@ -48,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
         elevation: 0,
         leading: IconButton(
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -57,7 +57,7 @@ class _LoginPageState extends State<LoginPage> {
       ),
       body: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginLarge,
+          horizontal: Dimens.marginLarge,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -74,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             InputField(
               title: "Email",
@@ -82,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: ThemeColors.marginMedium,
+              height: Dimens.marginMedium,
             ),
             InputField(
               title: "Password",
@@ -91,7 +91,7 @@ class _LoginPageState extends State<LoginPage> {
               textEditingController: _passwordController,
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     SizedBox(
-                      width: ThemeColors.marginExtraSmall,
+                      width: Dimens.marginExtraSmall,
                     ),
                     Text(
                       "Remember me",
@@ -132,19 +132,19 @@ class _LoginPageState extends State<LoginPage> {
             Visibility(
               visible: errorMessage.isNotEmpty,
               child: SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
             ),
             Visibility(
               visible: errorMessage.isNotEmpty,
               child: Container(
                 padding: EdgeInsets.all(
-                  ThemeColors.marginExtraSmall,
+                  Dimens.marginExtraSmall,
                 ),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.colorBackgroundWarning,
                   borderRadius: BorderRadius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                   border: Border.all(
                     width: 0.5,
@@ -166,7 +166,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     SizedBox(
-                      width: ThemeColors.marginSmall,
+                      width: Dimens.marginSmall,
                     ),
                     Text(
                       errorMessage,
@@ -179,7 +179,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
@@ -241,7 +241,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             )
           ],
         ),

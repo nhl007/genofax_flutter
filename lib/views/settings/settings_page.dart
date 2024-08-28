@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/views/settings/app_lock_page.dart';
 import 'package:genofax_flutter/views/settings/appearance_page.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/custom_card.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -24,7 +28,7 @@ class SettingsPage extends StatelessWidget {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -32,7 +36,7 @@ class SettingsPage extends StatelessWidget {
       ),
       body: Container(
         margin: EdgeInsets.all(
-          ThemeColors.marginRegular,
+          Dimens.marginRegular,
         ),
         child: Column(
           children: [
@@ -44,20 +48,24 @@ class SettingsPage extends StatelessWidget {
               },
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _settingContent(
               theme: theme,
               title: "App Lock",
-              onClick: () {},
+              onClick: () {
+                Get.to(() => const AppLockPage());
+              },
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _settingContent(
               theme: theme,
               title: "Share Feedback",
-              onClick: () {},
+              onClick: () {
+                _openAppInAppStore();
+              },
             ),
           ],
         ),
@@ -87,5 +95,18 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  _openAppInAppStore() {
+    if (Platform.isAndroid || Platform.isIOS) {
+      final appId = Platform.isAndroid ? 'com.genofax.app' : '1582401116';
+      final url = Uri.parse(
+        Platform.isAndroid ? "market://details?id=$appId" : "https://apps.apple.com/au/app/genofax/id1659824945",
+      );
+      launchUrl(
+        url,
+        mode: LaunchMode.externalApplication,
+      );
+    }
   }
 }

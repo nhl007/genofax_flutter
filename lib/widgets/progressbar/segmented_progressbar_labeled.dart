@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/progressbar/segmented_progressbar_painter.dart';
 
@@ -97,7 +97,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
         ),
       ),
       SizedBox(
-        height: ThemeColors.marginSmall,
+        height: Dimens.marginSmall,
       ),
       Image.asset(
         "assets/images/image_scale_indicator.png",

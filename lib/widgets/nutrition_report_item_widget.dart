@@ -6,7 +6,7 @@ import 'package:genofax_flutter/widgets/nutrition_report_progress.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../model/report_item.dart';
-import '../theme/style.dart';
+import '../theme/dimens.dart';
 
 class NutritionReportItemWidget extends StatelessWidget {
   FoodAndNutrition reportItem;
@@ -31,7 +31,7 @@ class NutritionReportItemWidget extends StatelessWidget {
             style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Html(
             data: reportItem.description,
@@ -42,13 +42,13 @@ class NutritionReportItemWidget extends StatelessWidget {
             },
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: Dimens.marginMedium,
           ),
           NutritionReportProgress(
             score: reportItem.scores[0],
           ),
           SizedBox(
-            height: ThemeColors.marginMedium,
+            height: Dimens.marginMedium,
           ),
           NutritionReportProgress(
             score: reportItem.scores[1],
@@ -56,7 +56,7 @@ class NutritionReportItemWidget extends StatelessWidget {
           Visibility(
             visible: reportItem.scores.length == 3,
             child: SizedBox(
-              height: ThemeColors.marginMedium,
+              height: Dimens.marginMedium,
             ),
           ),
           Visibility(
@@ -66,7 +66,7 @@ class NutritionReportItemWidget extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: ThemeColors.marginRegular,
+            height: Dimens.marginRegular,
           ),
         ],
       ),

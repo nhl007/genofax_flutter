@@ -8,7 +8,7 @@ import 'package:genofax_flutter/views/shop/product_purchase_page.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../repository/shop_repository.dart';
 
 class ProductDetailsPage extends StatefulWidget {
@@ -54,7 +54,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -62,7 +62,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: !_isCarouselInitial
             ? Column(
@@ -70,14 +70,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 children: [
                   _buildProductImageCarouselSlider(context),
                   SizedBox(
-                    height: ThemeColors.marginLarge,
+                    height: Dimens.marginLarge,
                   ),
                   Text(
                     _productTitle,
                     style: theme.textTheme.titleMedium,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraSmall,
+                    height: Dimens.marginExtraSmall,
                   ),
                   Text(
                     _productTag,
@@ -86,7 +86,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   Html(
                     data: _productDescription,
@@ -97,7 +97,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     },
                   ),
                   SizedBox(
-                    height: ThemeColors.marginMedium,
+                    height: Dimens.marginMedium,
                   ),
                   Row(
                     children: [
@@ -109,7 +109,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         ),
                       ),
                       SizedBox(
-                        width: ThemeColors.marginExtraSmall,
+                        width: Dimens.marginExtraSmall,
                       ),
                       Text(
                         _discountedPrice,
@@ -125,7 +125,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     style: theme.textTheme.bodySmall,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -141,7 +141,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         color: theme.colorScheme.colorPrimary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            ThemeColors.cornerRadiusRegular,
+                            Dimens.cornerRadiusRegular,
                           ),
                         ),
                         minWidth: 150,
@@ -165,7 +165,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                 ],
               )
@@ -226,7 +226,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.all(
                         Radius.circular(
-                          ThemeColors.cornerRadiusRegular,
+                          Dimens.cornerRadiusRegular,
                         ),
                       ),
                       child: FadeInImage.assetNetwork(

@@ -3,7 +3,7 @@ import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
-import '../theme/style.dart';
+import '../theme/dimens.dart';
 
 class ContactUsCard extends StatelessWidget {
   VoidCallback onTap;
@@ -32,7 +32,7 @@ class ContactUsCard extends StatelessWidget {
             ),
             Container(
               padding: EdgeInsets.all(
-                ThemeColors.marginExtraSmall,
+                Dimens.marginExtraSmall,
               ),
               decoration: BoxDecoration(
                 color: colorScheme.colorTextInverse,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
@@ -50,13 +50,13 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             CustomCard(
               child: Column(
@@ -69,7 +69,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                     ),
                   ),
                   SizedBox(
-                    height: ThemeColors.marginExtraSmall,
+                    height: Dimens.marginExtraSmall,
                   ),
                   Text(
                     "You will find comprehensive details about all your kits on this page, both those you’ve added for yourself and those you’ve given to others.",
@@ -79,7 +79,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Text(
               "This section provides real-time updates on the current progress of each kit, ensuring you stay informed every step of the way.",
@@ -88,7 +88,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             MaterialButton(
               elevation: 0,
@@ -112,12 +112,12 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(
-                  ThemeColors.cornerRadiusRegular,
+                  Dimens.cornerRadiusRegular,
                 ),
                 border: Border.all(
                   color: theme.colorScheme.colorTertiary,
@@ -129,7 +129,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 indicator: BoxDecoration(
                   color: theme.colorScheme.colorPrimary,
                   borderRadius: BorderRadius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                 ),
                 dividerColor: Colors.transparent,
@@ -223,7 +223,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
               },
             ),
             SizedBox(
-              height: ThemeColors.marginLarge,
+              height: Dimens.marginLarge,
             ),
           ],
         ),
@@ -246,7 +246,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
             color: Theme.of(context).colorScheme.colorBackgroundDisabled,
           ),
           SizedBox(
-            height: ThemeColors.marginSmall,
+            height: Dimens.marginSmall,
           ),
           Text(
             "Nothing to show",
@@ -271,7 +271,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
             decoration: BoxDecoration(
               color: theme.cardColor,
               borderRadius: BorderRadius.circular(
-                ThemeColors.cornerRadiusRegular,
+                Dimens.cornerRadiusRegular,
               ),
             ),
             width: MediaQuery.of(context).size.width * 0.8,
@@ -285,10 +285,10 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                     color: theme.colorScheme.colorTertiary,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(
-                        ThemeColors.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                       topRight: Radius.circular(
-                        ThemeColors.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                     ),
                   ),
@@ -306,7 +306,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                         ),
                       ),
                       SizedBox(
-                        width: ThemeColors.marginSmall,
+                        width: Dimens.marginSmall,
                       ),
                     ],
                   ),
@@ -341,7 +341,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                           ),
                         ),
                         SizedBox(
-                          width: ThemeColors.marginExtraSmall,
+                          width: Dimens.marginExtraSmall,
                         ),
                         Icon(
                           Icons.remove_red_eye_outlined,
@@ -354,7 +354,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                   ),
                 ),
                 SizedBox(
-                  height: ThemeColors.marginExtraSmall,
+                  height: Dimens.marginExtraSmall,
                 ),
               ],
             ),
@@ -367,8 +367,8 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
   Widget _getPopupKitInfo(Widget widget, DateTime date) {
     return Container(
       margin: EdgeInsets.symmetric(
-        vertical: ThemeColors.marginExtraSmall,
-        horizontal: ThemeColors.marginSmall,
+        vertical: Dimens.marginExtraSmall,
+        horizontal: Dimens.marginSmall,
       ),
       child: Row(
         children: [

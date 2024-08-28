@@ -8,7 +8,7 @@ import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 
 class BlogDetailsPage extends StatefulWidget {
   final Blog blog;
@@ -35,7 +35,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -49,7 +49,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: ThemeColors.marginMedium,
+                height: Dimens.marginMedium,
               ),
               CachedNetworkImage(
                 imageUrl: widget.blog.imagePath!,
@@ -76,11 +76,11 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                 },
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: ThemeColors.marginRegular,
+                  horizontal: Dimens.marginRegular,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +90,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                       style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
-                      height: ThemeColors.marginSmall,
+                      height: Dimens.marginSmall,
                     ),
                     Container(
                       width: double.infinity,
@@ -98,7 +98,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                       color: theme.colorScheme.colorTextDisabled,
                     ),
                     SizedBox(
-                      height: ThemeColors.marginSmall,
+                      height: Dimens.marginSmall,
                     ),
                     Html(
                       data: widget.blog.details!,
@@ -109,7 +109,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                       },
                     ),
                     SizedBox(
-                      height: ThemeColors.marginRegular,
+                      height: Dimens.marginRegular,
                     ),
                     SizedBox(
                       width: double.infinity,
@@ -127,7 +127,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                           shape: WidgetStateProperty.all(
                             RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
-                                ThemeColors.cornerRadiusRegular,
+                                Dimens.cornerRadiusRegular,
                               ), // Border radius
                             ),
                           ),
@@ -142,7 +142,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                 ),
               ),
               SizedBox(
-                height: ThemeColors.marginExtraLarge,
+                height: Dimens.marginExtraLarge,
               ),
             ],
           ),

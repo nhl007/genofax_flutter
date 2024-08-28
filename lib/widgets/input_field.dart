@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 
-import '../theme/style.dart';
+import '../theme/dimens.dart';
 
 class InputField extends StatefulWidget {
   final String? title;
@@ -58,7 +58,7 @@ class _InputFieldState extends State<InputField> {
         Container(
           margin: widget.title != null
               ? EdgeInsets.only(
-                  top: ThemeColors.marginExtraSmall,
+                  top: Dimens.marginExtraSmall,
                 )
               : EdgeInsets.zero,
           padding: const EdgeInsets.only(
@@ -68,7 +68,7 @@ class _InputFieldState extends State<InputField> {
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(
-              ThemeColors.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
             border: Border.all(
               color: widget.borderColor ?? theme.colorScheme.colorTertiary,

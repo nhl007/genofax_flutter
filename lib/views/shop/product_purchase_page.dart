@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 
 class ProductPurchasePage extends StatefulWidget {
   final String purchaseUrl;
@@ -37,7 +37,7 @@ class _ProductPurchasePageState extends State<ProductPurchasePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),

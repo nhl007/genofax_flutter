@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/repository/others_repository.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
@@ -68,14 +68,14 @@ class _SplashScreenState extends State<SplashScreen> {
                   width: 200,
                 ),
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 Text(
                   "No Internet Connection",
                   style: theme.textTheme.headlineLarge,
                 ),
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 MaterialButton(
                   onPressed: () {
@@ -89,7 +89,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   height: 45,
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: ThemeColors.marginSmall,
+                      horizontal: Dimens.marginSmall,
                     ),
                     child: Text(
                       "Tap to Retry",

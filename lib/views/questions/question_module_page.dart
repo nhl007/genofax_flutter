@@ -8,7 +8,7 @@ import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../theme/text_theme.dart';
 import '../../widgets/bullet_point_text.dart';
 import '../../widgets/question_module_item_widget.dart';
@@ -55,7 +55,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -63,7 +63,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
       ),
       body: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(
@@ -77,7 +77,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: ThemeColors.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -88,7 +88,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               style: theme.textTheme.titleMedium,
                             ),
                             SizedBox(
-                              height: ThemeColors.marginSmall,
+                              height: Dimens.marginSmall,
                             ),
                             Text(
                               "Track your Genofax kit and complete our tailored questionnaire for personalized health insights. Find kit details, status updates, and helpful FAQs all in one convenient place.",
@@ -98,11 +98,11 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                         ),
                       ),
                       SizedBox(
-                        height: ThemeColors.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _kitSelectionDropdown(),
                       SizedBox(
-                        height: ThemeColors.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       CustomCard(
                         child: Column(
@@ -113,7 +113,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               style: theme.textTheme.titleMedium,
                             ),
                             SizedBox(
-                              height: ThemeColors.marginSmall,
+                              height: Dimens.marginSmall,
                             ),
                             Text(
                               "Your personal and health data are important for us to provide you with a detailed personal Gut Status report. We employ cutting-edge data security protocols to guarantee that your data is safe with us.",
@@ -133,7 +133,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                         ),
                       ),
                       SizedBox(
-                        height: ThemeColors.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                     ],
                   )
@@ -202,19 +202,19 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           children: [
                             Padding(
                               padding: EdgeInsets.symmetric(
-                                  horizontal: ThemeColors.marginRegular),
+                                  horizontal: Dimens.marginRegular),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   SizedBox(
-                                    height: ThemeColors.marginMedium,
+                                    height: Dimens.marginMedium,
                                   ),
                                   Text(
                                     "Followup Module",
                                     style: theme.textTheme.titleMedium,
                                   ),
                                   SizedBox(
-                                    height: ThemeColors.marginExtraSmall,
+                                    height: Dimens.marginExtraSmall,
                                   ),
                                   Container(
                                     width: 60,
@@ -222,7 +222,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                     color: theme.colorScheme.colorTertiary,
                                   ),
                                   SizedBox(
-                                    height: ThemeColors.marginMedium,
+                                    height: Dimens.marginMedium,
                                   ),
                                 ],
                               ),
@@ -259,7 +259,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               },
                             ),
                             SizedBox(
-                              height: ThemeColors.marginExtraLarge,
+                              height: Dimens.marginExtraLarge,
                             ),
                           ],
                         )
@@ -280,7 +280,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
         color: theme.colorScheme.colorBackgroundButton,
         borderRadius: BorderRadius.all(
           Radius.circular(
-            ThemeColors.cornerRadiusRegular,
+            Dimens.cornerRadiusRegular,
           ),
         ),
         border: Border.all(
@@ -290,7 +290,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginMedium,
+          horizontal: Dimens.marginMedium,
         ),
         child: DropdownButton(
           icon: Icon(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
@@ -38,7 +38,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
     return Scaffold(
       body: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -57,14 +57,14 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   return Padding(
                     padding: EdgeInsets.symmetric(
                       vertical: 40,
-                      horizontal: ThemeColors.marginSmall,
+                      horizontal: Dimens.marginSmall,
                     ),
                     child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
                         children: [
                           SizedBox(
-                            height: ThemeColors.marginRegular,
+                            height: Dimens.marginRegular,
                           ),
                           Expanded(
                             child: Image.asset(
@@ -72,7 +72,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             ),
                           ),
                           SizedBox(
-                            height: ThemeColors.marginRegular,
+                            height: Dimens.marginRegular,
                           ),
                           Text(
                             contents[i].title,
@@ -80,7 +80,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             style: Theme.of(context).textTheme.headlineLarge,
                           ),
                           SizedBox(
-                            height: ThemeColors.marginSmall,
+                            height: Dimens.marginSmall,
                           ),
                           Text(
                             contents[i].description,
@@ -88,7 +88,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           SizedBox(
-                            height: ThemeColors.marginRegular,
+                            height: Dimens.marginRegular,
                           ),
                         ],
                       ),
@@ -108,7 +108,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Visibility(
               visible: !Variables.isUserFromUSA,
@@ -122,7 +122,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 },
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                 ),
                 minWidth: 150,
@@ -138,13 +138,13 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
             Visibility(
               visible: !Variables.isUserFromUSA,
               child: SizedBox(
-                height: ThemeColors.marginExtraLarge,
+                height: Dimens.marginExtraLarge,
               ),
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: ThemeColors.marginSmall,
-                vertical: ThemeColors.marginSmall,
+                horizontal: Dimens.marginSmall,
+                vertical: Dimens.marginSmall,
               ),
               child: MaterialButton(
                 onPressed: () {
@@ -164,7 +164,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               ),
             ),
             SizedBox(
-              height: ThemeColors.marginLarge,
+              height: Dimens.marginLarge,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

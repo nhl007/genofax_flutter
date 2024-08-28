@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/blog.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -20,7 +20,7 @@ class BlogWidget extends StatelessWidget {
       onTap: onClicked,
       child: Container(
         margin: EdgeInsets.symmetric(
-          vertical: ThemeColors.marginSmall,
+          vertical: Dimens.marginSmall,
         ),
         child: CustomCard(
           padding: EdgeInsets.zero,
@@ -30,10 +30,10 @@ class BlogWidget extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                   topRight: Radius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                 ),
                 child: CachedNetworkImage(
@@ -53,7 +53,7 @@ class BlogWidget extends StatelessWidget {
               ),
               Container(
                 padding: EdgeInsets.all(
-                  ThemeColors.marginMedium,
+                  Dimens.marginMedium,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +63,7 @@ class BlogWidget extends StatelessWidget {
                       style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
-                      height: ThemeColors.marginExtraSmall,
+                      height: Dimens.marginExtraSmall,
                     ),
                     Html(
                       data: blog.details!.length > 200 ? "${blog.details!.substring(0, 200)}..." : blog.details!,

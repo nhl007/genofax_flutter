@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/others/faq_list_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
@@ -23,7 +23,7 @@ class FaqCategoryPage extends StatelessWidget {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -34,7 +34,7 @@ class FaqCategoryPage extends StatelessWidget {
         width: double.infinity,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginRegular,
+            horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
@@ -42,7 +42,7 @@ class FaqCategoryPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               CustomCard(
                 child: Column(
@@ -53,7 +53,7 @@ class FaqCategoryPage extends StatelessWidget {
                       style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
-                      height: ThemeColors.marginExtraSmall,
+                      height: Dimens.marginExtraSmall,
                     ),
                     Text(
                       "We’re dedicated to providing exceptional service and support. If you have questions, feedback, or need assistance, we’re here to help.",
@@ -63,7 +63,7 @@ class FaqCategoryPage extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               _faqCardItem(
                 theme,
@@ -79,7 +79,7 @@ class FaqCategoryPage extends StatelessWidget {
                 },
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               _faqCardItem(
                 theme,
@@ -95,7 +95,7 @@ class FaqCategoryPage extends StatelessWidget {
                 },
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               _faqCardItem(
                 theme,
@@ -111,7 +111,7 @@ class FaqCategoryPage extends StatelessWidget {
                 },
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               _faqCardItem(
                 theme,
@@ -150,7 +150,7 @@ class FaqCategoryPage extends StatelessWidget {
               height: 30,
               width: 30,
               padding: EdgeInsets.all(
-                ThemeColors.marginExtraSmall,
+                Dimens.marginExtraSmall,
               ),
               decoration: BoxDecoration(
                 color: theme.colorScheme.colorTextInverse,

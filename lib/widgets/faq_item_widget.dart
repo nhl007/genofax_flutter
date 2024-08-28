@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/faq_item.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -23,13 +23,13 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          ThemeColors.cornerRadiusRegular,
+          Dimens.cornerRadiusRegular,
         ),
       ),
       margin: EdgeInsets.only(
-        top: ThemeColors.marginRegular,
+        top: Dimens.marginRegular,
       ),
-      elevation: ThemeColors.cardElevationRegular,
+      elevation: Dimens.cardElevationRegular,
       child: Column(
         children: [
           GestureDetector(
@@ -40,22 +40,22 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
             },
             child: Container(
               padding: EdgeInsets.symmetric(
-                horizontal: ThemeColors.marginMedium,
-                vertical: ThemeColors.marginSmall,
+                horizontal: Dimens.marginMedium,
+                vertical: Dimens.marginSmall,
               ),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                   topRight: Radius.circular(
-                    ThemeColors.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                   bottomLeft: Radius.circular(
-                    widget.isExpanded ? 0 : ThemeColors.cornerRadiusRegular,
+                    widget.isExpanded ? 0 : Dimens.cornerRadiusRegular,
                   ),
                   bottomRight: Radius.circular(
-                    widget.isExpanded ? 0 : ThemeColors.cornerRadiusRegular,
+                    widget.isExpanded ? 0 : Dimens.cornerRadiusRegular,
                   ),
                 ),
                 color: widget.isExpanded ? theme.colorScheme.colorBackgroundSecondary : theme.colorScheme.colorBackgroundHelp,
@@ -74,7 +74,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                     ),
                   ),
                   SizedBox(
-                    width: ThemeColors.marginExtraSmall,
+                    width: Dimens.marginExtraSmall,
                   ),
                   Image.asset(
                     widget.isExpanded ? "assets/icons/ic_faq_collapse.png" : "assets/icons/ic_faq_expand.png",
@@ -87,16 +87,16 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
           ),
           Container(
             padding: EdgeInsets.symmetric(
-              horizontal: ThemeColors.marginMedium,
-              vertical: ThemeColors.marginSmall,
+              horizontal: Dimens.marginMedium,
+              vertical: Dimens.marginSmall,
             ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(
-                  ThemeColors.cornerRadiusRegular,
+                  Dimens.cornerRadiusRegular,
                 ),
                 bottomRight: Radius.circular(
-                  ThemeColors.cornerRadiusRegular,
+                  Dimens.cornerRadiusRegular,
                 ),
               ),
               color: theme.colorScheme.colorBackgroundButton,

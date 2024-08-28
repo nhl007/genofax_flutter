@@ -11,7 +11,7 @@ import 'package:get/get.dart';
 
 import '../../controller/auth_controller.dart';
 import '../../model/country.dart';
-import '../../theme/style.dart';
+import '../../theme/dimens.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
 import '../../widgets/input_field.dart';
@@ -68,7 +68,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -103,35 +103,35 @@ class _EditProfilePageState extends State<EditProfilePage> {
           _phoneController.text = authController.userPhone;
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(
-              horizontal: ThemeColors.marginRegular,
+              horizontal: Dimens.marginRegular,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 _headingCard("Profile Information"),
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 _profileUpdateSection(),
                 SizedBox(
-                  height: ThemeColors.marginLarge,
+                  height: Dimens.marginLarge,
                 ),
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 _headingCard("Change Password"),
                 SizedBox(
-                  height: ThemeColors.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 _passwordChangeSection(),
                 SizedBox(
-                  height: ThemeColors.marginLarge,
+                  height: Dimens.marginLarge,
                 ),
                 SizedBox(
-                  height: ThemeColors.marginExtraLarge,
+                  height: Dimens.marginExtraLarge,
                 ),
               ],
             ),
@@ -228,13 +228,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
         insetPadding: EdgeInsets.zero,
         content: Container(
           padding: EdgeInsets.symmetric(
-            horizontal: ThemeColors.marginMedium,
-            vertical: ThemeColors.marginExtraSmall,
+            horizontal: Dimens.marginMedium,
+            vertical: Dimens.marginExtraSmall,
           ),
           decoration: BoxDecoration(
             color: theme.colorScheme.colorBackgroundSecondary,
             borderRadius: BorderRadius.circular(
-              ThemeColors.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
           width: MediaQuery.of(context).size.width * 0.8,
@@ -243,21 +243,21 @@ class _EditProfilePageState extends State<EditProfilePage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(
-                height: ThemeColors.marginExtraSmall,
+                height: Dimens.marginExtraSmall,
               ),
               Text(
                 "Delete Account",
                 style: theme.textTheme.titleMedium,
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               Text(
                 "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
                 style: theme.textTheme.bodyMedium,
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               InputField(
                 hint: 'Enter your password',
@@ -266,10 +266,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 textEditingController: _passwordController,
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -284,7 +284,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     height: 40,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        ThemeColors.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                       side: BorderSide(
                         color: theme.colorScheme.colorTextDisabled,
@@ -302,7 +302,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
                   ),
                   SizedBox(
-                    width: ThemeColors.marginExtraSmall,
+                    width: Dimens.marginExtraSmall,
                   ),
                   MaterialButton(
                     elevation: 0,
@@ -314,7 +314,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     color: theme.colorScheme.colorWarning,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        ThemeColors.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                     ),
                     onPressed: () {
@@ -354,13 +354,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: ThemeColors.marginMedium,
-              vertical: ThemeColors.marginMedium,
+              horizontal: Dimens.marginMedium,
+              vertical: Dimens.marginMedium,
             ),
             decoration: BoxDecoration(
               color: theme.colorScheme.colorBackgroundSecondary,
               borderRadius: BorderRadius.circular(
-                ThemeColors.cornerRadiusRegular,
+                Dimens.cornerRadiusRegular,
               ),
             ),
             width: MediaQuery.of(context).size.width * 0.7,
@@ -374,7 +374,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     style: theme.textTheme.titleMedium,
                   ),
                   SizedBox(
-                    height: ThemeColors.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   ListView(
                     physics: const NeverScrollableScrollPhysics(),
@@ -463,7 +463,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           textEditingController: _nameController,
         ),
         SizedBox(
-          height: ThemeColors.marginRegular,
+          height: Dimens.marginRegular,
         ),
         InputFieldWithIcon(
           title: "Email",
@@ -480,7 +480,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       ),
                     ),
                     SizedBox(
-                      width: ThemeColors.marginExtraSmall,
+                      width: Dimens.marginExtraSmall,
                     ),
                     Icon(
                       Icons.check_circle,
@@ -492,7 +492,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               : null,
         ),
         SizedBox(
-          height: ThemeColors.marginRegular,
+          height: Dimens.marginRegular,
         ),
         Visibility(
           visible: authController.userPhone.isNotEmpty,
@@ -511,7 +511,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         ),
                       ),
                       SizedBox(
-                        width: ThemeColors.marginExtraSmall,
+                        width: Dimens.marginExtraSmall,
                       ),
                       Icon(
                         Icons.check_circle,
@@ -546,7 +546,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         Visibility(
           visible: authController.userPhone.isEmpty,
           child: SizedBox(
-            height: ThemeColors.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
         ),
         Visibility(
@@ -578,7 +578,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ),
               ),
               SizedBox(
-                width: ThemeColors.marginSmall,
+                width: Dimens.marginSmall,
               ),
               Expanded(
                 child: InputField(
@@ -592,7 +592,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ),
         ),
         SizedBox(
-          height: ThemeColors.marginRegular,
+          height: Dimens.marginRegular,
         ),
         MaterialButton(
           onPressed: () {
@@ -601,7 +601,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           color: theme.colorScheme.colorPrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              ThemeColors.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
           elevation: 0,
@@ -641,7 +641,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: ThemeColors.marginRegular,
+          height: Dimens.marginRegular,
         ),
         InputField(
           textEditingController: _newPasswordController,
@@ -650,7 +650,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: ThemeColors.marginRegular,
+          height: Dimens.marginRegular,
         ),
         InputField(
           textEditingController: _confirmPasswordController,
@@ -659,7 +659,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: ThemeColors.marginRegular,
+          height: Dimens.marginRegular,
         ),
         MaterialButton(
           onPressed: () {
@@ -668,7 +668,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           color: theme.colorScheme.colorPrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              ThemeColors.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
           elevation: 1,
@@ -691,10 +691,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ),
         ),
         SizedBox(
-          height: ThemeColors.marginLarge,
+          height: Dimens.marginLarge,
         ),
         SizedBox(
-          height: ThemeColors.marginRegular,
+          height: Dimens.marginRegular,
         ),
       ],
     );

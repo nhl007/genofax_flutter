@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/product_item.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/shop/product_details_page.dart';
@@ -43,7 +43,7 @@ class _ShopPageState extends State<ShopPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: ThemeColors.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
             color: theme.colorScheme.colorTertiary,
           ),
@@ -52,7 +52,7 @@ class _ShopPageState extends State<ShopPage> {
       body: Container(
         height: double.infinity,
         padding: EdgeInsets.symmetric(
-          horizontal: ThemeColors.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -68,7 +68,7 @@ class _ShopPageState extends State<ShopPage> {
                       style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
-                      height: ThemeColors.marginExtraSmall,
+                      height: Dimens.marginExtraSmall,
                     ),
                     Text(
                       "Choose any plan ANY TIME",
@@ -78,7 +78,7 @@ class _ShopPageState extends State<ShopPage> {
                 ),
               ),
               SizedBox(
-                height: ThemeColors.marginRegular,
+                height: Dimens.marginRegular,
               ),
               SizedBox(
                 child: isLoading
@@ -123,7 +123,7 @@ class _ShopPageState extends State<ShopPage> {
                                   color: theme.colorScheme.colorTextDisabled,
                                 ),
                                 SizedBox(
-                                  height: ThemeColors.marginSmall,
+                                  height: Dimens.marginSmall,
                                 ),
                                 Text(
                                   "No products available",
@@ -136,7 +136,7 @@ class _ShopPageState extends State<ShopPage> {
                           ),
               ),
               SizedBox(
-                height: ThemeColors.marginExtraLarge,
+                height: Dimens.marginExtraLarge,
               ),
             ],
           ),
