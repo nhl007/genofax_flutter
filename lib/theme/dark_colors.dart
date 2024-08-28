@@ -30,4 +30,18 @@ class DarkColors {
   static Color colorBackgroundSuccess = const Color(0xFF282C2B);
   static Color colorBackgroundButton = const Color(0xFF3E4343);
   static Color colorBackgroundFocus = const Color(0xFFC5F5FF);
+
+  static var phylumChartColors = [
+    const Color(0xFF115D59),
+    const Color(0xFF118173),
+    const Color(0xFF199E83),
+    const Color(0xFF47B19C),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+    const Color(0xFF75C5B5),
+  ];
 }

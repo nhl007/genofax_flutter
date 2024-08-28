@@ -649,6 +649,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getNameInputField(QuestionItem questionItem) {
+    final theme = Theme.of(context);
     if (questionItem.answer != null) {
       var answerMap = HashMap<String, String>();
       var nameList = questionItem.answer!.answer.toString().split(";");
@@ -669,9 +670,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: ThemeColors.white,
+            color: theme.colorScheme.colorTextInverse,
             border: Border.all(
-              color: ThemeColors.colorSecondary,
+              color: theme.colorScheme.colorTertiary,
               width: 0.1,
             ),
           ),
@@ -679,7 +680,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             keyboardType: TextInputType.text,
             obscureText: false,
             maxLines: 1,
-            style: textStyleSmall,
+            style: theme.textTheme.bodyMedium,
             controller: firstNameEditingController,
             onTap: () => firstNameEditingController.selection = TextSelection(
               baseOffset: 0,
@@ -698,9 +699,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: ThemeColors.white,
+            color: theme.colorScheme.colorTextInverse,
             border: Border.all(
-              color: ThemeColors.colorSecondary,
+              color: theme.colorScheme.colorTertiary,
               width: 0.1,
             ),
           ),
@@ -708,7 +709,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             keyboardType: TextInputType.text,
             obscureText: false,
             maxLines: 1,
-            style: textStyleSmall,
+            style: theme.textTheme.bodyMedium,
             controller: middleNameEditingController,
             onTap: () => middleNameEditingController.selection = TextSelection(
               baseOffset: 0,
@@ -728,9 +729,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: ThemeColors.white,
+            color: theme.colorScheme.colorTextInverse,
             border: Border.all(
-              color: ThemeColors.colorSecondary,
+              color: theme.colorScheme.colorTertiary,
               width: 0.1,
             ),
           ),
@@ -738,7 +739,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             keyboardType: TextInputType.text,
             obscureText: false,
             maxLines: 1,
-            style: textStyleSmall,
+            style: theme.textTheme.bodyMedium,
             controller: lastNameEditingController,
             onTap: () => lastNameEditingController.selection = TextSelection(
               baseOffset: 0,
@@ -754,6 +755,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getInputField(QuestionItem questionItem) {
+    final theme = Theme.of(context);
     if (questionItem.answer != null) {
       answerEditingController.text = questionItem.answer!.answer;
     }
@@ -765,9 +767,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         vertical: ThemeColors.marginSmall,
       ),
       decoration: BoxDecoration(
-        color: ThemeColors.white,
+        color: theme.colorScheme.colorTextInverse,
         border: Border.all(
-          color: ThemeColors.colorSecondary,
+          color: theme.colorScheme.colorTertiary,
           width: 0.1,
         ),
       ),
@@ -775,7 +777,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         keyboardType: TextInputType.text,
         obscureText: false,
         maxLines: 4,
-        style: textStyleSmall,
+        style: theme.textTheme.bodyMedium,
         controller: answerEditingController,
         onTap: () => answerEditingController.selection = TextSelection(
           baseOffset: 0,
@@ -1107,6 +1109,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   }
 
   _getHeightLayout(QuestionItem questionItem) {
+    final theme = Theme.of(context);
     if (questionItem.answer != null) {
       var answerMap = HashMap<String, String>();
       var height = questionItem.answer!.answer.toString().split(";");
@@ -1125,9 +1128,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         Container(
           width: 70,
           decoration: BoxDecoration(
-            color: ThemeColors.white,
+            color: theme.colorScheme.colorTextInverse,
             border: Border.all(
-              color: ThemeColors.colorSecondary,
+              color: theme.colorScheme.colorTertiary,
               width: 0.1,
             ),
           ),
@@ -1140,7 +1143,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               obscureText: false,
               maxLines: 1,
               textAlign: TextAlign.center,
-              style: textStyleSmall,
+              style: theme.textTheme.bodyMedium,
               controller: feetEditingController,
               onTap: () => feetEditingController.selection = TextSelection(
                 baseOffset: 0,
@@ -1157,7 +1160,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
         Text(
           "Feet",
-          style: textStyleSmall,
+          style: theme.textTheme.bodyMedium,
         ),
         SizedBox(
           width: ThemeColors.marginMedium,
@@ -1168,9 +1171,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ThemeColors.marginSmall,
           ),
           decoration: BoxDecoration(
-            color: ThemeColors.white,
+            color: theme.colorScheme.colorTextInverse,
             border: Border.all(
-              color: ThemeColors.colorSecondary,
+              color: theme.colorScheme.colorTertiary,
               width: 0.1,
             ),
           ),
@@ -1179,7 +1182,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             obscureText: false,
             maxLines: 1,
             textAlign: TextAlign.center,
-            style: textStyleSmall,
+            style: theme.textTheme.bodyMedium,
             controller: inchEditingController,
             onTap: () => inchEditingController.selection = TextSelection(
               baseOffset: 0,
@@ -1195,7 +1198,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
         Text(
           "Inches",
-          style: textStyleSmall,
+          style: theme.textTheme.bodyMedium,
         ),
       ],
     );
@@ -1520,11 +1523,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           },
           title: Text(
             option.title!,
-            style: textStyleSmall.copyWith(
-              color: selectedItem?.extraInfo == "deselector" && selectedItem?.title != option.title
-                  ? theme.colorScheme.colorTextDisabled
-                  : theme.colorScheme.colorTextBody
-            ),
+            style: CommonTextStyle.bodyMedium.copyWith(
+                color: selectedItem?.extraInfo == "deselector" && selectedItem?.title != option.title
+                    ? theme.colorScheme.colorTextDisabled
+                    : theme.colorScheme.colorTextBody),
           ),
           subtitle: (option.extraInfo == "text box" && optionMap.containsKey(option.title!.trim())
                   ? optionMap[option.title!.trim()]!

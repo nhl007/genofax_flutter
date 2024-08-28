@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -37,16 +39,12 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: ThemeColors.colorBackground,
       appBar: AppBar(
-        backgroundColor: ThemeColors.colorBackground,
         title: Text(
           "Verify Number",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -56,7 +54,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -73,9 +71,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 width: double.infinity,
                 child: Text(
                   "Verify Mobile Number",
-                  style: textStyleRegular.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: theme.textTheme.titleMedium,
                   textAlign: TextAlign.start,
                 ),
               ),
@@ -84,7 +80,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
               ),
               Text(
                 "OTP has been sent to your registered mobile number.",
-                style: textStyleSmall,
+                style: theme.textTheme.bodyMedium,
               ),
               SizedBox(
                 height: ThemeColors.marginMedium,
@@ -93,7 +89,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 width: double.infinity,
                 child: Text(
                   "Please enter the OTP below:",
-                  style: textStyleSmall,
+                  style: theme.textTheme.bodyMedium,
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -101,15 +97,13 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 height: ThemeColors.marginMedium,
               ),
               OtpTextField(
-                textStyle: textStyleLarge.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                textStyle: theme.textTheme.titleMedium,
                 enabled: !_isLoading,
                 numberOfFields: 6,
                 borderWidth: 1,
-                borderColor: ThemeColors.colorLightGray.withOpacity(.8),
-                focusedBorderColor: ThemeColors.colorPrimary,
-                cursorColor: ThemeColors.colorPrimary,
+                borderColor: theme.colorScheme.colorBackgroundDisabled.withOpacity(.8),
+                focusedBorderColor: theme.colorScheme.colorHighlight,
+                cursorColor: theme.colorScheme.colorHighlight,
                 showFieldAsBox: true,
                 onSubmit: (String verificationCode) {
                   otp = verificationCode;
@@ -125,11 +119,10 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                   if (otp.length > 5) {
                     if (!_isLoading) _verifyOTP();
                   } else {
-                    context.showSnackBar(
-                        title: "OTP Required", message: "Enter valid OTP");
+                    context.showSnackBar(title: "OTP Required", message: "Enter valid OTP");
                   }
                 },
-                color: ThemeColors.colorMenuBackground,
+                color: theme.colorScheme.colorPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
                     ThemeColors.cornerRadiusRegular,
@@ -138,19 +131,17 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 minWidth: 150,
                 height: 40,
                 child: _isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
-                          backgroundColor: Colors.white,
-                          strokeWidth: 3,
+                          color: theme.colorScheme.colorTextInverse,
                         ),
                       )
                     : Text(
                         "Verify",
-                        style: textStyleSmall.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: ThemeColors.white,
+                        style: CommonTextStyle.titleSmall.copyWith(
+                          color: theme.colorScheme.colorTextInverse,
                         ),
                       ),
               ),
@@ -161,7 +152,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 visible: !_isResendEnabled,
                 child: Text(
                   "OTP expires in ${formatHHMMSS(_remainingSeconds)} seconds",
-                  style: textStyleSmall,
+                  style: theme.textTheme.bodyMedium,
                 ),
               ),
               Visibility(
@@ -172,7 +163,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
               ),
               Text(
                 "Didn't receive the OTP?",
-                style: textStyleSmall,
+                style: theme.textTheme.bodyMedium,
               ),
               SizedBox(
                 height: ThemeColors.marginMedium,
@@ -185,11 +176,8 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 },
                 child: Text(
                   "Resend OTP",
-                  style: textStyleRegular.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: _isResendEnabled
-                        ? ThemeColors.colorSecondary
-                        : ThemeColors.grey153,
+                  style: CommonTextStyle.titleMedium.copyWith(
+                    color: _isResendEnabled ? theme.colorScheme.colorPrimary : theme.colorScheme.colorTextDisabled,
                   ),
                 ),
               )
@@ -260,29 +248,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
       setState(() {
         _isLoading = false;
       });
-      var responseBody = jsonDecode(response.body);
-      var message = "";
-      if (responseBody['message'] != null) {
-        message = responseBody['message'].toString();
-      } else {
-        var errorMessage = responseBody['data'];
-        try {
-          var errorMap = responseBody['data'] as Map<String, dynamic>;
-          errorMap.forEach((key, value) {
-            if (value is Iterable) {
-              for (var data in value) {
-                message += "$data\n";
-              }
-            } else {
-              message += "$value\n";
-            }
-          });
-          message = message.substring(0, message.length - 1);
-        } catch (e) {
-          message = errorMessage.toString();
-        }
-      }
-      context.showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: response.getErrorMessage());
     }
   }
 

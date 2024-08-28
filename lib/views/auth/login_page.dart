@@ -40,6 +40,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -49,7 +50,7 @@ class _LoginPageState extends State<LoginPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -141,13 +142,13 @@ class _LoginPageState extends State<LoginPage> {
                   ThemeColors.marginExtraSmall,
                 ),
                 decoration: BoxDecoration(
-                  color: ThemeColors.colorDangerBackground,
+                  color: theme.colorScheme.colorBackgroundWarning,
                   borderRadius: BorderRadius.circular(
                     ThemeColors.cornerRadiusRegular,
                   ),
                   border: Border.all(
                     width: 0.5,
-                    color: ThemeColors.colorDanger,
+                    color: theme.colorScheme.colorWarning,
                   ),
                 ),
                 child: Row(

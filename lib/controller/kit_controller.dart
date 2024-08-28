@@ -3,7 +3,7 @@ import 'package:genofax_flutter/model/chart_data.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/model/phylum.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/light_colors.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:get/get.dart';
 
@@ -96,7 +96,7 @@ class KitController extends GetxController {
           x: phylumList[index].name!,
           y: phylumList[index].score!.toDouble(),
           text: "${phylumList[index].score}%",
-          pointColor: ThemeColors.phylumChartColors[index],
+          pointColor: LightColors.phylumChartColors[index],
         ),
       );
     }

@@ -186,9 +186,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           width: MediaQuery.of(context).size.width,
                           child: Center(
                             child: CircularProgressIndicator(
-                              backgroundColor: ThemeColors.colorPrimary,
-                              strokeWidth: 5,
-                              color: ThemeColors.colorItemBackground,
+                              color: theme.colorScheme.colorPrimary,
                             ),
                           ),
                         );

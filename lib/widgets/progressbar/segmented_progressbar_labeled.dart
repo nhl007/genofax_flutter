@@ -86,6 +86,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
                     label1: widget.label1,
                     label2: widget.label2,
                     label3: widget.label3,
+                    colorScheme: Theme.of(context).colorScheme,
                     isReversed: widget.isReversed,
                   ),
                 ),

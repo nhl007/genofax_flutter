@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
-
-import '../../theme/style.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 class SegmentedProgressBarPainter extends CustomPainter {
   final num segment1End;
@@ -11,6 +10,7 @@ class SegmentedProgressBarPainter extends CustomPainter {
   final String label3;
   final double segmentHeight;
   final bool isReversed;
+  final ColorScheme colorScheme;
 
   SegmentedProgressBarPainter({
     required this.segment1End,
@@ -18,6 +18,7 @@ class SegmentedProgressBarPainter extends CustomPainter {
     required this.label1,
     required this.label2,
     required this.label3,
+    required this.colorScheme,
     this.segmentHeight = 20.0,
     this.isReversed = false,
   });
@@ -25,9 +26,9 @@ class SegmentedProgressBarPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     // Paint for the segments
-    final segmentPaint1 = Paint()..color = !isReversed ? ThemeColors.colorDanger : ThemeColors.colorExcellent;
-    final segmentPaint2 = Paint()..color = ThemeColors.colorSafe;
-    final segmentPaint3 = Paint()..color = !isReversed ? ThemeColors.colorExcellent : ThemeColors.colorDanger;
+    final segmentPaint1 = Paint()..color = !isReversed ? colorScheme.colorWarning : colorScheme.colorFocus;
+    final segmentPaint2 = Paint()..color = colorScheme.colorBackgroundFocus;
+    final segmentPaint3 = Paint()..color = !isReversed ? colorScheme.colorFocus : colorScheme.colorWarning;
 
     // Draw the segments
     double segment1Width = segment1End / 100 * size.width;

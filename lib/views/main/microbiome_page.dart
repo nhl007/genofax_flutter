@@ -1,21 +1,13 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/theme/style.dart';
-import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
-import 'package:genofax_flutter/widgets/bacteria_item_widget.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
-import 'package:genofax_flutter/widgets/food_item_widget.dart';
-import 'package:genofax_flutter/widgets/supplement_item_widget.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../model/chart_data.dart';
-import '../../model/nutrition_page_response.dart';
-import '../../repository/kit_repository.dart';
 import '../../widgets/tree/tree_diagram.dart';
 import '../others/contact_us_page.dart';
 
@@ -28,10 +20,6 @@ class MicrobiomePage extends StatefulWidget {
 
 class _MicrobiomePageState extends State<MicrobiomePage> {
   var kitController = Get.put(KitController());
-
-  var _foodList = [];
-  var _supplementList = [];
-  var _bacteriaList = [];
 
   @override
   void initState() {
@@ -143,161 +131,6 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
     );
   }
 
-  buildSupplementList(context) {
-    if (_supplementList.isEmpty) {
-      _supplementList.add(
-        Supplement(id: 0, name: "Not Recommended", capsule_count: "", benefits: "", descriptions: ""),
-      );
-    }
-    return Scrollbar(
-      child: Padding(
-        padding: EdgeInsets.only(bottom: ThemeColors.marginSmall),
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: _supplementList.length,
-          itemExtent: 180,
-          itemBuilder: (context, index) {
-            return SupplementItemWidget(
-              supplement: _supplementList[index],
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  buildBacteriaList(context) {
-    if (_bacteriaList.isNotEmpty) {
-      return Scrollbar(
-        child: Padding(
-          padding: EdgeInsets.only(bottom: ThemeColors.marginSmall),
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: _bacteriaList.length,
-            itemExtent: 180,
-            itemBuilder: (context, index) {
-              return BacteriaItemWidget(
-                probioticBacterium: _bacteriaList[index],
-              );
-            },
-          ),
-        ),
-      );
-    }
-  }
-
-  buildFoodList(context) {
-    if (_foodList.isNotEmpty) {
-      return Scrollbar(
-        child: Padding(
-          padding: EdgeInsets.only(bottom: ThemeColors.marginSmall),
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: _foodList.length,
-            itemBuilder: (context, index) {
-              return FoodItemWidget(
-                food: _foodList[index],
-                onClicked: (Food food) {
-                  showFoodDetailsBottomSheet(food);
-                },
-              );
-            },
-          ),
-        ),
-      );
-    }
-  }
-
-  void fetchNutritionPageInfo() async {
-    var nutritionInfoResponse = await KitRepository().getNutritionPageInfo();
-    setState(() {
-      _supplementList = nutritionInfoResponse.supplements;
-      _bacteriaList = nutritionInfoResponse.probioticBacteria;
-      _foodList = nutritionInfoResponse.foods;
-    });
-  }
-
-  void showFoodDetailsBottomSheet(Food food) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (BuildContext context) {
-        return Container(
-          decoration: BoxDecoration(
-            color: ThemeColors.colorBackground,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(30.0),
-              topRight: Radius.circular(30.0),
-            ),
-          ),
-          child: Padding(
-            padding: EdgeInsets.all(ThemeColors.marginRegular),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Row(
-                  children: [
-                    const Spacer(),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pop(context);
-                      },
-                      child: const Icon(
-                        Icons.close,
-                        size: 24,
-                      ),
-                    )
-                  ],
-                ),
-                SizedBox(
-                  width: 120,
-                  height: 120,
-                  child: CachedNetworkImage(
-                    imageUrl: food.imageUrl,
-                    imageBuilder: (context, imageProvider) => Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: imageProvider,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                    placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
-                    errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
-                  ),
-                ),
-                SizedBox(
-                  height: ThemeColors.marginMedium,
-                ),
-                Text(
-                  food.name,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                SizedBox(
-                  height: ThemeColors.marginSmall,
-                ),
-                Html(
-                  data: food.description,
-                  style: {
-                    "body": CommonTextStyle.htmlBodyMedium.copyWith(
-                      color: Theme.of(context).colorScheme.colorTextBody,
-                    ),
-                  },
-                ),
-                SizedBox(
-                  height: ThemeColors.marginSmall,
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   _overviewCard() {
     final textTheme = Theme.of(context).textTheme;
     return CustomCard(
@@ -337,7 +170,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         ),
         Text(
           level,
-          style: textStyleExtraSmall,
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
       ],
     );
@@ -367,7 +200,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             ),
             child: Center(
               child: CircularProgressIndicator(
-                color: ThemeColors.colorPrimary,
+                color: Theme.of(context).colorScheme.colorPrimary,
               ),
             ),
           );
@@ -408,7 +241,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             ),
             child: Center(
               child: CircularProgressIndicator(
-                color: ThemeColors.colorPrimary,
+                color: Theme.of(context).colorScheme.colorPrimary,
               ),
             ),
           );

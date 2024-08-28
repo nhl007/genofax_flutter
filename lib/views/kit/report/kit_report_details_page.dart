@@ -89,7 +89,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                         ),
                         child: Text(
                           widget.reportItem.footer ?? "",
-                          style: textStyleSmall.copyWith(
+                          style: CommonTextStyle.bodyMedium.copyWith(
                             color: _getTextColor(
                               widget.reportItem.position!,
                               widget.reportItem.lowMax!,
@@ -183,7 +183,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 Container(
                                   width: 5,
                                   height: 70,
-                                  color: !widget.reportItem.isReversed! ? ThemeColors.colorDanger : ThemeColors.colorExcellent,
+                                  color: !widget.reportItem.isReversed!
+                                      ? theme.colorScheme.colorWarning
+                                      : theme.colorScheme.colorFocus,
                                 ),
                                 SizedBox(
                                   width: ThemeColors.marginSmall,
@@ -216,7 +218,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 Container(
                                   width: 5,
                                   height: 70,
-                                  color: ThemeColors.colorLow,
+                                  color: theme.colorScheme.colorFocus,
                                 ),
                                 SizedBox(
                                   width: ThemeColors.marginSmall,
@@ -249,7 +251,9 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 Container(
                                   width: 5,
                                   height: 70,
-                                  color: !widget.reportItem.isReversed! ? ThemeColors.colorExcellent : ThemeColors.colorDanger,
+                                  color: !widget.reportItem.isReversed!
+                                      ? theme.colorScheme.colorFocus
+                                      : theme.colorScheme.colorWarning,
                                 ),
                                 SizedBox(
                                   width: ThemeColors.marginSmall,

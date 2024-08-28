@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/repository/others_repository.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/country_detector.dart';
 import 'package:genofax_flutter/utils/variables.dart';
@@ -47,6 +49,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _showNoInternetDialog(BuildContext context) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -54,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen> {
         return Dialog(
           insetPadding: const EdgeInsets.all(0),
           child: Container(
-            color: ThemeColors.colorMenuBackground,
+            color: theme.colorScheme.colorBackgroundSecondary,
             constraints: const BoxConstraints.expand(),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -69,9 +72,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
                 Text(
                   "No Internet Connection",
-                  style: textStyleExtraLarge.copyWith(
-                    color: ThemeColors.white,
-                  ),
+                  style: theme.textTheme.headlineLarge,
                 ),
                 SizedBox(
                   height: ThemeColors.marginRegular,
@@ -81,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     Navigator.pop(context);
                     _checkConnection();
                   },
-                  color: ThemeColors.colorPrimary,
+                  color: theme.colorScheme.colorPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -92,9 +93,8 @@ class _SplashScreenState extends State<SplashScreen> {
                     ),
                     child: Text(
                       "Tap to Retry",
-                      style: TextStyle(
-                        color: ThemeColors.white,
-                        fontSize: ThemeColors.textSizeSmall,
+                      style: CommonTextStyle.titleSmall.copyWith(
+                        color: theme.colorScheme.colorTextInverse,
                       ),
                     ),
                   ),
@@ -180,13 +180,14 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ThemeColors.colorMenuBackground,
+      color: Theme.of(context).colorScheme.colorPrimary,
       child: Center(
-          child: Image.asset(
-        "assets/images/ic_genofax.png",
-        height: 156,
-        width: 100,
-      )),
+        child: Image.asset(
+          "assets/images/ic_genofax.png",
+          height: 156,
+          width: 100,
+        ),
+      ),
     );
   }
 

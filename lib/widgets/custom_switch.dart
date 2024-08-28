@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 class CustomSwitch extends StatefulWidget {
   final bool value;
@@ -29,6 +29,7 @@ class _CustomSwitchState extends State<CustomSwitch> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: _toggleSwitch,
       child: AnimatedContainer(
@@ -40,7 +41,7 @@ class _CustomSwitchState extends State<CustomSwitch> {
               height: 20,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
-                color: isSwitched ? ThemeColors.colorPrimaryDark : ThemeColors.colorHintText,
+                color: isSwitched ? theme.colorScheme.colorTertiary : theme.colorScheme.colorBackgroundDisabled,
               ),
             ),
             AnimatedPositioned(
@@ -53,7 +54,7 @@ class _CustomSwitchState extends State<CustomSwitch> {
                 height: 20,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: isSwitched ? ThemeColors.colorAccent : ThemeColors.colorTextPrimary,
+                  color: isSwitched ? theme.colorScheme.colorHighlight : theme.colorScheme.colorTextDisabled,
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.2),

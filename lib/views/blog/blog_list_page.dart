@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/blog/blog_details_page.dart';
 import 'package:genofax_flutter/widgets/blog_widget.dart';
@@ -79,7 +80,7 @@ class _BlogListPageState extends State<BlogListPage> {
                               height: context.height * 0.7,
                               child: Center(
                                 child: CircularProgressIndicator(
-                                  color: ThemeColors.colorPrimary,
+                                  color: theme.colorScheme.colorPrimary,
                                 ),
                               ),
                             )
@@ -94,6 +95,7 @@ class _BlogListPageState extends State<BlogListPage> {
   }
 
   _emptyLayout() {
+    final theme = Theme.of(context);
     return SizedBox(
       width: MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height * 0.7,
@@ -105,13 +107,16 @@ class _BlogListPageState extends State<BlogListPage> {
             "assets/icons/ic_no_data.png",
             height: 120,
             width: 120,
+            color: theme.colorScheme.colorTextDisabled,
           ),
           SizedBox(
             height: ThemeColors.marginMedium,
           ),
           Text(
             "Nothing to show",
-            style: textStyleSmall,
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: theme.colorScheme.colorTextDisabled,
+            ),
           ),
         ],
       ),

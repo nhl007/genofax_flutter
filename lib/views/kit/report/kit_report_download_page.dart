@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/dark_colors.dart';
 import 'package:genofax_flutter/theme/style.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
@@ -139,6 +140,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
   }
 
   void showSuccessDialog(BuildContext context) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -149,7 +151,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
               ThemeColors.cornerRadiusRegular,
             ),
           ),
-          backgroundColor: ThemeColors.colorDialogBackground,
+          backgroundColor: theme.colorScheme.colorBackgroundSuccess,
           // Use your desired background color
           child: Padding(
             padding: EdgeInsets.all(
@@ -160,14 +162,14 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
               children: [
                 Icon(
                   Icons.check_circle,
-                  color: ThemeColors.colorSuccess,
+                  color: theme.colorScheme.colorSuccess,
                   size: 50,
                 ),
                 SizedBox(height: ThemeColors.marginRegular),
                 Text(
                   "We are preparing your report. Will send the report to your email soon.",
                   textAlign: TextAlign.center,
-                  style: textStyleSmall,
+                  style: theme.textTheme.bodyMedium,
                 ),
                 SizedBox(height: ThemeColors.marginLarge),
                 MaterialButton(
@@ -175,7 +177,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
                   },
-                  color: ThemeColors.colorButtonBackground,
+                  color: theme.colorScheme.colorBackgroundButton,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
                   ),
@@ -184,8 +186,8 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                   height: 50,
                   child: Text(
                     "Close",
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
+                    style: CommonTextStyle.titleSmall.copyWith(
+                      color: DarkColors.colorTextBody,
                     ),
                   ),
                 ),
@@ -208,14 +210,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
       setState(() {
         _isLoading = false;
       });
-      var responseBody = jsonDecode(response.body);
-      var message = "";
-      if (responseBody['message'] != null) {
-        message = responseBody['message'].toString();
-      } else {
-        message = responseBody['data'].toString();
-      }
-      context.showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: response.getErrorMessage());
     }
   }
 }

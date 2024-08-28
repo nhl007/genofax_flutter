@@ -407,8 +407,8 @@ class _MenuPageState extends State<MenuPage> {
         Get.to(() => const ContactUsPage());
       },
       child: CustomCard(
-        backgroundColor: ThemeColors.colorWarningBackground,
-        borderColor: ThemeColors.colorWarning,
+        backgroundColor: colorScheme.colorBackgroundHelp,
+        borderColor: colorScheme.colorHelp,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

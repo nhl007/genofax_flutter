@@ -504,13 +504,14 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _topBacterialGeneraCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Top Bacterial Genera",
-            style: Theme.of(context).textTheme.titleMedium,
+            style: theme.textTheme.titleMedium,
           ),
           Container(
             margin: EdgeInsets.symmetric(
@@ -520,7 +521,7 @@ class _HomePageState extends State<HomePage> {
               horizontal: ThemeColors.marginSmall,
             ),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.colorBackgroundButton,
+              color: theme.colorScheme.colorBackgroundButton,
             ),
             child: Column(
               children: [
@@ -542,7 +543,7 @@ class _HomePageState extends State<HomePage> {
                       child: Text(
                         "Level",
                         style: CommonTextStyle.titleSmall.copyWith(
-                          color: Theme.of(context).colorScheme.colorBackgroundFocus,
+                          color: theme.colorScheme.colorBackgroundFocus,
                         ),
                       ),
                     ),
@@ -570,7 +571,7 @@ class _HomePageState extends State<HomePage> {
                             height: context.height * 0.7,
                             child: Center(
                               child: CircularProgressIndicator(
-                                color: ThemeColors.colorPrimary,
+                                color: theme.colorScheme.colorPrimary,
                               ),
                             ),
                           );

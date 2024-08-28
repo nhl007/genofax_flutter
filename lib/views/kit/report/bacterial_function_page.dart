@@ -222,7 +222,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
                 height: context.height * 0.7,
                 child: Center(
                   child: CircularProgressIndicator(
-                    color: ThemeColors.colorPrimary,
+                    color: Theme.of(context).colorScheme.colorPrimary,
                   ),
                 ),
               );

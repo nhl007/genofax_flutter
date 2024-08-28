@@ -74,7 +74,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ),
         ),
         actionsIconTheme: IconThemeData(
-          color: ThemeColors.colorSecondary,
+          color: theme.colorScheme.colorTertiary,
         ),
         actions: <Widget>[
           PopupMenuButton<String>(

@@ -20,7 +20,7 @@ class OthersKitStatusItemWidget extends StatelessWidget {
         top: ThemeColors.marginSmall,
       ),
       child: CustomCard(
-        borderColor: ThemeColors.colorSecondary,
+        borderColor: theme.colorScheme.colorTertiary,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

@@ -194,13 +194,14 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   }
 
   Container buildDot(int index, BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       height: currentIndex == index ? 12 : 10,
       width: currentIndex == index ? 12 : 10,
       margin: const EdgeInsets.only(right: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: currentIndex == index ? ThemeColors.colorPrimary : ThemeColors.colorViewBackground,
+        color: currentIndex == index ? colorScheme.colorPrimary : colorScheme.colorBackgroundDisabled,
       ),
     );
   }

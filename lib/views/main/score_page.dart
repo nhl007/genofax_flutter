@@ -126,7 +126,7 @@ class _ScorePageState extends State<ScorePage> {
                   ),
                   child: Center(
                     child: CircularProgressIndicator(
-                      color: ThemeColors.colorPrimary,
+                      color: Theme.of(context).colorScheme.colorPrimary,
                     ),
                   ),
                 );
@@ -187,7 +187,7 @@ class _ScorePageState extends State<ScorePage> {
                   ),
                   child: Center(
                     child: CircularProgressIndicator(
-                      color: ThemeColors.colorPrimary,
+                      color: Theme.of(context).colorScheme.colorPrimary,
                     ),
                   ),
                 );

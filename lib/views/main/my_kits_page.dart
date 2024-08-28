@@ -175,7 +175,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                                   height: context.height * 0.7,
                                   child: Center(
                                     child: CircularProgressIndicator(
-                                      color: ThemeColors.colorPrimary,
+                                      color: theme.colorScheme.colorPrimary,
                                     ),
                                   ),
                                 )
@@ -207,7 +207,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                                   height: context.height * 0.7,
                                   child: Center(
                                     child: CircularProgressIndicator(
-                                      color: ThemeColors.colorPrimary,
+                                      color: theme.colorScheme.colorPrimary,
                                     ),
                                   ),
                                 )

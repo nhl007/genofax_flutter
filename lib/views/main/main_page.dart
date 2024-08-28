@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/main/home_page.dart';
 import 'package:genofax_flutter/views/main/microbiome_page.dart';
@@ -89,7 +90,7 @@ class _MainPageState extends State<MainPage> {
     return Scaffold(
       body: Center(
         child: CircularProgressIndicator(
-          color: ThemeColors.colorPrimary,
+          color: Theme.of(context).colorScheme.colorPrimary,
         ),
       ),
     );
@@ -123,12 +124,11 @@ class _MainPageState extends State<MainPage> {
   }
 
   int _getPageIndex() {
-    return navigationController.selectedNavigation.value == -1
-        ? 0
-        : navigationController.selectedNavigation.value;
+    return navigationController.selectedNavigation.value == -1 ? 0 : navigationController.selectedNavigation.value;
   }
 
   Widget _buildScaffold(int index) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
@@ -142,9 +142,9 @@ class _MainPageState extends State<MainPage> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: index,
-        selectedItemColor: ThemeColors.colorAccent,
-        unselectedItemColor: ThemeColors.white,
-        backgroundColor: ThemeColors.colorMenuBackground,
+        selectedItemColor: colorScheme.colorHighlight,
+        unselectedItemColor: colorScheme.colorPrimary,
+        backgroundColor: colorScheme.colorBackgroundTertiary,
         selectedFontSize: ThemeColors.textSizeExtraSmall,
         unselectedFontSize: ThemeColors.textSizeExtraSmall,
         type: BottomNavigationBarType.fixed,
@@ -224,10 +224,11 @@ class _MainPageState extends State<MainPage> {
   }
 
   Color? _getIconColor(bool isDisabled, int? index) {
+    final colorScheme = Theme.of(context).colorScheme;
     if (index != null && navigationController.selectedNavigation.value == index) {
-      return ThemeColors.colorAccent;
+      return colorScheme.colorHighlight;
     } else if (isDisabled) {
-      return ThemeColors.colorItemDisabled;
+      return colorScheme.colorBackgroundDisabled;
     } else {
       return null;
     }
@@ -247,7 +248,7 @@ class _MainPageState extends State<MainPage> {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const OnBoardingPage()),
-            (route) => false,
+        (route) => false,
       );
     }
   }

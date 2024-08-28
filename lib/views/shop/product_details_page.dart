@@ -186,8 +186,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     final theme = Theme.of(context);
     if (_isCarouselInitial && _carouselImageList.isEmpty) {
       return Shimmer.fromColors(
-        baseColor: ThemeColors.shimmerBase,
-        highlightColor: ThemeColors.shimmerHighlighted,
+        baseColor: theme.colorScheme.colorBackgroundDisabled,
+        highlightColor: theme.colorScheme.colorTextDisabled,
         child: Container(
           height: 250,
           width: double.infinity,
@@ -252,7 +252,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             ),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: _currentSlider == index ? ThemeColors.white : const Color.fromRGBO(112, 112, 112, .3),
+                              color: _currentSlider == index
+                                  ? theme.colorScheme.colorTextInverse
+                                  : const Color.fromRGBO(112, 112, 112, .3),
                             ),
                           );
                         },
