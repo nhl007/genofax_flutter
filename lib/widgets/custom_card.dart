@@ -4,8 +4,8 @@ import '../theme/dimens.dart';
 class CustomCard extends StatelessWidget {
   final Widget child;
   Color? backgroundColor;
-  Color borderColor;
-  EdgeInsetsGeometry padding;
+  final Color borderColor;
+  final EdgeInsetsGeometry padding;
 
   CustomCard({
     super.key,
@@ -19,7 +19,7 @@ class CustomCard extends StatelessWidget {
   Widget build(BuildContext context) {
     backgroundColor ??= Theme.of(context).cardColor;
     return Card(
-      color: Theme.of(context).cardColor,
+      color: backgroundColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
           Dimens.cornerRadiusLarge,
@@ -28,7 +28,7 @@ class CustomCard extends StatelessWidget {
       elevation: Dimens.cardElevationRegular,
       child: Container(
         decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
+            color: backgroundColor,
             borderRadius: BorderRadius.circular(
               Dimens.cornerRadiusRegular,
             ),
