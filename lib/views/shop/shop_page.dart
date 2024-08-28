@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/product_item.dart';
 import 'package:genofax_flutter/theme/style.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/shop/product_details_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -28,14 +30,12 @@ class _ShopPageState extends State<ShopPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Shop",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -45,7 +45,7 @@ class _ShopPageState extends State<ShopPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -65,16 +65,14 @@ class _ShopPageState extends State<ShopPage> {
                   children: [
                     Text(
                       "Gut Status™ ANY TIME",
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
                       height: ThemeColors.marginExtraSmall,
                     ),
                     Text(
                       "Choose any plan ANY TIME",
-                      style: textStyleSmall,
+                      style: theme.textTheme.bodyMedium,
                     )
                   ],
                 ),
@@ -89,7 +87,7 @@ class _ShopPageState extends State<ShopPage> {
                         width: context.width,
                         child: Center(
                           child: CircularProgressIndicator(
-                            color: ThemeColors.colorPrimary,
+                            color: theme.colorScheme.primary,
                           ),
                         ),
                       )
@@ -105,8 +103,7 @@ class _ShopPageState extends State<ShopPage> {
                                 onClicked: () {
                                   Get.to(
                                     () => ProductDetailsPage(
-                                      productHandle:
-                                          productList[index].node.handle,
+                                      productHandle: productList[index].node.handle,
                                     ),
                                   );
                                 },
@@ -123,14 +120,15 @@ class _ShopPageState extends State<ShopPage> {
                                 Image.asset(
                                   "assets/icons/ic_no_data.png",
                                   height: 130,
+                                  color: theme.colorScheme.colorTextDisabled,
                                 ),
                                 SizedBox(
                                   height: ThemeColors.marginSmall,
                                 ),
                                 Text(
                                   "No products available",
-                                  style: textStyleRegular.copyWith(
-                                    color: ThemeColors.colorTextLight,
+                                  style: CommonTextStyle.bodyMedium.copyWith(
+                                    color: theme.colorScheme.colorTextDisabled,
                                   ),
                                 )
                               ],
@@ -148,8 +146,9 @@ class _ShopPageState extends State<ShopPage> {
   }
 
   void fetchProductList() async {
-    var productListResponse =
-        await ShopRepository().getProductList(locale: Variables.userLocale);
+    var productListResponse = await ShopRepository().getProductList(
+      locale: Variables.userLocale,
+    );
     setState(() {
       productList = productListResponse.products;
       isLoading = false;

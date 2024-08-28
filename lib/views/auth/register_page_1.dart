@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/views/auth/register_page_2.dart';
-import 'package:genofax_flutter/views/shop/public_shop_page.dart';
+import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 
 import '../../theme/style.dart';
@@ -73,7 +73,7 @@ class RegisterPage1 extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () {
-                Get.to(() => const PublicShopPage());
+                Get.to(() => const ShopPage());
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

@@ -1,6 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/shop/product_purchase_page.dart';
 import 'package:get/get.dart';
@@ -12,8 +14,7 @@ import '../../repository/shop_repository.dart';
 class ProductDetailsPage extends StatefulWidget {
   final String productHandle;
 
-  const ProductDetailsPage({Key? key, required this.productHandle})
-      : super(key: key);
+  const ProductDetailsPage({Key? key, required this.productHandle}) : super(key: key);
 
   @override
   State<ProductDetailsPage> createState() => _ProductDetailsPageState();
@@ -40,14 +41,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
           "Product Details",
-          style: textStyleRegular.copyWith(
-            color: ThemeColors.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -57,7 +56,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           icon: Icon(
             size: ThemeColors.backArrowSize,
             Icons.arrow_back_ios,
-            color: ThemeColors.colorSecondary,
+            color: theme.colorScheme.colorTertiary,
           ),
         ),
       ),
@@ -75,16 +74,15 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   ),
                   Text(
                     _productTitle,
-                    style:
-                        textStyleRegular.copyWith(fontWeight: FontWeight.w700),
+                    style: theme.textTheme.titleMedium,
                   ),
                   SizedBox(
                     height: ThemeColors.marginExtraSmall,
                   ),
                   Text(
                     _productTag,
-                    style: textStyleSmall.copyWith(
-                      color: ThemeColors.colorSecondary,
+                    style: CommonTextStyle.bodyMedium.copyWith(
+                      color: theme.colorScheme.colorSecondary,
                     ),
                   ),
                   SizedBox(
@@ -93,10 +91,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   Html(
                     data: _productDescription,
                     style: {
-                      "body": htmlTextStyle.copyWith(
-                        fontSize: FontSize(
-                          ThemeColors.textSizeSmall,
-                        ),
+                      "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                        color: theme.colorScheme.colorTextBody,
                       ),
                     },
                   ),
@@ -107,25 +103,26 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     children: [
                       Text(
                         _productPrice,
-                        style: textStyleSmall.copyWith(
-                            fontWeight: FontWeight.w700),
+                        style: CommonTextStyle.bodyMedium.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: theme.colorScheme.colorTextBody,
+                        ),
                       ),
                       SizedBox(
                         width: ThemeColors.marginExtraSmall,
                       ),
                       Text(
                         _discountedPrice,
-                        style: textStyleExtraSmall.copyWith(
+                        style: CommonTextStyle.bodySmall.copyWith(
                           decoration: TextDecoration.lineThrough,
+                          color: theme.colorScheme.colorTextBody,
                         ),
                       ),
                     ],
                   ),
                   Text(
                     "(plus tax, if applicable)",
-                    style: textStyleExtraSmall.copyWith(
-                      color: ThemeColors.colorTextPrimary,
-                    ),
+                    style: theme.textTheme.bodySmall,
                   ),
                   SizedBox(
                     height: ThemeColors.marginExtraLarge,
@@ -141,7 +138,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         onPressed: () {
                           if (!_isLoading) _getProductPurchaseUrl();
                         },
-                        color: ThemeColors.colorMenuBackground,
+                        color: theme.colorScheme.colorPrimary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
                             ThemeColors.cornerRadiusRegular,
@@ -150,19 +147,18 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         minWidth: 150,
                         height: 40,
                         child: _isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(
-                                  backgroundColor: Colors.white,
                                   strokeWidth: 3,
-                                  color: Colors.black,
+                                  color: theme.colorScheme.colorTextInverse,
                                 ),
                               )
                             : Text(
                                 "Buy Now",
-                                style: textStyleSmall.copyWith(
-                                  color: ThemeColors.white,
+                                style: CommonTextStyle.titleSmall.copyWith(
+                                  color: theme.colorScheme.colorTextInverse,
                                 ),
                               ),
                       ),
@@ -178,9 +174,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 width: MediaQuery.of(context).size.width,
                 child: Center(
                   child: CircularProgressIndicator(
-                    backgroundColor: ThemeColors.colorPrimary,
-                    strokeWidth: 5,
-                    color: ThemeColors.colorItemBackground,
+                    color: theme.colorScheme.colorPrimary,
                   ),
                 ),
               ),
@@ -189,6 +183,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   }
 
   _buildProductImageCarouselSlider(context) {
+    final theme = Theme.of(context);
     if (_isCarouselInitial && _carouselImageList.isEmpty) {
       return Shimmer.fromColors(
         baseColor: ThemeColors.shimmerBase,
@@ -196,7 +191,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         child: Container(
           height: 250,
           width: double.infinity,
-          color: ThemeColors.colorBackground,
+          color: theme.colorScheme.colorBackgroundDisabled,
         ),
       );
     } else if (_carouselImageList.isNotEmpty) {
@@ -257,9 +252,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             ),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: _currentSlider == index
-                                  ? ThemeColors.white
-                                  : const Color.fromRGBO(112, 112, 112, .3),
+                              color: _currentSlider == index ? ThemeColors.white : const Color.fromRGBO(112, 112, 112, .3),
                             ),
                           );
                         },
@@ -274,14 +267,17 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       );
     } else if (!_isCarouselInitial && _carouselImageList.isEmpty) {
       return SizedBox(
-          height: 100,
-          child: Center(
-              child: Text(
+        height: 100,
+        child: Center(
+          child: Text(
             "No image found",
-            style: TextStyle(color: ThemeColors.colorTextLight),
-          )));
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: theme.colorScheme.colorTextDisabled,
+            ),
+          ),
+        ),
+      );
     } else {
-      // should not be happening
       return Container(
         height: 100,
       );
@@ -289,16 +285,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   }
 
   void _fetchProductDetails({required String handle}) async {
-    var productDetailsResponse = await ShopRepository()
-        .getProductDetails(handle: handle, locale: Variables.userLocale);
+    var productDetailsResponse = await ShopRepository().getProductDetails(
+      handle: handle,
+      locale: Variables.userLocale,
+    );
     for (var element in productDetailsResponse.product.images.edges) {
       _carouselImageList.add(element.node.originalSrc);
     }
     _isCarouselInitial = false;
     _productTitle = productDetailsResponse.product.title;
-    _productTag = productDetailsResponse.product.tags.isNotEmpty
-        ? productDetailsResponse.product.tags[0]
-        : "";
+    _productTag = productDetailsResponse.product.tags.isNotEmpty ? productDetailsResponse.product.tags[0] : "";
     _productPrice =
         "${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${productDetailsResponse.product.priceRange.minVariantPrice.amount} ${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode}";
     _discountedPrice =
@@ -314,7 +310,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     });
 
     var purchaseInfoResponse = await ShopRepository().getProductPurchaseUrl(
-        variants: _productVariant, locale: Variables.userLocale);
+      variants: _productVariant,
+      locale: Variables.userLocale,
+    );
     _purchaseUrl = purchaseInfoResponse.checkoutUrl;
 
     setState(() {

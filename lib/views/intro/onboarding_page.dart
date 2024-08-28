@@ -4,7 +4,7 @@ import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
-import 'package:genofax_flutter/views/shop/public_shop_page.dart';
+import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 
 import '../../model/onboarding_content_item.dart';
@@ -118,7 +118,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 focusElevation: 0,
                 highlightElevation: 0,
                 onPressed: () {
-                  Get.to(() => const PublicShopPage());
+                  Get.to(() => const ShopPage());
                 },
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
