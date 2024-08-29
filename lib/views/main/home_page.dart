@@ -534,7 +534,7 @@ class _HomePageState extends State<HomePage> {
                       child: Text(
                         "Top 5 Bacterial Genera",
                         style: CommonTextStyle.titleSmall.copyWith(
-                          color: Theme.of(context).colorScheme.colorBackgroundFocus,
+                          color: Theme.of(context).colorScheme.colorTextBody,
                         ),
                       ),
                     ),
@@ -543,7 +543,7 @@ class _HomePageState extends State<HomePage> {
                       child: Text(
                         "Level",
                         style: CommonTextStyle.titleSmall.copyWith(
-                          color: theme.colorScheme.colorBackgroundFocus,
+                          color: theme.colorScheme.colorTextBody,
                         ),
                       ),
                     ),
