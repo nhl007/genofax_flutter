@@ -330,7 +330,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           )
                         : Text(
                             "Create Account",
-                            style: theme.textTheme.bodyMedium,
+                            style: theme.textTheme.titleSmall,
                           ),
                   ),
                   SizedBox(

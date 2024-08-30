@@ -66,12 +66,12 @@ class _LoginPageState extends State<LoginPage> {
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
-              color: Theme.of(context).colorScheme.colorTextBody,
+              color: theme.colorScheme.colorTextBody,
             ),
             const Spacer(),
             Text(
               "Gut Status Test Login",
-              style: Theme.of(context).textTheme.titleMedium,
+              style: theme.textTheme.titleMedium,
             ),
             SizedBox(
               height: Dimens.marginRegular,
@@ -111,7 +111,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     Text(
                       "Remember me",
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: theme.textTheme.bodyMedium,
                     ),
                   ],
                 ),
@@ -122,7 +122,7 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     child: Text(
                       "Forgot your password?",
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: theme.textTheme.bodyMedium,
                       textAlign: TextAlign.end,
                     ),
                   ),
@@ -171,7 +171,7 @@ class _LoginPageState extends State<LoginPage> {
                     Text(
                       errorMessage,
                       style: CommonTextStyle.bodyMedium.copyWith(
-                        color: Theme.of(context).colorScheme.colorTextWarning,
+                        color: theme.colorScheme.colorTextWarning,
                       ),
                     )
                   ],
@@ -185,7 +185,7 @@ class _LoginPageState extends State<LoginPage> {
               onPressed: () {
                 if (!_isLoading) _loginUser();
               },
-              color: Theme.of(context).colorScheme.colorBackgroundButton,
+              color: theme.colorScheme.colorBackgroundButton,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(5),
               ),
@@ -198,12 +198,12 @@ class _LoginPageState extends State<LoginPage> {
                       height: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 3,
-                        color: Theme.of(context).colorScheme.colorPrimary,
+                        color: theme.colorScheme.colorPrimary,
                       ),
                     )
                   : Text(
                       "Log In",
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: theme.textTheme.titleSmall,
                     ),
             ),
             const Spacer(),
@@ -212,7 +212,7 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 Text(
                   "Don’t have any account?",
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  style: theme.textTheme.bodyMedium,
                 ),
                 GestureDetector(
                   onTap: () {
@@ -220,7 +220,7 @@ class _LoginPageState extends State<LoginPage> {
                   },
                   child: Text(
                     " Create Here",
-                    style: Theme.of(context).textTheme.titleSmall,
+                    style: theme.textTheme.titleSmall,
                   ),
                 ),
               ],
@@ -234,7 +234,7 @@ class _LoginPageState extends State<LoginPage> {
                 data: "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
                 style: {
                   "body": CommonTextStyle.htmlBodyMedium.copyWith(
-                    color: Theme.of(context).colorScheme.colorTextBody,
+                    color: theme.colorScheme.colorTextBody,
                     textAlign: TextAlign.center,
                   ),
                 },
