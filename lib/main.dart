@@ -1,12 +1,13 @@
 import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/controller/biometric_controller.dart';
 import 'package:genofax_flutter/firebase_options.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/intro/splash_screen.dart';
@@ -43,9 +44,11 @@ class MyApp extends StatelessWidget {
   MyApp({super.key});
 
   final ThemeController themeController = Get.put(ThemeController());
+  final BiometricController biometricController = Get.put(BiometricController());
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Obx(
       () => GetMaterialApp(
         title: Constants.APP_NAME,
@@ -53,7 +56,47 @@ class MyApp extends StatelessWidget {
         theme: lightTheme,
         darkTheme: darkTheme,
         themeMode: themeController.themeMode.value,
-        home: const SplashScreen(),
+        home: biometricController.isBiometricEnabled.value
+            ? FutureBuilder(
+                future: biometricController.authenticateUser(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.done) {
+                    if (snapshot.data == true) {
+                      return const SplashScreen();
+                    } else {
+                      return Container(
+                        color: theme.canvasColor,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Authentication Failed',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            SizedBox(
+                              height: Dimens.marginExtraSmall,
+                            ),
+                            Text(
+                              "Please reopen the app. and try again",
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                  } else {
+                    return Container(
+                      color: theme.canvasColor,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: theme.colorScheme.colorPrimary,
+                        ),
+                      ),
+                    );
+                  }
+                },
+              )
+            : const SplashScreen(),
       ),
     );
   }

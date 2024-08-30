@@ -7,6 +7,7 @@ import 'package:genofax_flutter/views/settings/appearance_page.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../controller/biometric_controller.dart';
 import '../../theme/dimens.dart';
 import '../../widgets/custom_card.dart';
 
@@ -15,6 +16,8 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final BiometricController biometricController = Get.put(BiometricController());
+
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
@@ -47,15 +50,24 @@ class SettingsPage extends StatelessWidget {
                 Get.to(() => const AppearancePage());
               },
             ),
-            SizedBox(
-              height: Dimens.marginRegular,
-            ),
-            _settingContent(
-              theme: theme,
-              title: "App Lock",
-              onClick: () {
-                Get.to(() => const AppLockPage());
-              },
+            Obx(
+              () => Visibility(
+                visible: biometricController.isBiometricSupported.value,
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: Dimens.marginRegular,
+                    ),
+                    _settingContent(
+                      theme: theme,
+                      title: "App Lock",
+                      onClick: () {
+                        Get.to(() => const AppLockPage());
+                      },
+                    )
+                  ],
+                ),
+              ),
             ),
             SizedBox(
               height: Dimens.marginRegular,
