@@ -179,13 +179,15 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
-      color: Theme.of(context).colorScheme.colorPrimary,
+      color: theme.colorScheme.colorBackgroundPrimary,
       child: Center(
         child: Image.asset(
           "assets/images/ic_genofax.png",
           height: 156,
           width: 100,
+          color: theme.colorScheme.colorPrimary,
         ),
       ),
     );
