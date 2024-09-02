@@ -31,6 +31,11 @@ class LightColors {
   static Color colorBackgroundButton = const Color(0xFFF0FCFF);
   static Color colorBackgroundFocus = const Color(0xFFC5F5FF);
 
+  //Bottom navigation
+  static Color colorBackgroundBottomNav = const Color(0xFF15282E);
+  static Color colorInactiveBottomNav = const Color(0xFFD9EFEC);
+  static Color colorActiveBottomNav = const Color(0xFF00DBB8);
+
   static var phylumChartColors = [
     const Color(0xFF115D59),
     const Color(0xFF118173),

@@ -142,9 +142,9 @@ class _MainPageState extends State<MainPage> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: index,
-        selectedItemColor: colorScheme.colorHighlight,
-        unselectedItemColor: colorScheme.colorPrimary,
-        backgroundColor: colorScheme.colorBackgroundTertiary,
+        selectedItemColor: colorScheme.colorActiveBottomNav,
+        unselectedItemColor: colorScheme.colorInactiveBottomNav,
+        backgroundColor: colorScheme.colorBackgroundBottomNav,
         selectedFontSize: Dimens.textSizeExtraSmall,
         unselectedFontSize: Dimens.textSizeExtraSmall,
         type: BottomNavigationBarType.fixed,

@@ -211,4 +211,28 @@ extension CustomColorScheme on ColorScheme {
       return DarkColors.colorBackgroundFocus;
     }
   }
+
+  Color get colorBackgroundBottomNav {
+    if (brightness == Brightness.light) {
+      return LightColors.colorBackgroundBottomNav;
+    } else {
+      return DarkColors.colorBackgroundBottomNav;
+    }
+  }
+
+  Color get colorActiveBottomNav {
+    if (brightness == Brightness.light) {
+      return LightColors.colorActiveBottomNav;
+    } else {
+      return DarkColors.colorActiveBottomNav;
+    }
+  }
+
+  Color get colorInactiveBottomNav {
+    if (brightness == Brightness.light) {
+      return LightColors.colorInactiveBottomNav;
+    } else {
+      return DarkColors.colorInactiveBottomNav;
+    }
+  }
 }
