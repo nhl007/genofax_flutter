@@ -42,7 +42,7 @@ class IndividualItemWidget extends StatelessWidget {
                           "assets/icons/ic_edit.png",
                           width: 20,
                           height: 20,
-                          color: theme.colorScheme.colorTertiary,
+                          color: theme.colorScheme.colorPrimary,
                         )
                       : Container(),
                 ),

@@ -57,7 +57,7 @@ class _AddKitPageState extends State<AddKitPage> {
           icon: Icon(
             size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: theme.colorScheme.colorTertiary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),

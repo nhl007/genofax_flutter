@@ -166,7 +166,7 @@ class _ProgressPageState extends State<ProgressPage> {
           icon: Icon(
             Icons.keyboard_arrow_down_outlined,
             size: 25,
-            color: theme.colorScheme.colorTertiary,
+            color: theme.colorScheme.colorPrimary,
           ),
           dropdownColor: theme.colorScheme.colorBackgroundButton,
           value: selectedKit,
@@ -218,7 +218,7 @@ class _ProgressPageState extends State<ProgressPage> {
           Text(
             kitInfo.progress,
             style: CommonTextStyle.bodySmall.copyWith(
-              color: theme.colorScheme.colorTertiary,
+              color: theme.colorScheme.colorPrimary,
             ),
           ),
           SizedBox(

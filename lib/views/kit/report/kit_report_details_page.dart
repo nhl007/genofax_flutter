@@ -37,7 +37,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
           icon: Icon(
             size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: theme.colorScheme.colorTertiary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),

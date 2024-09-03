@@ -23,22 +23,24 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            padding: EdgeInsets.only(
-              left: Dimens.marginRegular,
-            ),
-            icon: Image.asset(
-              "assets/icons/ic_back_arrow.png",
-              height: 25,
-              width: 25,
-            ),
-            onPressed: () => Navigator.of(context).pop(),
-          )),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          splashRadius: 20,
+          icon: Icon(
+            size: Dimens.backArrowSize,
+            Icons.arrow_back_ios,
+            color: theme.colorScheme.colorPrimary,
+          ),
+        ),
+      ),
       body: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: 25,
@@ -55,21 +57,21 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
-              color: Theme.of(context).colorScheme.colorTextBody,
+              color: theme.colorScheme.colorTextBody,
             ),
             SizedBox(
               height: Dimens.marginExtraLarge,
             ),
             Text(
               "Forgot Password",
-              style: Theme.of(context).textTheme.titleMedium,
+              style: theme.textTheme.titleMedium,
             ),
             SizedBox(
               height: Dimens.marginExtraLarge,
             ),
             Text(
               "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: theme.textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
             SizedBox(
@@ -91,7 +93,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(5),
               ),
-              color: Theme.of(context).colorScheme.colorBackgroundButton,
+              color: theme.colorScheme.colorBackgroundButton,
               elevation: 1,
               minWidth: 150,
               height: 50,
@@ -100,14 +102,13 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: Theme.of(context).canvasColor,
                         strokeWidth: 3,
-                        color: Theme.of(context).colorScheme.primary,
+                        color: theme.colorScheme.primary,
                       ),
                     )
                   : Text(
                       "Reset Password",
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: theme.textTheme.bodyMedium,
                     ),
             ),
             const Spacer(),

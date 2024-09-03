@@ -57,7 +57,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
           icon: Icon(
             size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: theme.colorScheme.colorTertiary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
@@ -296,7 +296,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
           icon: Icon(
             Icons.keyboard_arrow_down_outlined,
             size: 25,
-            color: theme.colorScheme.colorTertiary,
+            color: theme.colorScheme.colorPrimary,
           ),
           dropdownColor: theme.colorScheme.colorBackgroundButton,
           value: selectedKit,

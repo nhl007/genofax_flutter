@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/theme/dimens.dart';
@@ -45,7 +43,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
           icon: Icon(
             size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: theme.colorScheme.colorTertiary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
@@ -250,7 +248,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                       icon: Icon(
                         Icons.keyboard_arrow_down_outlined,
                         size: 25,
-                        color: theme.colorScheme.colorTertiary,
+                        color: theme.colorScheme.colorPrimary,
                       ),
                       dropdownColor: theme.colorScheme.colorBackgroundSecondary,
                       underline: const SizedBox(),

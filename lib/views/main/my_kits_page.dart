@@ -64,9 +64,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 children: [
                   Text(
                     "Hello!",
-                    style: theme.textTheme.headlineLarge?.copyWith(
-                      color: theme.colorScheme.colorTertiary,
-                    ),
+                    style: theme.textTheme.headlineLarge,
                   ),
                   SizedBox(
                     height: Dimens.marginExtraSmall,
