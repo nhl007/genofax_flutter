@@ -78,9 +78,9 @@ class KitProgressItemWidget extends StatelessWidget {
                   child: LinearProgressIndicator(
                     minHeight: 5,
                     value: progress / 60,
-                    backgroundColor: theme.colorScheme.colorBackgroundButton,
+                    backgroundColor: theme.colorScheme.colorBackgroundDisabled,
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      theme.colorScheme.colorFocus,
+                      theme.colorScheme.colorSecondary,
                     ),
                   ),
                 ),
@@ -91,7 +91,7 @@ class KitProgressItemWidget extends StatelessWidget {
                     "assets/icons/ic_dna_progress.png",
                     width: 34,
                     height: 34,
-                    color: theme.colorScheme.colorFocus,
+                    color: theme.colorScheme.colorSecondary,
                   ),
                 ),
                 Positioned(
@@ -124,11 +124,11 @@ class KitProgressItemWidget extends StatelessWidget {
                 ),
                 CustomCircle(
                   position: CirclePosition.start,
-                  color: theme.colorScheme.colorFocus,
+                  color: theme.colorScheme.colorSecondary,
                 ),
                 CustomCircle(
                   position: CirclePosition.end,
-                  color: progress == 60 ? theme.colorScheme.colorFocus : theme.colorScheme.colorBackgroundButton,
+                  color: progress == 60 ? theme.colorScheme.colorSecondary : theme.colorScheme.colorBackgroundDisabled,
                 ),
               ],
             ),
