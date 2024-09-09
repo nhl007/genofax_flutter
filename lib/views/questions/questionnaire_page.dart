@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/answer_item.dart';
 import 'package:genofax_flutter/model/question_item.dart';
 import 'package:genofax_flutter/model/question_module_item.dart';
-import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/repository/questionnaire_repository.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/custom_stack.dart';
@@ -341,6 +341,16 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           title: "Answer Required",
                                           message: "Please select at least ${currentQuestion?.maxSelect} options",
                                         );
+                                      } else if (currentQuestion?.type == "multiple-line") {
+                                        if (_isRowTextValueEmpty()) {
+                                          context.showSnackBar(
+                                            title: "Answer Required",
+                                            message: "All fields are required",
+                                          );
+                                        } else {
+                                          answerItemList.addAll(_getTextFieldValues());
+                                          _collectAndSaveAnswer(true);
+                                        }
                                       } else {
                                         _collectAndSaveAnswer(true);
                                       }
@@ -349,6 +359,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                         answer = answerEditingController.text.toString();
                                       }
                                       if (questionList[currentQuestionPos].isOptional) {
+                                        if (currentQuestion?.type == "multiple-line") {
+                                          answerItemList.addAll(_getTextFieldValues());
+                                        }
                                         questionStack.push(currentQuestionId);
                                         _collectAndSaveAnswer(false);
                                         _verifyNextQuestion(nextQuestionId);
@@ -482,6 +495,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           message: "Please select any of the options from each row.",
                                         );
                                       } else if (currentQuestion?.type == "multiple-line") {
+                                        print("${currentQuestion?.isOptional}, ${currentQuestion?.type}");
                                         if (_isRowTextValueEmpty()) {
                                           context.showSnackBar(
                                             title: "Answer Required",
