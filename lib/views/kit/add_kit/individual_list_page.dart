@@ -267,6 +267,9 @@ class _IndividualListPageState extends State<IndividualListPage> {
                             relation,
                             style: CommonTextStyle.bodyMedium.copyWith(
                               color: theme.colorScheme.colorPrimary,
+                              fontWeight: relation == selectedRelation
+                                  ? FontWeight.w700
+                                  : FontWeight.w400,
                             ),
                           ),
                         );

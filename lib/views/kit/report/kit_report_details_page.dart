@@ -198,6 +198,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         "${widget.reportItem.firstLabel}: ${widget.reportItem.minValue!.toInt()} - ${widget.reportItem.lowMax!.toInt()}",
                                         style: CommonTextStyle.bodySmall.copyWith(
                                           fontWeight: FontWeight.w700,
+                                          color: theme.colorScheme.colorTextBody,
                                         ),
                                       ),
                                       Text(
@@ -231,6 +232,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         "${widget.reportItem.secondLabel}: ${widget.reportItem.lowMax!.toInt() + 1} - ${widget.reportItem.averageMax!.toInt()}",
                                         style: CommonTextStyle.bodySmall.copyWith(
                                           fontWeight: FontWeight.w700,
+                                          color: theme.colorScheme.colorTextBody,
                                         ),
                                       ),
                                       Text(
@@ -266,6 +268,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                         "${widget.reportItem.thirdLabel}: ${widget.reportItem.averageMax!.toInt() + 1} - ${widget.reportItem.maxValue!.toInt()}",
                                         style: CommonTextStyle.bodySmall.copyWith(
                                           fontWeight: FontWeight.w700,
+                                          color: theme.colorScheme.colorTextBody,
                                         ),
                                       ),
                                       Text(

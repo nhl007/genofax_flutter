@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/main.dart';
 import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 

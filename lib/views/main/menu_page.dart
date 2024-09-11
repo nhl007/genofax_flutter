@@ -18,7 +18,6 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../controller/auth_controller.dart';
-import '../../controller/theme_controller.dart';
 import '../../utils/constants.dart';
 import '../../utils/variables.dart';
 import '../kit/report/kit_report_download_page.dart';

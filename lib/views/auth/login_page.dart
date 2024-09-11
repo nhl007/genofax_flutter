@@ -168,10 +168,12 @@ class _LoginPageState extends State<LoginPage> {
                     SizedBox(
                       width: Dimens.marginSmall,
                     ),
-                    Text(
-                      errorMessage,
-                      style: CommonTextStyle.bodyMedium.copyWith(
-                        color: theme.colorScheme.colorTextWarning,
+                    Expanded(
+                      child: Text(
+                        errorMessage,
+                        style: CommonTextStyle.bodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextWarning,
+                        ),
                       ),
                     )
                   ],

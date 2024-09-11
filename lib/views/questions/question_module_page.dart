@@ -317,6 +317,9 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                 )})",
                 style: CommonTextStyle.bodyMedium.copyWith(
                   color: theme.colorScheme.colorPrimary,
+                  fontWeight: kitItem == selectedKit
+                      ? FontWeight.w700
+                      : FontWeight.w400,
                 ),
               ),
             );
@@ -348,6 +351,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
             "${kitList[0].individual.name} (${DateFormat("MMM/y").format(
           kitList[0].userRegisteredAt!,
         )})";
+        selectedKit = kitList.first;
         selectedKitId = kitList[0].id;
         selectedKitCode = kitList[0].code;
         isQuestionnaireCompleted = kitList[0].isQuestionnaireCompleted;

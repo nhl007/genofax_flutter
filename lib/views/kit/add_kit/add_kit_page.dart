@@ -125,8 +125,9 @@ class _AddKitPageState extends State<AddKitPage> {
                       ),
                       child: GetX<KitController>(
                         builder: (controller) {
-                          return controller.individualList.isNotEmpty
-                              ? DropdownButton(
+                          if (controller.individualList.isNotEmpty) {
+                            selectedIndividual ??= controller.individualList.first;
+                            return DropdownButton(
                                   icon: Icon(
                                     Icons.keyboard_arrow_down_outlined,
                                     size: 25,
@@ -149,6 +150,9 @@ class _AddKitPageState extends State<AddKitPage> {
                                         "${individual.name} ${individual.relation == "own" ? "(You)" : ""}",
                                         style: CommonTextStyle.bodyMedium.copyWith(
                                           color: theme.colorScheme.colorPrimary,
+                                          fontWeight: selectedIndividual == individual
+                                              ? FontWeight.w700
+                                              : FontWeight.w400,
                                         ),
                                       ),
                                     );
@@ -158,11 +162,13 @@ class _AddKitPageState extends State<AddKitPage> {
                                       selectedIndividual = individual;
                                     });
                                   },
-                                )
-                              : LinearProgressIndicator(
+                                );
+                          } else {
+                            return LinearProgressIndicator(
                                   color: theme.colorScheme.colorPrimary,
                                   backgroundColor: Colors.transparent,
                                 );
+                          }
                         },
                       ),
                     ),

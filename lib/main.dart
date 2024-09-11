@@ -9,9 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:genofax_flutter/controller/biometric_controller.dart';
 import 'package:genofax_flutter/controller/theme_controller.dart';
 import 'package:genofax_flutter/firebase_options.dart';
-import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/theme.dart';
-import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/intro/splash_screen.dart';
@@ -27,7 +25,8 @@ void main() async {
 
   // Firebase initialization
   if (Platform.isAndroid) {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform);
   } else if (Platform.isIOS) {
     await Firebase.initializeApp();
   }
@@ -36,7 +35,8 @@ void main() async {
 
   // Initialize ThemeController and BiometricController with GetX
   final ThemeController themeController = Get.put(ThemeController());
-  final BiometricController biometricController = Get.put(BiometricController());
+  final BiometricController biometricController =
+      Get.put(BiometricController());
 
   // Load shared preferences and theme mode
   Variables.sharedPreferences = await SharedPreferences.getInstance();
@@ -96,7 +96,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         theme: lightTheme,
         darkTheme: darkTheme,
         themeMode: themeController.themeMode.value,
-        home: _buildInitialScreen(themeController.themeMode.value == ThemeMode.dark),
+        home: _buildInitialScreen(
+          themeController.themeMode.value == ThemeMode.dark,
+        ),
       ),
     );
   }
@@ -104,7 +106,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   // Function to build the initial loading screen
   Widget _buildInitialScreen(bool isDark) {
     return Container(
-      color: isDark ? DarkColors.colorBackgroundPrimary : LightColors.colorBackgroundPrimary,
+      color: isDark
+          ? DarkColors.colorBackgroundPrimary
+          : LightColors.colorBackgroundPrimary,
       child: Center(
         child: Image.asset(
           "assets/images/ic_genofax.png",

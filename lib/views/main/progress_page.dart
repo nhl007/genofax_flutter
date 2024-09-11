@@ -170,6 +170,9 @@ class _ProgressPageState extends State<ProgressPage> {
           ),
           dropdownColor: theme.colorScheme.colorBackgroundButton,
           value: selectedKit,
+          style: CommonTextStyle.bodyMedium.copyWith(
+            color: theme.colorScheme.colorPrimary,
+          ),
           underline: const SizedBox(),
           isExpanded: true,
           hint: Text(
@@ -187,6 +190,9 @@ class _ProgressPageState extends State<ProgressPage> {
                 )})",
                 style: CommonTextStyle.bodyMedium.copyWith(
                   color: theme.colorScheme.colorPrimary,
+                  fontWeight: selectedKit == kitItem
+                      ? FontWeight.w700
+                      : FontWeight.w400,
                 ),
               ),
             );
