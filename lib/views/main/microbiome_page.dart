@@ -92,30 +92,6 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                     SizedBox(
                       height: Dimens.marginRegular,
                     ),
-                    CustomCard(
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              "Bacterial Abundance",
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ),
-                          /*_bacterialLevel("Low"),
-                          SizedBox(
-                            width: MyTheme.marginSmall,
-                          ),
-                          _bacterialLevel("Average"),
-                          SizedBox(
-                            width: MyTheme.marginSmall,
-                          ),
-                          _bacterialLevel("High"),*/
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: Dimens.marginRegular,
-                    ),
                     _phylumListWithGenera(),
                     ContactUsCard(
                       onTap: () {
@@ -195,6 +171,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   }
 
   Widget _phylumListWithGenera() {
+    final theme = Theme.of(context);
     return GetX<KitController>(builder: (controller) {
       /*if (kitController.phylumList.isEmpty) {
           return Container(
@@ -208,25 +185,59 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             ),
           );
         } else {*/
-      return ListView.builder(
-        padding: EdgeInsets.zero,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: kitController.phylumList.length,
-        itemBuilder: (context, index) {
-          return Container(
-            margin: EdgeInsets.only(
-              bottom: Dimens.marginRegular,
+      return Visibility(
+        visible: controller.phylumList.isNotEmpty,
+        child: Column(
+          children: [
+            CustomCard(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      "Bacterial Abundance",
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                  /*_bacterialLevel("Low"),
+                            SizedBox(
+                              width: MyTheme.marginSmall,
+                            ),
+                            _bacterialLevel("Average"),
+                            SizedBox(
+                              width: MyTheme.marginSmall,
+                            ),
+                            _bacterialLevel("High"),*/
+                ],
+              ),
             ),
-            height: 195,
-            child: TreeDiagram(
-              parentText: kitController.phylumList[index].name!,
-              child1Text: kitController.phylumList[index].genera![0].name!,
-              child2Text: kitController.phylumList[index].genera![1].name!,
-              child3Text: kitController.phylumList[index].genera![2].name!,
+            SizedBox(
+              height: Dimens.marginRegular,
             ),
-          );
-        },
+            ListView.builder(
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: kitController.phylumList.length,
+              itemBuilder: (context, index) {
+                return Container(
+                  margin: EdgeInsets.only(
+                    bottom: Dimens.marginRegular,
+                  ),
+                  height: 195,
+                  child: TreeDiagram(
+                    parentText: kitController.phylumList[index].name!,
+                    child1Text:
+                        kitController.phylumList[index].genera![0].name!,
+                    child2Text:
+                        kitController.phylumList[index].genera![1].name!,
+                    child3Text:
+                        kitController.phylumList[index].genera![2].name!,
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
       );
     }
         // },
