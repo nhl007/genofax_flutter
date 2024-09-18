@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class IndividualItemWidget extends StatelessWidget {
   final Individual individual;
@@ -14,45 +18,45 @@ class IndividualItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginSmall,
-        vertical: MyTheme.marginExtraSmall,
+    final theme = Theme.of(context);
+    return Container(
+      margin: EdgeInsets.only(
+        bottom: Dimens.marginMedium,
       ),
-      child: Padding(
-        padding: EdgeInsets.all(
-          MyTheme.marginSmall,
-        ),
-        child: Row(
+      child: CustomCard(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            Row(
               children: [
-                Text(
-                  "Name: ${individual.name}",
-                  style: TextStyle(fontSize: MyTheme.textSizeLarge, fontWeight: FontWeight.bold),
+                Expanded(
+                  child: Text(
+                    individual.name,
+                    style: theme.textTheme.titleSmall,
+                  ),
                 ),
-                const SizedBox(
-                  height: 2,
+                GestureDetector(
+                  onTap: onClicked,
+                  child: individual.relation != "own"
+                      ? Image.asset(
+                          "assets/icons/ic_edit.png",
+                          width: 20,
+                          height: 20,
+                          color: theme.colorScheme.colorPrimary,
+                        )
+                      : Container(),
                 ),
-                Text(
-                  "Relation: ${individual.relation}",
-                  style: textStyleRegular.apply(color: MyTheme.colorTextLight),
-                )
               ],
             ),
-            const Spacer(),
-            GestureDetector(
-              onTap: onClicked,
-              child: individual.relation != "own"
-                  ? Icon(
-                      Icons.edit,
-                      color: MyTheme.colorTextDark,
-                      size: 24,
-                    )
-                  : Container(),
+            SizedBox(
+              height: Dimens.marginExtraSmall,
             ),
+            Text(
+              individual.relation.capitalized,
+              style: CommonTextStyle.bodyMedium.apply(
+                color: theme.colorScheme.colorSecondary,
+              ),
+            )
           ],
         ),
       ),

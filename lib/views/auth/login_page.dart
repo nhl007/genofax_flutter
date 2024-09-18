@@ -1,18 +1,22 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/password_reset_page.dart';
+import 'package:genofax_flutter/views/auth/registration_page.dart';
 import 'package:genofax_flutter/views/main/main_page.dart';
+import 'package:genofax_flutter/widgets/custom_switch.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/user.dart';
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/input_field.dart';
 
 class LoginPage extends StatefulWidget {
@@ -32,97 +36,69 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+  String errorMessage = "";
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            padding: EdgeInsets.only(left: MyTheme.marginRegular),
-            icon: Image.asset(
-              "assets/icons/ic_back_arrow.png",
-              height: 40,
-              width: 40,
-              color: MyTheme.colorBackground,
-            ),
-            onPressed: () => Navigator.of(context).pop(),
-          )),
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/background_auth_screen.png"),
-            fit: BoxFit.cover,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(
+            size: Dimens.backArrowSize,
+            Icons.arrow_back_ios,
+            color: theme.colorScheme.colorPrimary,
           ),
+          onPressed: () => Navigator.of(context).pop(),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 25),
+      ),
+      body: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: Dimens.marginLarge,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Spacer(),
-            const Spacer(),
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
+              color: theme.colorScheme.colorTextBody,
             ),
-            Visibility(
-              visible: widget.message.isNotEmpty,
-              child: SizedBox(
-                height: MyTheme.marginRegular,
-              ),
-            ),
-            Visibility(
-              visible: widget.message.isNotEmpty,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: MyTheme.colorPrimary.withOpacity(0.80),
-                  shape: BoxShape.rectangle,
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(
-                      MyTheme.cornerRadiusRegular,
-                    ),
-                  ),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(
-                    MyTheme.marginSmall,
-                  ),
-                  child: Text(
-                    widget.message,
-                    style: textStyleRegular.copyWith(
-                      color: MyTheme.white,
-                    ),
-                  ),
-                ),
-              ),
+            const Spacer(),
+            Text(
+              "Gut Status Test Login",
+              style: theme.textTheme.titleMedium,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginRegular,
             ),
-            InputFieldLight(
+            InputField(
               title: "Email",
               hint: "Email",
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: Dimens.marginMedium,
             ),
-            InputFieldLight(
+            InputField(
               title: "Password",
               hint: "Password",
               isPassword: true,
               textEditingController: _passwordController,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
-                    CupertinoSwitch(
+                    CustomSwitch(
                       value: _switchValue,
                       onChanged: (value) {
                         setState(() {
@@ -131,11 +107,11 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     SizedBox(
-                      width: MyTheme.marginExtraSmall,
+                      width: Dimens.marginExtraSmall,
                     ),
                     Text(
                       "Remember me",
-                      style: textStyleRegularLight,
+                      style: theme.textTheme.bodyMedium,
                     ),
                   ],
                 ),
@@ -146,42 +122,110 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     child: Text(
                       "Forgot your password?",
-                      style: textStyleRegularLight.copyWith(
-                        decoration: TextDecoration.underline,
-                      ),
+                      style: theme.textTheme.bodyMedium,
                       textAlign: TextAlign.end,
                     ),
                   ),
                 )
               ],
             ),
+            Visibility(
+              visible: errorMessage.isNotEmpty,
+              child: SizedBox(
+                height: Dimens.marginRegular,
+              ),
+            ),
+            Visibility(
+              visible: errorMessage.isNotEmpty,
+              child: Container(
+                padding: EdgeInsets.all(
+                  Dimens.marginExtraSmall,
+                ),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.colorBackgroundWarning,
+                  borderRadius: BorderRadius.circular(
+                    Dimens.cornerRadiusRegular,
+                  ),
+                  border: Border.all(
+                    width: 0.5,
+                    color: theme.colorScheme.colorWarning,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          errorMessage = "";
+                        });
+                      },
+                      child: Image.asset(
+                        "assets/icons/ic_close.png",
+                        height: 18,
+                        width: 18,
+                      ),
+                    ),
+                    SizedBox(
+                      width: Dimens.marginSmall,
+                    ),
+                    Expanded(
+                      child: Text(
+                        errorMessage,
+                        style: CommonTextStyle.bodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextWarning,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
                 if (!_isLoading) _loginUser();
               },
-              color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
+              color: theme.colorScheme.colorBackgroundButton,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(5),
               ),
-              minWidth: double.infinity,
-              height: 45,
+              elevation: 1,
+              minWidth: 150,
+              height: 50,
               child: _isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: Colors.white,
                         strokeWidth: 3,
-                        color: Colors.black,
+                        color: theme.colorScheme.colorPrimary,
                       ),
                     )
                   : Text(
-                      "Login".toUpperCase(),
-                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                      "Log In",
+                      style: theme.textTheme.titleSmall,
                     ),
+            ),
+            const Spacer(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Don’t have any account?",
+                  style: theme.textTheme.bodyMedium,
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Get.to(() => const RegistrationPage());
+                  },
+                  child: Text(
+                    " Create Here",
+                    style: theme.textTheme.titleSmall,
+                  ),
+                ),
+              ],
             ),
             const Spacer(),
             GestureDetector(
@@ -189,19 +233,18 @@ class _LoginPageState extends State<LoginPage> {
                 _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
               },
               child: Html(
-                data: "By logging into genofax®, you agree <br> to our <u>terms of service</u>".toUpperCase(),
+                data: "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
                 style: {
-                  "body": htmlTextStyle.copyWith(
-                    color: MyTheme.white,
-                    fontSize: FontSize(
-                      MyTheme.textSizeSmall,
-                    ),
+                  "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                    color: theme.colorScheme.colorTextBody,
                     textAlign: TextAlign.center,
                   ),
                 },
               ),
             ),
-            const Spacer()
+            SizedBox(
+              height: Dimens.marginExtraLarge,
+            )
           ],
         ),
       ),
@@ -212,11 +255,11 @@ class _LoginPageState extends State<LoginPage> {
     var email = _emailController.text.toString();
     var password = _passwordController.text.toString();
     if (email == "") {
-      _showSnackBar(title: "Email required", message: "Please enter your email address");
+      context.showSnackBar(title: "Email required", message: "Please enter your email address");
     } else if (password == "") {
-      _showSnackBar(title: "Password required", message: "Please enter your password");
+      context.showSnackBar(title: "Password required", message: "Please enter your password");
     } else if (password.length < 8) {
-      _showSnackBar(title: "Invalid password", message: "Password must be at least 8 characters");
+      context.showSnackBar(title: "Invalid password", message: "Password must be at least 8 characters");
     } else {
       setState(() {
         _isLoading = true;
@@ -234,9 +277,6 @@ class _LoginPageState extends State<LoginPage> {
           }), (route) => false);
         }
       } else {
-        setState(() {
-          _isLoading = false;
-        });
         var responseBody = jsonDecode(response.body);
         var message = "";
         if (responseBody['message'] != null) {
@@ -259,28 +299,13 @@ class _LoginPageState extends State<LoginPage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        setState(() {
+          _isLoading = false;
+          errorMessage = message;
+        });
+        //context.showSnackBar(title: "Error", message: message);
       }
     }
-  }
-
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 
   void _saveUserToken(String accessToken) async {

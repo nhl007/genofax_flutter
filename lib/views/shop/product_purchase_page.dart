@@ -1,9 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 
 class ProductPurchasePage extends StatefulWidget {
   final String purchaseUrl;
@@ -18,30 +19,28 @@ class _ProductPurchasePageState extends State<ProductPurchasePage> {
   @override
   void initState() {
     super.initState();
-    // Enable virtual display.
     if (Platform.isAndroid) WebView.platform = AndroidWebView();
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
       appBar: AppBar(
-        elevation: 0,
-        backgroundColor: MyTheme.colorPrimary,
+        title: Text(
+          "Purchase",
+          style: theme.textTheme.displayMedium,
+        ),
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
           },
           splashRadius: 20,
           icon: Icon(
-            Icons.arrow_back,
-            color: MyTheme.white,
+            size: Dimens.backArrowSize,
+            Icons.arrow_back_ios,
+            color: theme.colorScheme.colorPrimary,
           ),
-        ),
-        title: Text(
-          "Purchase",
-          style: textStyleTitle.copyWith(color: MyTheme.white),
         ),
       ),
       body: WebView(

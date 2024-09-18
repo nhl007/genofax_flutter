@@ -1,11 +1,14 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/shop/product_purchase_page.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 import '../../repository/shop_repository.dart';
 
 class ProductDetailsPage extends StatefulWidget {
@@ -19,7 +22,6 @@ class ProductDetailsPage extends StatefulWidget {
 
 class _ProductDetailsPageState extends State<ProductDetailsPage> {
   bool _isLoading = false;
-  bool _isSubscription = false;
   final _carouselImageList = [];
   bool _isCarouselInitial = true;
   int _currentSlider = 0;
@@ -39,163 +41,131 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
       appBar: AppBar(
-        elevation: 0,
-        backgroundColor: MyTheme.colorPrimary,
+        title: Text(
+          "Product Details",
+          style: theme.textTheme.displayMedium,
+        ),
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
           },
           splashRadius: 20,
           icon: Icon(
-            Icons.arrow_back,
-            color: MyTheme.white,
-          ),
-        ),
-        title: Text(
-          "Product Details",
-          style: textStyleTitle.copyWith(
-            color: MyTheme.white,
+            size: Dimens.backArrowSize,
+            Icons.arrow_back_ios,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
       body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(
+          horizontal: Dimens.marginRegular,
+        ),
         child: !_isCarouselInitial
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: EdgeInsets.only(
-                      top: MyTheme.marginExtraSmall,
-                      bottom: MyTheme.marginLarge,
-                      left: MyTheme.marginSmall,
-                      right: MyTheme.marginSmall,
-                    ),
-                    height: 310,
-                    width: MediaQuery.of(context).size.width,
-                    alignment: Alignment.bottomLeft,
-                    decoration: BoxDecoration(
-                      color: MyTheme.colorPrimary,
-                      borderRadius: BorderRadius.vertical(
-                        bottom: Radius.circular(
-                          MyTheme.cornerRadiusLarge,
-                        ),
-                      ),
-                    ),
-                    child: Center(
-                      child: _buildProductImageCarouselSlider(context),
+                  _buildProductImageCarouselSlider(context),
+                  SizedBox(
+                    height: Dimens.marginLarge,
+                  ),
+                  Text(
+                    _productTitle,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  SizedBox(
+                    height: Dimens.marginExtraSmall,
+                  ),
+                  Text(
+                    _productTag,
+                    style: CommonTextStyle.bodyMedium.copyWith(
+                      color: theme.colorScheme.colorSecondary,
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: Dimens.marginSmall,
                   ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: MyTheme.marginRegular,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _productTitle,
-                          style: textStyleExtraLarge,
+                  Html(
+                    data: _productDescription,
+                    style: {
+                      "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                        color: theme.colorScheme.colorTextBody,
+                      ),
+                    },
+                  ),
+                  SizedBox(
+                    height: Dimens.marginMedium,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        _productPrice,
+                        style: CommonTextStyle.bodyMedium.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: theme.colorScheme.colorTextBody,
                         ),
-                        SizedBox(
-                          height: MyTheme.marginExtraSmall,
+                      ),
+                      SizedBox(
+                        width: Dimens.marginExtraSmall,
+                      ),
+                      Text(
+                        _discountedPrice,
+                        style: CommonTextStyle.bodySmall.copyWith(
+                          decoration: TextDecoration.lineThrough,
+                          color: theme.colorScheme.colorTextBody,
                         ),
-                        Text(
-                          _productTag,
-                          style: textStyleRegular.copyWith(
-                            color: MyTheme.colorSecondary,
+                      ),
+                    ],
+                  ),
+                  Text(
+                    "(plus tax, if applicable)",
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  SizedBox(
+                    height: Dimens.marginExtraLarge,
+                  ),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Center(
+                      child: MaterialButton(
+                        elevation: 0,
+                        hoverElevation: 0,
+                        focusElevation: 0,
+                        highlightElevation: 0,
+                        onPressed: () {
+                          if (!_isLoading) _getProductPurchaseUrl();
+                        },
+                        color: theme.colorScheme.colorPrimary,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            Dimens.cornerRadiusRegular,
                           ),
                         ),
-                        SizedBox(
-                          height: MyTheme.marginSmall,
-                        ),
-                        Html(
-                          data: _productDescription,
-                          style: {
-                            "body": htmlTextStyle,
-                          },
-                        ),
-                        SizedBox(
-                          height: MyTheme.marginMedium,
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              _productPrice,
-                              style: textStyleLarge,
-                            ),
-                            SizedBox(
-                              width: MyTheme.marginExtraSmall,
-                            ),
-                            Text(
-                              _discountedPrice,
-                              style: textStyleSmall.copyWith(
-                                color: MyTheme.colorTextLight,
-                                decoration: TextDecoration.lineThrough,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Text(
-                          "(plus tax, if applicable)",
-                          style: textStyleRegular.copyWith(
-                            color: MyTheme.colorTextDark,
-                          ),
-                        ),
-                        SizedBox(
-                          height: MyTheme.marginExtraLarge,
-                        ),
-                        MaterialButton(
-                          elevation: 0,
-                          hoverElevation: 0,
-                          focusElevation: 0,
-                          highlightElevation: 0,
-                          onPressed: () {
-                            if (!_isLoading) _getProductPurchaseUrl();
-                          },
-                          color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          minWidth: double.infinity,
-                          height: 45,
-                          child: _isLoading
-                              ? const SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    backgroundColor: Colors.white,
-                                    strokeWidth: 3,
-                                    color: Colors.black,
-                                  ),
-                                )
-                              : Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Image.asset(
-                                      "assets/icons/ic_shopping_basket.png",
-                                      height: 24,
-                                      width: 24,
-                                      color: MyTheme.white,
-                                    ),
-                                    SizedBox(
-                                      width: MyTheme.marginMedium,
-                                    ),
-                                    Text(
-                                      _isSubscription ? "Order Subscription".toUpperCase() : "Buy now".toUpperCase(),
-                                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
-                                    )
-                                  ],
+                        minWidth: 150,
+                        height: 40,
+                        child: _isLoading
+                            ? SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 3,
+                                  color: theme.colorScheme.colorTextInverse,
                                 ),
-                        ),
-                        const SizedBox(height: 100)
-                      ],
+                              )
+                            : Text(
+                                "Buy Now",
+                                style: CommonTextStyle.titleSmall.copyWith(
+                                  color: theme.colorScheme.colorTextInverse,
+                                ),
+                              ),
+                      ),
                     ),
+                  ),
+                  SizedBox(
+                    height: Dimens.marginExtraLarge,
                   ),
                 ],
               )
@@ -204,9 +174,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 width: MediaQuery.of(context).size.width,
                 child: Center(
                   child: CircularProgressIndicator(
-                    backgroundColor: MyTheme.colorPrimary,
-                    strokeWidth: 5,
-                    color: MyTheme.colorItemBackground,
+                    color: theme.colorScheme.colorPrimary,
                   ),
                 ),
               ),
@@ -215,14 +183,15 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   }
 
   _buildProductImageCarouselSlider(context) {
+    final theme = Theme.of(context);
     if (_isCarouselInitial && _carouselImageList.isEmpty) {
       return Shimmer.fromColors(
-        baseColor: MyTheme.shimmerBase,
-        highlightColor: MyTheme.shimmerHighlighted,
+        baseColor: theme.colorScheme.colorBackgroundDisabled,
+        highlightColor: theme.colorScheme.colorTextDisabled,
         child: Container(
           height: 250,
           width: double.infinity,
-          color: Colors.white,
+          color: theme.colorScheme.colorBackgroundDisabled,
         ),
       );
     } else if (_carouselImageList.isNotEmpty) {
@@ -251,20 +220,19 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             builder: (BuildContext context) {
               return Stack(
                 children: <Widget>[
-                  Container(
+                  SizedBox(
                     height: MediaQuery.of(context).size.height,
                     width: double.infinity,
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 5.0,
-                    ),
                     child: ClipRRect(
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(8),
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(
+                          Dimens.cornerRadiusRegular,
+                        ),
                       ),
                       child: FadeInImage.assetNetwork(
                         placeholder: 'assets/images/ic_genofax_horizontal.png',
                         image: i,
-                        fit: BoxFit.fill,
+                        fit: BoxFit.contain,
                       ),
                     ),
                   ),
@@ -284,7 +252,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             ),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: _currentSlider == index ? MyTheme.white : const Color.fromRGBO(112, 112, 112, .3),
+                              color: _currentSlider == index
+                                  ? theme.colorScheme.colorTextInverse
+                                  : const Color.fromRGBO(112, 112, 112, .3),
                             ),
                           );
                         },
@@ -299,14 +269,17 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       );
     } else if (!_isCarouselInitial && _carouselImageList.isEmpty) {
       return SizedBox(
-          height: 100,
-          child: Center(
-              child: Text(
+        height: 100,
+        child: Center(
+          child: Text(
             "No image found",
-            style: TextStyle(color: MyTheme.colorTextLight),
-          )));
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: theme.colorScheme.colorTextDisabled,
+            ),
+          ),
+        ),
+      );
     } else {
-      // should not be happening
       return Container(
         height: 100,
       );
@@ -314,24 +287,22 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   }
 
   void _fetchProductDetails({required String handle}) async {
-    var productDetailsResponse = await ShopRepository().getProductDetails(handle: handle);
+    var productDetailsResponse = await ShopRepository().getProductDetails(
+      handle: handle,
+      locale: Variables.userLocale,
+    );
     for (var element in productDetailsResponse.product.images.edges) {
       _carouselImageList.add(element.node.originalSrc);
     }
     _isCarouselInitial = false;
-    _isSubscription = productDetailsResponse.product.sellingPlanGroups.edges.isNotEmpty;
     _productTitle = productDetailsResponse.product.title;
     _productTag = productDetailsResponse.product.tags.isNotEmpty ? productDetailsResponse.product.tags[0] : "";
     _productPrice =
-        "\$${productDetailsResponse.product.priceRange.minVariantPrice.amount} ${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode}";
-    _discountedPrice = "\$${productDetailsResponse.product.compareAtPriceRange.minVariantPrice.amount}";
+        "${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${productDetailsResponse.product.priceRange.minVariantPrice.amount} ${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode}";
+    _discountedPrice =
+        "${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${productDetailsResponse.product.compareAtPriceRange.minVariantPrice.amount}";
     _productDescription = productDetailsResponse.product.descriptionHtml;
-    if (_isSubscription) {
-      _productVariant =
-          "${productDetailsResponse.product.sellingPlanGroups.edges[0].node.sellingPlans.edges[0].node.id}/${productDetailsResponse.product.variants.edges[0].node.id}";
-    } else {
-      _productVariant = productDetailsResponse.product.variants.edges[0].node.id;
-    }
+    _productVariant = productDetailsResponse.product.variants.edges[0].node.id;
     setState(() {});
   }
 
@@ -339,13 +310,13 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     setState(() {
       _isLoading = true;
     });
-    if (_isSubscription) {
-      var purchaseInfoResponse = await ShopRepository().getSubscriptionUrl(variants: _productVariant);
-      _purchaseUrl = purchaseInfoResponse.checkoutUrl;
-    } else {
-      var purchaseInfoResponse = await ShopRepository().getProductPurchaseUrl(variants: _productVariant);
-      _purchaseUrl = purchaseInfoResponse.checkoutUrl;
-    }
+
+    var purchaseInfoResponse = await ShopRepository().getProductPurchaseUrl(
+      variants: _productVariant,
+      locale: Variables.userLocale,
+    );
+    _purchaseUrl = purchaseInfoResponse.checkoutUrl;
+
     setState(() {
       _isLoading = false;
     });

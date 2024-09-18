@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:genofax_flutter/model/product_details_item.dart';
+
 ProductListResponse productListResponseFromJson(String str) =>
     ProductListResponse.fromJson(json.decode(str));
 
@@ -46,10 +48,11 @@ class ProductNode {
     required this.title,
     required this.handle,
     required this.description,
+    required this.descriptionHtml,
     required this.tags,
     required this.priceRange,
+    required this.compareAtPriceRange,
     required this.images,
-    required this.sellingPlanGroups,
     required this.variants,
     required this.updatedAt,
   });
@@ -58,10 +61,11 @@ class ProductNode {
   String title;
   String handle;
   String description;
+  String descriptionHtml;
   List<String> tags;
   PriceRange priceRange;
+  CompareAtPriceRange compareAtPriceRange;
   Images images;
-  SellingPlanGroups sellingPlanGroups;
   Variants variants;
   DateTime updatedAt;
 
@@ -70,11 +74,12 @@ class ProductNode {
         title: json["title"],
         handle: json["handle"],
         description: json["description"],
+        descriptionHtml: json["descriptionHtml"],
         tags: List<String>.from(json["tags"].map((x) => x)),
         priceRange: PriceRange.fromJson(json["priceRange"]),
+        compareAtPriceRange:
+            CompareAtPriceRange.fromJson(json["compareAtPriceRange"]),
         images: Images.fromJson(json["images"]),
-        sellingPlanGroups:
-            SellingPlanGroups.fromJson(json["sellingPlanGroups"]),
         variants: Variants.fromJson(json["variants"]),
         updatedAt: DateTime.parse(json["updatedAt"]),
       );
@@ -84,10 +89,11 @@ class ProductNode {
         "title": title,
         "handle": handle,
         "description": description,
+        "descriptionHtml": descriptionHtml,
         "tags": List<dynamic>.from(tags.map((x) => x)),
         "priceRange": priceRange.toJson(),
+        "compareAtPriceRange": compareAtPriceRange.toJson(),
         "images": images.toJson(),
-        "sellingPlanGroups": sellingPlanGroups.toJson(),
         "variants": variants.toJson(),
         "updatedAt": updatedAt.toIso8601String(),
       };
@@ -165,17 +171,21 @@ class PriceRange {
 class MinVariantPrice {
   MinVariantPrice({
     required this.amount,
+    required this.currencyCode,
   });
 
   String amount;
+  String currencyCode;
 
   factory MinVariantPrice.fromJson(Map<String, dynamic> json) =>
       MinVariantPrice(
         amount: json["amount"],
+        currencyCode: json["currencyCode"],
       );
 
   Map<String, dynamic> toJson() => {
         "amount": amount,
+        "currencyCode": currencyCode,
       };
 }
 

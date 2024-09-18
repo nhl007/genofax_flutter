@@ -1,31 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
-import '../my_theme.dart';
+import '../theme/dimens.dart';
 
-class InputFieldLight extends StatefulWidget {
+class InputField extends StatefulWidget {
   final String? title;
   final String hint;
   final TextEditingController? textEditingController;
   final bool isPassword;
   final bool isPhone;
   final ValueChanged<String>? onTextChanged;
+  final bool isEnabled;
+  final Color? borderColor;
 
-  const InputFieldLight({
+  const InputField({
     Key? key,
     this.title,
     required this.hint,
     this.textEditingController,
     this.isPassword = false,
     this.isPhone = false,
+    this.isEnabled = true,
     this.onTextChanged,
+    this.borderColor,
   }) : super(key: key);
 
   @override
-  State<InputFieldLight> createState() => _InputFieldLightState();
+  State<InputField> createState() => _InputFieldState();
 }
 
-class _InputFieldLightState extends State<InputFieldLight> {
-  final textFieldFocusNode = FocusNode();
+class _InputFieldState extends State<InputField> {
   bool _isObscureText = true;
 
   void _toggleObscured() {
@@ -36,61 +41,68 @@ class _InputFieldLightState extends State<InputFieldLight> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final textColor = theme.colorScheme.colorTextDisabled;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        widget.title != null
-            ? Container(
-                padding: const EdgeInsets.only(
-                  left: 2,
-                ),
-                child: Text(
-                  widget.title!,
-                  style: textStyleRegular.copyWith(color: MyTheme.white),
-                ),
-              )
-            : Container(),
+        if (widget.title != null)
+          Padding(
+            padding: const EdgeInsets.only(left: 2),
+            child: Text(
+              widget.title!,
+              style: theme.textTheme.titleSmall,
+            ),
+          ),
         Container(
-          margin: widget.title != null ? EdgeInsets.only(top: MyTheme.marginSmall) : EdgeInsets.zero,
-          padding: const EdgeInsets.only(left: 12),
+          margin: widget.title != null
+              ? EdgeInsets.only(
+                  top: Dimens.marginExtraSmall,
+                )
+              : EdgeInsets.zero,
+          padding: const EdgeInsets.only(
+            left: 12,
+          ),
           height: 45,
           width: double.infinity,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
-            border: Border.all(color: MyTheme.colorBorder),
+            borderRadius: BorderRadius.circular(
+              Dimens.cornerRadiusRegular,
+            ),
+            border: Border.all(
+              color: widget.borderColor ?? theme.colorScheme.colorTertiary,
+              width: 0.5,
+            ),
+            color: widget.isEnabled ? theme.colorScheme.colorTextInverse : theme.colorScheme.colorBackgroundDisabled,
           ),
           child: TextFormField(
-            onChanged: (value) {
-              if (widget.onTextChanged != null) {
-                widget.onTextChanged!(value);
-              }
-            },
+            onChanged: widget.onTextChanged,
+            enabled: widget.isEnabled,
             autofocus: false,
             obscureText: widget.isPassword && _isObscureText,
-            cursorColor: Colors.white,
+            cursorColor: theme.colorScheme.colorTextBody,
             keyboardType: widget.isPhone ? TextInputType.number : TextInputType.text,
             controller: widget.textEditingController,
-            style: textStyleRegularLight,
+            style: theme.textTheme.bodyMedium,
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: hintTextStyle.copyWith(color: MyTheme.colorHintTextDark),
+              hintStyle: CommonTextStyle.bodyMedium.copyWith(color: textColor),
               border: InputBorder.none,
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(
+                vertical: 12.0,
+              ),
               suffixIcon: widget.isPassword
-                  ? Padding(
-                      padding: const EdgeInsets.fromLTRB(0, 0, 4, 0),
-                      child: GestureDetector(
-                        onTap: _toggleObscured,
-                        child: Icon(
-                          _isObscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                          size: 24,
-                          color: MyTheme.colorHintTextDark,
-                        ),
+                  ? GestureDetector(
+                      onTap: _toggleObscured,
+                      child: Icon(
+                        _isObscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        size: 24,
+                        color: textColor,
                       ),
                     )
-                  : const SizedBox(
-                      width: 0,
-                      height: 0,
-                    ),
+                  : null,
             ),
           ),
         ),
