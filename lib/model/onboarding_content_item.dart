@@ -13,7 +13,7 @@ List<OnBoardingContent> contents = [
     image: 'assets/images/image_slider_1.png',
     description: "Using Genome Sciences and Artificial Intelligence",
   ),
-  OnBoardingContent(
+  /*OnBoardingContent(
     title: 'Personalised Gut Status Scores',
     image: 'assets/images/image_slider_2.png',
     description: "Using Genome Sciences and Artificial Intelligence",
@@ -23,5 +23,5 @@ List<OnBoardingContent> contents = [
     image: 'assets/images/image_slider_3.png',
     description:
         "Recommendations for personalized probiotics and prebiotics based on your unique requirements",
-  ),
+  ),*/
 ];

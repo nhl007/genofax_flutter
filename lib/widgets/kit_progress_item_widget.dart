@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class KitProgressItemWidget extends StatelessWidget {
   final KitInfo kitInfo;
@@ -9,183 +12,128 @@ class KitProgressItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     var popupText = "Kit sent to client";
     var progress = 30;
     var paddingExtra = 0;
 
     if (kitInfo.partnerReceivedAt != null) {
-      progress += 10;
+      progress = 40;
       popupText = "Sequencing in process";
       paddingExtra = -35;
     }
     if (kitInfo.labProcessedAt != null) {
-      progress += 10;
-      popupText = "Crafting your personalized report";
-      paddingExtra = -105;
+      progress = 50;
+      popupText = "Report preparing";
+      paddingExtra = 0;
     }
     if (kitInfo.resultPublishedAt != null) {
-      progress += 10;
-      popupText = "Report Ready";
-      paddingExtra = 15;
+      progress = 60;
+      popupText = "Report ready";
+      paddingExtra = 5;
     }
 
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: MyTheme.marginSmall,
+    return CustomCard(
+      padding: EdgeInsets.symmetric(
+        horizontal: Dimens.marginSmall,
+        vertical: Dimens.marginMedium,
       ),
-      child: Card(
-        color: MyTheme.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(
-            MyTheme.cornerRadiusLarge,
-          ),
-        ),
-        elevation: 3,
-        child: Container(
-          width: double.infinity,
-          padding: EdgeInsets.all(
-            MyTheme.marginMedium,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
+              SizedBox(
+                width: Dimens.marginSmall,
+              ),
               Text(
-                "Hello ${kitInfo.individual.name}, We’re almost there!",
-                style: textStyleTitle.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: MyTheme.colorSecondary,
+                "Week 1",
+                style: CommonTextStyle.bodyMedium.copyWith(
+                  color: theme.colorScheme.colorPrimary,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                "Week 4",
+                style: CommonTextStyle.bodyMedium.copyWith(
+                  color: theme.colorScheme.colorPrimary,
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginExtraSmall,
-              ),
-              Text(
-                "Embark on your journey to personalized gut health insights. We're currently processing your data to craft your unique health report.",
-                style: textStyleSmall,
-              ),
-              SizedBox(
-                height: MyTheme.marginExtraSmall,
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Report Progress: ",
-                    style: textStyleRegular.copyWith(
-                      color: MyTheme.colorSecondary,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      kitInfo.progress,
-                      style: textStyleRegular.copyWith(
-                        color: MyTheme.colorSecondary,
-                      ),
-                    ),
-                  )
-                ],
-              ),
-              SizedBox(
-                height: MyTheme.marginExtraSmall,
-              ),
-              Text(
-                kitInfo.progressMessage,
-                style: textStyleSmall.copyWith(
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-              SizedBox(
-                height: MyTheme.marginMedium,
-              ),
-              Row(
-                children: [
-                  SizedBox(
-                    width: MyTheme.marginSmall,
-                  ),
-                  Text(
-                    "Week 1",
-                    style: textStyleSmall.copyWith(
-                      fontSize: MyTheme.textSizeExtraSmall,
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    "Week 4",
-                    style: textStyleSmall.copyWith(
-                      fontSize: MyTheme.textSizeExtraSmall,
-                    ),
-                  ),
-                  SizedBox(
-                    width: MyTheme.marginSmall,
-                  ),
-                ],
-              ),
-              SizedBox(
-                width: double.infinity,
-                height: 70,
-                child: Stack(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: 18,
-                        left: 15,
-                        right: 15,
-                      ),
-                      child: LinearProgressIndicator(
-                        minHeight: 5,
-                        value: progress / 60,
-                        backgroundColor: MyTheme.colorViewBackground,
-                        valueColor: AlwaysStoppedAnimation<Color>(MyTheme.colorSecondary),
-                      ),
-                    ),
-                    Positioned(
-                      left: ((MediaQuery.of(context).size.width - 100) * (progress / 60)),
-                      top: 0,
-                      child: Image.asset(
-                        "assets/icons/ic_dna_progress.png",
-                        width: 34,
-                        color: MyTheme.colorSecondary,
-                      ),
-                    ),
-                    Positioned(
-                      left: ((MediaQuery.of(context).size.width - (170 - paddingExtra)) * (progress / 60)),
-                      top: 45,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: MyTheme.marginExtraSmall,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage(progress >= 50
-                                ? "assets/images/background_popup_text_end.png"
-                                : "assets/images/background_popup_text.png"),
-                            fit: BoxFit.fill,
-                          ),
-                        ),
-                        child: Text(
-                          popupText,
-                          style: textStyleSmall.copyWith(
-                            fontSize: MyTheme.textSizeExtraSmall,
-                          ),
-                        ),
-                      ),
-                    ),
-                    CustomCircle(
-                      position: CirclePosition.start,
-                      color: MyTheme.colorSecondary,
-                    ),
-                    CustomCircle(
-                      position: CirclePosition.end,
-                      color: progress == 60 ? MyTheme.colorSecondary : MyTheme.colorViewBackground,
-                    ),
-                  ],
-                ),
+                width: Dimens.marginSmall,
               ),
             ],
           ),
-        ),
+          SizedBox(
+            width: double.infinity,
+            height: 80,
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                    top: 18,
+                    left: 15,
+                    right: 15,
+                  ),
+                  child: LinearProgressIndicator(
+                    minHeight: 5,
+                    value: progress / 60,
+                    backgroundColor: theme.colorScheme.colorBackgroundDisabled,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      theme.colorScheme.colorSecondary,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: ((MediaQuery.of(context).size.width - 102) * (progress / 60)),
+                  top: 3,
+                  child: Image.asset(
+                    "assets/icons/ic_dna_progress.png",
+                    width: 34,
+                    height: 34,
+                    color: theme.colorScheme.colorSecondary,
+                  ),
+                ),
+                Positioned(
+                  left: ((MediaQuery.of(context).size.width - (170 - paddingExtra)) * (progress / 60)),
+                  top: 45,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Dimens.marginExtraSmall,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.colorBackgroundButton,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(
+                          Dimens.cornerRadiusRegular,
+                        ),
+                      ),
+                      border: Border.all(
+                        color: theme.colorScheme.colorTertiary,
+                        width: 0.5,
+                      ),
+                    ),
+                    child: Text(
+                      popupText,
+                      style: CommonTextStyle.bodySmall.copyWith(
+                        color: theme.colorScheme.colorHighlight,
+                      ),
+                    ),
+                  ),
+                ),
+                CustomCircle(
+                  position: CirclePosition.start,
+                  color: theme.colorScheme.colorSecondary,
+                ),
+                CustomCircle(
+                  position: CirclePosition.end,
+                  color: progress == 60 ? theme.colorScheme.colorSecondary : theme.colorScheme.colorBackgroundDisabled,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -33,7 +33,6 @@ class ProductDetails {
     required this.compareAtPriceRange,
     required this.images,
     required this.variants,
-    required this.sellingPlanGroups,
     required this.updatedAt,
   });
 
@@ -45,7 +44,6 @@ class ProductDetails {
   CompareAtPriceRange compareAtPriceRange;
   Images images;
   Variants variants;
-  SellingPlanGroups sellingPlanGroups;
   DateTime updatedAt;
 
   factory ProductDetails.fromJson(Map<String, dynamic> json) => ProductDetails(
@@ -58,8 +56,6 @@ class ProductDetails {
             CompareAtPriceRange.fromJson(json["compareAtPriceRange"]),
         images: Images.fromJson(json["images"]),
         variants: Variants.fromJson(json["variants"]),
-        sellingPlanGroups:
-            SellingPlanGroups.fromJson(json["sellingPlanGroups"]),
         updatedAt: DateTime.parse(json["updatedAt"]),
       );
 
@@ -71,7 +67,6 @@ class ProductDetails {
         "priceRange": priceRange.toJson(),
         "images": images.toJson(),
         "variants": variants.toJson(),
-        "sellingPlanGroups": sellingPlanGroups.toJson(),
         "updatedAt": updatedAt.toIso8601String(),
       };
 }

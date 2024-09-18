@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
-import 'package:genofax_flutter/views/shop/public_shop_page.dart';
+import 'package:genofax_flutter/views/shop/shop_page.dart';
 import 'package:get/get.dart';
 
 import '../../model/onboarding_content_item.dart';
@@ -35,14 +37,8 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/background_auth_screen.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -61,14 +57,14 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   return Padding(
                     padding: EdgeInsets.symmetric(
                       vertical: 40,
-                      horizontal: MyTheme.marginSmall,
+                      horizontal: Dimens.marginSmall,
                     ),
                     child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
                         children: [
                           SizedBox(
-                            height: MyTheme.marginRegular,
+                            height: Dimens.marginRegular,
                           ),
                           Expanded(
                             child: Image.asset(
@@ -76,24 +72,23 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             ),
                           ),
                           SizedBox(
-                            height: MyTheme.marginRegular,
+                            height: Dimens.marginRegular,
                           ),
                           Text(
                             contents[i].title,
                             textAlign: TextAlign.center,
-                            style: textStyleHeadingSmall.copyWith(
-                                color: Colors.white, fontFamily: 'Wulkan', fontWeight: FontWeight.bold),
+                            style: Theme.of(context).textTheme.headlineLarge,
                           ),
-                          SizedBox(height: MyTheme.marginSmall),
+                          SizedBox(
+                            height: Dimens.marginSmall,
+                          ),
                           Text(
                             contents[i].description,
                             textAlign: TextAlign.center,
-                            style: textStyleRegular.copyWith(
-                              color: Colors.white,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           SizedBox(
-                            height: MyTheme.marginRegular,
+                            height: Dimens.marginRegular,
                           ),
                         ],
                       ),
@@ -102,94 +97,95 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 },
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                contents.length,
-                (index) => buildDot(index, context),
+            Visibility(
+              visible: false,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  contents.length,
+                  (index) => buildDot(index, context),
+                ),
               ),
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Visibility(
               visible: !Variables.isUserFromUSA,
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: MyTheme.marginSmall,
-                  right: MyTheme.marginSmall,
-                  bottom: MyTheme.marginExtraSmall,
-                ),
-                child: MaterialButton(
-                  onPressed: () {
-                    Get.to(() => const PublicShopPage());
-                  },
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  minWidth: double.infinity,
-                  height: 45,
-                  color: MyTheme.colorPrimary,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        "assets/icons/ic_shopping_bag.png",
-                        width: 20,
-                        height: 20,
-                        color: MyTheme.white,
-                      ),
-                      SizedBox(
-                        width: MyTheme.marginSmall,
-                      ),
-                      Text(
-                        "Shop genofax® products".toUpperCase(),
-                        style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
-                      ),
-                    ],
+              child: MaterialButton(
+                elevation: 0,
+                hoverElevation: 0,
+                focusElevation: 0,
+                highlightElevation: 0,
+                onPressed: () {
+                  Get.to(() => const ShopPage());
+                },
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    Dimens.cornerRadiusRegular,
                   ),
                 ),
+                minWidth: 150,
+                color: Theme.of(context).colorScheme.colorPrimary,
+                child: Text(
+                  "Shop Now",
+                  style: CommonTextStyle.titleSmall.copyWith(
+                    color: Theme.of(context).colorScheme.colorTextInverse,
+                  ),
+                ),
+              ),
+            ),
+            Visibility(
+              visible: !Variables.isUserFromUSA,
+              child: SizedBox(
+                height: Dimens.marginExtraLarge,
               ),
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginSmall,
-                vertical: MyTheme.marginSmall,
+                horizontal: Dimens.marginSmall,
+                vertical: Dimens.marginSmall,
               ),
-              child: ButtonTheme(
-                height: 45,
-                minWidth: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () {
-                    Get.to(() => LoginPage());
-                  },
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    side: BorderSide(width: 1.0, color: MyTheme.white),
-                    minimumSize: const Size.fromHeight(45),
-                  ),
-                  child: Text(
-                    "Login".toUpperCase(),
-                    style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
-                  ),
+              child: MaterialButton(
+                onPressed: () {
+                  Get.to(() => LoginPage());
+                },
+                elevation: 1,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                minWidth: 150,
+                height: 50,
+                color: Theme.of(context).colorScheme.colorBackgroundButton,
+                child: Text(
+                  "Log In",
+                  style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
             ),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => const RegistrationPage());
-              },
-              child: Text(
-                "New to Genofax®?  Register",
-                style: textStyleLarge.copyWith(
-                  color: Colors.white,
+            SizedBox(
+              height: Dimens.marginLarge,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "New to Genofax®?",
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
-              ),
+                GestureDetector(
+                  onTap: () {
+                    Get.to(() => const RegistrationPage());
+                  },
+                  child: Text(
+                    " Register",
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(
-              height: 50,
+              height: 60,
             ),
           ],
         ),
@@ -198,13 +194,14 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   }
 
   Container buildDot(int index, BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       height: currentIndex == index ? 12 : 10,
       width: currentIndex == index ? 12 : 10,
       margin: const EdgeInsets.only(right: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: currentIndex == index ? MyTheme.colorPrimary : MyTheme.colorViewBackground,
+        color: currentIndex == index ? colorScheme.colorPrimary : colorScheme.colorBackgroundDisabled,
       ),
     );
   }

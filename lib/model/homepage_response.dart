@@ -1,26 +1,43 @@
 import 'dart:convert';
 
-HomePageInfoResponse homePageInfoResponseFromJson(String str) => HomePageInfoResponse.fromJson(json.decode(str));
+import 'package:genofax_flutter/model/nutrition_page_response.dart';
+import 'package:genofax_flutter/model/report_item.dart';
 
-String homePageInfoResponseToJson(HomePageInfoResponse data) => json.encode(data.toJson());
+HomePageInfoResponse homePageInfoResponseFromJson(String str) =>
+    HomePageInfoResponse.fromJson(json.decode(str));
+
+String homePageInfoResponseToJson(HomePageInfoResponse data) =>
+    json.encode(data.toJson());
 
 class HomePageInfoResponse {
   HomePageInfoResponse({
     required this.success,
     required this.cards,
     required this.healthScores,
+    required this.functionalScores,
+    required this.containingBacteria,
     required this.additionalReport,
   });
 
   bool success;
   List<CardItem> cards;
-  List<CardItem> healthScores;
+  List<ReportItem> healthScores;
+  List<ReportItem> functionalScores;
+  List<ProbioticBacterium> containingBacteria;
   AdditionalReport additionalReport;
 
-  factory HomePageInfoResponse.fromJson(Map<String, dynamic> json) => HomePageInfoResponse(
+  factory HomePageInfoResponse.fromJson(Map<String, dynamic> json) =>
+      HomePageInfoResponse(
         success: json["success"],
-        cards: List<CardItem>.from(json["cards"].map((x) => CardItem.fromJson(x))),
-        healthScores: List<CardItem>.from(json["healthScores"].map((x) => CardItem.fromJson(x))),
+        cards:
+            List<CardItem>.from(json["cards"].map((x) => CardItem.fromJson(x))),
+        healthScores: List<ReportItem>.from(
+            json["healthScores"].map((x) => ReportItem.fromJson(x))),
+        functionalScores: List<ReportItem>.from(
+            json["functionalScores"].map((x) => ReportItem.fromJson(x))),
+        containingBacteria: List<ProbioticBacterium>.from(
+            json["containingBacteria"]
+                .map((x) => ProbioticBacterium.fromJson(x))),
         additionalReport: AdditionalReport.fromJson(json["additionalReport"]),
       );
 
@@ -28,6 +45,10 @@ class HomePageInfoResponse {
         "success": success,
         "cards": List<dynamic>.from(cards.map((x) => x.toJson())),
         "healthScores": List<dynamic>.from(healthScores.map((x) => x.toJson())),
+        "functionalScores":
+            List<dynamic>.from(functionalScores.map((x) => x.toJson())),
+        "containingBacteria":
+            List<dynamic>.from(containingBacteria.map((x) => x.toJson())),
         "additionalReport": additionalReport.toJson(),
       };
 }
@@ -48,7 +69,8 @@ class AdditionalReport {
   String? probioticFoodRecommendations;
   String? scoreSummaryText;
 
-  factory AdditionalReport.fromJson(Map<String, dynamic> json) => AdditionalReport(
+  factory AdditionalReport.fromJson(Map<String, dynamic> json) =>
+      AdditionalReport(
         id: json["id"],
         reportId: json["report_id"],
         topBacteriaList: json["top_bacteria_list"],

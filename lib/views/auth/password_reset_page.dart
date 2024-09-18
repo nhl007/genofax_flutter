@@ -2,9 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
-import 'package:get/get.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/input_field.dart';
 
 class PasswordResetPage extends StatefulWidget {
@@ -22,95 +23,165 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            padding: EdgeInsets.only(
-              left: MyTheme.marginRegular,
-            ),
-            icon: Image.asset(
-              "assets/icons/ic_back_arrow.png",
-              height: 40,
-              width: 40,
-              color: MyTheme.colorBackground,
-            ),
-            onPressed: () => Navigator.of(context).pop(),
-          )),
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/background_auth_screen.png"),
-            fit: BoxFit.cover,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          splashRadius: 20,
+          icon: Icon(
+            size: Dimens.backArrowSize,
+            Icons.arrow_back_ios,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
+      ),
+      body: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: 25,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            SizedBox(
+              height: Dimens.marginExtraLarge,
+            ),
+            SizedBox(
+              height: Dimens.marginExtraLarge,
+            ),
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
+              color: theme.colorScheme.colorTextBody,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginExtraLarge,
+            ),
+            Text(
+              "Forgot Password",
+              style: theme.textTheme.titleMedium,
+            ),
+            SizedBox(
+              height: Dimens.marginExtraLarge,
             ),
             Text(
               "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
-              style: textStyleRegularLight,
+              style: theme.textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
             SizedBox(
-              height: MyTheme.marginLarge,
+              height: Dimens.marginExtraLarge,
             ),
-            InputFieldLight(
+            InputField(
               title: "Email",
               hint: "Email",
               isPassword: false,
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginLarge,
+              height: Dimens.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
                 if (!_isLoading) _sendPasswordResetLink();
               },
-              color: _isLoading ? MyTheme.darkGrey : MyTheme.colorPrimary,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(5),
               ),
-              minWidth: double.infinity,
-              height: 45,
+              color: theme.colorScheme.colorBackgroundButton,
+              elevation: 1,
+              minWidth: 150,
+              height: 50,
               child: _isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: Colors.white,
                         strokeWidth: 3,
-                        color: Colors.black,
+                        color: theme.colorScheme.primary,
                       ),
                     )
                   : Text(
-                      "Send password reset link".toUpperCase(),
-                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                      "Reset Password",
+                      style: theme.textTheme.bodyMedium,
                     ),
-            )
+            ),
+            const Spacer(),
           ],
         ),
       ),
     );
   }
 
+  void showSuccessDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              Dimens.cornerRadiusRegular,
+            ),
+          ),
+          backgroundColor: Theme.of(context).colorScheme.colorBackgroundSuccess,
+          child: Padding(
+            padding: EdgeInsets.all(
+              Dimens.marginRegular,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.check_circle,
+                  color: Theme.of(context).colorScheme.colorSuccess,
+                  size: 50,
+                ),
+                SizedBox(
+                  height: Dimens.marginRegular,
+                ),
+                Text(
+                  'An email has been sent with password reset link to reset your password. Please follow up the email to continue.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                SizedBox(
+                  height: Dimens.marginLarge,
+                ),
+                MaterialButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).pop();
+                  },
+                  color: Theme.of(context).colorScheme.colorBackgroundButton,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  elevation: 1,
+                  minWidth: 150,
+                  height: 50,
+                  child: Text(
+                    "Close",
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   void _sendPasswordResetLink() async {
     var email = _emailController.text.toString();
     if (email.isEmpty) {
-      _showSnackBar(title: "Email required", message: "Please enter your registered email address");
+      context.showSnackBar(title: "Email required", message: "Please enter your registered email address");
     } else {
       setState(() {
         _isLoading = true;
@@ -118,12 +189,8 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
       var response = await AuthRepository().sendPasswordResetEmail(email: email);
 
       if (response.statusCode == 200) {
-        _showSnackBar(
-            title: "Email send successfully",
-            message: "We have sent an email to your given email address",
-            isSuccess: true);
         if (context.mounted) {
-          Navigator.pop(context);
+          showSuccessDialog(context);
         }
       } else {
         setState(() {
@@ -151,27 +218,8 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
             message = errorMessage.toString();
           }
         }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: message);
       }
     }
-  }
-
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 }

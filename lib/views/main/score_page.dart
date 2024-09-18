@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
-import 'package:genofax_flutter/views/kit/nutrition_report_details_page.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/views/others/reference_page.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_item_widget.dart';
 import 'package:get/get.dart';
-
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/report_item_widget.dart';
-import '../kit/kit_report_details_page.dart';
+import '../kit/report/kit_report_details_page.dart';
+import '../kit/report/nutrition_report_details_page.dart';
 
 class ScorePage extends StatefulWidget {
   const ScorePage({Key? key}) : super(key: key);
@@ -27,252 +30,283 @@ class _ScorePageState extends State<ScorePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.colorBackground,
-      body: CustomScrollView(
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
+      appBar: AppBar(
+        title: Text(
+          "Scores",
+          style: Theme.of(context).textTheme.displayMedium,
         ),
-        slivers: [
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                const SizedBox(
-                  height: 80,
-                ),
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Your Gut Status™ Scores",
-                        style: textStyleHeadingSmall,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginSmall,
-                      ),
-                      Text(
-                        "From your gut microbiome data, we generated 10+ scores on microbiome composition, function, and recommended a list of foods to promote your healthy gut microbiome.",
-                        style: textStyleRegular,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginLarge,
-                      ),
-                      Text(
-                        "Microbiome status",
-                        style: textStyleHeadingSmall,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
-                      Container(
-                        width: 60,
-                        height: 1.5,
-                        color: MyTheme.colorSecondary,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginMedium,
-                      ),
-                      Text(
-                        "This set of scores represents a holistic evaluation of your gut microbial health and composition. Your scores are compared with the healthy and unhealthy individuals in our database.",
-                        style: textStyleRegular,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginMedium,
-                      )
-                    ],
-                  ),
-                ),
-              ],
-            ),
+      ),
+      body: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: Dimens.marginRegular,
+        ),
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
           ),
-          SliverToBoxAdapter(
-            child: GetX<KitController>(
-              builder: (controller) {
-                if (kitController.latestReport.isEmpty) {
-                  return Center(
+          slivers: [
+            SliverList(
+              delegate: SliverChildListDelegate(
+                [
+                  SizedBox(
+                    height: Dimens.marginRegular,
+                  ),
+                  _gutStatusScoreCard(),
+                  SizedBox(
+                    height: Dimens.marginRegular,
+                  ),
+                  _microbiomeFeaturesCard(),
+                  SizedBox(
+                    height: Dimens.marginRegular,
+                  ),
+                  _functionsOfMicrobiomeCard(),
+                  SizedBox(
+                    height: Dimens.marginRegular,
+                  ),
+                  _nutritionAndFoodReport(),
+                  SizedBox(
+                    height: Dimens.marginRegular,
+                  ),
+                  _referenceCard(),
+                  SizedBox(
+                    height: Dimens.marginRegular,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  _gutStatusScoreCard() {
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Your Gut Status™ Scores",
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          SizedBox(
+            height: Dimens.marginExtraSmall,
+          ),
+          Text(
+            "From your gut microbiome data, we generated 10+ scores on microbiome composition, function, and recommended a list of foods to promote your healthy gut microbiome.",
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+        ],
+      ),
+    );
+  }
+
+  _microbiomeFeaturesCard() {
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Microbiome Features",
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          SizedBox(
+            height: Dimens.marginExtraSmall,
+          ),
+          Text(
+            "This set of scores represents a holistic evaluation of your gut microbial health and composition. Your scores are compared with the healthy and unhealthy individuals in our database.",
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          GetX<KitController>(
+            builder: (controller) {
+              if (kitController.healthScores.isEmpty) {
+                return Container(
+                  margin: EdgeInsets.all(
+                    Dimens.marginRegular,
+                  ),
+                  child: Center(
                     child: CircularProgressIndicator(
-                      color: MyTheme.colorPrimary,
+                      color: Theme.of(context).colorScheme.colorPrimary,
                     ),
-                  );
-                } else {
-                  return ListView.builder(
-                    padding: EdgeInsets.zero,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: kitController.latestReport.length,
-                    itemBuilder: (context, index) {
-                      return ReportItemWidget(
-                        reportItem: kitController.latestReport[index],
-                        paddingExtra: 0,
-                        onClicked: () {
-                          Get.to(
-                            () => ReportDetailsPage(
-                                reportItem: kitController.latestReport[index]),
-                          );
-                        },
-                      );
-                    },
-                  );
-                }
-              },
-            ),
-          ),
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                SizedBox(
-                  height: MyTheme.marginLarge,
-                ),
-                Container(
-                  width: double.infinity,
-                  height: 5,
-                  color: MyTheme.colorViewBackground,
-                ),
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        height: MyTheme.marginLarge,
-                      ),
-                      Text(
-                        "Functions of microbiome",
-                        style: textStyleHeadingSmall,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
-                      Container(
-                        width: 60,
-                        height: 1.5,
-                        color: MyTheme.colorSecondary,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginMedium,
-                      ),
-                      Text(
-                        "Bacteria in your gut perform specific functions which can be interpreted from their presence and abundance. Know the functions of your gut bacteria from our functional scores.",
-                        style: textStyleRegular,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginRegular,
-                      )
-                    ],
                   ),
-                ),
-              ],
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: GetX<KitController>(
-              builder: (controller) {
+                );
+              } else {
                 return ListView.builder(
                   padding: EdgeInsets.zero,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: kitController.microbiomeReport.length,
+                  itemCount: kitController.healthScores.length,
                   itemBuilder: (context, index) {
                     return ReportItemWidget(
-                      reportItem: kitController.microbiomeReport[index],
+                      reportItem: kitController.healthScores[index],
                       paddingExtra: 0,
                       onClicked: () {
                         Get.to(
                           () => ReportDetailsPage(
-                              reportItem:
-                                  kitController.microbiomeReport[index]),
+                            reportItem: kitController.healthScores[index],
+                          ),
                         );
                       },
                     );
                   },
                 );
-              },
-            ),
+              }
+            },
           ),
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                SizedBox(
-                  height: MyTheme.marginLarge,
-                ),
-                Container(
-                  width: double.infinity,
-                  height: 5,
-                  color: MyTheme.colorViewBackground,
-                ),
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: MyTheme.marginMedium),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        height: MyTheme.marginLarge,
-                      ),
-                      Text(
-                        "Nutrition and foods",
-                        style: textStyleHeadingSmall,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginExtraSmall,
-                      ),
-                      Container(
-                        width: 60,
-                        height: 1.5,
-                        color: MyTheme.colorSecondary,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginMedium,
-                      ),
-                      Text(
-                        "In the human gut, there are three major bacterial populations which are associated with the dietary contents e.g., fiber, protein, fat etc. Know more about the",
-                        style: textStyleRegular,
-                      ),
-                      SizedBox(
-                        height: MyTheme.marginSmall,
-                      )
-                    ],
+          SizedBox(
+            height: Dimens.marginMedium,
+          ),
+          _footerTexts(),
+        ],
+      ),
+    );
+  }
+
+  _functionsOfMicrobiomeCard() {
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Functions of microbiome",
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          SizedBox(
+            height: Dimens.marginExtraSmall,
+          ),
+          Text(
+            "Bacteria in your gut perform specific functions which can be interpreted from their presence and abundance. Know the functions of your gut bacteria from our functional scores.",
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          GetX<KitController>(
+            builder: (controller) {
+              if (kitController.functionalScores.isEmpty) {
+                return Container(
+                  margin: EdgeInsets.all(
+                    Dimens.marginRegular,
                   ),
-                ),
-              ],
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: GetX<KitController>(
-              builder: (controller) {
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      color: Theme.of(context).colorScheme.colorPrimary,
+                    ),
+                  ),
+                );
+              } else {
                 return ListView.builder(
                   padding: EdgeInsets.zero,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: kitController.nutritionReport.length,
+                  itemCount: kitController.functionalScores.length,
                   itemBuilder: (context, index) {
-                    return NutritionReportItemWidget(
-                      reportItem: kitController.nutritionReport[index],
+                    return ReportItemWidget(
+                      reportItem: kitController.functionalScores[index],
+                      paddingExtra: 0,
                       onClicked: () {
                         Get.to(
-                          () => NutritionReportDetailsPage(
-                              reportItem: kitController.nutritionReport[index]),
+                          () => ReportDetailsPage(
+                            reportItem: kitController.functionalScores[index],
+                          ),
                         );
                       },
                     );
                   },
                 );
-              },
-            ),
+              }
+            },
           ),
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                SizedBox(
-                  height: MyTheme.marginLarge,
-                ),
-              ],
-            ),
+          SizedBox(
+            height: Dimens.marginMedium,
           ),
+          _footerTexts(),
         ],
+      ),
+    );
+  }
+
+  _nutritionAndFoodReport() {
+    return CustomCard(
+      child: Column(
+        children: [
+          GetX<KitController>(
+            builder: (controller) {
+              return ListView.builder(
+                padding: EdgeInsets.zero,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: kitController.nutritionReport.length,
+                itemBuilder: (context, index) {
+                  return NutritionReportItemWidget(
+                    reportItem: kitController.nutritionReport[index],
+                    onClicked: () {
+                      Get.to(
+                        () => NutritionReportDetailsPage(
+                          reportItem: kitController.nutritionReport[index],
+                        ),
+                      );
+                    },
+                  );
+                },
+              );
+            },
+          ),
+          SizedBox(
+            height: Dimens.marginMedium,
+          ),
+          _footerTexts(),
+        ],
+      ),
+    );
+  }
+
+  _footerTexts() {
+    final textStyle = CommonTextStyle.bodySmall.copyWith(
+      color: Theme.of(context).colorScheme.colorPrimary,
+    );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          "Suboptimal",
+          style: textStyle,
+        ),
+        Text(
+          "Normal",
+          style: textStyle,
+        ),
+        Text(
+          "Ideal",
+          style: textStyle,
+        ),
+      ],
+    );
+  }
+
+  _referenceCard() {
+    final colorScheme = Theme.of(context).colorScheme;
+    return GestureDetector(
+      onTap: () {
+        Get.to(() => const ReferencePage());
+      },
+      child: CustomCard(
+        backgroundColor: colorScheme.colorBackgroundButton,
+        borderColor: colorScheme.colorTertiary,
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                "Reference",
+                style: CommonTextStyle.titleMedium.copyWith(
+                  color: colorScheme.colorHighlight,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 16,
+              color: colorScheme.colorHighlight,
+            )
+          ],
+        ),
       ),
     );
   }

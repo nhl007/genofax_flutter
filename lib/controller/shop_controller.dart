@@ -7,14 +7,16 @@ import '../model/product_item.dart';
 class ShopController extends GetxController {
   var productList = <Product>[].obs;
 
-  void fetchProductList() async {
-    var productListResponse = await ShopRepository().getProductList();
+  void fetchProductList(String locale) async {
+    var productListResponse =
+        await ShopRepository().getProductList(locale: locale);
     productList.value = productListResponse.products;
   }
 
-  void fetchProductDetails({required String handle}) async {
-    var productDetailsResponse =
-        await ShopRepository().getProductDetails(handle: handle);
+  void fetchProductDetails(
+      {required String handle, required String locale}) async {
+    var productDetailsResponse = await ShopRepository()
+        .getProductDetails(handle: handle, locale: locale);
     //productDetails.value = productDetailsResponse.product!;
   }
 }

@@ -1,0 +1,85 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:genofax_flutter/model/blog.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
+
+class BlogWidget extends StatelessWidget {
+  final Blog blog;
+  final VoidCallback onClicked;
+
+  const BlogWidget({super.key, required this.blog, required this.onClicked});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return GestureDetector(
+      onTap: onClicked,
+      child: Container(
+        margin: EdgeInsets.symmetric(
+          vertical: Dimens.marginSmall,
+        ),
+        child: CustomCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(
+                    Dimens.cornerRadiusRegular,
+                  ),
+                  topRight: Radius.circular(
+                    Dimens.cornerRadiusRegular,
+                  ),
+                ),
+                child: CachedNetworkImage(
+                  height: 200,
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  imageUrl: blog.thumbnailUrl!,
+                  placeholder: (context, url) => Image.asset("assets/images/image_placeholder.png"),
+                  errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.all(
+                  Dimens.marginMedium,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      blog.title!,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    SizedBox(
+                      height: Dimens.marginExtraSmall,
+                    ),
+                    Html(
+                      data: blog.details!.length > 200 ? "${blog.details!.substring(0, 200)}..." : blog.details!,
+                      style: {
+                        "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextBody,
+                        ),
+                      },
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

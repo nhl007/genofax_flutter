@@ -1,5 +1,9 @@
+import 'package:genofax_flutter/model/bacteria_function.dart';
+import 'package:genofax_flutter/model/chart_data.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
+import 'package:genofax_flutter/model/phylum.dart';
 import 'package:genofax_flutter/model/report_item.dart';
+import 'package:genofax_flutter/theme/light_colors.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:get/get.dart';
 
@@ -11,16 +15,21 @@ class KitController extends GetxController {
   var myKitList = <KitInfo>[].obs;
   var otherKitList = <KitInfo>[].obs;
   var individualList = <Individual>[].obs;
-  var latestReport = <ReportItem>[].obs;
+  var healthScores = <ReportItem>[].obs;
   var dashboardCards = <CardItem>[].obs;
-  var microbiomeReport = <ReportItem>[].obs;
+  var functionalScores = <ReportItem>[].obs;
   var nutritionReport = <FoodAndNutrition>[].obs;
 
   var supplementList = <Supplement>[].obs;
   var bacteriaList = <ProbioticBacterium>[].obs;
+  var bacteriaFunctionList = <BacteriaFunction>[].obs;
+  var healthScoreItem = <HealthReport>[].obs;
+  var phylumList = <Phylum>[].obs;
   var foodList = <Food>[].obs;
   var gutHealthText = "".obs;
   var isLoadingKitStatus = true.obs;
+
+  var chartList = <ChartData>[].obs;
 
   void fetchKitList() async {
     var kitListResponse = await KitRepository().getKitList();
@@ -41,8 +50,8 @@ class KitController extends GetxController {
 
   void fetchLatestReport() async {
     var latestReportResponse = await KitRepository().getLatestReport();
-    latestReport.value = latestReportResponse.healthScores;
-    microbiomeReport.value = latestReportResponse.functionalScores;
+    healthScores.value = latestReportResponse.healthScores;
+    functionalScores.value = latestReportResponse.functionalScores;
     nutritionReport.value = latestReportResponse.foodAndNutrition;
   }
 
@@ -58,9 +67,38 @@ class KitController extends GetxController {
     bacteriaList.value = bacteriaListResponse.bacteriaList;
   }
 
+  void fetchPhylumList() async {
+    var phylumListResponse = await KitRepository().getPhylumListResponse();
+    phylumList.value = phylumListResponse.data;
+    processPhylumData();
+  }
+
+  void fetchBacterialFunctionList() async {
+    var bacterialFunctionListResponse = await KitRepository().getBacterialFunctionListResponse();
+    bacteriaFunctionList.value = bacterialFunctionListResponse.phylumScore;
+    healthScoreItem.add(bacterialFunctionListResponse.healthReport);
+  }
+
   void fetchDashboardReport() async {
     var dashboardResponse = await KitRepository().getHomePageInfoResponse();
     dashboardCards.value = dashboardResponse.cards;
+    healthScores.value = dashboardResponse.healthScores;
+    functionalScores.value = dashboardResponse.functionalScores;
+    bacteriaList.value = dashboardResponse.containingBacteria;
     gutHealthText.value = dashboardResponse.additionalReport.scoreSummaryText ?? "";
+  }
+
+  void processPhylumData() {
+    chartList.clear();
+    for (int index = 0; index < phylumList.length; index++) {
+      chartList.add(
+        ChartData(
+          x: phylumList[index].name!,
+          y: phylumList[index].score!.toDouble(),
+          text: "${phylumList[index].score}%",
+          pointColor: LightColors.phylumChartColors[index],
+        ),
+      );
+    }
   }
 }

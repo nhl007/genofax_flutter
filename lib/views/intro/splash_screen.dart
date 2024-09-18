@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
-import 'package:genofax_flutter/repository/faq_repository.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/repository/others_repository.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/country_detector.dart';
 import 'package:genofax_flutter/utils/variables.dart';
@@ -47,6 +49,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _showNoInternetDialog(BuildContext context) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -54,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen> {
         return Dialog(
           insetPadding: const EdgeInsets.all(0),
           child: Container(
-            color: MyTheme.colorMenuBackground,
+            color: theme.colorScheme.colorBackgroundSecondary,
             constraints: const BoxConstraints.expand(),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -65,30 +68,34 @@ class _SplashScreenState extends State<SplashScreen> {
                   width: 200,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 Text(
                   "No Internet Connection",
-                  style: textStyleExtraLarge.copyWith(color: MyTheme.white),
+                  style: theme.textTheme.headlineLarge,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 MaterialButton(
                   onPressed: () {
                     Navigator.pop(context);
                     _checkConnection();
                   },
-                  color: MyTheme.colorPrimary,
+                  color: theme.colorScheme.colorPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4),
                   ),
                   height: 45,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: MyTheme.marginSmall),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Dimens.marginSmall,
+                    ),
                     child: Text(
                       "Tap to Retry",
-                      style: TextStyle(color: MyTheme.white, fontSize: MyTheme.textSizeSmall),
+                      style: CommonTextStyle.titleSmall.copyWith(
+                        color: theme.colorScheme.colorTextInverse,
+                      ),
                     ),
                   ),
                 )
@@ -101,12 +108,12 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _loadVersionInfo() async {
-    var versionInfo = await FaqRepository().getVersionInfo();
+    var versionInfo = await OthersRepository().getVersionInfo();
 
-    if (versionInfo.data?.version == _packageInfo.version) {
+    if (versionInfo.data!.versionCode <= int.parse(_packageInfo.buildNumber)) {
       _checkAuthAndNext();
     } else {
-      if (versionInfo.data?.is_mandatory == true && context.mounted) {
+      if (versionInfo.data?.isMandatory == true && context.mounted) {
         showDialog<String>(
           context: context,
           barrierDismissible: false,
@@ -172,14 +179,17 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
-      color: MyTheme.colorMenuBackground,
+      color: theme.colorScheme.colorBackgroundPrimary,
       child: Center(
-          child: Image.asset(
-        "assets/images/ic_genofax.png",
-        height: 156,
-        width: 100,
-      )),
+        child: Image.asset(
+          "assets/images/ic_genofax.png",
+          height: 156,
+          width: 100,
+          color: theme.colorScheme.colorPrimary,
+        ),
+      ),
     );
   }
 
