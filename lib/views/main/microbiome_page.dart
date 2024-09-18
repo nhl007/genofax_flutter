@@ -38,7 +38,8 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         ),
       ),
       body: CustomScrollView(
-        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           SliverList(
             delegate: SliverChildListDelegate([
@@ -68,6 +69,9 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                           height: 25,
                         ),
                       ),
+                    ),
+                    SizedBox(
+                      height: Dimens.marginRegular,
                     ),
                     _phylumListChart(),
                     CustomCard(
@@ -191,9 +195,8 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
   }
 
   Widget _phylumListWithGenera() {
-    return GetX<KitController>(
-      builder: (controller) {
-        if (kitController.phylumList.isEmpty) {
+    return GetX<KitController>(builder: (controller) {
+      /*if (kitController.phylumList.isEmpty) {
           return Container(
             margin: EdgeInsets.all(
               Dimens.marginRegular,
@@ -204,37 +207,36 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
               ),
             ),
           );
-        } else {
-          return ListView.builder(
-            padding: EdgeInsets.zero,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: kitController.phylumList.length,
-            itemBuilder: (context, index) {
-              return Container(
-                margin: EdgeInsets.only(
-                  bottom: Dimens.marginRegular,
-                ),
-                height: 195,
-                child: TreeDiagram(
-                  parentText: kitController.phylumList[index].name!,
-                  child1Text: kitController.phylumList[index].genera![0].name!,
-                  child2Text: kitController.phylumList[index].genera![1].name!,
-                  child3Text: kitController.phylumList[index].genera![2].name!,
-                ),
-              );
-            },
+        } else {*/
+      return ListView.builder(
+        padding: EdgeInsets.zero,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: kitController.phylumList.length,
+        itemBuilder: (context, index) {
+          return Container(
+            margin: EdgeInsets.only(
+              bottom: Dimens.marginRegular,
+            ),
+            height: 195,
+            child: TreeDiagram(
+              parentText: kitController.phylumList[index].name!,
+              child1Text: kitController.phylumList[index].genera![0].name!,
+              child2Text: kitController.phylumList[index].genera![1].name!,
+              child3Text: kitController.phylumList[index].genera![2].name!,
+            ),
           );
-        }
-      },
-    );
+        },
+      );
+    }
+        // },
+        );
   }
 
   Widget _phylumListChart() {
     final colorScheme = Theme.of(context).colorScheme;
-    return GetX<KitController>(
-      builder: (controller) {
-        if (kitController.phylumList.isEmpty) {
+    return GetX<KitController>(builder: (controller) {
+      /*if (kitController.phylumList.isEmpty) {
           return Container(
             margin: EdgeInsets.all(
               Dimens.marginRegular,
@@ -245,32 +247,36 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
               ),
             ),
           );
-        } else {
-          return SizedBox(
-            width: double.infinity,
-            child: SfCircularChart(
-              series: <CircularSeries>[
-                RadialBarSeries<ChartData, String>(
-                  dataSource: kitController.chartList,
-                  gap: "0%",
-                  trackColor: colorScheme.colorBackgroundTertiary,
-                  xValueMapper: (ChartData data, _) => data.x,
-                  yValueMapper: (ChartData data, _) => data.y,
-                  trackBorderColor: colorScheme.colorBackgroundSecondary,
-                  trackBorderWidth: 3,
-                  maximumValue: 100,
-                  dataLabelSettings: DataLabelSettings(
-                    isVisible: true,
-                    textStyle: Theme.of(context).textTheme.bodySmall!,
-                  ),
-                  pointColorMapper: (ChartData data, _) => data.pointColor,
-                  dataLabelMapper: (ChartData data, _) => "${data.x} : ${data.text}",
-                )
-              ],
-            ),
-          );
-        }
-      },
-    );
+        } else {*/
+      return Visibility(
+        visible: controller.chartList.isNotEmpty,
+        child: SizedBox(
+          width: double.infinity,
+          child: SfCircularChart(
+            series: <CircularSeries>[
+              RadialBarSeries<ChartData, String>(
+                dataSource: kitController.chartList,
+                gap: "0%",
+                trackColor: colorScheme.colorBackgroundTertiary,
+                xValueMapper: (ChartData data, _) => data.x,
+                yValueMapper: (ChartData data, _) => data.y,
+                trackBorderColor: colorScheme.colorBackgroundSecondary,
+                trackBorderWidth: 3,
+                maximumValue: 100,
+                dataLabelSettings: DataLabelSettings(
+                  isVisible: true,
+                  textStyle: Theme.of(context).textTheme.bodySmall!,
+                ),
+                pointColorMapper: (ChartData data, _) => data.pointColor,
+                dataLabelMapper: (ChartData data, _) =>
+                    "${data.x} : ${data.text}",
+              )
+            ],
+          ),
+        ),
+      );
+    }
+        // },
+        );
   }
 }
