@@ -230,7 +230,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         ),
                       ),
                       child: FadeInImage.assetNetwork(
-                        placeholder: 'assets/images/ic_genofax_horizontal.png',
+                        placeholder: 'assets/images/image_placeholder.png',
                         image: i,
                         fit: BoxFit.contain,
                       ),
