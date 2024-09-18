@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/gradient_progressbar.dart';
@@ -31,15 +33,12 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           widget.reportItem.name,
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -47,30 +46,29 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: Container(
           margin: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginRegular,
+            horizontal: Dimens.marginRegular,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               _headingSection(),
               _reportDetailsSection(),
               _foodSection(),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               ContactUsCard(
                 onTap: () {
@@ -78,7 +76,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                 },
               ),
               SizedBox(
-                height: MyTheme.marginExtraLarge,
+                height: Dimens.marginExtraLarge,
               ),
             ],
           ),
@@ -88,26 +86,24 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
   }
 
   Widget _headingSection() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Food Associated Bacteria",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Html(
             data: widget.reportItem.description,
             style: {
-              "body": htmlTextStyle.copyWith(
-                  fontSize: FontSize(
-                MyTheme.textSizeSmall,
-              )),
+              "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                color: theme.colorScheme.colorTextBody,
+              ),
             },
           ),
         ],
@@ -127,9 +123,10 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
   }
 
   Widget _reportDetails(Score score) {
+    final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
-        top: MyTheme.marginRegular,
+        top: Dimens.marginRegular,
       ),
       child: CustomCard(
         child: Column(
@@ -137,30 +134,26 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
             Html(
               data: score.name,
               style: {
-                "body": htmlTextStyle.copyWith(
-                  fontSize: FontSize(
-                    MyTheme.textSizeSmall,
-                  ),
+                "body": CommonTextStyle.htmlBodyMedium.copyWith(
                   fontWeight: FontWeight.w700,
+                  color: theme.colorScheme.colorPrimary,
                 ),
               },
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: Dimens.marginSmall,
             ),
             GradientProgressbar(
               progress: score.position,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: Dimens.marginSmall,
             ),
             Html(
               data: score.desc,
               style: {
-                "body": htmlTextStyle.copyWith(
-                  fontSize: FontSize(
-                    MyTheme.textSizeSmall,
-                  ),
+                "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                  color: theme.colorScheme.colorTextBody,
                 ),
               },
             ),
@@ -171,25 +164,24 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
   }
 
   Widget _foodSection() {
+    final textTheme = Theme.of(context).textTheme;
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Food to focus on",
-            style: textStyleSmall.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: textTheme.titleSmall,
           ),
           SizedBox(
-            height: MyTheme.marginSmall,
+            height: Dimens.marginSmall,
           ),
           Text(
             "List of beneficial 1ouds based an the results of your Genofax® test. Adding them to your die can reduce your disease risks, strengthen your immune system and immure well-being",
-            style: textStyleSmall,
+            style: textTheme.bodyMedium,
           ),
           SizedBox(
-            height: MyTheme.marginSmall,
+            height: Dimens.marginSmall,
           ),
           SizedBox(
             height: 320,

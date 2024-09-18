@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/views/profile/phone_verification_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/input_field_with_icon.dart';
@@ -8,7 +11,7 @@ import 'package:get/get.dart';
 
 import '../../controller/auth_controller.dart';
 import '../../model/country.dart';
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 import '../../repository/auth_repository.dart';
 import '../../utils/constants.dart';
 import '../../widgets/input_field.dart';
@@ -36,11 +39,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final TextEditingController _passwordController = TextEditingController();
 
   // for password fields
-  final TextEditingController _currentPasswordController =
-      TextEditingController();
+  final TextEditingController _currentPasswordController = TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   final _countryList = <Country>[];
   late Country _selectedCountry;
@@ -54,15 +55,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Profile",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -70,18 +68,18 @@ class _EditProfilePageState extends State<EditProfilePage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
         actionsIconTheme: IconThemeData(
-          color: MyTheme.colorSecondary,
+          color: theme.colorScheme.colorTertiary,
         ),
         actions: <Widget>[
           PopupMenuButton<String>(
-            surfaceTintColor: MyTheme.colorBackground,
-            color: MyTheme.colorBackground,
+            surfaceTintColor: theme.colorScheme.colorBackgroundSecondary,
+            color: theme.colorScheme.colorBackgroundSecondary,
             padding: EdgeInsets.zero,
             onSelected: choiceAction,
             itemBuilder: (BuildContext context) {
@@ -90,7 +88,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   value: choice,
                   child: Text(
                     choice,
-                    style: textStyleSmall,
+                    style: theme.textTheme.bodyMedium,
                   ),
                 );
               }).toList();
@@ -98,7 +96,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
           )
         ],
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: GetX<AuthController>(
         builder: (controller) {
           _nameController.text = authController.userName;
@@ -106,35 +103,35 @@ class _EditProfilePageState extends State<EditProfilePage> {
           _phoneController.text = authController.userPhone;
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginRegular,
+              horizontal: Dimens.marginRegular,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 _headingCard("Profile Information"),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 _profileUpdateSection(),
                 SizedBox(
-                  height: MyTheme.marginLarge,
+                  height: Dimens.marginLarge,
                 ),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 _headingCard("Change Password"),
                 SizedBox(
-                  height: MyTheme.marginRegular,
+                  height: Dimens.marginRegular,
                 ),
                 _passwordChangeSection(),
                 SizedBox(
-                  height: MyTheme.marginLarge,
+                  height: Dimens.marginLarge,
                 ),
                 SizedBox(
-                  height: MyTheme.marginExtraLarge,
+                  height: Dimens.marginExtraLarge,
                 ),
               ],
             ),
@@ -148,24 +145,19 @@ class _EditProfilePageState extends State<EditProfilePage> {
     var name = _nameController.text.toString();
     var phone = _newPhoneController.text.toString();
     if (name == "") {
-      _showSnackBar(title: "Name required", message: "Please enter your name");
+      context.showSnackBar(title: "Name required", message: "Please enter your name");
     } else if (authController.userPhone.isEmpty && phone.length < 4) {
-      _showSnackBar(
-          title: "Phone number required",
-          message: "Please enter valid phone number");
+      context.showSnackBar(title: "Phone number required", message: "Please enter valid phone number");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var phoneNumber = authController.userPhone.isEmpty
-          ? "${_selectedCountry.dialCode}$phone"
-          : authController.userPhone;
-      var response = await AuthRepository()
-          .updateUserProfile(name: name, phone: phoneNumber);
+      var phoneNumber = authController.userPhone.isEmpty ? "${_selectedCountry.dialCode}$phone" : authController.userPhone;
+      var response = await AuthRepository().updateUserProfile(name: name, phone: phoneNumber);
       if (response.statusCode == 200) {
         setState(() {
           authController.fetchUserProfile();
-          _showSnackBar(
+          context.showSnackBar(
             title: "Success",
             message: "Profile updated successfully",
             isSuccess: true,
@@ -176,29 +168,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         setState(() {
           _isLoading = false;
         });
-        var responseBody = jsonDecode(response.body);
-        var message = "";
-        if (responseBody['message'] != null) {
-          message = responseBody['message'].toString();
-        } else {
-          var errorMessage = responseBody['data'];
-          try {
-            var errorMap = responseBody['data'] as Map<String, dynamic>;
-            errorMap.forEach((key, value) {
-              if (value is Iterable) {
-                for (var data in value) {
-                  message += "$data\n";
-                }
-              } else {
-                message += "$value\n";
-              }
-            });
-            message = message.substring(0, message.length - 1);
-          } catch (e) {
-            message = errorMessage.toString();
-          }
-        }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: response.getErrorMessage());
       }
     }
   }
@@ -239,176 +209,143 @@ class _EditProfilePageState extends State<EditProfilePage> {
           message = errorMessage.toString();
         }
       }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: message);
     }
-  }
-
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_circle,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 
   void choiceAction(String choice) {
     if (choice == Constants.delete) {
-      showDeleteDialog();
+      _showDeleteDialog();
     }
   }
 
-  Future showDeleteDialog() => showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          contentPadding: EdgeInsets.zero,
-          insetPadding: EdgeInsets.zero,
-          content: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
-              vertical: MyTheme.marginExtraSmall,
-            ),
-            decoration: BoxDecoration(
-              color: MyTheme.colorBackground,
-              borderRadius: BorderRadius.circular(
-                MyTheme.cornerRadiusRegular,
-              ),
-            ),
-            width: MediaQuery.of(context).size.width * 0.8,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  height: MyTheme.marginExtraSmall,
-                ),
-                Text(
-                  "Delete Account",
-                  style: textStyleRegular.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(
-                  height: MyTheme.marginRegular,
-                ),
-                Text(
-                  "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
-                  style: textStyleSmall,
-                ),
-                SizedBox(
-                  height: MyTheme.marginRegular,
-                ),
-                InputField(
-                  hint: 'Enter your password',
-                  isPassword: true,
-                  isEnabled: true,
-                  textEditingController: _passwordController,
-                ),
-                SizedBox(
-                  height: MyTheme.marginRegular,
-                ),
-                SizedBox(
-                  height: MyTheme.marginRegular,
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    MaterialButton(
-                      elevation: 0,
-                      hoverElevation: 0,
-                      focusElevation: 0,
-                      highlightElevation: 0,
-                      minWidth: 100,
-                      height: 40,
-                      color: MyTheme.colorBackground,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
-                        ),
-                        side: BorderSide(
-                          color: MyTheme.colorDisabledBackground,
-                          width: 0.5,
-                        ),
-                      ),
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      child: Text(
-                        "Cancel",
-                        style: textStyleSmall.copyWith(
-                          color: MyTheme.colorItemDisabled,
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      width: MyTheme.marginExtraSmall,
-                    ),
-                    MaterialButton(
-                      elevation: 0,
-                      hoverElevation: 0,
-                      focusElevation: 0,
-                      highlightElevation: 0,
-                      minWidth: 100,
-                      height: 40,
-                      color: MyTheme.colorDanger,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
-                        ),
-                      ),
-                      onPressed: () {
-                        deleteUserAccount();
-                      },
-                      child: Text(
-                        "Delete",
-                        style: textStyleSmall.copyWith(
-                          color: MyTheme.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                )
-              ],
+  void _showDeleteDialog() {
+    final theme = Theme.of(context);
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        content: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: Dimens.marginMedium,
+            vertical: Dimens.marginExtraSmall,
+          ),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.colorBackgroundSecondary,
+            borderRadius: BorderRadius.circular(
+              Dimens.cornerRadiusRegular,
             ),
           ),
+          width: MediaQuery.of(context).size.width * 0.8,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                height: Dimens.marginExtraSmall,
+              ),
+              Text(
+                "Delete Account",
+                style: theme.textTheme.titleMedium,
+              ),
+              SizedBox(
+                height: Dimens.marginRegular,
+              ),
+              Text(
+                "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
+                style: theme.textTheme.bodyMedium,
+              ),
+              SizedBox(
+                height: Dimens.marginRegular,
+              ),
+              InputField(
+                hint: 'Enter your password',
+                isPassword: true,
+                isEnabled: true,
+                textEditingController: _passwordController,
+              ),
+              SizedBox(
+                height: Dimens.marginRegular,
+              ),
+              SizedBox(
+                height: Dimens.marginRegular,
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  MaterialButton(
+                    elevation: 0,
+                    hoverElevation: 0,
+                    focusElevation: 0,
+                    highlightElevation: 0,
+                    minWidth: 100,
+                    height: 40,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        Dimens.cornerRadiusRegular,
+                      ),
+                      side: BorderSide(
+                        color: theme.colorScheme.colorTextDisabled,
+                        width: 0.5,
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    child: Text(
+                      "Cancel",
+                      style: CommonTextStyle.bodySmall.copyWith(
+                        color: theme.colorScheme.colorTextDisabled,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: Dimens.marginExtraSmall,
+                  ),
+                  MaterialButton(
+                    elevation: 0,
+                    hoverElevation: 0,
+                    focusElevation: 0,
+                    highlightElevation: 0,
+                    minWidth: 100,
+                    height: 40,
+                    color: theme.colorScheme.colorWarning,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        Dimens.cornerRadiusRegular,
+                      ),
+                    ),
+                    onPressed: () {
+                      deleteUserAccount();
+                    },
+                    child: Text(
+                      "Delete",
+                      style: CommonTextStyle.bodyMedium.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            ],
+          ),
         ),
-      );
+      ),
+    );
+  }
 
   void prepareCountryPicker() {
-    _countryList.add(Country(
-        name: "United States",
-        countryCode: "US",
-        dialCode: "+1",
-        countryFlag: "🇺🇸"));
-    _countryList.add(Country(
-        name: "Australia",
-        countryCode: "AU",
-        dialCode: "+61",
-        countryFlag: "🇦🇺"));
-    _countryList.add(Country(
-        name: "Bangladesh",
-        countryCode: "BD",
-        dialCode: "+880",
-        countryFlag: "🇧🇩"));
+    _countryList.add(Country(name: "United States", countryCode: "US", dialCode: "+1", countryFlag: "🇺🇸"));
+    _countryList.add(Country(name: "Australia", countryCode: "AU", dialCode: "+61", countryFlag: "🇦🇺"));
+    _countryList.add(Country(name: "Bangladesh", countryCode: "BD", dialCode: "+880", countryFlag: "🇧🇩"));
 
     _selectedCountry = _countryList.first;
   }
 
   void _showCountryPickerDialog(BuildContext context) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -417,13 +354,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
-              vertical: MyTheme.marginMedium,
+              horizontal: Dimens.marginMedium,
+              vertical: Dimens.marginMedium,
             ),
             decoration: BoxDecoration(
-              color: MyTheme.colorBackground,
+              color: theme.colorScheme.colorBackgroundSecondary,
               borderRadius: BorderRadius.circular(
-                MyTheme.cornerRadiusRegular,
+                Dimens.cornerRadiusRegular,
               ),
             ),
             width: MediaQuery.of(context).size.width * 0.7,
@@ -434,12 +371,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 children: [
                   Text(
                     "Select a Country",
-                    style: textStyleRegular.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: theme.textTheme.titleMedium,
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   ListView(
                     physics: const NeverScrollableScrollPhysics(),
@@ -448,20 +383,18 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       return ListTile(
                         leading: Text(
                           country.countryFlag,
-                          style: textStyleRegular.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: theme.textTheme.bodyMedium,
                         ),
                         title: Row(
                           children: [
                             Text(
                               "${country.name} (${country.countryCode})",
-                              style: textStyleSmall,
+                              style: theme.textTheme.bodyMedium,
                             ),
                             const Spacer(),
                             Text(
                               country.dialCode,
-                              style: textStyleSmall,
+                              style: theme.textTheme.bodyMedium,
                             )
                           ],
                         ),
@@ -486,20 +419,17 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Future<void> deleteUserAccount() async {
     var password = _passwordController.text.toString();
     if (password == "") {
-      _showSnackBar(
-          title: "Password required", message: "Please enter your password");
+      context.showSnackBar(title: "Password required", message: "Please enter your password");
     } else {
       Navigator.pop(context);
       setState(() {
         _isLoading = true;
       });
-      var response =
-          await AuthRepository().deleteUserAccount(password: password);
+      var response = await AuthRepository().deleteUserAccount(password: password);
       if (response.statusCode == 200) {
-        _showSnackBar(
+        context.showSnackBar(
           title: "Success",
-          message:
-              "We have received your request to delete your account. We will send you an email with a deletion link.",
+          message: "We have received your request to delete your account. We will send you an email with a deletion link.",
           isSuccess: true,
         );
         if (context.mounted) {
@@ -509,29 +439,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         setState(() {
           _isLoading = false;
         });
-        var responseBody = jsonDecode(response.body);
-        var message = "";
-        if (responseBody['message'] != null) {
-          message = responseBody['message'].toString();
-        } else {
-          var errorMessage = responseBody['data'];
-          try {
-            var errorMap = responseBody['data'] as Map<String, dynamic>;
-            errorMap.forEach((key, value) {
-              if (value is Iterable) {
-                for (var data in value) {
-                  message += "$data\n";
-                }
-              } else {
-                message += "$value\n";
-              }
-            });
-            message = message.substring(0, message.length - 1);
-          } catch (e) {
-            message = errorMessage.toString();
-          }
-        }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: response.getErrorMessage());
       }
     }
   }
@@ -540,14 +448,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
     return CustomCard(
       child: Text(
         title,
-        style: textStyleRegular.copyWith(
-          fontWeight: FontWeight.bold,
-        ),
+        style: Theme.of(context).textTheme.titleMedium,
       ),
     );
   }
 
   _profileUpdateSection() {
+    final theme = Theme.of(context);
     return Column(
       children: [
         InputField(
@@ -556,7 +463,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           textEditingController: _nameController,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: Dimens.marginRegular,
         ),
         InputFieldWithIcon(
           title: "Email",
@@ -568,25 +475,24 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   children: [
                     Text(
                       "Verified",
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: MyTheme.colorSuccess,
+                      style: CommonTextStyle.titleSmall.copyWith(
+                        color: theme.colorScheme.colorSuccess,
                       ),
                     ),
                     SizedBox(
-                      width: MyTheme.marginExtraSmall,
+                      width: Dimens.marginExtraSmall,
                     ),
                     Icon(
                       Icons.check_circle,
                       size: 18,
-                      color: MyTheme.colorSuccess,
+                      color: theme.colorScheme.colorSuccess,
                     )
                   ],
                 )
               : null,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: Dimens.marginRegular,
         ),
         Visibility(
           visible: authController.userPhone.isNotEmpty,
@@ -597,32 +503,31 @@ class _EditProfilePageState extends State<EditProfilePage> {
             textEditingController: _phoneController,
             widget: authController.isPhoneVerified
                 ? Row(
-              children: [
-                Text(
-                  "Verified",
-                  style: textStyleSmall.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: MyTheme.colorSuccess,
-                  ),
-                ),
-                SizedBox(
-                  width: MyTheme.marginExtraSmall,
-                ),
-                Icon(
-                  Icons.check_circle,
-                  size: 18,
-                  color: MyTheme.colorSuccess,
-                )
-              ],
-            )
+                    children: [
+                      Text(
+                        "Verified",
+                        style: CommonTextStyle.titleSmall.copyWith(
+                          color: theme.colorScheme.colorSuccess,
+                        ),
+                      ),
+                      SizedBox(
+                        width: Dimens.marginExtraSmall,
+                      ),
+                      Icon(
+                        Icons.check_circle,
+                        size: 18,
+                        color: theme.colorScheme.colorSuccess,
+                      )
+                    ],
+                  )
                 : GestureDetector(
                     onTap: () {
                       _requestOTP();
                     },
                     child: Text(
                       "Verify",
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.bold,
+                      style: CommonTextStyle.titleSmall.copyWith(
+                        color: theme.colorScheme.colorTextBody,
                       ),
                     ),
                   ),
@@ -634,14 +539,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
             width: double.infinity,
             child: Text(
               "Phone number",
-              style: textStyleSmall,
+              style: theme.textTheme.titleSmall,
             ),
           ),
         ),
         Visibility(
           visible: authController.userPhone.isEmpty,
           child: SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
         ),
         Visibility(
@@ -657,23 +562,23 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4),
                     border: Border.all(
-                      color: MyTheme.colorSecondary,
+                      color: theme.colorScheme.colorTertiary,
                       width: 0.5,
                     ),
-                    color: MyTheme.white,
+                    color: theme.colorScheme.colorTextInverse,
                   ),
                   height: 45,
                   width: 100,
                   child: Center(
                     child: Text(
                       '${_selectedCountry.countryFlag}  ${_selectedCountry.dialCode}',
-                      style: textStyleSmall,
+                      style: theme.textTheme.bodyMedium,
                     ),
                   ),
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: Dimens.marginSmall,
               ),
               Expanded(
                 child: InputField(
@@ -687,16 +592,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ),
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: Dimens.marginRegular,
         ),
         MaterialButton(
           onPressed: () {
             if (!_isLoading) _updateUserProfile();
           },
-          color: MyTheme.colorMenuBackground,
+          color: theme.colorScheme.colorPrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
           elevation: 0,
@@ -710,16 +615,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                    backgroundColor: MyTheme.colorMenuBackground,
+                    backgroundColor: theme.colorScheme.tertiary,
                     strokeWidth: 3,
-                    color: Colors.white,
                   ),
                 )
               : Text(
                   "Save",
-                  style: textStyleSmall.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: MyTheme.white,
+                  style: CommonTextStyle.titleSmall.copyWith(
+                    color: theme.colorScheme.colorTextInverse,
                   ),
                 ),
         )
@@ -728,6 +631,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   _passwordChangeSection() {
+    final theme = Theme.of(context);
     return Column(
       children: [
         InputField(
@@ -737,7 +641,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: Dimens.marginRegular,
         ),
         InputField(
           textEditingController: _newPasswordController,
@@ -746,7 +650,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: Dimens.marginRegular,
         ),
         InputField(
           textEditingController: _confirmPasswordController,
@@ -755,16 +659,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
           isPassword: true,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: Dimens.marginRegular,
         ),
         MaterialButton(
           onPressed: () {
             if (!_isPasswordUpdating) _updatePassword();
           },
-          color: MyTheme.colorMenuBackground,
+          color: theme.colorScheme.colorPrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
           elevation: 1,
@@ -775,24 +679,22 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                    backgroundColor: MyTheme.colorMenuBackground,
+                    backgroundColor: theme.colorScheme.colorTertiary,
                     strokeWidth: 3,
-                    color: Colors.white,
                   ),
                 )
               : Text(
                   "Change Password",
-                  style: textStyleSmall.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: MyTheme.white,
+                  style: CommonTextStyle.titleSmall.copyWith(
+                    color: theme.colorScheme.colorTextInverse,
                   ),
                 ),
         ),
         SizedBox(
-          height: MyTheme.marginLarge,
+          height: Dimens.marginLarge,
         ),
         SizedBox(
-          height: MyTheme.marginRegular,
+          height: Dimens.marginRegular,
         ),
       ],
     );
@@ -803,28 +705,17 @@ class _EditProfilePageState extends State<EditProfilePage> {
     var newPassword = _newPasswordController.text.toString();
     var confirmPassword = _confirmPasswordController.text.toString();
     if (currentPassword.isEmpty) {
-      _showSnackBar(
-          title: "Current Password required",
-          message: "Enter your current password");
+      context.showSnackBar(title: "Current Password required", message: "Enter your current password");
     } else if (currentPassword.length < 7) {
-      _showSnackBar(
-          title: "Current Password required",
-          message: "Current password must be at least 8 characters");
+      context.showSnackBar(title: "Current Password required", message: "Current password must be at least 8 characters");
     } else if (newPassword.isEmpty) {
-      _showSnackBar(
-          title: "New Password required", message: "Enter new password");
+      context.showSnackBar(title: "New Password required", message: "Enter new password");
     } else if (newPassword.length < 7) {
-      _showSnackBar(
-          title: "New Password required",
-          message: "New password must be at least 8 characters");
+      context.showSnackBar(title: "New Password required", message: "New password must be at least 8 characters");
     } else if (confirmPassword.isEmpty) {
-      _showSnackBar(
-          title: "Password confirmation required",
-          message: "Confirm your password");
+      context.showSnackBar(title: "Password confirmation required", message: "Confirm your password");
     } else if (newPassword != confirmPassword) {
-      _showSnackBar(
-          title: "Password Mismatched",
-          message: "Confirmation password does not match with new password");
+      context.showSnackBar(title: "Password Mismatched", message: "Confirmation password does not match with new password");
     } else {
       setState(() {
         _isPasswordUpdating = true;
@@ -835,7 +726,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         passwordConfirmation: confirmPassword,
       );
       if (response.statusCode == 200) {
-        _showSnackBar(
+        context.showSnackBar(
           title: "Success",
           message: "Password changed successfully",
           isSuccess: true,
@@ -847,29 +738,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         setState(() {
           _isPasswordUpdating = false;
         });
-        var responseBody = jsonDecode(response.body);
-        var message = "";
-        if (responseBody['message'] != null) {
-          message = responseBody['message'].toString();
-        } else {
-          var errorMessage = responseBody['data'];
-          try {
-            var errorMap = responseBody['data'] as Map<String, dynamic>;
-            errorMap.forEach((key, value) {
-              if (value is Iterable) {
-                for (var data in value) {
-                  message += "$data\n";
-                }
-              } else {
-                message += "$value\n";
-              }
-            });
-            message = message.substring(0, message.length - 1);
-          } catch (e) {
-            message = errorMessage.toString();
-          }
-        }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: response.getErrorMessage());
       }
     }
   }

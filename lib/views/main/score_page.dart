@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/others/reference_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_item_widget.dart';
 import 'package:get/get.dart';
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/report_item_widget.dart';
 import '../kit/report/kit_report_details_page.dart';
 import '../kit/report/nutrition_report_details_page.dart';
@@ -29,19 +31,14 @@ class _ScorePageState extends State<ScorePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Scores",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.displayMedium,
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(
@@ -52,27 +49,27 @@ class _ScorePageState extends State<ScorePage> {
               delegate: SliverChildListDelegate(
                 [
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _gutStatusScoreCard(),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _microbiomeFeaturesCard(),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _functionsOfMicrobiomeCard(),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _nutritionAndFoodReport(),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   _referenceCard(),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                 ],
               ),
@@ -90,17 +87,14 @@ class _ScorePageState extends State<ScorePage> {
         children: [
           Text(
             "Your Gut Status™ Scores",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-              color: MyTheme.colorMenuBackground,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "From your gut microbiome data, we generated 10+ scores on microbiome composition, function, and recommended a list of foods to promote your healthy gut microbiome.",
-            style: textStyleSmall,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
         ],
       ),
@@ -114,28 +108,25 @@ class _ScorePageState extends State<ScorePage> {
         children: [
           Text(
             "Microbiome Features",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.bold,
-              color: MyTheme.colorMenuBackground,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "This set of scores represents a holistic evaluation of your gut microbial health and composition. Your scores are compared with the healthy and unhealthy individuals in our database.",
-            style: textStyleSmall,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           GetX<KitController>(
             builder: (controller) {
               if (kitController.healthScores.isEmpty) {
                 return Container(
                   margin: EdgeInsets.all(
-                    MyTheme.marginRegular,
+                    Dimens.marginRegular,
                   ),
                   child: Center(
                     child: CircularProgressIndicator(
-                      color: MyTheme.colorPrimary,
+                      color: Theme.of(context).colorScheme.colorPrimary,
                     ),
                   ),
                 );
@@ -163,7 +154,7 @@ class _ScorePageState extends State<ScorePage> {
             },
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           _footerTexts(),
         ],
@@ -178,28 +169,25 @@ class _ScorePageState extends State<ScorePage> {
         children: [
           Text(
             "Functions of microbiome",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.w700,
-              color: MyTheme.colorMenuBackground,
-            ),
+            style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "Bacteria in your gut perform specific functions which can be interpreted from their presence and abundance. Know the functions of your gut bacteria from our functional scores.",
-            style: textStyleSmall,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           GetX<KitController>(
             builder: (controller) {
               if (kitController.functionalScores.isEmpty) {
                 return Container(
                   margin: EdgeInsets.all(
-                    MyTheme.marginRegular,
+                    Dimens.marginRegular,
                   ),
                   child: Center(
                     child: CircularProgressIndicator(
-                      color: MyTheme.colorPrimary,
+                      color: Theme.of(context).colorScheme.colorPrimary,
                     ),
                   ),
                 );
@@ -227,7 +215,7 @@ class _ScorePageState extends State<ScorePage> {
             },
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           _footerTexts(),
         ],
@@ -262,7 +250,7 @@ class _ScorePageState extends State<ScorePage> {
             },
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           _footerTexts(),
         ],
@@ -271,48 +259,51 @@ class _ScorePageState extends State<ScorePage> {
   }
 
   _footerTexts() {
+    final textStyle = CommonTextStyle.bodySmall.copyWith(
+      color: Theme.of(context).colorScheme.colorPrimary,
+    );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           "Suboptimal",
-          style: textStyleSmall,
+          style: textStyle,
         ),
         Text(
           "Normal",
-          style: textStyleSmall,
+          style: textStyle,
         ),
         Text(
           "Ideal",
-          style: textStyleSmall,
+          style: textStyle,
         ),
       ],
     );
   }
 
   _referenceCard() {
+    final colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: () {
         Get.to(() => const ReferencePage());
       },
       child: CustomCard(
-        backgroundColor: MyTheme.colorTagBackground,
-        borderColor: MyTheme.colorSecondary,
+        backgroundColor: colorScheme.colorBackgroundButton,
+        borderColor: colorScheme.colorTertiary,
         child: Row(
           children: [
             Expanded(
               child: Text(
                 "Reference",
-                style: textStyleRegular.copyWith(
-                  color: MyTheme.colorAccent,
-                  fontWeight: FontWeight.bold,
+                style: CommonTextStyle.titleMedium.copyWith(
+                  color: colorScheme.colorHighlight,
                 ),
               ),
             ),
             Icon(
               Icons.arrow_forward_ios,
               size: 16,
-              color: MyTheme.colorAccent,
+              color: colorScheme.colorHighlight,
             )
           ],
         ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class BulletPointText extends StatelessWidget {
   final String text;
-  final TextStyle textStyle;
+  final TextStyle? textStyle;
 
   const BulletPointText(
       {super.key, required this.text, required this.textStyle});

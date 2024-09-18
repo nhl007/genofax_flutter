@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/tree/tree_node.dart';
-
-import '../../my_theme.dart';
 
 class TreeDiagram extends StatelessWidget {
   final String parentText;
@@ -11,14 +10,11 @@ class TreeDiagram extends StatelessWidget {
   final String child3Text;
 
   const TreeDiagram(
-      {super.key,
-      required this.parentText,
-      required this.child1Text,
-      required this.child2Text,
-      required this.child3Text});
+      {super.key, required this.parentText, required this.child1Text, required this.child2Text, required this.child3Text});
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return CustomCard(
       child: Stack(
         children: [
@@ -27,7 +23,7 @@ class TreeDiagram extends StatelessWidget {
             top: 0,
             child: TreeNode(
               text: parentText,
-              color: MyTheme.colorHigh,
+              color: colorScheme.colorFocus,
             ),
           ),
           Positioned(
@@ -45,7 +41,7 @@ class TreeDiagram extends StatelessWidget {
             top: 41,
             child: TreeNode(
               text: child1Text,
-              color: MyTheme.colorAverage,
+              color: colorScheme.colorTextFocus,
             ),
           ),
           Positioned(
@@ -53,7 +49,7 @@ class TreeDiagram extends StatelessWidget {
             top: 83,
             child: TreeNode(
               text: child2Text,
-              color: MyTheme.colorAverage,
+              color: colorScheme.colorTextFocus,
             ),
           ),
           Positioned(
@@ -61,7 +57,7 @@ class TreeDiagram extends StatelessWidget {
             top: 125,
             child: TreeNode(
               text: child3Text,
-              color: MyTheme.colorAverage,
+              color: colorScheme.colorTextFocus,
             ),
           ),
         ],

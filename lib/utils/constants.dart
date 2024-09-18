@@ -4,13 +4,15 @@ var thisYear = DateTime.now().year.toString();
 
 class Constants {
   static const String APP_NAME = "Genofax®";
-  static const String BASE_URL_DEBUG = "https://app.genofax.com/api";
-  static const String BASE_URL_RELEASED = "https://app.genofax.com/api";
+  static const String BASE_URL_DEBUG = "https://qa.genofax.com/api";
+  static const String BASE_URL_RELEASED = "https://qa.genofax.com/api";
   static const String BASE_URL = kReleaseMode ? BASE_URL_RELEASED : BASE_URL_DEBUG;
   static const String BASE_URL_SHOP = "https://testing.genofax.com/api";
 
   // Shared pref
   static const KEY_AUTH_TOKEN = "auth_token";
+  static const KEY_THEME_MODE = "theme_mode";
+  static const KEY_BIOMETRIC_AUTH = "biometric_auth";
 
   // Menu
   static const String delete = 'Delete Account';

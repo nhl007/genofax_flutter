@@ -3,7 +3,9 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/others_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/kit/report/bacterial_function_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/dashboard_gauge_card.dart';
@@ -60,16 +62,11 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Home",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.displayMedium,
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: GetX<AuthController>(
         builder: (controller) {
           if (authController.hasReport && !isApiCalled) {
@@ -78,7 +75,7 @@ class _HomePageState extends State<HomePage> {
           }
           return Container(
             margin: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginRegular,
+              horizontal: Dimens.marginRegular,
             ),
             child: CustomScrollView(
               physics: const BouncingScrollPhysics(
@@ -89,277 +86,43 @@ class _HomePageState extends State<HomePage> {
                   delegate: SliverChildListDelegate(
                     [
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _kitInfoCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _healthMeterCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
-                      CustomCard(
-                        child: GetX<KitController>(
-                          builder: (controller) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Your Status",
-                                  style: textStyleRegular.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: MyTheme.marginExtraSmall,
-                                ),
-                                Html(
-                                  data: kitController.gutHealthText.value,
-                                  style: {
-                                    "body": htmlTextStyle.copyWith(
-                                        fontSize: FontSize(
-                                      MyTheme.textSizeSmall,
-                                    )),
-                                  },
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
+                      _healthStatusCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
-                      CustomCard(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Gut Microbiome Scores",
-                                  style: textStyleRegular.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    navigationController
-                                        .selectedNavigation.value = 1;
-                                  },
-                                  child: Text(
-                                    "See All",
-                                    style: textStyleSmall.copyWith(
-                                      color: MyTheme.colorAverage,
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginSmall,
-                            ),
-                            GetX<KitController>(
-                              builder: (controller) {
-                                return ListView.builder(
-                                  padding: EdgeInsets.zero,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  shrinkWrap: true,
-                                  itemCount:
-                                      kitController.healthScores.length > 3
-                                          ? 3
-                                          : kitController.healthScores.length,
-                                  itemBuilder: (context, index) {
-                                    return ReportStatusItem(
-                                      reportItem:
-                                          kitController.healthScores[index],
-                                    );
-                                  },
-                                );
-                              },
-                            )
-                          ],
-                        ),
-                      ),
+                      _microbiomeScoresCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
-                      CustomCard(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Function of Microbiome",
-                                  style: textStyleRegular.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    navigationController
-                                        .selectedNavigation.value = 1;
-                                  },
-                                  child: Text(
-                                    "See All",
-                                    style: textStyleSmall.copyWith(
-                                      color: MyTheme.colorAverage,
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                            SizedBox(
-                              height: MyTheme.marginSmall,
-                            ),
-                            GetX<KitController>(
-                              builder: (controller) {
-                                return ListView.builder(
-                                  padding: EdgeInsets.zero,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  shrinkWrap: true,
-                                  itemCount:
-                                      kitController.functionalScores.length > 3
-                                          ? 3
-                                          : kitController
-                                              .functionalScores.length,
-                                  itemBuilder: (context, index) {
-                                    return ReportStatusItem(
-                                      reportItem:
-                                          kitController.functionalScores[index],
-                                    );
-                                  },
-                                );
-                              },
-                            )
-                          ],
-                        ),
-                      ),
+                      _functionOfMicrobiomeCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
-                      CustomCard(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Top Bacterial Genera",
-                              style: textStyleRegular.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            Container(
-                              margin: EdgeInsets.symmetric(
-                                vertical: MyTheme.marginExtraSmall,
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                horizontal: MyTheme.marginSmall,
-                              ),
-                              decoration: BoxDecoration(
-                                color: MyTheme.colorTagBackground,
-                              ),
-                              child: Column(
-                                children: [
-                                  SizedBox(
-                                    height: MyTheme.marginSmall,
-                                  ),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          "Top 5 Bacterial Genera",
-                                          style: textStyleSmall.copyWith(
-                                            fontWeight: FontWeight.w700,
-                                            color: MyTheme.colorSecondary,
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.18,
-                                        child: Text(
-                                          "Level",
-                                          style: textStyleSmall.copyWith(
-                                            fontWeight: FontWeight.w700,
-                                            color: MyTheme.colorSecondary,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    height: MyTheme.marginSmall,
-                                  ),
-                                  GetX<KitController>(
-                                    builder: (controller) {
-                                      return controller.bacteriaList.isNotEmpty
-                                          ? ListView.builder(
-                                              padding: EdgeInsets.zero,
-                                              shrinkWrap: true,
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              itemCount: controller
-                                                          .bacteriaList.length >
-                                                      5
-                                                  ? 5
-                                                  : controller
-                                                      .bacteriaList.length,
-                                              itemBuilder: (context, index) {
-                                                return TopBacteriaItem(
-                                                  bacterium: controller
-                                                      .bacteriaList[index],
-                                                );
-                                              },
-                                            )
-                                          : SizedBox(
-                                              width: context.width,
-                                              height: context.height * 0.7,
-                                              child: Center(
-                                                child:
-                                                    CircularProgressIndicator(
-                                                  color: MyTheme.colorPrimary,
-                                                ),
-                                              ),
-                                            );
-                                    },
-                                  )
-                                ],
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                Get.to(const BacterialFunctionPage());
-                              },
-                              child: Text(
-                                "Learn more",
-                                style: textStyleSmall.copyWith(
-                                  color: MyTheme.colorSecondary,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
+                      _topBacterialGeneraCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _gutMicrobiomeProfileCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _gutFoodAssociatedBacteriaCard(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _reportDownloadCard(),
                       SizedBox(
-                        height: MyTheme.marginExtraLarge,
+                        height: Dimens.marginExtraLarge,
                       ),
                     ],
                   ),
@@ -400,15 +163,15 @@ class _HomePageState extends State<HomePage> {
             return RawScrollbar(
               thickness: 6,
               radius: Radius.circular(
-                MyTheme.cornerRadiusRegular,
+                Dimens.cornerRadiusRegular,
               ),
-              thumbColor: MyTheme.colorSecondary,
+              thumbColor: Theme.of(context).colorScheme.colorTertiary,
               controller: _scrollController,
               thumbVisibility: true,
               scrollbarOrientation: ScrollbarOrientation.bottom,
               child: Padding(
                 padding: EdgeInsets.only(
-                  bottom: MyTheme.marginRegular,
+                  bottom: Dimens.marginRegular,
                 ),
                 child: ListView.builder(
                   controller: _scrollController,
@@ -431,7 +194,8 @@ class _HomePageState extends State<HomePage> {
               height: context.height * 0.7,
               child: Center(
                 child: CircularProgressIndicator(
-                  color: MyTheme.colorPrimary,
+                  color: Theme.of(context).colorScheme.colorPrimary,
+                  strokeWidth: 3,
                 ),
               ),
             );
@@ -444,7 +208,7 @@ class _HomePageState extends State<HomePage> {
   Widget _gutMicrobiomeProfileCard() {
     return GestureDetector(
       onTap: () {
-        navigationController.selectedNavigation.value = 3;
+        navigationController.selectedNavigation.value = 2;
       },
       child: CustomCard(
         child: Column(
@@ -452,25 +216,22 @@ class _HomePageState extends State<HomePage> {
           children: [
             Text(
               "Your Gut Microbiome Profile",
-              style: textStyleRegular.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: Dimens.marginExtraSmall,
             ),
             Text(
               "Discover the diverse roles and functions of gut bacteria across various phyla defining their evolutionary connections.",
-              style: textStyleSmall,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: Dimens.marginExtraSmall,
             ),
             Text(
               "Learn more",
-              style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: Theme.of(context).colorScheme.colorTextSubtitle,
               ),
             )
           ],
@@ -490,25 +251,22 @@ class _HomePageState extends State<HomePage> {
           children: [
             Text(
               "Food Associated Bacteria",
-              style: textStyleRegular.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: Dimens.marginExtraSmall,
             ),
             Text(
               "Long-term diet influences gut bacteria, with Bacteroides, Prevotella, and Ruminococcus linked to meat, vegetable, and fiber-rich diets. Learn your gut’s unique combination of food-associated bacteria.",
-              style: textStyleSmall,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: Dimens.marginExtraSmall,
             ),
             Text(
               "Learn more",
-              style: textStyleSmall.copyWith(
-                color: MyTheme.colorSecondary,
-                fontWeight: FontWeight.bold,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: Theme.of(context).colorScheme.colorTextSubtitle,
               ),
             )
           ],
@@ -518,48 +276,56 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _reportDownloadCard() {
+    final theme = Theme.of(context);
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusRegular,
+          Dimens.cornerRadiusRegular,
         ),
       ),
-      color: MyTheme.colorCardBackground,
-      elevation: MyTheme.cardElevationRegular,
+      elevation: Dimens.cardElevationRegular,
       child: GestureDetector(
         onTap: () {
           Get.to(() => const KitReportDownloadPage());
         },
         child: Container(
           decoration: BoxDecoration(
-            color: MyTheme.colorTagBackground,
+            color: theme.colorScheme.colorBackgroundButton,
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: theme.colorScheme.colorTertiary,
               width: 0.5,
             ),
           ),
           width: double.infinity,
           padding: EdgeInsets.all(
-            MyTheme.marginMedium,
+            Dimens.marginMedium,
           ),
           child: Row(
             children: [
               Expanded(
                 child: Text(
                   "Download your report in PDF",
-                  style: textStyleRegular.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: theme.textTheme.titleMedium,
                 ),
               ),
-              Image.asset(
-                "assets/icons/ic_download.png",
-                height: 30,
-                width: 30,
-              ),
+              Container(
+                padding: EdgeInsets.all(
+                  Dimens.marginExtraSmall,
+                ),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.colorTextInverse,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Image.asset(
+                  "assets/icons/ic_download.png",
+                  height: 15,
+                  width: 15,
+                  color: theme.colorScheme.colorPrimary,
+                ),
+              )
             ],
           ),
         ),
@@ -568,8 +334,9 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _kitInfoCard() {
+    final theme = Theme.of(context);
     return CustomCard(
-      borderColor: MyTheme.colorSecondary,
+      borderColor: theme.colorScheme.tertiary,
       child: GetX<KitController>(builder: (controller) {
         return controller.kitList.isNotEmpty
             ? Row(
@@ -579,26 +346,253 @@ class _HomePageState extends State<HomePage> {
                       "${kitController.kitList.first.individual.name} (${DateFormat("MMM/y").format(
                         kitController.kitList.first.userRegisteredAt!,
                       )})",
-                      style: textStyleSmall.copyWith(
-                        color: MyTheme.colorAverage,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.displaySmall,
                     ),
                   ),
                   GestureDetector(
                     onTap: () {
                       navigationController.selectedNavigation.value = -1;
                     },
-                    child: Image.asset(
-                      "assets/icons/ic_recycle.png",
+                    child: Container(
                       width: 30,
                       height: 30,
+                      padding: EdgeInsets.all(
+                        Dimens.marginExtraSmall,
+                      ),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.colorTextInverse,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Image.asset(
+                        "assets/icons/ic_swap.png",
+                        height: 15,
+                        width: 15,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
                   ),
                 ],
               )
             : Container();
       }),
+    );
+  }
+
+  Widget _healthStatusCard() {
+    return CustomCard(
+      child: GetX<KitController>(
+        builder: (controller) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Your Status",
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              SizedBox(
+                height: Dimens.marginExtraSmall,
+              ),
+              Html(
+                data: kitController.gutHealthText.value,
+                style: {
+                  "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                    color: Theme.of(context).colorScheme.colorTextBody,
+                  ),
+                },
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _microbiomeScoresCard() {
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Gut Microbiome Scores",
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              GestureDetector(
+                onTap: () {
+                  navigationController.selectedNavigation.value = 1;
+                },
+                child: Text(
+                  "See All",
+                  style: CommonTextStyle.bodyMedium.copyWith(
+                    color: Theme.of(context).colorScheme.colorSecondary,
+                  ),
+                ),
+              )
+            ],
+          ),
+          SizedBox(
+            height: Dimens.marginSmall,
+          ),
+          GetX<KitController>(
+            builder: (controller) {
+              return ListView.builder(
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                itemCount: kitController.healthScores.length > 3 ? 3 : kitController.healthScores.length,
+                itemBuilder: (context, index) {
+                  return ReportStatusItem(
+                    reportItem: kitController.healthScores[index],
+                  );
+                },
+              );
+            },
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _functionOfMicrobiomeCard() {
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Function of Microbiome",
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              GestureDetector(
+                onTap: () {
+                  navigationController.selectedNavigation.value = 1;
+                },
+                child: Text(
+                  "See All",
+                  style: CommonTextStyle.bodyMedium.copyWith(
+                    color: Theme.of(context).colorScheme.colorSecondary,
+                  ),
+                ),
+              )
+            ],
+          ),
+          SizedBox(
+            height: Dimens.marginSmall,
+          ),
+          GetX<KitController>(
+            builder: (controller) {
+              return ListView.builder(
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                itemCount: kitController.functionalScores.length > 3 ? 3 : kitController.functionalScores.length,
+                itemBuilder: (context, index) {
+                  return ReportStatusItem(
+                    reportItem: kitController.functionalScores[index],
+                  );
+                },
+              );
+            },
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _topBacterialGeneraCard() {
+    final theme = Theme.of(context);
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Top Bacterial Genera",
+            style: theme.textTheme.titleMedium,
+          ),
+          Container(
+            margin: EdgeInsets.symmetric(
+              vertical: Dimens.marginExtraSmall,
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: Dimens.marginSmall,
+            ),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.colorBackgroundButton,
+            ),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: Dimens.marginSmall,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        "Top 5 Bacterial Genera",
+                        style: CommonTextStyle.titleSmall.copyWith(
+                          color: Theme.of(context).colorScheme.colorTextBody,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.18,
+                      child: Text(
+                        "Level",
+                        style: CommonTextStyle.titleSmall.copyWith(
+                          color: theme.colorScheme.colorTextBody,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: Dimens.marginSmall,
+                ),
+                GetX<KitController>(
+                  builder: (controller) {
+                    return controller.bacteriaList.isNotEmpty
+                        ? ListView.builder(
+                            padding: EdgeInsets.zero,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: controller.bacteriaList.length > 5 ? 5 : controller.bacteriaList.length,
+                            itemBuilder: (context, index) {
+                              return TopBacteriaItem(
+                                bacterium: controller.bacteriaList[index],
+                              );
+                            },
+                          )
+                        : SizedBox(
+                            width: context.width,
+                            height: context.height * 0.7,
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: theme.colorScheme.colorPrimary,
+                              ),
+                            ),
+                          );
+                  },
+                )
+              ],
+            ),
+          ),
+          GestureDetector(
+            onTap: () {
+              Get.to(const BacterialFunctionPage());
+            },
+            child: Text(
+              "Learn more",
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: Theme.of(context).colorScheme.colorTextSubtitle,
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 }

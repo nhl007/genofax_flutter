@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/model/faq_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class FaqItemWidget extends StatefulWidget {
   FaqItem faqItem;
   bool isExpanded = false;
 
-  FaqItemWidget({Key? key, required this.faqItem, required this.isExpanded})
-      : super(key: key);
+  FaqItemWidget({Key? key, required this.faqItem, required this.isExpanded}) : super(key: key);
 
   @override
   State<FaqItemWidget> createState() => _FaqItemWidgetState();
@@ -18,16 +19,17 @@ class FaqItemWidget extends StatefulWidget {
 class _FaqItemWidgetState extends State<FaqItemWidget> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusLarge,
+          Dimens.cornerRadiusRegular,
         ),
       ),
       margin: EdgeInsets.only(
-        top: MyTheme.marginRegular,
+        top: Dimens.marginRegular,
       ),
-      elevation: MyTheme.cardElevationRegular,
+      elevation: Dimens.cardElevationRegular,
       child: Column(
         children: [
           GestureDetector(
@@ -38,13 +40,25 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
             },
             child: Container(
               padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginMedium,
-                vertical: MyTheme.marginSmall,
+                horizontal: Dimens.marginMedium,
+                vertical: Dimens.marginSmall,
               ),
               decoration: BoxDecoration(
-                color: widget.isExpanded
-                    ? MyTheme.colorHighlightBackground
-                    : MyTheme.colorCardBackground,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(
+                    Dimens.cornerRadiusRegular,
+                  ),
+                  topRight: Radius.circular(
+                    Dimens.cornerRadiusRegular,
+                  ),
+                  bottomLeft: Radius.circular(
+                    widget.isExpanded ? 0 : Dimens.cornerRadiusRegular,
+                  ),
+                  bottomRight: Radius.circular(
+                    widget.isExpanded ? 0 : Dimens.cornerRadiusRegular,
+                  ),
+                ),
+                color: widget.isExpanded ? theme.colorScheme.colorBackgroundSecondary : theme.colorScheme.colorBackgroundHelp,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,24 +67,17 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                     child: Html(
                       data: widget.faqItem.title,
                       style: {
-                        "body": htmlTextStyle.copyWith(
-                          color: MyTheme.colorTextDark,
-                          fontSize: FontSize(
-                            MyTheme.textSizeSmall,
-                          ),
-                          lineHeight: const LineHeight(1.3),
-                          fontWeight: FontWeight.w400,
+                        "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextTitle,
                         ),
                       },
                     ),
                   ),
                   SizedBox(
-                    width: MyTheme.marginExtraSmall,
+                    width: Dimens.marginExtraSmall,
                   ),
                   Image.asset(
-                    widget.isExpanded
-                        ? "assets/icons/ic_faq_collapse.png"
-                        : "assets/icons/ic_faq_expand.png",
+                    widget.isExpanded ? "assets/icons/ic_faq_collapse.png" : "assets/icons/ic_faq_expand.png",
                     height: 20,
                     width: 20,
                   ),
@@ -80,11 +87,19 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
           ),
           Container(
             padding: EdgeInsets.symmetric(
-              horizontal: MyTheme.marginMedium,
-              vertical: MyTheme.marginSmall,
+              horizontal: Dimens.marginMedium,
+              vertical: Dimens.marginSmall,
             ),
             decoration: BoxDecoration(
-              color: MyTheme.colorTagBackground,
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(
+                  Dimens.cornerRadiusRegular,
+                ),
+                bottomRight: Radius.circular(
+                  Dimens.cornerRadiusRegular,
+                ),
+              ),
+              color: theme.colorScheme.colorBackgroundButton,
             ),
             height: widget.isExpanded ? null : 0.0,
             child: AnimatedOpacity(
@@ -93,10 +108,8 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
               child: Html(
                 data: widget.faqItem.details,
                 style: {
-                  "body": htmlTextStyle.copyWith(
-                    fontSize: FontSize(
-                      MyTheme.textSizeSmall,
-                    ),
+                  "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                    color: Theme.of(context).colorScheme.colorTextBody,
                   ),
                 },
                 onLinkTap: (url, _, __) {

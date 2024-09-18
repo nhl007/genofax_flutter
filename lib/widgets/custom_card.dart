@@ -1,35 +1,36 @@
 import 'package:flutter/material.dart';
-import '../my_theme.dart';
+import '../theme/dimens.dart';
 
 class CustomCard extends StatelessWidget {
   final Widget child;
-  Color backgroundColor;
-  Color borderColor;
-  EdgeInsetsGeometry padding;
+  Color? backgroundColor;
+  final Color borderColor;
+  final EdgeInsetsGeometry padding;
 
   CustomCard({
     super.key,
     required this.child,
-    this.backgroundColor = const Color(0xFFFAFAFA),
+    this.backgroundColor,
     this.borderColor = Colors.transparent,
     this.padding = const EdgeInsets.all(15.0),
   });
 
   @override
   Widget build(BuildContext context) {
+    backgroundColor ??= Theme.of(context).cardColor;
     return Card(
       color: backgroundColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          MyTheme.cornerRadiusLarge,
+          Dimens.cornerRadiusLarge,
         ),
       ),
-      elevation: MyTheme.cardElevationRegular,
+      elevation: Dimens.cardElevationRegular,
       child: Container(
         decoration: BoxDecoration(
             color: backgroundColor,
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
             border: Border.all(color: borderColor, width: 0.5)),
         width: double.infinity,

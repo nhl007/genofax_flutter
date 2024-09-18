@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
-import '../my_theme.dart';
+import '../theme/dimens.dart';
 
 class InputFieldWithIcon extends StatelessWidget {
   final String? title;
@@ -24,6 +26,7 @@ class InputFieldWithIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -32,14 +35,14 @@ class InputFieldWithIcon extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 2),
                 child: Text(
                   title!,
-                  style: textStyleSmall,
+                  style: theme.textTheme.titleSmall,
                 ),
               )
             : Container(),
         Container(
           margin: title != null
               ? EdgeInsets.only(
-                  top: MyTheme.marginExtraSmall,
+                  top: Dimens.marginExtraSmall,
                 )
               : EdgeInsets.zero,
           padding: const EdgeInsets.only(
@@ -48,12 +51,12 @@ class InputFieldWithIcon extends StatelessWidget {
           height: 45,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: isEnabled ? MyTheme.white : MyTheme.colorDisabledBackground,
+            color: isEnabled ? theme.colorScheme.colorTextInverse : theme.colorScheme.colorBackgroundDisabled,
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
             border: Border.all(
-              color: MyTheme.colorSecondary,
+              color: theme.colorScheme.colorTertiary,
               width: 0.5,
             ),
           ),
@@ -66,21 +69,23 @@ class InputFieldWithIcon extends StatelessWidget {
                   readOnly: widget != null,
                   autofocus: false,
                   obscureText: isPassword,
-                  cursorColor: MyTheme.colorTextDark,
+                  cursorColor: theme.colorScheme.colorTextBody,
                   controller: textEditingController,
                   keyboardType: isPhone ? TextInputType.number : TextInputType.text,
-                  style: textStyleSmall,
+                  style: theme.textTheme.bodyMedium,
                   decoration: InputDecoration(
                     hintText: hint,
                     border: InputBorder.none,
-                    hintStyle: hintTextStyle,
+                    hintStyle: CommonTextStyle.bodyMedium.copyWith(
+                      color: theme.colorScheme.colorTextDisabled,
+                    ),
                   ),
                 ),
               ),
               widget != null
                   ? Container(
                       margin: EdgeInsets.only(
-                        right: MyTheme.marginSmall,
+                        right: Dimens.marginSmall,
                       ),
                       child: widget,
                     )

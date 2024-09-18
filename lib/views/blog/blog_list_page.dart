@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/blog/blog_details_page.dart';
 import 'package:genofax_flutter/widgets/blog_widget.dart';
 import 'package:get/get.dart';
 
 import '../../controller/others_controller.dart';
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 
 class BlogListPage extends StatefulWidget {
   const BlogListPage({super.key});
@@ -24,15 +26,12 @@ class _BlogListPageState extends State<BlogListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Blogs",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -40,24 +39,23 @@ class _BlogListPageState extends State<BlogListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginRegular,
+            horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               GetX<OthersController>(
                 builder: (controller) {
@@ -82,7 +80,7 @@ class _BlogListPageState extends State<BlogListPage> {
                               height: context.height * 0.7,
                               child: Center(
                                 child: CircularProgressIndicator(
-                                  color: MyTheme.colorPrimary,
+                                  color: theme.colorScheme.colorPrimary,
                                 ),
                               ),
                             )
@@ -97,6 +95,7 @@ class _BlogListPageState extends State<BlogListPage> {
   }
 
   _emptyLayout() {
+    final theme = Theme.of(context);
     return SizedBox(
       width: MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height * 0.7,
@@ -108,13 +107,16 @@ class _BlogListPageState extends State<BlogListPage> {
             "assets/icons/ic_no_data.png",
             height: 120,
             width: 120,
+            color: theme.colorScheme.colorTextDisabled,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           Text(
             "Nothing to show",
-            style: textStyleSmall,
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: theme.colorScheme.colorTextDisabled,
+            ),
           ),
         ],
       ),

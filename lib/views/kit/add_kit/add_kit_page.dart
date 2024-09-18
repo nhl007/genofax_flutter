@@ -1,13 +1,15 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/kit_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/views/kit/add_kit/individual_list_page.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
+import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -40,15 +42,12 @@ class _AddKitPageState extends State<AddKitPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Add Kit",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -56,13 +55,12 @@ class _AddKitPageState extends State<AddKitPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: widget.isScanning
           ? MobileScanner(
               allowDuplicates: false,
@@ -71,7 +69,7 @@ class _AddKitPageState extends State<AddKitPage> {
                   widget.isScanning = false;
                 });
                 if (barcode.rawValue == null) {
-                  _showSnackBar(title: "Error", message: "Failed to scan Barcode");
+                  context.showSnackBar(title: "Error", message: "Failed to scan Barcode");
                 } else {
                   final String code = barcode.rawValue!;
                   if (code.length > 9 && code.length < 20) {
@@ -80,76 +78,82 @@ class _AddKitPageState extends State<AddKitPage> {
                       //_addKit(code.trim());
                     });
                   } else {
-                    _showSnackBar(title: "Error", message: "Invalid kit code");
+                    context.showSnackBar(title: "Error", message: "Invalid kit code");
                   }
                 }
               })
           : SingleChildScrollView(
               padding: EdgeInsets.symmetric(
-                horizontal: MyTheme.marginRegular,
+                horizontal: Dimens.marginRegular,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   Text(
                     "Welcome to Genofax!",
-                    style: textStyleSubHeading.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: theme.textTheme.headlineLarge,
                   ),
                   SizedBox(
-                    height: MyTheme.marginSmall,
+                    height: Dimens.marginSmall,
                   ),
                   Text(
                     "Let’s get started on your journey to better health. Please add your kit details to unlock the full potential of our services.",
-                    style: textStyleSmall,
+                    style: theme.textTheme.bodyMedium,
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      color: MyTheme.colorTagBackground,
+                      color: theme.colorScheme.colorBackgroundButton,
                       borderRadius: BorderRadius.all(
                         Radius.circular(
-                          MyTheme.cornerRadiusRegular,
+                          Dimens.cornerRadiusRegular,
                         ),
                       ),
                       border: Border.all(
-                        color: MyTheme.colorSecondary,
+                        color: theme.colorScheme.colorTertiary,
                         width: 0.5,
                       ),
                     ),
                     child: Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: MyTheme.marginMedium,
+                        horizontal: Dimens.marginMedium,
                       ),
                       child: GetX<KitController>(
                         builder: (controller) {
-                          return controller.individualList.isNotEmpty
-                              ? DropdownButton(
+                          if (controller.individualList.isNotEmpty) {
+                            selectedIndividual ??= controller.individualList.first;
+                            return DropdownButton(
                                   icon: Icon(
                                     Icons.keyboard_arrow_down_outlined,
                                     size: 25,
-                                    color: MyTheme.colorSecondary,
+                                    color: theme.colorScheme.colorTertiary,
                                   ),
-                                  dropdownColor: MyTheme.colorTagBackground,
+                                  dropdownColor: theme.colorScheme.colorBackgroundButton,
                                   underline: const SizedBox(),
                                   isExpanded: true,
                                   value: selectedIndividual,
                                   hint: Text(
                                     "${controller.individualList.first.name} ${controller.individualList.first.relation == "own" ? "(You)" : ""}",
-                                    style: textStyleSmall,
+                                    style: CommonTextStyle.bodyMedium.copyWith(
+                                      color: theme.colorScheme.colorPrimary,
+                                    ),
                                   ),
                                   items: controller.individualList.map((individual) {
                                     return DropdownMenuItem(
                                       value: individual,
                                       child: Text(
                                         "${individual.name} ${individual.relation == "own" ? "(You)" : ""}",
-                                        style: textStyleSmall,
+                                        style: CommonTextStyle.bodyMedium.copyWith(
+                                          color: theme.colorScheme.colorPrimary,
+                                          fontWeight: selectedIndividual == individual
+                                              ? FontWeight.w700
+                                              : FontWeight.w400,
+                                        ),
                                       ),
                                     );
                                   }).toList(),
@@ -158,65 +162,48 @@ class _AddKitPageState extends State<AddKitPage> {
                                       selectedIndividual = individual;
                                     });
                                   },
-                                )
-                              : LinearProgressIndicator(
-                                  color: MyTheme.colorPrimary,
+                                );
+                          } else {
+                            return LinearProgressIndicator(
+                                  color: theme.colorScheme.colorPrimary,
                                   backgroundColor: Colors.transparent,
                                 );
+                          }
                         },
                       ),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
-                  Card(
-                    color: MyTheme.colorCardBackground,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        MyTheme.cornerRadiusRegular,
-                      ),
-                    ),
-                    elevation: MyTheme.cardElevationRegular,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: MyTheme.colorCardBackground,
-                        borderRadius: BorderRadius.circular(
-                          MyTheme.cornerRadiusRegular,
-                        ),
-                      ),
-                      width: double.infinity,
-                      padding: EdgeInsets.all(
-                        MyTheme.marginMedium,
-                      ),
-                      child: GestureDetector(
-                        onTap: () {
-                          selectedIndividual = null;
-                          Get.to(() => const IndividualListPage());
-                        },
-                        child: RichText(
-                          text: TextSpan(
-                            text: "To add a kit for a family member, please add them to your account first. ",
-                            style: textStyleSmall,
-                            children: <TextSpan>[
-                              TextSpan(
-                                text: ' Click here ',
-                                style: TextStyle(
-                                  color: MyTheme.colorAccent,
-                                ),
+                  CustomCard(
+                    child: GestureDetector(
+                      onTap: () {
+                        selectedIndividual = null;
+                        Get.to(() => const IndividualListPage());
+                      },
+                      child: RichText(
+                        text: TextSpan(
+                          text: "To add a kit for a family member, please add them to your account first. ",
+                          style: theme.textTheme.bodyMedium,
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: ' Click here ',
+                              style: TextStyle(
+                                color: theme.colorScheme.colorHighlight,
                               ),
-                              const TextSpan(
-                                text: ' to add your family member.',
-                              ),
-                            ],
-                          ),
-                          textAlign: TextAlign.center,
+                            ),
+                            const TextSpan(
+                              text: ' to add your family member.',
+                            ),
+                          ],
                         ),
+                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   InputField(
                     hint: 'Locate the unique ID on your Genofax kit.',
@@ -224,7 +211,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     textEditingController: _kitCodeController,
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   MaterialButton(
                     onPressed: () {
@@ -232,24 +219,24 @@ class _AddKitPageState extends State<AddKitPage> {
                         widget.isScanning = true;
                       });
                     },
-                    color: MyTheme.colorFocusBackground,
+                    color: theme.colorScheme.colorBackgroundTertiary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                        MyTheme.cornerRadiusRegular,
+                        Dimens.cornerRadiusRegular,
                       ),
                     ),
                     minWidth: double.infinity,
-                    elevation: MyTheme.cardElevationRegular,
+                    elevation: Dimens.cardElevationRegular,
                     height: 40,
                     child: Text(
                       "Scan Kit Code",
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.bold,
+                      style: CommonTextStyle.titleSmall.copyWith(
+                        color: theme.colorScheme.colorTextBody,
                       ),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginRegular,
+                    height: Dimens.marginRegular,
                   ),
                   SizedBox(
                     width: double.infinity,
@@ -260,7 +247,7 @@ class _AddKitPageState extends State<AddKitPage> {
                           if (!_isLoading) {
                             var kitCode = _kitCodeController.text.toString();
                             if (kitCode == "") {
-                              _showSnackBar(
+                              context.showSnackBar(
                                 title: "Kit code required",
                                 message: "Please enter your kit code",
                               );
@@ -275,42 +262,41 @@ class _AddKitPageState extends State<AddKitPage> {
                             }
                           }
                         },
-                        color: MyTheme.colorMenuBackground,
+                        color: theme.colorScheme.colorPrimary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            MyTheme.cornerRadiusRegular,
+                            Dimens.cornerRadiusRegular,
                           ),
                         ),
                         minWidth: 150,
                         height: 40,
-                        elevation: MyTheme.cardElevationRegular,
+                        elevation: Dimens.cardElevationRegular,
                         child: _isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 3,
-                                  color: Colors.white,
+                                  color: theme.colorScheme.colorTextInverse,
                                 ),
                               )
                             : Text(
                                 "Register Kit",
-                                style: textStyleSmall.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: MyTheme.white,
+                                style: CommonTextStyle.titleSmall.copyWith(
+                                  color: theme.colorScheme.colorTextInverse,
                                 ),
                               ),
                       ),
                     ),
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                   ContactUsCard(
                     onTap: () {
@@ -318,7 +304,7 @@ class _AddKitPageState extends State<AddKitPage> {
                     },
                   ),
                   SizedBox(
-                    height: MyTheme.marginExtraLarge,
+                    height: Dimens.marginExtraLarge,
                   ),
                 ],
               ),
@@ -332,7 +318,7 @@ class _AddKitPageState extends State<AddKitPage> {
       individualId: selectedIndividual!.id,
     );
     if (response.statusCode == 200) {
-      _showSnackBar(
+      context.showSnackBar(
         title: "Success",
         message: "Kit added successfully",
         isSuccess: true,
@@ -345,52 +331,7 @@ class _AddKitPageState extends State<AddKitPage> {
       setState(() {
         _isLoading = false;
       });
-      var responseBody = jsonDecode(response.body);
-      var message = "";
-      if (responseBody['message'] != null) {
-        message = responseBody['message'].toString();
-      } else {
-        var errorMessage = responseBody['data'];
-        try {
-          var errorMap = responseBody['data'] as Map<String, dynamic>;
-          errorMap.forEach((key, value) {
-            if (value is Iterable) {
-              for (var data in value) {
-                message += "$data\n";
-              }
-            } else {
-              message += "$value\n";
-            }
-          });
-          message = message.substring(0, message.length - 1);
-        } catch (e) {
-          message = errorMessage.toString();
-        }
-      }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: response.getErrorMessage());
     }
-  }
-
-  void _showSnackBar({
-    required String title,
-    required String message,
-    bool isSuccess = false,
-  }) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 }

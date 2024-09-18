@@ -3,7 +3,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/password_reset_page.dart';
 import 'package:genofax_flutter/views/auth/registration_page.dart';
@@ -13,7 +16,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/user.dart';
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/input_field.dart';
 
 class LoginPage extends StatefulWidget {
@@ -37,6 +40,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -44,17 +48,16 @@ class _LoginPageState extends State<LoginPage> {
         elevation: 0,
         leading: IconButton(
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
       body: Container(
-        color: MyTheme.colorBackground,
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginLarge,
+          horizontal: Dimens.marginLarge,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -63,18 +66,15 @@ class _LoginPageState extends State<LoginPage> {
             Image.asset(
               "assets/images/ic_genofax_horizontal.png",
               width: 250,
-              color: MyTheme.colorMenuBackground,
+              color: theme.colorScheme.colorTextBody,
             ),
             const Spacer(),
             Text(
               "Gut Status Test Login",
-              style: textStyleRegular.copyWith(
-                color: MyTheme.colorTextDark,
-                fontWeight: FontWeight.bold,
-              ),
+              style: theme.textTheme.titleMedium,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginRegular,
             ),
             InputField(
               title: "Email",
@@ -82,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
               textEditingController: _emailController,
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: Dimens.marginMedium,
             ),
             InputField(
               title: "Password",
@@ -91,7 +91,7 @@ class _LoginPageState extends State<LoginPage> {
               textEditingController: _passwordController,
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -107,11 +107,11 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     SizedBox(
-                      width: MyTheme.marginExtraSmall,
+                      width: Dimens.marginExtraSmall,
                     ),
                     Text(
                       "Remember me",
-                      style: textStyleSmall,
+                      style: theme.textTheme.bodyMedium,
                     ),
                   ],
                 ),
@@ -122,7 +122,7 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     child: Text(
                       "Forgot your password?",
-                      style: textStyleSmall,
+                      style: theme.textTheme.bodyMedium,
                       textAlign: TextAlign.end,
                     ),
                   ),
@@ -132,23 +132,23 @@ class _LoginPageState extends State<LoginPage> {
             Visibility(
               visible: errorMessage.isNotEmpty,
               child: SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
             ),
             Visibility(
               visible: errorMessage.isNotEmpty,
               child: Container(
                 padding: EdgeInsets.all(
-                  MyTheme.marginExtraSmall,
+                  Dimens.marginExtraSmall,
                 ),
                 decoration: BoxDecoration(
-                  color: MyTheme.colorDangerBackground,
+                  color: theme.colorScheme.colorBackgroundWarning,
                   borderRadius: BorderRadius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                   border: Border.all(
                     width: 0.5,
-                    color: MyTheme.colorDanger,
+                    color: theme.colorScheme.colorWarning,
                   ),
                 ),
                 child: Row(
@@ -166,12 +166,14 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     SizedBox(
-                      width: MyTheme.marginSmall,
+                      width: Dimens.marginSmall,
                     ),
-                    Text(
-                      errorMessage,
-                      style: textStyleSmall.copyWith(
-                        color: MyTheme.colorDanger,
+                    Expanded(
+                      child: Text(
+                        errorMessage,
+                        style: CommonTextStyle.bodyMedium.copyWith(
+                          color: theme.colorScheme.colorTextWarning,
+                        ),
                       ),
                     )
                   ],
@@ -179,13 +181,13 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             ),
             MaterialButton(
               onPressed: () {
                 if (!_isLoading) _loginUser();
               },
-              color: MyTheme.colorButtonBackground,
+              color: theme.colorScheme.colorBackgroundButton,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(5),
               ),
@@ -197,16 +199,13 @@ class _LoginPageState extends State<LoginPage> {
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                        backgroundColor: MyTheme.colorBackground,
                         strokeWidth: 3,
-                        color: MyTheme.colorTextDark,
+                        color: theme.colorScheme.colorPrimary,
                       ),
                     )
                   : Text(
                       "Log In",
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: theme.textTheme.titleSmall,
                     ),
             ),
             const Spacer(),
@@ -215,9 +214,7 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 Text(
                   "Don’t have any account?",
-                  style: textStyleSmall.copyWith(
-                    color: MyTheme.colorTextDark,
-                  ),
+                  style: theme.textTheme.bodyMedium,
                 ),
                 GestureDetector(
                   onTap: () {
@@ -225,10 +222,7 @@ class _LoginPageState extends State<LoginPage> {
                   },
                   child: Text(
                     " Create Here",
-                    style: textStyleRegular.copyWith(
-                      color: MyTheme.colorTextDark,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: theme.textTheme.titleSmall,
                   ),
                 ),
               ],
@@ -239,21 +233,17 @@ class _LoginPageState extends State<LoginPage> {
                 _launchUrl(Uri.parse("https://www.genofax.com/privacy-policy"));
               },
               child: Html(
-                data:
-                    "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
+                data: "By logging into Genofax®, you agree to our <br> <u>Terms of Services</u>",
                 style: {
-                  "body": htmlTextStyle.copyWith(
-                    color: MyTheme.colorTextDark,
-                    fontSize: FontSize(
-                      MyTheme.textSizeSmall,
-                    ),
+                  "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                    color: theme.colorScheme.colorTextBody,
                     textAlign: TextAlign.center,
                   ),
                 },
               ),
             ),
             SizedBox(
-              height: MyTheme.marginExtraLarge,
+              height: Dimens.marginExtraLarge,
             )
           ],
         ),
@@ -265,21 +255,16 @@ class _LoginPageState extends State<LoginPage> {
     var email = _emailController.text.toString();
     var password = _passwordController.text.toString();
     if (email == "") {
-      _showSnackBar(
-          title: "Email required", message: "Please enter your email address");
+      context.showSnackBar(title: "Email required", message: "Please enter your email address");
     } else if (password == "") {
-      _showSnackBar(
-          title: "Password required", message: "Please enter your password");
+      context.showSnackBar(title: "Password required", message: "Please enter your password");
     } else if (password.length < 8) {
-      _showSnackBar(
-          title: "Invalid password",
-          message: "Password must be at least 8 characters");
+      context.showSnackBar(title: "Invalid password", message: "Password must be at least 8 characters");
     } else {
       setState(() {
         _isLoading = true;
       });
-      var response =
-          await AuthRepository().loginUser(email: email, password: password);
+      var response = await AuthRepository().loginUser(email: email, password: password);
       if (response.statusCode == 200) {
         var authResponse = authResponseFromJson(response.body);
         Variables.authToken = authResponse.access_token!;
@@ -287,8 +272,7 @@ class _LoginPageState extends State<LoginPage> {
           _saveUserToken(authResponse.access_token!);
         }
         if (context.mounted) {
-          Navigator.pushAndRemoveUntil(context,
-              MaterialPageRoute(builder: (context) {
+          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) {
             return const MainPage();
           }), (route) => false);
         }
@@ -319,36 +303,13 @@ class _LoginPageState extends State<LoginPage> {
           _isLoading = false;
           errorMessage = message;
         });
-        //_showSnackBar(title: "Error", message: message);
+        //context.showSnackBar(title: "Error", message: message);
       }
     }
   }
 
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
-  }
-
   void _saveUserToken(String accessToken) async {
-    await Variables.sharedPreferences
-        .setString(Constants.KEY_AUTH_TOKEN, accessToken);
+    await Variables.sharedPreferences.setString(Constants.KEY_AUTH_TOKEN, accessToken);
   }
 
   Future<void> _launchUrl(url) async {

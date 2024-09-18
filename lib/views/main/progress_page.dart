@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -38,48 +40,41 @@ class _ProgressPageState extends State<ProgressPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Progress",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginRegular,
             ),
             Text(
               "Welcome!",
-              style: textStyleSubHeading.copyWith(
-                color: MyTheme.colorSecondary,
-                fontWeight: FontWeight.bold,
-              ),
+              style: theme.textTheme.headlineLarge,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: Dimens.marginSmall,
             ),
             GetX<AuthController>(
               builder: (controller) {
                 return RichText(
                   text: TextSpan(
-                    style: textStyleSmall,
+                    style: theme.textTheme.bodyMedium,
                     children: [
                       TextSpan(
                         text: "${authController.userName}, ",
-                        style: textStyleSmall.copyWith(
-                          fontWeight: FontWeight.bold,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const TextSpan(
@@ -91,7 +86,7 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginRegular,
             ),
             GetX<KitController>(
               builder: (controller) {
@@ -107,19 +102,19 @@ class _ProgressPageState extends State<ProgressPage> {
                     children: [
                       _buildKitSelectionDropdown(),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _buildKitStatusCard(
                         selectedKit ?? kitController.kitList.last,
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       KitProgressItemWidget(
                         kitInfo: selectedKit ?? kitController.kitList.last,
                       ),
                       SizedBox(
-                        height: MyTheme.marginRegular,
+                        height: Dimens.marginRegular,
                       ),
                       _buildQuestionnaireCard(),
                     ],
@@ -128,11 +123,11 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: MyTheme.marginRegular,
+              height: Dimens.marginRegular,
             ),
             _buildAddKitCard(),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: Dimens.marginMedium,
             ),
             ContactUsCard(
               onTap: () {
@@ -140,7 +135,7 @@ class _ProgressPageState extends State<ProgressPage> {
               },
             ),
             SizedBox(
-              height: MyTheme.marginMedium,
+              height: Dimens.marginMedium,
             ),
           ],
         ),
@@ -149,36 +144,42 @@ class _ProgressPageState extends State<ProgressPage> {
   }
 
   _buildKitSelectionDropdown() {
+    final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: MyTheme.colorTagBackground,
+        color: theme.colorScheme.colorBackgroundButton,
         borderRadius: BorderRadius.all(
           Radius.circular(
-            MyTheme.cornerRadiusRegular,
+            Dimens.cornerRadiusRegular,
           ),
         ),
         border: Border.all(
-          color: MyTheme.colorSecondary,
+          color: theme.colorScheme.colorTertiary,
           width: 0.5,
         ),
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginMedium,
+          horizontal: Dimens.marginMedium,
         ),
         child: DropdownButton(
           icon: Icon(
             Icons.keyboard_arrow_down_outlined,
             size: 25,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
-          dropdownColor: MyTheme.colorTagBackground,
+          dropdownColor: theme.colorScheme.colorBackgroundButton,
           value: selectedKit,
+          style: CommonTextStyle.bodyMedium.copyWith(
+            color: theme.colorScheme.colorPrimary,
+          ),
           underline: const SizedBox(),
           isExpanded: true,
           hint: Text(
             dropDownHint,
-            style: textStyleSmall,
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: theme.colorScheme.colorPrimary,
+            ),
           ),
           items: kitController.kitList.map((kitItem) {
             return DropdownMenuItem(
@@ -187,7 +188,12 @@ class _ProgressPageState extends State<ProgressPage> {
                 "${kitItem.individual.name} (${DateFormat("MMM/y").format(
                   kitItem.userRegisteredAt!,
                 )})",
-                style: textStyleSmall,
+                style: CommonTextStyle.bodyMedium.copyWith(
+                  color: theme.colorScheme.colorPrimary,
+                  fontWeight: selectedKit == kitItem
+                      ? FontWeight.w700
+                      : FontWeight.w400,
+                ),
               ),
             );
           }).toList(),
@@ -204,25 +210,25 @@ class _ProgressPageState extends State<ProgressPage> {
   }
 
   _buildKitStatusCard(KitInfo kitInfo) {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Row(
         children: [
           Text(
             "Progress",
-            style: textStyleRegular.copyWith(
-              color: MyTheme.colorTextDark,
-              fontWeight: FontWeight.bold,
+            style: CommonTextStyle.titleMedium.copyWith(
+              color: theme.colorScheme.colorPrimary,
             ),
           ),
           const Spacer(),
           Text(
             kitInfo.progress,
-            style: textStyleExtraSmall.copyWith(
-              color: MyTheme.colorSecondary,
+            style: CommonTextStyle.bodySmall.copyWith(
+              color: theme.colorScheme.colorPrimary,
             ),
           ),
           SizedBox(
-            width: MyTheme.marginSmall,
+            width: Dimens.marginSmall,
           ),
           GestureDetector(
             onTap: () {
@@ -233,7 +239,7 @@ class _ProgressPageState extends State<ProgressPage> {
             child: Icon(
               Icons.keyboard_arrow_right,
               size: 25,
-              color: kitInfo.resultPublishedAt != null ? MyTheme.colorSecondary : MyTheme.colorItemDisabled,
+              color: kitInfo.resultPublishedAt != null ? theme.colorScheme.colorTertiary : theme.colorScheme.colorTextDisabled,
             ),
           )
         ],
@@ -242,25 +248,24 @@ class _ProgressPageState extends State<ProgressPage> {
   }
 
   _buildQuestionnaireCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         children: [
           Text(
             "Complete the Questionnaire",
-            style: textStyleLarge.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "Your report is shaping up! To enhance its accuracy and personalization, please complete our brief health questionnaire. Your insights await!",
-            style: textStyleSmall,
+            style: theme.textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           MaterialButton(
             elevation: 0,
@@ -274,16 +279,15 @@ class _ProgressPageState extends State<ProgressPage> {
                 ),
               );
             },
-            color: Colors.black,
+            color: theme.colorScheme.colorPrimary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(4),
             ),
             height: 40,
             child: Text(
               "Click Here to Start",
-              style: TextStyle(
-                color: MyTheme.white,
-                fontSize: MyTheme.textSizeSmall,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorTextInverse,
               ),
             ),
           ),
@@ -293,25 +297,24 @@ class _ProgressPageState extends State<ProgressPage> {
   }
 
   _buildAddKitCard() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         children: [
           Text(
             "Add Another Kit",
-            style: textStyleLarge.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "Considering another kit for yourself or a loved one? Add it now and amplify your wellness journey.",
-            style: textStyleSmall,
+            style: theme.textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           MaterialButton(
             elevation: 0,
@@ -321,16 +324,15 @@ class _ProgressPageState extends State<ProgressPage> {
             onPressed: () {
               Get.to(() => AddKitPage());
             },
-            color: Colors.black,
+            color: theme.colorScheme.colorPrimary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(4),
             ),
             height: 40,
             child: Text(
               "Register Kit",
-              style: TextStyle(
-                color: MyTheme.white,
-                fontSize: MyTheme.textSizeSmall,
+              style: CommonTextStyle.titleSmall.copyWith(
+                color: theme.colorScheme.colorTextInverse,
               ),
             ),
           ),

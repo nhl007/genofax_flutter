@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/progressbar/segmented_progressbar_painter.dart';
+
+import '../../theme/text_theme.dart';
 
 class SegmentedProgressBarLabeled extends StatefulWidget {
   final num progress;
@@ -83,6 +86,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
                     label1: widget.label1,
                     label2: widget.label2,
                     label3: widget.label3,
+                    colorScheme: Theme.of(context).colorScheme,
                     isReversed: widget.isReversed,
                   ),
                 ),
@@ -93,10 +97,11 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
         ),
       ),
       SizedBox(
-        height: MyTheme.marginSmall,
+        height: Dimens.marginSmall,
       ),
       Image.asset(
         "assets/images/image_scale_indicator.png",
+        color: Theme.of(context).colorScheme.colorTextBody,
       )
     ]);
   }
@@ -111,7 +116,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: _getColor().withOpacity(0.60),
+              color: _getColor(Theme.of(context).colorScheme).withOpacity(0.60),
               shape: BoxShape.circle,
             ),
             child: Center(
@@ -119,18 +124,18 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: MyTheme.white,
+                  color: Theme.of(context).colorScheme.colorBackgroundSecondary,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: _getColor(),
+                    color: _getColor(Theme.of(context).colorScheme),
                     width: 2.5,
                   ),
                 ),
                 child: Center(
                   child: Text(
                     _animation.value.toStringAsFixed(0),
-                    style: textStyleExtraSmall.copyWith(
-                      color: MyTheme.colorAccent,
+                    style: CommonTextStyle.bodySmall.copyWith(
+                      color: Theme.of(context).colorScheme.colorHighlight,
                     ),
                   ),
                 ),
@@ -142,13 +147,13 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
     );
   }
 
-  Color _getColor() {
+  Color _getColor(ColorScheme colorScheme) {
     if (widget.progress <= widget.lowMax) {
-      return !widget.isReversed ? MyTheme.colorDanger : MyTheme.colorExcellent;
+      return !widget.isReversed ? colorScheme.colorWarning : colorScheme.colorFocus;
     } else if (widget.lowMax < widget.progress && widget.progress <= widget.averageMax) {
-      return MyTheme.colorSafe;
+      return colorScheme.colorBackgroundFocus;
     } else {
-      return !widget.isReversed ? MyTheme.colorExcellent : MyTheme.colorDanger;
+      return !widget.isReversed ? colorScheme.colorFocus : colorScheme.colorWarning;
     }
   }
 }

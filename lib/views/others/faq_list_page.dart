@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/controller/others_controller.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/faq_item_widget.dart';
 import 'package:get/get.dart';
 
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
+import '../../theme/text_theme.dart';
 
 class FaqListPage extends StatefulWidget {
   final String title;
   final String faqType;
 
-  const FaqListPage({Key? key, required this.title, required this.faqType})
-      : super(key: key);
+  const FaqListPage({Key? key, required this.title, required this.faqType}) : super(key: key);
 
   @override
   State<FaqListPage> createState() => _FaqListPageState();
@@ -32,15 +33,12 @@ class _FaqListPageState extends State<FaqListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "FAQ",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -48,31 +46,28 @@ class _FaqListPageState extends State<FaqListPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
-            horizontal: MyTheme.marginRegular,
+            horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               CustomCard(
                 child: Text(
                   widget.title,
-                  style: textStyleRegular.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: theme.textTheme.titleMedium,
                 ),
               ),
               GetX<OthersController>(
@@ -96,11 +91,11 @@ class _FaqListPageState extends State<FaqListPage> {
                               height: context.height * 0.7,
                               child: Center(
                                 child: CircularProgressIndicator(
-                                  color: MyTheme.colorPrimary,
+                                  color: theme.colorScheme.colorPrimary,
                                 ),
                               ),
                             )
-                          : _emptyLayout();
+                          : _getEmptyLayout();
                 },
               )
             ],
@@ -110,25 +105,28 @@ class _FaqListPageState extends State<FaqListPage> {
     );
   }
 
-  _emptyLayout() {
+  Widget _getEmptyLayout() {
     return SizedBox(
       width: MediaQuery.of(context).size.width,
-      height: MediaQuery.of(context).size.height * 0.7,
+      height: MediaQuery.of(context).size.height * 0.6,
       child: Column(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
             "assets/icons/ic_no_data.png",
-            height: 120,
-            width: 120,
+            height: 100,
+            width: 100,
+            color: Theme.of(context).colorScheme.colorBackgroundDisabled,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginSmall,
           ),
           Text(
             "Nothing to show",
-            style: textStyleSmall,
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: Theme.of(context).colorScheme.colorTextDisabled,
+            ),
           ),
         ],
       ),

@@ -1,9 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dark_colors.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
-import 'package:get/get.dart';
 
 import '../../../repository/kit_repository.dart';
 import '../../../widgets/input_field.dart';
@@ -21,15 +24,12 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Report Download",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.w700,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -37,17 +37,16 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: Container(
         height: double.infinity,
         margin: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -55,7 +54,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
             mainAxisSize: MainAxisSize.max,
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               CustomCard(
                 child: Column(
@@ -63,12 +62,10 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                   children: [
                     Text(
                       "Send My Reports",
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
-                      height: MyTheme.marginMedium,
+                      height: Dimens.marginMedium,
                     ),
                     InputField(
                       hint: "Your Email Address",
@@ -77,7 +74,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                       textEditingController: _emailInputController,
                     ),
                     SizedBox(
-                      height: MyTheme.marginMedium,
+                      height: Dimens.marginMedium,
                     ),
                     SizedBox(
                       width: double.infinity,
@@ -87,9 +84,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                             if (!_isLoading) {
                               var email = _emailInputController.text.toString();
                               if (email == "") {
-                                _showSnackBar(
-                                    title: "Email required",
-                                    message: "Please enter email address");
+                                context.showSnackBar(title: "Email required", message: "Please enter email address");
                               } else {
                                 setState(() {
                                   _isLoading = true;
@@ -98,10 +93,10 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                               }
                             }
                           },
-                          color: MyTheme.colorMenuBackground,
+                          color: theme.colorScheme.colorPrimary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              MyTheme.cornerRadiusRegular,
+                              Dimens.cornerRadiusRegular,
                             ),
                           ),
                           elevation: 1,
@@ -111,17 +106,15 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                                   width: 20,
                                   height: 20,
                                   child: CircularProgressIndicator(
-                                    backgroundColor:
-                                        MyTheme.colorMenuBackground,
+                                    backgroundColor: theme.colorScheme.colorBackgroundPrimary,
                                     strokeWidth: 3,
-                                    color: Colors.white,
+                                    color: theme.colorScheme.colorTextBody,
                                   ),
                                 )
                               : Text(
                                   "Send Report",
-                                  style: textStyleSmall.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: MyTheme.white,
+                                  style: CommonTextStyle.titleSmall.copyWith(
+                                    color: theme.colorScheme.colorTextInverse,
                                   ),
                                 ),
                         ),
@@ -131,14 +124,12 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               CustomCard(
                 child: Text(
                   "By choosing to make your Genofax® report public, you are actively deciding to expose your private health records and data and take full accountability for it. Our app ensures the protection of your personal data by storing it in a secure environment. Your personal information comprises your registration details, sample data, self-reported information, and any other form of personally identifiable information that falls under the Genofax® Privacy Policy.",
-                  style: textStyleSmall.copyWith(
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: theme.textTheme.bodyMedium,
                 ),
               ),
             ],
@@ -149,6 +140,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
   }
 
   void showSuccessDialog(BuildContext context) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -156,36 +148,36 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
         return Dialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
-          backgroundColor: MyTheme.colorDialogBackground,
+          backgroundColor: theme.colorScheme.colorBackgroundSuccess,
           // Use your desired background color
           child: Padding(
             padding: EdgeInsets.all(
-              MyTheme.marginRegular,
+              Dimens.marginRegular,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   Icons.check_circle,
-                  color: MyTheme.colorSuccess,
+                  color: theme.colorScheme.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: MyTheme.marginRegular),
+                SizedBox(height: Dimens.marginRegular),
                 Text(
                   "We are preparing your report. Will send the report to your email soon.",
                   textAlign: TextAlign.center,
-                  style: textStyleSmall,
+                  style: theme.textTheme.bodyMedium,
                 ),
-                SizedBox(height: MyTheme.marginLarge),
+                SizedBox(height: Dimens.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
                   },
-                  color: MyTheme.colorButtonBackground,
+                  color: theme.colorScheme.colorBackgroundButton,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
                   ),
@@ -194,8 +186,8 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                   height: 50,
                   child: Text(
                     "Close",
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
+                    style: CommonTextStyle.titleSmall.copyWith(
+                      color: DarkColors.colorTextBody,
                     ),
                   ),
                 ),
@@ -218,36 +210,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
       setState(() {
         _isLoading = false;
       });
-      var responseBody = jsonDecode(response.body);
-      var message = "";
-      if (responseBody['message'] != null) {
-        message = responseBody['message'].toString();
-      } else {
-        message = responseBody['data'].toString();
-      }
-      _showSnackBar(title: "Error", message: message);
+      context.showSnackBar(title: "Error", message: response.getErrorMessage());
     }
-  }
-
-  void _showSnackBar(
-      {required String title,
-      required String message,
-      bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.warning_amber,
-              color: Colors.red,
-            ),
-    );
   }
 }

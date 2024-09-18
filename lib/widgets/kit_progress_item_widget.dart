@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 class KitProgressItemWidget extends StatelessWidget {
@@ -10,6 +12,7 @@ class KitProgressItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     var popupText = "Kit sent to client";
     var progress = 30;
     var paddingExtra = 0;
@@ -32,8 +35,8 @@ class KitProgressItemWidget extends StatelessWidget {
 
     return CustomCard(
       padding: EdgeInsets.symmetric(
-        horizontal: MyTheme.marginSmall,
-        vertical: MyTheme.marginMedium,
+        horizontal: Dimens.marginSmall,
+        vertical: Dimens.marginMedium,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,23 +44,23 @@ class KitProgressItemWidget extends StatelessWidget {
           Row(
             children: [
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: Dimens.marginSmall,
               ),
               Text(
                 "Week 1",
-                style: textStyleSmall.copyWith(
-                  fontWeight: FontWeight.bold,
+                style: CommonTextStyle.bodyMedium.copyWith(
+                  color: theme.colorScheme.colorPrimary,
                 ),
               ),
               const Spacer(),
               Text(
                 "Week 4",
-                style: textStyleSmall.copyWith(
-                  fontWeight: FontWeight.bold,
+                style: CommonTextStyle.bodyMedium.copyWith(
+                  color: theme.colorScheme.colorPrimary,
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: Dimens.marginSmall,
               ),
             ],
           ),
@@ -75,8 +78,10 @@ class KitProgressItemWidget extends StatelessWidget {
                   child: LinearProgressIndicator(
                     minHeight: 5,
                     value: progress / 60,
-                    backgroundColor: MyTheme.colorViewBackground,
-                    valueColor: AlwaysStoppedAnimation<Color>(MyTheme.colorSecondary),
+                    backgroundColor: theme.colorScheme.colorBackgroundDisabled,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      theme.colorScheme.colorSecondary,
+                    ),
                   ),
                 ),
                 Positioned(
@@ -86,6 +91,7 @@ class KitProgressItemWidget extends StatelessWidget {
                     "assets/icons/ic_dna_progress.png",
                     width: 34,
                     height: 34,
+                    color: theme.colorScheme.colorSecondary,
                   ),
                 ),
                 Positioned(
@@ -93,34 +99,36 @@ class KitProgressItemWidget extends StatelessWidget {
                   top: 45,
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: MyTheme.marginExtraSmall,
+                      horizontal: Dimens.marginExtraSmall,
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: MyTheme.colorTagBackground,
+                      color: theme.colorScheme.colorBackgroundButton,
                       borderRadius: BorderRadius.all(
                         Radius.circular(
-                          MyTheme.cornerRadiusRegular,
+                          Dimens.cornerRadiusRegular,
                         ),
                       ),
                       border: Border.all(
-                        color: MyTheme.colorSecondary,
+                        color: theme.colorScheme.colorTertiary,
                         width: 0.5,
                       ),
                     ),
                     child: Text(
                       popupText,
-                      style: textStyleSmall,
+                      style: CommonTextStyle.bodySmall.copyWith(
+                        color: theme.colorScheme.colorHighlight,
+                      ),
                     ),
                   ),
                 ),
                 CustomCircle(
                   position: CirclePosition.start,
-                  color: MyTheme.colorSecondary,
+                  color: theme.colorScheme.colorSecondary,
                 ),
                 CustomCircle(
                   position: CirclePosition.end,
-                  color: progress == 60 ? MyTheme.colorSecondary : MyTheme.colorViewBackground,
+                  color: progress == 60 ? theme.colorScheme.colorSecondary : theme.colorScheme.colorBackgroundDisabled,
                 ),
               ],
             ),

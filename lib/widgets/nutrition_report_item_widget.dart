@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_progress.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../model/report_item.dart';
-import '../my_theme.dart';
+import '../theme/dimens.dart';
 
 class NutritionReportItemWidget extends StatelessWidget {
   FoodAndNutrition reportItem;
@@ -18,6 +20,7 @@ class NutritionReportItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onClicked,
       child: Column(
@@ -25,32 +28,27 @@ class NutritionReportItemWidget extends StatelessWidget {
         children: [
           Text(
             reportItem.name,
-            style: textStyleRegular.copyWith(
-              color: MyTheme.colorMenuBackground,
-              fontWeight: FontWeight.bold,
-            ),
+            style: theme.textTheme.titleMedium,
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Html(
             data: reportItem.description,
             style: {
-              "body": htmlTextStyle.copyWith(
-                fontSize: FontSize(
-                  MyTheme.textSizeSmall,
-                ),
+              "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                color: theme.colorScheme.colorTextBody,
               ),
             },
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           NutritionReportProgress(
             score: reportItem.scores[0],
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           NutritionReportProgress(
             score: reportItem.scores[1],
@@ -58,18 +56,17 @@ class NutritionReportItemWidget extends StatelessWidget {
           Visibility(
             visible: reportItem.scores.length == 3,
             child: SizedBox(
-              height: MyTheme.marginMedium,
+              height: Dimens.marginMedium,
             ),
           ),
           Visibility(
             visible: reportItem.scores.length == 3,
             child: NutritionReportProgress(
-              score:
-                  reportItem.scores.length == 3 ? reportItem.scores[2] : null,
+              score: reportItem.scores.length == 3 ? reportItem.scores[2] : null,
             ),
           ),
           SizedBox(
-            height: MyTheme.marginRegular,
+            height: Dimens.marginRegular,
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
@@ -9,17 +10,17 @@ class OthersKitStatusItemWidget extends StatelessWidget {
   final KitInfo kitInfo;
   final VoidCallback? onClicked;
 
-  const OthersKitStatusItemWidget(
-      {super.key, required this.kitInfo, this.onClicked});
+  const OthersKitStatusItemWidget({super.key, required this.kitInfo, this.onClicked});
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
-        top: MyTheme.marginSmall,
+        top: Dimens.marginSmall,
       ),
       child: CustomCard(
-        borderColor: MyTheme.colorSecondary,
+        borderColor: theme.colorScheme.colorTertiary,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -28,9 +29,7 @@ class OthersKitStatusItemWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     kitInfo.individual.name,
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: theme.textTheme.titleSmall,
                   ),
                 ),
                 GestureDetector(
@@ -39,13 +38,13 @@ class OthersKitStatusItemWidget extends StatelessWidget {
                     "assets/icons/ic_arrow_down.png",
                     height: 14,
                     width: 14,
-                    color: MyTheme.colorAccent,
+                    color: theme.colorScheme.colorHighlight,
                   ),
                 )
               ],
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: Dimens.marginSmall,
             ),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -53,12 +52,12 @@ class OthersKitStatusItemWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     "Kit ID: ${kitInfo.code}",
-                    style: textStyleSmall,
+                    style: theme.textTheme.bodyMedium,
                   ),
                 ),
                 Text(
                   kitInfo.progress.capitalized,
-                  style: textStyleSmall,
+                  style: theme.textTheme.bodyMedium,
                 )
               ],
             )

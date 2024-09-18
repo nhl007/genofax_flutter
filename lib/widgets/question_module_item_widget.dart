@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 import '../model/question_module_item.dart';
@@ -16,11 +17,12 @@ class QuestionModuleItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onClicked,
       child: Container(
         margin: EdgeInsets.only(
-          bottom: MyTheme.marginMedium,
+          bottom: Dimens.marginMedium,
         ),
         child: CustomCard(
           child: Row(
@@ -33,33 +35,31 @@ class QuestionModuleItemWidget extends StatelessWidget {
                   children: [
                     Text(
                       questionModuleItem.name,
-                      style: textStyleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: theme.colorScheme.colorPrimary,
                       ),
                     ),
                     Text(
                       questionModuleItem.details,
-                      style: textStyleExtraSmall,
+                      style: theme.textTheme.bodySmall,
                     )
                   ],
                 ),
               ),
               SizedBox(
-                width: MyTheme.marginSmall,
+                width: Dimens.marginSmall,
               ),
               Container(
                 width: 25,
                 height: 25,
                 decoration: BoxDecoration(
-                  color: MyTheme.colorAverage,
+                  color: theme.colorScheme.colorSecondary,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  questionModuleItem.is_answered
-                      ? Icons.check
-                      : Icons.arrow_forward_ios,
+                  questionModuleItem.is_answered ? Icons.check : Icons.arrow_forward_ios,
                   size: 16,
-                  color: MyTheme.white,
+                  color: theme.colorScheme.colorTextInverse,
                 ),
               )
             ],

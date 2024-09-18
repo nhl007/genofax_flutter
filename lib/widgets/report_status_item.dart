@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 class ReportStatusItem extends StatelessWidget {
   ReportItem reportItem;
@@ -11,20 +13,21 @@ class ReportStatusItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(
-        bottom: MyTheme.marginExtraSmall,
+        bottom: Dimens.marginExtraSmall,
       ),
       child: Row(
         children: [
           Expanded(
             child: Text(
               reportItem.name!,
-              style: textStyleSmall,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
           Text(
             reportItem.group!,
-            style: textStyleSmall.copyWith(
+            style: CommonTextStyle.bodyMedium.copyWith(
               color: _getColor(
+                Theme.of(context).colorScheme,
                 reportItem.position!,
                 reportItem.lowMax!,
                 reportItem.averageMax!,
@@ -36,17 +39,17 @@ class ReportStatusItem extends StatelessWidget {
     );
   }
 
-  Color _getColor(num position, num lowMax, num averageMax) {
+  Color _getColor(ColorScheme colorScheme, num position, num lowMax, num averageMax) {
     if (position <= lowMax) {
       return !reportItem.isReversed!
-          ? MyTheme.colorDanger
-          : MyTheme.colorSecondary;
+          ? colorScheme.colorWarning
+          : colorScheme.colorTextFocus;
     } else if (lowMax < position && position <= averageMax) {
-      return MyTheme.colorSuccess;
+      return colorScheme.colorSuccess;
     } else {
       return !reportItem.isReversed!
-          ? MyTheme.colorSecondary
-          : MyTheme.colorDanger;
+          ? colorScheme.colorTextFocus
+          : colorScheme.colorWarning;
     }
   }
 }

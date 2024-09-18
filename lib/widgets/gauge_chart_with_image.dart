@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 
 class GaugeChartWithImages extends StatefulWidget {
   final num value;
@@ -45,12 +47,14 @@ class _GaugeChartWithImagesState extends State<GaugeChartWithImages> with Single
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDarkMode = theme.brightness == Brightness.dark;
     return Stack(
       alignment: Alignment.center,
       children: [
         // Background image
         Image.asset(
-          'assets/images/background_gauge.png',
+          isDarkMode ? "assets/images/background_gauge_dark.png" : "assets/images/background_gauge.png",
           fit: BoxFit.contain,
           height: 200,
           width: 200,
@@ -78,9 +82,8 @@ class _GaugeChartWithImagesState extends State<GaugeChartWithImages> with Single
           bottom: 40,
           child: Text(
             widget.label,
-            style: textStyleSmall.copyWith(
-              color: MyTheme.colorSecondary,
-              fontWeight: FontWeight.w400,
+            style: CommonTextStyle.bodyMedium.copyWith(
+              color: theme.colorScheme.colorPrimary,
             ),
           ),
         ),

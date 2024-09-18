@@ -1,10 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
 import '../model/product_item.dart';
-import '../my_theme.dart';
+import '../theme/dimens.dart';
 
 class ProductItemWidget extends StatelessWidget {
   final Product product;
@@ -16,6 +18,7 @@ class ProductItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return CustomCard(
       child: InkWell(
         onTap: onClicked,
@@ -25,12 +28,10 @@ class ProductItemWidget extends StatelessWidget {
           children: [
             Text(
               product.node.title,
-              style: textStyleRegular.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: theme.textTheme.titleMedium,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: Dimens.marginSmall,
             ),
             CachedNetworkImage(
               height: 200,
@@ -49,25 +50,30 @@ class ProductItemWidget extends StatelessWidget {
                   Image.asset("assets/images/image_placeholder.png"),
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: Dimens.marginSmall,
             ),
             Html(
               data: product.node.descriptionHtml,
+              style: {
+                "body": CommonTextStyle.htmlBodyMedium.copyWith(
+                  color: theme.colorScheme.colorTextBody,
+                ),
+              }
             ),
             Row(
               children: [
                 Text(
                   "${product.node.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${product.node.priceRange.minVariantPrice.amount} ${product.node.priceRange.minVariantPrice.currencyCode}",
-                  style: textStyleSmall.copyWith(
+                  style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 SizedBox(
-                  width: MyTheme.marginExtraSmall,
+                  width: Dimens.marginExtraSmall,
                 ),
                 Text(
                   "${product.node.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${product.node.compareAtPriceRange.minVariantPrice.amount}",
-                  style: textStyleExtraSmall.copyWith(
+                  style: theme.textTheme.bodySmall?.copyWith(
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
@@ -75,10 +81,10 @@ class ProductItemWidget extends StatelessWidget {
             ),
             Text(
               "(plus tax, if applicable)",
-              style: textStyleExtraSmall,
+              style: theme.textTheme.bodySmall,
             ),
             SizedBox(
-              height: MyTheme.marginSmall,
+              height: Dimens.marginSmall,
             ),
             SizedBox(
               width: double.infinity,
@@ -90,16 +96,15 @@ class ProductItemWidget extends StatelessWidget {
                   highlightElevation: 0,
                   minWidth: 150,
                   onPressed: onClicked,
-                  color: Colors.black,
+                  color: theme.colorScheme.colorPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4),
                   ),
                   height: 40,
                   child: Text(
                     "Order Now",
-                    style: TextStyle(
-                      color: MyTheme.white,
-                      fontSize: MyTheme.textSizeSmall,
+                    style: CommonTextStyle.titleSmall.copyWith(
+                      color: theme.colorScheme.colorTextInverse,
                     ),
                   ),
                 ),

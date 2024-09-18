@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/report_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/segmented_progressbar.dart';
 
 class ReportItemWidget extends StatelessWidget {
@@ -21,7 +23,7 @@ class ReportItemWidget extends StatelessWidget {
       onTap: onClicked,
       child: Padding(
         padding: EdgeInsets.only(
-          top: MyTheme.marginMedium,
+          top: Dimens.marginMedium,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,16 +33,13 @@ class ReportItemWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     reportItem.name!,
-                    style: textStyleSmall.copyWith(
-                      color: MyTheme.colorMenuBackground,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
                 Icon(
                   Icons.arrow_forward_ios,
                   size: 14,
-                  color: MyTheme.colorAccent,
+                  color: Theme.of(context).colorScheme.colorHighlight,
                 )
               ],
             ),
@@ -49,9 +48,9 @@ class ReportItemWidget extends StatelessWidget {
             ),
             Text(
               reportItem.group!,
-              style: TextStyle(
-                fontSize: MyTheme.textSizeExtraSmall,
+              style: CommonTextStyle.bodySmall.copyWith(
                 color: _getColor(
+                  Theme.of(context).colorScheme,
                   reportItem.position!,
                   reportItem.lowMax!,
                   reportItem.averageMax!,
@@ -70,17 +69,13 @@ class ReportItemWidget extends StatelessWidget {
     );
   }
 
-  _getColor(num position, num lowMax, num highMax) {
+  _getColor(ColorScheme colorScheme, num position, num lowMax, num highMax) {
     if (position <= lowMax) {
-      return !reportItem.isReversed!
-          ? MyTheme.colorDanger
-          : MyTheme.colorExcellent;
+      return !reportItem.isReversed! ? colorScheme.colorWarning : colorScheme.colorTextFocus;
     } else if (lowMax < position && position <= highMax) {
-      return MyTheme.colorSuccess;
+      return colorScheme.colorSuccess;
     } else {
-      return !reportItem.isReversed!
-          ? MyTheme.colorExcellent
-          : MyTheme.colorDanger;
+      return !reportItem.isReversed! ? colorScheme.colorTextFocus : colorScheme.colorWarning;
     }
   }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/product_item.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/views/shop/product_details_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -28,15 +30,12 @@ class _ShopPageState extends State<ShopPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Shop",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -44,17 +43,16 @@ class _ShopPageState extends State<ShopPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: Container(
         height: double.infinity,
         padding: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -67,22 +65,20 @@ class _ShopPageState extends State<ShopPage> {
                   children: [
                     Text(
                       "Gut Status™ ANY TIME",
-                      style: textStyleRegular.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(
-                      height: MyTheme.marginExtraSmall,
+                      height: Dimens.marginExtraSmall,
                     ),
                     Text(
                       "Choose any plan ANY TIME",
-                      style: textStyleSmall,
+                      style: theme.textTheme.bodyMedium,
                     )
                   ],
                 ),
               ),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               SizedBox(
                 child: isLoading
@@ -91,7 +87,7 @@ class _ShopPageState extends State<ShopPage> {
                         width: context.width,
                         child: Center(
                           child: CircularProgressIndicator(
-                            color: MyTheme.colorPrimary,
+                            color: theme.colorScheme.primary,
                           ),
                         ),
                       )
@@ -107,8 +103,7 @@ class _ShopPageState extends State<ShopPage> {
                                 onClicked: () {
                                   Get.to(
                                     () => ProductDetailsPage(
-                                      productHandle:
-                                          productList[index].node.handle,
+                                      productHandle: productList[index].node.handle,
                                     ),
                                   );
                                 },
@@ -125,14 +120,15 @@ class _ShopPageState extends State<ShopPage> {
                                 Image.asset(
                                   "assets/icons/ic_no_data.png",
                                   height: 130,
+                                  color: theme.colorScheme.colorTextDisabled,
                                 ),
                                 SizedBox(
-                                  height: MyTheme.marginSmall,
+                                  height: Dimens.marginSmall,
                                 ),
                                 Text(
                                   "No products available",
-                                  style: textStyleRegular.copyWith(
-                                    color: MyTheme.colorTextLight,
+                                  style: CommonTextStyle.bodyMedium.copyWith(
+                                    color: theme.colorScheme.colorTextDisabled,
                                   ),
                                 )
                               ],
@@ -140,7 +136,7 @@ class _ShopPageState extends State<ShopPage> {
                           ),
               ),
               SizedBox(
-                height: MyTheme.marginExtraLarge,
+                height: Dimens.marginExtraLarge,
               ),
             ],
           ),
@@ -150,8 +146,9 @@ class _ShopPageState extends State<ShopPage> {
   }
 
   void fetchProductList() async {
-    var productListResponse =
-        await ShopRepository().getProductList(locale: Variables.userLocale);
+    var productListResponse = await ShopRepository().getProductList(
+      locale: Variables.userLocale,
+    );
     setState(() {
       productList = productListResponse.products;
       isLoading = false;

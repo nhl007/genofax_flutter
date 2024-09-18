@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
-import 'package:genofax_flutter/my_theme.dart';
+import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 
@@ -16,9 +18,10 @@ class IndividualItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(
-        bottom: MyTheme.marginMedium,
+        bottom: Dimens.marginMedium,
       ),
       child: CustomCard(
         child: Column(
@@ -29,9 +32,7 @@ class IndividualItemWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     individual.name,
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: theme.textTheme.titleSmall,
                   ),
                 ),
                 GestureDetector(
@@ -41,18 +42,19 @@ class IndividualItemWidget extends StatelessWidget {
                           "assets/icons/ic_edit.png",
                           width: 20,
                           height: 20,
+                          color: theme.colorScheme.colorPrimary,
                         )
                       : Container(),
                 ),
               ],
             ),
             SizedBox(
-              height: MyTheme.marginExtraSmall,
+              height: Dimens.marginExtraSmall,
             ),
             Text(
               individual.relation.capitalized,
-              style: textStyleSmall.apply(
-                color: MyTheme.colorAverage,
+              style: CommonTextStyle.bodyMedium.apply(
+                color: theme.colorScheme.colorSecondary,
               ),
             )
           ],

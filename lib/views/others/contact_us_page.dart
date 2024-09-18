@@ -1,11 +1,11 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/repository/others_repository.dart';
+import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/input_field.dart';
-import 'package:get/get.dart';
 
-import '../../my_theme.dart';
+import '../../theme/dimens.dart';
 import '../../widgets/custom_card.dart';
 
 class ContactUsPage extends StatefulWidget {
@@ -24,15 +24,12 @@ class _ContactUsPageState extends State<ContactUsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: MyTheme.colorBackground,
         title: Text(
           "Contact Us",
-          style: textStyleRegular.copyWith(
-            color: MyTheme.colorSecondary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium,
         ),
         leading: IconButton(
           onPressed: () {
@@ -40,17 +37,16 @@ class _ContactUsPageState extends State<ContactUsPage> {
           },
           splashRadius: 20,
           icon: Icon(
-            size: MyTheme.backArrowSize,
+            size: Dimens.backArrowSize,
             Icons.arrow_back_ios,
-            color: MyTheme.colorSecondary,
+            color: theme.colorScheme.colorPrimary,
           ),
         ),
       ),
-      backgroundColor: MyTheme.colorBackground,
       body: Container(
         height: double.infinity,
         margin: EdgeInsets.symmetric(
-          horizontal: MyTheme.marginRegular,
+          horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -58,15 +54,15 @@ class _ContactUsPageState extends State<ContactUsPage> {
             mainAxisSize: MainAxisSize.max,
             children: [
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               _headerCard(),
               SizedBox(
-                height: MyTheme.marginRegular,
+                height: Dimens.marginRegular,
               ),
               _contactUsForm(),
               SizedBox(
-                height: MyTheme.marginExtraLarge,
+                height: Dimens.marginExtraLarge,
               ),
             ],
           ),
@@ -76,23 +72,21 @@ class _ContactUsPageState extends State<ContactUsPage> {
   }
 
   Widget _headerCard() {
+    final textTheme = Theme.of(context).textTheme;
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "Reach Out to Genofax® Support",
-            style: textStyleRegular.copyWith(
-              fontWeight: FontWeight.w700,
-              color: MyTheme.colorMenuBackground,
-            ),
+            style: textTheme.titleMedium,
           ),
           SizedBox(
-            height: MyTheme.marginExtraSmall,
+            height: Dimens.marginExtraSmall,
           ),
           Text(
             "We’re committed to delivering outstanding service and support. If you have questions, feedback, or need a helping hand, we’re always here to assist you.",
-            style: textStyleSmall,
+            style: textTheme.bodyMedium,
           ),
         ],
       ),
@@ -100,46 +94,45 @@ class _ContactUsPageState extends State<ContactUsPage> {
   }
 
   Widget _contactUsForm() {
+    final theme = Theme.of(context);
     return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "If you got any questions \nPlease do not hesitate to send us a message.",
-            style: textStyleSmall.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: theme.textTheme.titleSmall,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           InputField(
             hint: "Name",
             textEditingController: _nameController,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           InputField(
             hint: "Your Email",
             textEditingController: _emailController,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           InputField(
             hint: "Subject",
             textEditingController: _subjectController,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginMedium,
           ),
           InputField(
             hint: "Message",
             textEditingController: _messageController,
           ),
           SizedBox(
-            height: MyTheme.marginMedium,
+            height: Dimens.marginRegular,
           ),
           SizedBox(
             width: double.infinity,
@@ -151,29 +144,29 @@ class _ContactUsPageState extends State<ContactUsPage> {
                     _sendMessage();
                   }
                 },
-                color: MyTheme.colorMenuBackground,
+                color: theme.colorScheme.colorPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
-                    MyTheme.cornerRadiusRegular,
+                    Dimens.cornerRadiusRegular,
                   ),
                 ),
                 minWidth: 150,
                 height: 40,
-                elevation: MyTheme.cardElevationRegular,
+                elevation: Dimens.cardElevationRegular,
                 child: _isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
+                          backgroundColor: theme.colorScheme.colorBackgroundPrimary,
                           strokeWidth: 3,
-                          color: Colors.white,
+                          color: theme.colorScheme.colorTextBody,
                         ),
                       )
                     : Text(
                         "Send Message",
-                        style: textStyleSmall.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: MyTheme.white,
+                        style: CommonTextStyle.titleSmall.copyWith(
+                          color: theme.colorScheme.colorTextInverse,
                         ),
                       ),
               ),
@@ -191,13 +184,13 @@ class _ContactUsPageState extends State<ContactUsPage> {
     var message = _messageController.text.toString();
 
     if (name.isEmpty) {
-      _showSnackBar(title: "Name required", message: "Enter your name");
+      context.showSnackBar(title: "Name required", message: "Enter your name");
     } else if (email.isEmpty) {
-      _showSnackBar(title: "Email required", message: "Enter your email address");
+      context.showSnackBar(title: "Email required", message: "Enter your email address");
     } else if (subject.isEmpty) {
-      _showSnackBar(title: "Subject required", message: "Enter subject");
+      context.showSnackBar(title: "Subject required", message: "Enter subject");
     } else if (message.isEmpty) {
-      _showSnackBar(title: "Message text required", message: "Enter your message");
+      context.showSnackBar(title: "Message text required", message: "Enter your message");
     } else {
       setState(() {
         _isLoading = true;
@@ -219,50 +212,9 @@ class _ContactUsPageState extends State<ContactUsPage> {
         setState(() {
           _isLoading = false;
         });
-        var responseBody = jsonDecode(response.body);
-        var message = "";
-        if (responseBody['message'] != null) {
-          message = responseBody['message'].toString();
-        } else {
-          var errorMessage = responseBody['data'];
-          try {
-            var errorMap = responseBody['data'] as Map<String, dynamic>;
-            errorMap.forEach((key, value) {
-              if (value is Iterable) {
-                for (var data in value) {
-                  message += "$data\n";
-                }
-              } else {
-                message += "$value\n";
-              }
-            });
-            message = message.substring(0, message.length - 1);
-          } catch (e) {
-            message = errorMessage.toString();
-          }
-        }
-        _showSnackBar(title: "Error", message: message);
+        context.showSnackBar(title: "Error", message: response.getErrorMessage());
       }
     }
-  }
-
-  void _showSnackBar({required String title, required String message, bool isSuccess = false}) {
-    Get.snackbar(
-      title,
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: isSuccess ? Colors.green : Colors.red,
-      icon: isSuccess
-          ? const Icon(
-              Icons.check_box_outlined,
-              color: Colors.green,
-            )
-          : const Icon(
-              Icons.error_outline,
-              color: Colors.red,
-            ),
-    );
   }
 
   void _showSuccessDialog(BuildContext context) {
@@ -273,35 +225,35 @@ class _ContactUsPageState extends State<ContactUsPage> {
         return Dialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              MyTheme.cornerRadiusRegular,
+              Dimens.cornerRadiusRegular,
             ),
           ),
-          backgroundColor: MyTheme.colorDialogBackground,
+          backgroundColor: Theme.of(context).colorScheme.colorBackgroundSuccess,
           child: Padding(
             padding: EdgeInsets.all(
-              MyTheme.marginRegular,
+              Dimens.marginRegular,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   Icons.check_circle,
-                  color: MyTheme.colorSuccess,
+                  color: Theme.of(context).colorScheme.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: MyTheme.marginRegular),
+                SizedBox(height: Dimens.marginRegular),
                 Text(
                   "Your message has been successfully sent. Please follow up the email to continue.",
                   textAlign: TextAlign.center,
-                  style: textStyleSmall,
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                SizedBox(height: MyTheme.marginLarge),
+                SizedBox(height: Dimens.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
                   },
-                  color: MyTheme.colorButtonBackground,
+                  color: Theme.of(context).colorScheme.colorBackgroundButton,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
                   ),
@@ -310,9 +262,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
                   height: 50,
                   child: Text(
                     "Close",
-                    style: textStyleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
               ],
