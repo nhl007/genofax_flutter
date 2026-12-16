@@ -4,7 +4,7 @@ import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:percent_indicator/percent_indicator.dart';
 
 import '../../controller/kit_controller.dart';
 import '../../model/chart_data.dart';
@@ -261,33 +261,109 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
         } else {*/
       return Visibility(
         visible: controller.chartList.isNotEmpty,
-        child: SizedBox(
-          width: double.infinity,
-          child: SfCircularChart(
-            series: <CircularSeries>[
-              RadialBarSeries<ChartData, String>(
-                dataSource: kitController.chartList,
-                gap: "0%",
-                trackColor: colorScheme.colorBackgroundTertiary,
-                xValueMapper: (ChartData data, _) => data.x,
-                yValueMapper: (ChartData data, _) => data.y,
-                trackBorderColor: colorScheme.colorBackgroundSecondary,
-                trackBorderWidth: 3,
-                maximumValue: 100,
-                dataLabelSettings: DataLabelSettings(
-                  isVisible: true,
-                  textStyle: Theme.of(context).textTheme.bodySmall!,
-                ),
-                pointColorMapper: (ChartData data, _) => data.pointColor,
-                dataLabelMapper: (ChartData data, _) =>
-                    "${data.x} : ${data.text}",
-              )
-            ],
-          ),
+        child: _RadialPhylumChart(
+          data: controller.chartList.toList(),
+          trackColor: colorScheme.colorBackgroundTertiary,
+          trackBorderColor: colorScheme.colorBackgroundSecondary,
+          labelStyle: Theme.of(context).textTheme.bodySmall!,
         ),
       );
     }
         // },
         );
+  }
+}
+
+/// Concentric radial-bar chart of phylum scores, built on
+/// [CircularPercentIndicator].
+///
+/// Replaces the former `SfCircularChart` / `RadialBarSeries`: no
+/// `syncfusion_flutter_charts` release is compatible with Flutter 3.50, whose
+/// `package:material_ui` exports a `LoadingIndicator` that collides with
+/// Syncfusion's own. Rings are drawn outermost-first so the first entry in
+/// [data] stays on the outside, matching the original series order, and each
+/// value is scaled against the original `maximumValue: 100`.
+class _RadialPhylumChart extends StatelessWidget {
+  const _RadialPhylumChart({
+    required this.data,
+    required this.trackColor,
+    required this.trackBorderColor,
+    required this.labelStyle,
+  });
+
+  final List<ChartData> data;
+  final Color trackColor;
+  final Color trackBorderColor;
+  final TextStyle labelStyle;
+
+  static const double _outerRadius = 110.0;
+  static const double _ringWidth = 14.0;
+  static const double _ringSpacing = 4.0;
+
+  @override
+  Widget build(BuildContext context) {
+    const double step = _ringWidth + _ringSpacing;
+
+    // With enough phyla the naive radius would go negative, so clamp the
+    // innermost rings to a visible minimum instead of letting them invert.
+    final double minRadius = _ringWidth;
+    final double maxRings = data.isEmpty
+        ? 0
+        : ((_outerRadius - minRadius) / step).floorToDouble() + 1;
+    final int ringCount =
+        data.length <= maxRings ? data.length : maxRings.toInt();
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          height: _outerRadius * 2,
+          width: _outerRadius * 2,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              for (int i = 0; i < ringCount; i++)
+                CircularPercentIndicator(
+                  radius: _outerRadius - (i * step),
+                  lineWidth: _ringWidth,
+                  percent: (data[i].y / 100.0).clamp(0.0, 1.0),
+                  progressColor: data[i].pointColor,
+                  backgroundColor: trackColor,
+                  circularStrokeCap: CircularStrokeCap.round,
+                  animation: true,
+                  animationDuration: 800,
+                ),
+            ],
+          ),
+        ),
+        SizedBox(height: Dimens.marginRegular),
+        // The original chart drew a "<name> : <score>%" label per ring; a
+        // legend keeps those readable when rings are thin.
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: Dimens.marginRegular,
+          runSpacing: Dimens.marginSmall,
+          children: [
+            for (final ChartData d in data)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: d.pointColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: trackBorderColor),
+                    ),
+                  ),
+                  SizedBox(width: Dimens.marginExtraSmall),
+                  Text("${d.x} : ${d.text}", style: labelStyle),
+                ],
+              ),
+          ],
+        ),
+      ],
+    );
   }
 }

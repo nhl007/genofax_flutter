@@ -30,6 +30,10 @@ class _AddKitPageState extends State<AddKitPage> {
   final kitController = Get.put(KitController());
   bool _isLoading = false;
 
+  /// Replaces the removed `allowDuplicates: false` option from mobile_scanner 2.x:
+  /// onDetect can fire repeatedly before setState rebuilds, so guard re-entry.
+  bool _scanHandled = false;
+
   Individual? selectedIndividual;
 
   final TextEditingController _kitCodeController = TextEditingController();
@@ -63,15 +67,18 @@ class _AddKitPageState extends State<AddKitPage> {
       ),
       body: widget.isScanning
           ? MobileScanner(
-              allowDuplicates: false,
-              onDetect: (barcode, args) {
+              onDetect: (BarcodeCapture capture) {
+                if (_scanHandled) return;
+                if (capture.barcodes.isEmpty) return;
+                final String? rawValue = capture.barcodes.first.rawValue;
+                _scanHandled = true;
                 setState(() {
                   widget.isScanning = false;
                 });
-                if (barcode.rawValue == null) {
+                if (rawValue == null) {
                   context.showSnackBar(title: "Error", message: "Failed to scan Barcode");
                 } else {
-                  final String code = barcode.rawValue!;
+                  final String code = rawValue;
                   if (code.length > 9 && code.length < 20) {
                     setState(() {
                       _kitCodeController.text = code;
