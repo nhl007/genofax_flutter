@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/product_item.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
@@ -51,7 +52,7 @@ class _ShopPageState extends State<ShopPage> {
       ),
       body: Container(
         height: double.infinity,
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
@@ -67,7 +68,7 @@ class _ShopPageState extends State<ShopPage> {
                       "Gut Status™ ANY TIME",
                       style: theme.textTheme.titleMedium,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginExtraSmall,
                     ),
                     Text(
@@ -77,7 +78,7 @@ class _ShopPageState extends State<ShopPage> {
                   ],
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               SizedBox(
@@ -122,7 +123,7 @@ class _ShopPageState extends State<ShopPage> {
                                   height: 130,
                                   color: theme.colorScheme.colorTextDisabled,
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   height: Dimens.marginSmall,
                                 ),
                                 Text(
@@ -135,7 +136,7 @@ class _ShopPageState extends State<ShopPage> {
                             ),
                           ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginExtraLarge,
               ),
             ],
@@ -145,13 +146,18 @@ class _ShopPageState extends State<ShopPage> {
     );
   }
 
-  void fetchProductList() async {
-    var productListResponse = await ShopRepository().getProductList(
-      locale: Variables.userLocale,
-    );
-    setState(() {
-      productList = productListResponse.products;
-      isLoading = false;
-    });
+  Future<void> fetchProductList() async {
+    try {
+      final ProductListResponse response = await ShopRepository()
+          .getProductList(locale: Variables.userLocale);
+      if (!mounted) return;
+      setState(() {
+        productList = response.products;
+      });
+    } catch (error) {
+      if (mounted) context.showError(error, title: "Could not load the shop");
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
   }
 }

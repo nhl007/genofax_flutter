@@ -48,13 +48,13 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
             delegate: SliverChildListDelegate(
               [
                 Container(
-                  margin: EdgeInsets.symmetric(
+                  margin: const EdgeInsets.symmetric(
                     horizontal: Dimens.marginRegular,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       CustomCard(
@@ -63,7 +63,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           style: theme.textTheme.titleMedium,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       CustomCard(
@@ -77,7 +77,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           isReversed: widget.reportItem.isReversed!,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       CustomCard(
@@ -99,7 +99,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       CustomCard(
@@ -110,7 +110,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               "Insight and Recommendation",
                               style: theme.textTheme.titleMedium,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginExtraSmall,
                             ),
                             Html(
@@ -124,7 +124,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       CustomCard(
@@ -135,7 +135,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               "Interpretation",
                               style: theme.textTheme.titleMedium,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginExtraSmall,
                             ),
                             Html(
@@ -149,7 +149,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       CustomCard(
@@ -160,21 +160,21 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                               "Score Distribution",
                               style: theme.textTheme.titleMedium,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginExtraSmall,
                             ),
                             Text(
                               "Approximately ${widget.reportItem.lowPopText}% of our clients are in the Suboptimal range, ${widget.reportItem.avgPopText}% are in the Normal range, and the remaining ${widget.reportItem.highPopText}% are in the Ideal range.",
                               style: theme.textTheme.bodyMedium,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginSmall,
                             ),
                             Text(
                               "Score Ranges",
                               style: theme.textTheme.titleSmall,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginSmall,
                             ),
                             Row(
@@ -187,7 +187,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                       ? theme.colorScheme.colorWarning
                                       : theme.colorScheme.colorFocus,
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   width: Dimens.marginSmall,
                                 ),
                                 Expanded(
@@ -210,7 +210,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 ),
                               ],
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginSmall,
                             ),
                             Row(
@@ -221,7 +221,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                   height: 70,
                                   color: theme.colorScheme.colorFocus,
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   width: Dimens.marginSmall,
                                 ),
                                 Expanded(
@@ -244,7 +244,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                 ),
                               ],
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginSmall,
                             ),
                             Row(
@@ -257,7 +257,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                                       ? theme.colorScheme.colorFocus
                                       : theme.colorScheme.colorWarning,
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   width: Dimens.marginSmall,
                                 ),
                                 Expanded(
@@ -283,11 +283,11 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _referenceCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginExtraLarge,
                       ),
                     ],

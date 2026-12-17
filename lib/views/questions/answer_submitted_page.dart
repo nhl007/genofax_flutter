@@ -52,8 +52,9 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
         builder: (controller) {
           _findNextQuestionModule(questionnaireController.mainModuleList,
               questionnaireController.followupModuleList);
-          return Padding(
-            padding: EdgeInsets.all(
+          return SafeArea(
+            child: Padding(
+            padding: const EdgeInsets.all(
               Dimens.marginRegular,
             ),
             child: Column(
@@ -120,7 +121,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                     ),
                     Visibility(
                       visible: !widget.isLastModule,
-                      child: SizedBox(
+                      child: const SizedBox(
                         width: Dimens.marginRegular,
                       ),
                     ),
@@ -165,6 +166,7 @@ class _AnswerSubmittedPageState extends State<AnswerSubmittedPage> {
                   ],
                 ),
               ],
+            ),
             ),
           );
         },

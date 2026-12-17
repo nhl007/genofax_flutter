@@ -17,7 +17,7 @@ class BacterialFunctionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      margin: EdgeInsets.only(
+      margin: const EdgeInsets.only(
         bottom: Dimens.marginRegular,
       ),
       child: CustomCard(
@@ -30,7 +30,7 @@ class BacterialFunctionWidget extends StatelessWidget {
                 color: theme.colorScheme.colorTextBody,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               width: Dimens.marginSmall,
             ),
             Expanded(
@@ -44,14 +44,14 @@ class BacterialFunctionWidget extends StatelessWidget {
                       fontStyle: FontStyle.italic,
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                   Row(
                     children: [
                       Expanded(
                         child: Container(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                             vertical: Dimens.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.only(
@@ -69,7 +69,7 @@ class BacterialFunctionWidget extends StatelessWidget {
                       ),
                       Expanded(
                         child: Container(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                             vertical: Dimens.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.symmetric(
@@ -87,7 +87,7 @@ class BacterialFunctionWidget extends StatelessWidget {
                       ),
                       Expanded(
                         child: Container(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                             vertical: Dimens.marginExtraSmall,
                           ),
                           margin: const EdgeInsets.only(
@@ -103,7 +103,7 @@ class BacterialFunctionWidget extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                   Text(

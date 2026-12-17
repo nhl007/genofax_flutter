@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:get/get.dart';
 import 'package:local_auth/local_auth.dart';
@@ -10,15 +11,17 @@ class BiometricController extends GetxController {
   var isAuthenticating = false.obs;
 
   @override
-  Future<void> onInit() async {
+  void onInit() {
     super.onInit();
-    _loadBiometricSetting();
+    loadBiometricSetting();
     _canCheckBioMetricAuth();
   }
 
-  Future<void> _loadBiometricSetting() async {
+  /// Awaited during startup so the launch gate never reads a stale `false`.
+  Future<void> loadBiometricSetting() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    isBiometricEnabled.value = prefs.getBool(Constants.KEY_BIOMETRIC_AUTH) ?? false;
+    isBiometricEnabled.value =
+        prefs.getBool(Constants.KEY_BIOMETRIC_AUTH) ?? false;
   }
 
   Future<void> _saveBiometricSetting(bool enabled) async {
@@ -44,7 +47,19 @@ class BiometricController extends GetxController {
         );
       }
     } else {
-      await _saveBiometricSetting(false);
+      isAuthenticating.value = true;
+      final bool authenticated = await authenticateUser();
+      isAuthenticating.value = false;
+
+      if (authenticated) {
+        await _saveBiometricSetting(false);
+      } else {
+        Get.snackbar(
+          'Authentication Failed',
+          'Authenticate to turn the app lock off.',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
     }
   }
 
@@ -61,15 +76,15 @@ class BiometricController extends GetxController {
         bool authenticated = await _auth.authenticate(
           localizedReason: 'Please authenticate to enable the app lock',
           options: const AuthenticationOptions(
-            biometricOnly: true,
+            biometricOnly: false,
             stickyAuth: true,
             useErrorDialogs: true,
           ),
         );
         return authenticated;
       }
-    } catch (e) {
-      print('Biometric Error: $e');
+    } catch (error, stackTrace) {
+      debugPrint('Biometric authentication failed: $error\n$stackTrace');
     }
     return false;
   }

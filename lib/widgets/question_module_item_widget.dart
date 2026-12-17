@@ -21,7 +21,7 @@ class QuestionModuleItemWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onClicked,
       child: Container(
-        margin: EdgeInsets.only(
+        margin: const EdgeInsets.only(
           bottom: Dimens.marginMedium,
         ),
         child: CustomCard(
@@ -46,7 +46,7 @@ class QuestionModuleItemWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 width: Dimens.marginSmall,
               ),
               Container(

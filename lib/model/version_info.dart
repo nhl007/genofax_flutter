@@ -14,9 +14,10 @@ class VersionInfoResponse {
   });
 
   factory VersionInfoResponse.fromJson(Map<String, dynamic> json) {
+    final dynamic data = json['data'];
     return VersionInfoResponse(
-      success: json['success'],
-      data: VersionInfo.fromJson(json['data']),
+      success: json['success'] == true,
+      data: data is Map<String, dynamic> ? VersionInfo.fromJson(data) : null,
     );
   }
 
@@ -44,12 +45,12 @@ class VersionInfo {
 
   factory VersionInfo.fromJson(Map<String, dynamic> json) {
     return VersionInfo(
-      id: json['id'],
-      name: json['name'],
-      version: json['version'],
-      versionCode: json['version_code']??26,
-      isMandatory: json['is_mandatory'],
-      platform: json['platform'],
+      id: json['id'] as int? ?? 0,
+      name: json['name'] as String? ?? '',
+      version: json['version'] as String? ?? '',
+      versionCode: json['version_code'] as int? ?? 0,
+      isMandatory: json['is_mandatory'] == true,
+      platform: json['platform'] as String? ?? '',
     );
   }
 

@@ -63,45 +63,45 @@ class _MenuPageState extends State<MenuPage> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         scrollDirection: Axis.vertical,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _userInfoSectionCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _accountSectionCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _testAndSupplementSectionCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _helpSectionCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _faqSectionCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _legalSectionCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _contactUsCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraLarge,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             MaterialButton(
@@ -124,7 +124,7 @@ class _MenuPageState extends State<MenuPage> {
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraLarge,
             ),
           ],
@@ -176,7 +176,7 @@ class _MenuPageState extends State<MenuPage> {
             "Your Account",
             style: theme.textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
@@ -192,7 +192,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
@@ -223,12 +223,12 @@ class _MenuPageState extends State<MenuPage> {
             "Tests & Supplements",
             style: theme.textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
             onTap: () {
-              Get.to(() => AddKitPage());
+              Get.to(() => const AddKitPage());
             },
             child: Text(
               "Register a Kit",
@@ -237,7 +237,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
@@ -251,7 +251,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Visibility(
@@ -283,7 +283,7 @@ class _MenuPageState extends State<MenuPage> {
             "Help",
             style: theme.textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
@@ -297,7 +297,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
@@ -326,7 +326,7 @@ class _MenuPageState extends State<MenuPage> {
             "Legal",
             style: theme.textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
@@ -340,7 +340,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           GestureDetector(
@@ -373,7 +373,7 @@ class _MenuPageState extends State<MenuPage> {
               "Frequently Asked Questions",
               style: theme.textTheme.titleMedium,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraSmall,
             ),
             RichText(
@@ -411,37 +411,39 @@ class _MenuPageState extends State<MenuPage> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Can’t find an answer? Contact us directly",
-                  style: CommonTextStyle.bodySmall.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colorScheme.colorHelp,
-                  ),
-                ),
-                RichText(
-                  text: TextSpan(
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Can’t find an answer? Contact us directly",
                     style: CommonTextStyle.bodySmall.copyWith(
                       fontWeight: FontWeight.w700,
                       color: colorScheme.colorHelp,
                     ),
-                    children: [
-                      const TextSpan(
-                        text: "Email - ",
-                      ),
-                      TextSpan(
-                        text: " support@genofax.com",
-                        style: CommonTextStyle.bodySmall.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.colorTextSubtitle,
-                        ),
-                      )
-                    ],
                   ),
-                )
-              ],
+                  RichText(
+                    text: TextSpan(
+                      style: CommonTextStyle.bodySmall.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colorScheme.colorHelp,
+                      ),
+                      children: [
+                        const TextSpan(
+                          text: "Email - ",
+                        ),
+                        TextSpan(
+                          text: " support@genofax.com",
+                          style: CommonTextStyle.bodySmall.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: colorScheme.colorTextSubtitle,
+                          ),
+                        )
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
             Container(
               decoration: BoxDecoration(
@@ -449,7 +451,7 @@ class _MenuPageState extends State<MenuPage> {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Padding(
-                padding: EdgeInsets.all(
+                padding: const EdgeInsets.all(
                   Dimens.marginExtraSmall,
                 ),
                 child: Image.asset(

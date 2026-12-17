@@ -49,13 +49,13 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             CustomCard(
@@ -66,7 +66,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                     "Hello!",
                     style: theme.textTheme.headlineLarge,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraSmall,
                   ),
                   Text(
@@ -76,7 +76,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 ],
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             Text(
@@ -85,7 +85,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 color: theme.colorScheme.colorSecondary,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             MaterialButton(
@@ -95,7 +95,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
               highlightElevation: 0,
               minWidth: 150,
               onPressed: () {
-                Get.to(() => AddKitPage());
+                Get.to(() => const AddKitPage());
               },
               color: theme.colorScheme.colorPrimary,
               shape: RoundedRectangleBorder(
@@ -109,7 +109,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             Container(
@@ -193,7 +193,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                                   kitInfo: controller.otherKitList[index],
                                   onClicked: () {
                                     _showKitInfoPopup(
-                                      controller.myKitList[index],
+                                      controller.otherKitList[index],
                                     );
                                   },
                                 );
@@ -220,7 +220,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                 Get.to(() => const ContactUsPage());
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginLarge,
             ),
           ],
@@ -243,7 +243,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
             width: 100,
             color: Theme.of(context).colorScheme.colorBackgroundDisabled,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginSmall,
           ),
           Text(
@@ -281,7 +281,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                   height: 30,
                   decoration: BoxDecoration(
                     color: theme.colorScheme.colorTertiary,
-                    borderRadius: BorderRadius.only(
+                    borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(
                         Dimens.cornerRadiusRegular,
                       ),
@@ -303,7 +303,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                           size: 20,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: Dimens.marginSmall,
                       ),
                     ],
@@ -338,7 +338,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                             color: theme.colorScheme.colorHighlight,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: Dimens.marginExtraSmall,
                         ),
                         Icon(
@@ -351,7 +351,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
                     kitInfo.resultPublishedAt ?? DateTime.now(),
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginExtraSmall,
                 ),
               ],
@@ -364,7 +364,7 @@ class _MyKitsPageState extends State<MyKitsPage> with SingleTickerProviderStateM
 
   Widget _getPopupKitInfo(Widget widget, DateTime date) {
     return Container(
-      margin: EdgeInsets.symmetric(
+      margin: const EdgeInsets.symmetric(
         vertical: Dimens.marginExtraSmall,
         horizontal: Dimens.marginSmall,
       ),

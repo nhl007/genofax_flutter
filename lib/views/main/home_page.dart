@@ -74,7 +74,7 @@ class _HomePageState extends State<HomePage> {
             isApiCalled = true;
           }
           return Container(
-            margin: EdgeInsets.symmetric(
+            margin: const EdgeInsets.symmetric(
               horizontal: Dimens.marginRegular,
             ),
             child: CustomScrollView(
@@ -85,43 +85,43 @@ class _HomePageState extends State<HomePage> {
                 SliverList(
                   delegate: SliverChildListDelegate(
                     [
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _kitInfoCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _healthMeterCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _healthStatusCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _microbiomeScoresCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _functionOfMicrobiomeCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _topBacterialGeneraCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _gutMicrobiomeProfileCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _gutFoodAssociatedBacteriaCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _reportDownloadCard(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginExtraLarge,
                       ),
                     ],
@@ -162,7 +162,7 @@ class _HomePageState extends State<HomePage> {
           if (controller.dashboardCards.isNotEmpty) {
             return RawScrollbar(
               thickness: 6,
-              radius: Radius.circular(
+              radius: const Radius.circular(
                 Dimens.cornerRadiusRegular,
               ),
               thumbColor: Theme.of(context).colorScheme.colorTertiary,
@@ -170,7 +170,7 @@ class _HomePageState extends State<HomePage> {
               thumbVisibility: true,
               scrollbarOrientation: ScrollbarOrientation.bottom,
               child: Padding(
-                padding: EdgeInsets.only(
+                padding: const EdgeInsets.only(
                   bottom: Dimens.marginRegular,
                 ),
                 child: ListView.builder(
@@ -218,14 +218,14 @@ class _HomePageState extends State<HomePage> {
               "Your Gut Microbiome Profile",
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraSmall,
             ),
             Text(
               "Discover the diverse roles and functions of gut bacteria across various phyla defining their evolutionary connections.",
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraSmall,
             ),
             Text(
@@ -253,14 +253,14 @@ class _HomePageState extends State<HomePage> {
               "Food Associated Bacteria",
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraSmall,
             ),
             Text(
               "Long-term diet influences gut bacteria, with Bacteroides, Prevotella, and Ruminococcus linked to meat, vegetable, and fiber-rich diets. Learn your gut’s unique combination of food-associated bacteria.",
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraSmall,
             ),
             Text(
@@ -300,7 +300,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           width: double.infinity,
-          padding: EdgeInsets.all(
+          padding: const EdgeInsets.all(
             Dimens.marginMedium,
           ),
           child: Row(
@@ -312,7 +312,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               Container(
-                padding: EdgeInsets.all(
+                padding: const EdgeInsets.all(
                   Dimens.marginExtraSmall,
                 ),
                 decoration: BoxDecoration(
@@ -356,7 +356,7 @@ class _HomePageState extends State<HomePage> {
                     child: Container(
                       width: 30,
                       height: 30,
-                      padding: EdgeInsets.all(
+                      padding: const EdgeInsets.all(
                         Dimens.marginExtraSmall,
                       ),
                       decoration: BoxDecoration(
@@ -389,7 +389,7 @@ class _HomePageState extends State<HomePage> {
                 "Your Status",
                 style: Theme.of(context).textTheme.titleMedium,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginExtraSmall,
               ),
               Html(
@@ -432,7 +432,7 @@ class _HomePageState extends State<HomePage> {
               )
             ],
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginSmall,
           ),
           GetX<KitController>(
@@ -480,7 +480,7 @@ class _HomePageState extends State<HomePage> {
               )
             ],
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginSmall,
           ),
           GetX<KitController>(
@@ -514,10 +514,10 @@ class _HomePageState extends State<HomePage> {
             style: theme.textTheme.titleMedium,
           ),
           Container(
-            margin: EdgeInsets.symmetric(
+            margin: const EdgeInsets.symmetric(
               vertical: Dimens.marginExtraSmall,
             ),
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: Dimens.marginSmall,
             ),
             decoration: BoxDecoration(
@@ -525,7 +525,7 @@ class _HomePageState extends State<HomePage> {
             ),
             child: Column(
               children: [
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginSmall,
                 ),
                 Row(
@@ -549,7 +549,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginSmall,
                 ),
                 GetX<KitController>(

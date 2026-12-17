@@ -89,22 +89,6 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
     );
   }
 
-  BorderRadius _getBorderRadius(int index) {
-    if (index == 0) {
-      return const BorderRadius.only(
-        topLeft: Radius.circular(30.0),
-        bottomLeft: Radius.circular(30.0),
-      );
-    } else if (index == widget.segments - 1) {
-      return const BorderRadius.only(
-        topRight: Radius.circular(30.0),
-        bottomRight: Radius.circular(30.0),
-      );
-    } else {
-      return BorderRadius.zero;
-    }
-  }
-
   Widget _buildCircularIndicator(BuildContext context) {
     return AnimatedBuilder(
       animation: _animation,
@@ -115,7 +99,7 @@ class _SegmentedProgressbarState extends State<SegmentedProgressbar> with Single
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: _getColor(Theme.of(context).colorScheme).withOpacity(0.60),
+              color: _getColor(Theme.of(context).colorScheme).withValues(alpha: 0.60),
               shape: BoxShape.circle,
             ),
             child: Center(

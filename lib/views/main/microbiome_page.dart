@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:genofax_flutter/model/phylum.dart';
 import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
@@ -44,17 +45,17 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
           SliverList(
             delegate: SliverChildListDelegate([
               Padding(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: Dimens.marginRegular,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginRegular,
                     ),
                     _overviewCard(),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginRegular,
                     ),
                     SizedBox(
@@ -70,7 +71,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                         ),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginRegular,
                     ),
                     _phylumListChart(),
@@ -80,7 +81,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                         style: theme.textTheme.bodyMedium,
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginRegular,
                     ),
                     CustomCard(
@@ -89,7 +90,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                         style: theme.textTheme.bodyMedium,
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginRegular,
                     ),
                     _phylumListWithGenera(),
@@ -98,7 +99,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                         Get.to(() => const ContactUsPage());
                       },
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginRegular,
                     ),
                   ],
@@ -121,7 +122,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
             "Overview of Your Gut Microbiome",
             style: textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginSmall,
           ),
           Text(
@@ -130,29 +131,6 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
           ),
         ],
       ),
-    );
-  }
-
-  _bacterialLevel(String level) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Container(
-          width: 15.0,
-          height: 15.0,
-          decoration: BoxDecoration(
-            color: getColorByLevel(level),
-            shape: BoxShape.circle,
-          ),
-        ),
-        SizedBox(
-          width: Dimens.marginExtraSmall,
-        ),
-        Text(
-          level,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-      ],
     );
   }
 
@@ -210,7 +188,7 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
                 ],
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             ListView.builder(
@@ -219,19 +197,21 @@ class _MicrobiomePageState extends State<MicrobiomePage> {
               physics: const NeverScrollableScrollPhysics(),
               itemCount: kitController.phylumList.length,
               itemBuilder: (context, index) {
+                final Phylum phylum = kitController.phylumList[index];
+                final List<Genera> genera = phylum.genera ?? <Genera>[];
+                // The diagram needs three children; a phylum reported with
+                // fewer used to throw a RangeError and blank the whole tab.
+                if (genera.length < 3) return const SizedBox.shrink();
                 return Container(
-                  margin: EdgeInsets.only(
+                  margin: const EdgeInsets.only(
                     bottom: Dimens.marginRegular,
                   ),
                   height: 195,
                   child: TreeDiagram(
-                    parentText: kitController.phylumList[index].name!,
-                    child1Text:
-                        kitController.phylumList[index].genera![0].name!,
-                    child2Text:
-                        kitController.phylumList[index].genera![1].name!,
-                    child3Text:
-                        kitController.phylumList[index].genera![2].name!,
+                    parentText: phylum.name ?? "",
+                    child1Text: genera[0].name ?? "",
+                    child2Text: genera[1].name ?? "",
+                    child3Text: genera[2].name ?? "",
                   ),
                 );
               },
@@ -306,7 +286,7 @@ class _RadialPhylumChart extends StatelessWidget {
 
     // With enough phyla the naive radius would go negative, so clamp the
     // innermost rings to a visible minimum instead of letting them invert.
-    final double minRadius = _ringWidth;
+    const double minRadius = _ringWidth;
     final double maxRings = data.isEmpty
         ? 0
         : ((_outerRadius - minRadius) / step).floorToDouble() + 1;
@@ -336,7 +316,7 @@ class _RadialPhylumChart extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: Dimens.marginRegular),
+        const SizedBox(height: Dimens.marginRegular),
         // The original chart drew a "<name> : <score>%" label per ring; a
         // legend keeps those readable when rings are thin.
         Wrap(
@@ -357,7 +337,7 @@ class _RadialPhylumChart extends StatelessWidget {
                       border: Border.all(color: trackBorderColor),
                     ),
                   ),
-                  SizedBox(width: Dimens.marginExtraSmall),
+                  const SizedBox(width: Dimens.marginExtraSmall),
                   Text("${d.x} : ${d.text}", style: labelStyle),
                 ],
               ),

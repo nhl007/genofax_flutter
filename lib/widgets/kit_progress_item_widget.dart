@@ -34,7 +34,7 @@ class KitProgressItemWidget extends StatelessWidget {
     }
 
     return CustomCard(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: Dimens.marginSmall,
         vertical: Dimens.marginMedium,
       ),
@@ -43,7 +43,7 @@ class KitProgressItemWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              SizedBox(
+              const SizedBox(
                 width: Dimens.marginSmall,
               ),
               Text(
@@ -59,7 +59,7 @@ class KitProgressItemWidget extends StatelessWidget {
                   color: theme.colorScheme.colorPrimary,
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 width: Dimens.marginSmall,
               ),
             ],
@@ -98,13 +98,13 @@ class KitProgressItemWidget extends StatelessWidget {
                   left: ((MediaQuery.of(context).size.width - (170 - paddingExtra)) * (progress / 60)),
                   top: 45,
                   child: Container(
-                    padding: EdgeInsets.symmetric(
+                    padding: const EdgeInsets.symmetric(
                       horizontal: Dimens.marginExtraSmall,
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.colorBackgroundButton,
-                      borderRadius: BorderRadius.all(
+                      borderRadius: const BorderRadius.all(
                         Radius.circular(
                           Dimens.cornerRadiusRegular,
                         ),

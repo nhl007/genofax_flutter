@@ -55,13 +55,13 @@ class _FaqListPageState extends State<FaqListPage> {
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               CustomCard(
@@ -119,7 +119,7 @@ class _FaqListPageState extends State<FaqListPage> {
             width: 100,
             color: Theme.of(context).colorScheme.colorBackgroundDisabled,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginSmall,
           ),
           Text(

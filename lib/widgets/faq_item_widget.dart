@@ -26,7 +26,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
           Dimens.cornerRadiusRegular,
         ),
       ),
-      margin: EdgeInsets.only(
+      margin: const EdgeInsets.only(
         top: Dimens.marginRegular,
       ),
       elevation: Dimens.cardElevationRegular,
@@ -39,16 +39,16 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
               });
             },
             child: Container(
-              padding: EdgeInsets.symmetric(
+              padding: const EdgeInsets.symmetric(
                 horizontal: Dimens.marginMedium,
                 vertical: Dimens.marginSmall,
               ),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(
+                  topLeft: const Radius.circular(
                     Dimens.cornerRadiusRegular,
                   ),
-                  topRight: Radius.circular(
+                  topRight: const Radius.circular(
                     Dimens.cornerRadiusRegular,
                   ),
                   bottomLeft: Radius.circular(
@@ -73,7 +73,7 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
                       },
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: Dimens.marginExtraSmall,
                   ),
                   Image.asset(
@@ -86,12 +86,12 @@ class _FaqItemWidgetState extends State<FaqItemWidget> {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: Dimens.marginMedium,
               vertical: Dimens.marginSmall,
             ),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
+              borderRadius: const BorderRadius.only(
                 bottomLeft: Radius.circular(
                   Dimens.cornerRadiusRegular,
                 ),

@@ -8,6 +8,7 @@ import 'package:genofax_flutter/views/profile/phone_verification_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:genofax_flutter/widgets/input_field_with_icon.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
 import '../../controller/auth_controller.dart';
 import '../../model/country.dart';
@@ -102,35 +103,35 @@ class _EditProfilePageState extends State<EditProfilePage> {
           _emailController.text = authController.userEmail;
           _phoneController.text = authController.userPhone;
           return SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: Dimens.marginRegular,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 _headingCard("Profile Information"),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 _profileUpdateSection(),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginLarge,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 _headingCard("Change Password"),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 _passwordChangeSection(),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginLarge,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginExtraLarge,
                 ),
               ],
@@ -153,7 +154,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
         _isLoading = true;
       });
       var phoneNumber = authController.userPhone.isEmpty ? "${_selectedCountry.dialCode}$phone" : authController.userPhone;
-      var response = await AuthRepository().updateUserProfile(name: name, phone: phoneNumber);
+      final http.Response response;
+      try {
+        response = await AuthRepository().updateUserProfile(name: name, phone: phoneNumber);
+      } catch (error) {
+        if (mounted) {
+          setState(() => _isLoading = false);
+          context.showError(error);
+        }
+        return;
+      }
       if (response.statusCode == 200) {
         setState(() {
           authController.fetchUserProfile();
@@ -177,7 +187,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
     setState(() {
       _isLoading = true;
     });
-    var response = await AuthRepository().requestOTP();
+    final http.Response response;
+    try {
+      response = await AuthRepository().requestOTP();
+    } catch (error) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        context.showError(error);
+      }
+      return;
+    }
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
@@ -227,7 +246,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         contentPadding: EdgeInsets.zero,
         insetPadding: EdgeInsets.zero,
         content: Container(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginMedium,
             vertical: Dimens.marginExtraSmall,
           ),
@@ -242,21 +261,21 @@ class _EditProfilePageState extends State<EditProfilePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginExtraSmall,
               ),
               Text(
                 "Delete Account",
                 style: theme.textTheme.titleMedium,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               Text(
                 "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
                 style: theme.textTheme.bodyMedium,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               InputField(
@@ -265,10 +284,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 isEnabled: true,
                 textEditingController: _passwordController,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               Row(
@@ -301,7 +320,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: Dimens.marginExtraSmall,
                   ),
                   MaterialButton(
@@ -353,7 +372,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           contentPadding: EdgeInsets.zero,
           insetPadding: EdgeInsets.zero,
           content: Container(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: Dimens.marginMedium,
               vertical: Dimens.marginMedium,
             ),
@@ -373,7 +392,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     "Select a Country",
                     style: theme.textTheme.titleMedium,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                   ListView(
@@ -387,11 +406,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         ),
                         title: Row(
                           children: [
-                            Text(
-                              "${country.name} (${country.countryCode})",
-                              style: theme.textTheme.bodyMedium,
+                            Expanded(
+                              child: Text(
+                                "${country.name} (${country.countryCode})",
+                                style: theme.textTheme.bodyMedium,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                            const Spacer(),
+                            const SizedBox(width: Dimens.marginExtraSmall),
                             Text(
                               country.dialCode,
                               style: theme.textTheme.bodyMedium,
@@ -425,7 +447,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
       setState(() {
         _isLoading = true;
       });
-      var response = await AuthRepository().deleteUserAccount(password: password);
+      final http.Response response;
+      try {
+        response = await AuthRepository().deleteUserAccount(password: password);
+      } catch (error) {
+        if (mounted) {
+          setState(() => _isLoading = false);
+          context.showError(error);
+        }
+        return;
+      }
       if (response.statusCode == 200) {
         context.showSnackBar(
           title: "Success",
@@ -462,7 +493,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           hint: "Enter your name",
           textEditingController: _nameController,
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginRegular,
         ),
         InputFieldWithIcon(
@@ -479,7 +510,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         color: theme.colorScheme.colorSuccess,
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: Dimens.marginExtraSmall,
                     ),
                     Icon(
@@ -491,7 +522,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 )
               : null,
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginRegular,
         ),
         Visibility(
@@ -510,7 +541,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           color: theme.colorScheme.colorSuccess,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: Dimens.marginExtraSmall,
                       ),
                       Icon(
@@ -545,7 +576,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         ),
         Visibility(
           visible: authController.userPhone.isEmpty,
-          child: SizedBox(
+          child: const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
         ),
@@ -577,7 +608,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 width: Dimens.marginSmall,
               ),
               Expanded(
@@ -591,7 +622,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginRegular,
         ),
         MaterialButton(
@@ -640,7 +671,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           hint: "Current Password",
           isPassword: true,
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginRegular,
         ),
         InputField(
@@ -649,7 +680,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           hint: "New Password",
           isPassword: true,
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginRegular,
         ),
         InputField(
@@ -658,7 +689,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           hint: "Password Confirmation",
           isPassword: true,
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginRegular,
         ),
         MaterialButton(
@@ -690,10 +721,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ),
                 ),
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginLarge,
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginRegular,
         ),
       ],
@@ -720,11 +751,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
       setState(() {
         _isPasswordUpdating = true;
       });
-      var response = await AuthRepository().updatePassword(
-        currentPassword: currentPassword,
-        newPassword: newPassword,
-        passwordConfirmation: confirmPassword,
-      );
+      final http.Response response;
+      try {
+        response = await AuthRepository().updatePassword(
+          currentPassword: currentPassword,
+          newPassword: newPassword,
+          passwordConfirmation: confirmPassword,
+        );
+      } catch (error) {
+        if (mounted) {
+          setState(() => _isPasswordUpdating = false);
+          context.showError(error);
+        }
+        return;
+      }
       if (response.statusCode == 200) {
         context.showSnackBar(
           title: "Success",

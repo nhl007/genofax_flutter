@@ -47,29 +47,29 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(
           children: [
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _headingCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _abundantBacterialCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _bacterialLegends(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _bacteriaList(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
           ],
@@ -88,7 +88,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
             "Your Gut Bacterial Community",
             style: textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Text(
@@ -110,7 +110,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
               "YOUR TOP 5 MOST ABUNDANT BACTERIAL PHYLA",
               style: theme.textTheme.titleMedium,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginSmall,
             ),
             CustomCard(
@@ -124,7 +124,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
                 },
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginMedium,
             ),
             CustomCard(
@@ -152,14 +152,14 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
           color: colorScheme.colorHighlight,
           label: "Percentile",
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginSmall,
         ),
         _legendItem(
           color: colorScheme.colorSecondary,
           label: "Population mean",
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginSmall,
         ),
         _legendItem(
@@ -188,7 +188,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
             ),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: Dimens.marginExtraSmall,
         ),
         Text(
@@ -204,7 +204,7 @@ class _BacterialFunctionPageState extends State<BacterialFunctionPage> {
       builder: (controller) {
         return kitController.bacteriaFunctionList.isNotEmpty
             ? ListView.builder(
-                padding: EdgeInsets.only(
+                padding: const EdgeInsets.only(
                   bottom: Dimens.marginExtraLarge,
                 ),
                 shrinkWrap: true,

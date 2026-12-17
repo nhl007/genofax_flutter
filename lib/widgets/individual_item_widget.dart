@@ -20,7 +20,7 @@ class IndividualItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      margin: EdgeInsets.only(
+      margin: const EdgeInsets.only(
         bottom: Dimens.marginMedium,
       ),
       child: CustomCard(
@@ -48,7 +48,7 @@ class IndividualItemWidget extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraSmall,
             ),
             Text(

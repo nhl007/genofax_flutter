@@ -3,6 +3,7 @@ import 'package:genofax_flutter/controller/questionnaire_controller.dart';
 import 'package:genofax_flutter/model/kit_info.dart';
 import 'package:genofax_flutter/repository/kit_repository.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/views/questions/questionnaire_page.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
@@ -36,8 +37,27 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
   @override
   void initState() {
     super.initState();
+    _applyPreselectedKit();
     _loadKitList();
-    //selectedKit = widget.kitInfo;
+  }
+
+  void _applyPreselectedKit() {
+    final KitInfo? preselected = widget.kitInfo;
+    if (preselected == null) return;
+    selectedKit = preselected;
+    selectedKitId = preselected.id;
+    selectedKitCode = preselected.code;
+    isQuestionnaireCompleted = preselected.isQuestionnaireCompleted;
+    completingMessage = preselected.completingMessage ?? "";
+    dropDownHint = _hintFor(preselected);
+    questionnaireController.fetchQuestionModuleList(kitId: selectedKitId);
+  }
+
+  String _hintFor(KitInfo kit) {
+    final DateTime? registeredAt = kit.userRegisteredAt;
+    final String registered =
+        registeredAt == null ? "" : " (${DateFormat("MMM/y").format(registeredAt)})";
+    return "${kit.individual.name}$registered";
   }
 
   @override
@@ -62,7 +82,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
         ),
       ),
       body: Container(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: CustomScrollView(
@@ -76,7 +96,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       CustomCard(
@@ -87,7 +107,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               "My Sampling Kits",
                               style: theme.textTheme.titleMedium,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginSmall,
                             ),
                             Text(
@@ -97,11 +117,11 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _kitSelectionDropdown(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       CustomCard(
@@ -112,7 +132,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                               "Digestive Wellness Questionnaire",
                               style: theme.textTheme.titleMedium,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginSmall,
                             ),
                             Text(
@@ -132,7 +152,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                     ],
@@ -201,19 +221,19 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                   horizontal: Dimens.marginRegular),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  SizedBox(
+                                  const SizedBox(
                                     height: Dimens.marginMedium,
                                   ),
                                   Text(
                                     "Followup Module",
                                     style: theme.textTheme.titleMedium,
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: Dimens.marginExtraSmall,
                                   ),
                                   Container(
@@ -221,7 +241,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                     height: 1.5,
                                     color: theme.colorScheme.colorTertiary,
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: Dimens.marginMedium,
                                   ),
                                 ],
@@ -258,7 +278,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
                                 );
                               },
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: Dimens.marginExtraLarge,
                             ),
                           ],
@@ -278,7 +298,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.colorBackgroundButton,
-        borderRadius: BorderRadius.all(
+        borderRadius: const BorderRadius.all(
           Radius.circular(
             Dimens.cornerRadiusRegular,
           ),
@@ -289,7 +309,7 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
         ),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginMedium,
         ),
         child: DropdownButton(
@@ -342,8 +362,15 @@ class _QuestionModulePageState extends State<QuestionModulePage> {
     );
   }
 
-  void _loadKitList() async {
-    var kitListResponse = await KitRepository().getKitList();
+  Future<void> _loadKitList() async {
+    final KitListResponse kitListResponse;
+    try {
+      kitListResponse = await KitRepository().getKitList();
+    } catch (error) {
+      if (mounted) context.showError(error, title: "Could not load your kits");
+      return;
+    }
+    if (!mounted) return;
     setState(() {
       kitList = kitListResponse.data;
       if (dropDownHint.isEmpty && kitList.isNotEmpty) {

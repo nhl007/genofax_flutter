@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:genofax_flutter/model/question_item.dart';
 
 QuestionModuleResponse questionModuleResponseFromJson(String str) => QuestionModuleResponse.fromJson(json.decode(str));
 

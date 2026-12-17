@@ -49,20 +49,20 @@ class _ProgressPageState extends State<ProgressPage> {
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             Text(
               "Welcome!",
               style: theme.textTheme.headlineLarge,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginSmall,
             ),
             GetX<AuthController>(
@@ -85,7 +85,7 @@ class _ProgressPageState extends State<ProgressPage> {
                 );
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             GetX<KitController>(
@@ -101,19 +101,19 @@ class _ProgressPageState extends State<ProgressPage> {
                   return Column(
                     children: [
                       _buildKitSelectionDropdown(),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _buildKitStatusCard(
                         selectedKit ?? kitController.kitList.last,
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       KitProgressItemWidget(
                         kitInfo: selectedKit ?? kitController.kitList.last,
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.marginRegular,
                       ),
                       _buildQuestionnaireCard(),
@@ -122,11 +122,11 @@ class _ProgressPageState extends State<ProgressPage> {
                 }
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _buildAddKitCard(),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginMedium,
             ),
             ContactUsCard(
@@ -134,7 +134,7 @@ class _ProgressPageState extends State<ProgressPage> {
                 Get.to(() => const ContactUsPage());
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginMedium,
             ),
           ],
@@ -148,7 +148,7 @@ class _ProgressPageState extends State<ProgressPage> {
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.colorBackgroundButton,
-        borderRadius: BorderRadius.all(
+        borderRadius: const BorderRadius.all(
           Radius.circular(
             Dimens.cornerRadiusRegular,
           ),
@@ -159,7 +159,7 @@ class _ProgressPageState extends State<ProgressPage> {
         ),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginMedium,
         ),
         child: DropdownButton(
@@ -227,7 +227,7 @@ class _ProgressPageState extends State<ProgressPage> {
               color: theme.colorScheme.colorPrimary,
             ),
           ),
-          SizedBox(
+          const SizedBox(
             width: Dimens.marginSmall,
           ),
           GestureDetector(
@@ -256,7 +256,7 @@ class _ProgressPageState extends State<ProgressPage> {
             "Complete the Questionnaire",
             style: theme.textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Text(
@@ -264,7 +264,7 @@ class _ProgressPageState extends State<ProgressPage> {
             style: theme.textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           MaterialButton(
@@ -305,7 +305,7 @@ class _ProgressPageState extends State<ProgressPage> {
             "Add Another Kit",
             style: theme.textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Text(
@@ -313,7 +313,7 @@ class _ProgressPageState extends State<ProgressPage> {
             style: theme.textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           MaterialButton(
@@ -322,7 +322,7 @@ class _ProgressPageState extends State<ProgressPage> {
             focusElevation: 0,
             highlightElevation: 0,
             onPressed: () {
-              Get.to(() => AddKitPage());
+              Get.to(() => const AddKitPage());
             },
             color: theme.colorScheme.colorPrimary,
             shape: RoundedRectangleBorder(

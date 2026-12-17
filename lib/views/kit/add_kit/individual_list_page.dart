@@ -7,6 +7,7 @@ import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/individual_item_widget.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
 import '../../../controller/kit_controller.dart';
 import '../../../theme/text_theme.dart';
@@ -49,7 +50,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
       ),
       body: Container(
         height: double.infinity,
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
@@ -57,14 +58,14 @@ class _IndividualListPageState extends State<IndividualListPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               Text(
                 "Family Members",
                 style: theme.textTheme.headlineLarge,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               SizedBox(
@@ -94,7 +95,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   ),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               Container(
@@ -137,7 +138,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   Get.to(() => const ContactUsPage());
                 },
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
             ],
@@ -161,7 +162,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             width: MediaQuery.of(context).size.width * 0.9,
-            padding: EdgeInsets.all(
+            padding: const EdgeInsets.all(
               Dimens.marginMedium,
             ),
             decoration: BoxDecoration(
@@ -200,7 +201,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 InputField(
@@ -211,7 +212,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                   isEnabled: true,
                   borderColor: theme.colorScheme.colorHighlight,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 Container(
@@ -222,14 +223,14 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     style: theme.textTheme.titleSmall,
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginExtraSmall,
                 ),
                 Container(
                   width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
                     color: theme.colorScheme.colorBackgroundSecondary,
-                    borderRadius: BorderRadius.all(
+                    borderRadius: const BorderRadius.all(
                       Radius.circular(
                         Dimens.cornerRadiusRegular,
                       ),
@@ -240,7 +241,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     ),
                   ),
                   child: Padding(
-                    padding: EdgeInsets.symmetric(
+                    padding: const EdgeInsets.symmetric(
                       horizontal: Dimens.marginSmall,
                       vertical: 0,
                     ),
@@ -284,7 +285,7 @@ class _IndividualListPageState extends State<IndividualListPage> {
                     ),
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginExtraLarge,
                 ),
                 MaterialButton(
@@ -331,7 +332,16 @@ class _IndividualListPageState extends State<IndividualListPage> {
   }
 
   void addFamilyMember({required String name, required String relation}) async {
-    var response = await KitRepository().storeIndividual(name: name, relation: relation);
+    final http.Response response;
+    try {
+      response = await KitRepository().storeIndividual(name: name, relation: relation);
+    } catch (error) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        context.showError(error);
+      }
+      return;
+    }
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;
@@ -347,7 +357,16 @@ class _IndividualListPageState extends State<IndividualListPage> {
   }
 
   void updateFamilyMember({required int id, required String name, required String relation}) async {
-    var response = await KitRepository().updateIndividual(id: id, name: name, relation: relation);
+    final http.Response response;
+    try {
+      response = await KitRepository().updateIndividual(id: id, name: name, relation: relation);
+    } catch (error) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        context.showError(error);
+      }
+      return;
+    }
     if (response.statusCode == 200) {
       setState(() {
         _isLoading = false;

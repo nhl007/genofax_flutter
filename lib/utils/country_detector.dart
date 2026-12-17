@@ -1,26 +1,35 @@
-import 'package:flutter_native_timezone/flutter_native_timezone.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 
+/// Derives the user's market from the device timezone, which lets the app pick
+/// the right storefront without requesting location permission.
 class CountryDetector {
-  void detectCountry() async {
-    var timeZone = await FlutterNativeTimezone.getLocalTimezone();
-    var country = timeZone.split("/")[0];
-    var city = timeZone.split("/")[1];
-    Variables.isUserFromUSA = country.toString().toLowerCase() != "australia" &&
-        !country.toString().toLowerCase().contains("australia") &&
-        city.toString().toLowerCase() != "dhaka" &&
-        !city.toString().toLowerCase().contains("dhaka");
-    Variables.isUserFromAU = country.toString().toLowerCase() == "australia" ||
-        country.toString().toLowerCase().contains("australia");
-    Variables.isUserFromBD = city.toString().toLowerCase() == "dhaka" ||
-        city.toString().toLowerCase().contains("dhaka");
+  Future<void> detectCountry() async {
+    String region = '';
+    String city = '';
+
+    try {
+      final TimezoneInfo timezone = await FlutterTimezone.getLocalTimezone();
+      final List<String> parts = timezone.identifier.split('/');
+      region = parts.first.toLowerCase();
+      // Identifiers such as "UTC" have no city segment.
+      city = parts.length > 1 ? parts[1].toLowerCase() : '';
+    } catch (error, stackTrace) {
+      debugPrint('Timezone lookup failed: $error\n$stackTrace');
+    }
+
+    Variables.isUserFromAU = region.contains('australia');
+    Variables.isUserFromBD = city.contains('dhaka');
+    Variables.isUserFromUSA =
+        !Variables.isUserFromAU && !Variables.isUserFromBD;
 
     if (Variables.isUserFromAU) {
-      Variables.userLocale = "au";
+      Variables.userLocale = 'au';
     } else if (Variables.isUserFromBD) {
-      Variables.userLocale = "bd";
+      Variables.userLocale = 'bd';
     } else {
-      Variables.userLocale = "us";
+      Variables.userLocale = 'us';
     }
   }
 }

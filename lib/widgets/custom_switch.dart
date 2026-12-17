@@ -39,7 +39,7 @@ class CustomSwitch extends StatelessWidget {
                   color: value ? theme.colorScheme.colorHighlight : theme.colorScheme.colorTextDisabled,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withValues(alpha: 0.2),
                       spreadRadius: 1,
                       blurRadius: 5,
                       offset: const Offset(0, 2),

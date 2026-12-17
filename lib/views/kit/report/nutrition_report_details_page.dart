@@ -55,19 +55,19 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: Container(
-          margin: EdgeInsets.symmetric(
+          margin: const EdgeInsets.symmetric(
             horizontal: Dimens.marginRegular,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               _headingSection(),
               _reportDetailsSection(),
               _foodSection(),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               ContactUsCard(
@@ -75,7 +75,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                   Get.to(() => const ContactUsPage());
                 },
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginExtraLarge,
               ),
             ],
@@ -95,7 +95,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
             "Food Associated Bacteria",
             style: theme.textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Html(
@@ -125,7 +125,7 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
   Widget _reportDetails(Score score) {
     final theme = Theme.of(context);
     return Container(
-      margin: EdgeInsets.only(
+      margin: const EdgeInsets.only(
         top: Dimens.marginRegular,
       ),
       child: CustomCard(
@@ -140,13 +140,13 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
                 ),
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginSmall,
             ),
             GradientProgressbar(
               progress: score.position,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginSmall,
             ),
             Html(
@@ -173,14 +173,14 @@ class _NutritionReportDetailsPageState extends State<NutritionReportDetailsPage>
             "Food to focus on",
             style: textTheme.titleSmall,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginSmall,
           ),
           Text(
             "List of beneficial 1ouds based an the results of your Genofax® test. Adding them to your die can reduce your disease risks, strengthen your immune system and immure well-being",
             style: textTheme.bodyMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginSmall,
           ),
           SizedBox(

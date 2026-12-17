@@ -3,7 +3,6 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/widgets/nutrition_report_progress.dart';
-import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../model/report_item.dart';
 import '../theme/dimens.dart';
@@ -30,7 +29,7 @@ class NutritionReportItemWidget extends StatelessWidget {
             reportItem.name,
             style: theme.textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Html(
@@ -41,31 +40,31 @@ class NutritionReportItemWidget extends StatelessWidget {
               ),
             },
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           NutritionReportProgress(
-            score: reportItem.scores[0],
+            score: reportItem.scores.isNotEmpty ? reportItem.scores[0] : null,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           NutritionReportProgress(
-            score: reportItem.scores[1],
+            score: reportItem.scores.length > 1 ? reportItem.scores[1] : null,
           ),
           Visibility(
             visible: reportItem.scores.length == 3,
-            child: SizedBox(
+            child: const SizedBox(
               height: Dimens.marginMedium,
             ),
           ),
           Visibility(
             visible: reportItem.scores.length == 3,
             child: NutritionReportProgress(
-              score: reportItem.scores.length == 3 ? reportItem.scores[2] : null,
+              score: reportItem.scores.length > 2 ? reportItem.scores[2] : null,
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginRegular,
           ),
         ],

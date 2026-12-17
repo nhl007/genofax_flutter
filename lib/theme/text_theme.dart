@@ -4,175 +4,132 @@ import 'package:genofax_flutter/theme/dimens.dart';
 import 'dark_colors.dart';
 import 'light_colors.dart';
 
-TextTheme get lightTextTheme {
+/// Leading is tightened as type grows: large text at body leading reads loose
+/// and wastes vertical space on small Android screens.
+const double _leadingHeading = 1.25;
+const double _leadingTitle = 1.35;
+const double _leadingBody = 1.5;
+
+TextTheme _textTheme({
+  required Color subtitle,
+  required Color primary,
+  required Color title,
+  required Color body,
+}) {
   return TextTheme(
     displayMedium: TextStyle(
       fontSize: Dimens.textSizeRegular,
       fontWeight: FontWeight.w700,
-      color: LightColors.colorTextSubtitle,
-      height: 1.5,
+      color: subtitle,
+      height: _leadingTitle,
     ),
     displaySmall: TextStyle(
       fontSize: Dimens.textSizeSmall,
       fontWeight: FontWeight.w700,
-      color: LightColors.colorTextSubtitle,
-      height: 1.5,
+      color: subtitle,
+      height: _leadingTitle,
     ),
     headlineLarge: TextStyle(
       fontSize: Dimens.textSizeSubHeading,
       fontWeight: FontWeight.w700,
-      color: LightColors.colorPrimary,
-      height: 1.5,
+      color: primary,
+      height: _leadingHeading,
+      letterSpacing: -0.2,
     ),
     headlineSmall: TextStyle(
       fontSize: Dimens.textSizeSmall,
       fontWeight: FontWeight.w700,
-      color: LightColors.colorPrimary,
-      height: 1.5,
+      color: primary,
+      height: _leadingTitle,
     ),
     titleMedium: TextStyle(
       fontSize: Dimens.textSizeRegular,
       fontWeight: FontWeight.w700,
-      color: LightColors.colorTextTitle,
-      height: 1.5,
+      color: title,
+      height: _leadingTitle,
     ),
     titleSmall: TextStyle(
       fontSize: Dimens.textSizeSmall,
       fontWeight: FontWeight.w700,
-      color: LightColors.colorTextTitle,
-      height: 1.5,
+      color: title,
+      height: _leadingTitle,
     ),
     bodyLarge: TextStyle(
       fontSize: Dimens.textSizeRegular,
       fontWeight: FontWeight.w400,
-      color: LightColors.colorTextBody,
-      height: 1.5,
+      color: body,
+      height: _leadingBody,
     ),
     bodyMedium: TextStyle(
       fontSize: Dimens.textSizeSmall,
       fontWeight: FontWeight.w400,
-      color: LightColors.colorTextBody,
-      height: 1.5,
+      color: body,
+      height: _leadingBody,
     ),
     bodySmall: TextStyle(
       fontSize: Dimens.textSizeExtraSmall,
       fontWeight: FontWeight.w400,
-      color: LightColors.colorTextBody,
-      height: 1.5,
+      color: body,
+      height: _leadingBody,
     ),
   );
 }
 
-TextTheme get darkTextTheme {
-  return TextTheme(
-    displayMedium: TextStyle(
-      fontSize: Dimens.textSizeRegular,
-      fontWeight: FontWeight.w700,
-      color: DarkColors.colorTextSubtitle,
-      height: 1.5,
-    ),
-    displaySmall: TextStyle(
-      fontSize: Dimens.textSizeSmall,
-      fontWeight: FontWeight.w700,
-      color: DarkColors.colorTextSubtitle,
-      height: 1.5,
-    ),
-    headlineLarge: TextStyle(
-      fontSize: Dimens.textSizeSubHeading,
-      fontWeight: FontWeight.w700,
-      color: DarkColors.colorPrimary,
-      height: 1.5,
-    ),
-    headlineSmall: TextStyle(
-      fontSize: Dimens.textSizeSmall,
-      fontWeight: FontWeight.w700,
-      color: DarkColors.colorPrimary,
-      height: 1.5,
-    ),
-    titleMedium: TextStyle(
-      fontSize: Dimens.textSizeRegular,
-      fontWeight: FontWeight.w700,
-      color: DarkColors.colorTextTitle,
-      height: 1.5,
-    ),
-    titleSmall: TextStyle(
-      fontSize: Dimens.textSizeSmall,
-      fontWeight: FontWeight.w700,
-      color: DarkColors.colorTextTitle,
-      height: 1.5,
-    ),
-    bodyLarge: TextStyle(
-      fontSize: Dimens.textSizeRegular,
-      fontWeight: FontWeight.w400,
-      color: DarkColors.colorTextBody,
-      height: 1.5,
-    ),
-    bodyMedium: TextStyle(
-      fontSize: Dimens.textSizeSmall,
-      fontWeight: FontWeight.w400,
-      color: DarkColors.colorTextBody,
-      height: 1.5,
-    ),
-    bodySmall: TextStyle(
-      fontSize: Dimens.textSizeExtraSmall,
-      fontWeight: FontWeight.w400,
-      color: DarkColors.colorTextBody,
-      height: 1.5,
-    ),
-  );
-}
+TextTheme get lightTextTheme => _textTheme(
+      subtitle: LightColors.colorTextSubtitle,
+      primary: LightColors.colorPrimary,
+      title: LightColors.colorTextTitle,
+      body: LightColors.colorTextBody,
+    );
 
+TextTheme get darkTextTheme => _textTheme(
+      subtitle: DarkColors.colorTextSubtitle,
+      primary: DarkColors.colorPrimary,
+      title: DarkColors.colorTextTitle,
+      body: DarkColors.colorTextBody,
+    );
+
+/// Styles for content that always sits on a dark branded surface, in either
+/// theme, so they do not follow the active brightness.
 class CommonTextStyle {
-  static TextStyle get titleMedium {
-    return TextStyle(
-      fontSize: Dimens.textSizeRegular,
-      fontWeight: FontWeight.w700,
-      color: DarkColors.colorTextBody,
-      height: 1.5,
-    );
-  }
+  static TextStyle get titleMedium => TextStyle(
+        fontSize: Dimens.textSizeRegular,
+        fontWeight: FontWeight.w700,
+        color: DarkColors.colorTextBody,
+        height: _leadingTitle,
+      );
 
-  static TextStyle get titleSmall {
-    return TextStyle(
-      fontSize: Dimens.textSizeSmall,
-      fontWeight: FontWeight.w700,
-      color: DarkColors.colorTextBody,
-      height: 1.5,
-    );
-  }
+  static TextStyle get titleSmall => TextStyle(
+        fontSize: Dimens.textSizeSmall,
+        fontWeight: FontWeight.w700,
+        color: DarkColors.colorTextBody,
+        height: _leadingTitle,
+      );
 
-  static TextStyle get bodyMedium {
-    return TextStyle(
-      fontSize: Dimens.textSizeSmall,
-      fontWeight: FontWeight.w400,
-      color: DarkColors.colorTextBody,
-      height: 1.5,
-    );
-  }
+  static TextStyle get bodyMedium => TextStyle(
+        fontSize: Dimens.textSizeSmall,
+        fontWeight: FontWeight.w400,
+        color: DarkColors.colorTextBody,
+        height: _leadingBody,
+      );
 
-  static TextStyle get bodySmall {
-    return TextStyle(
-      fontSize: Dimens.textSizeExtraSmall,
-      fontWeight: FontWeight.w400,
-      color: DarkColors.colorTextBody,
-      height: 1.5,
-    );
-  }
+  static TextStyle get bodySmall => TextStyle(
+        fontSize: Dimens.textSizeExtraSmall,
+        fontWeight: FontWeight.w400,
+        color: DarkColors.colorTextBody,
+        height: _leadingBody,
+      );
 
-  static Style get htmlBodyMedium {
-    return Style(
-      margin: Margins(
-        bottom: Margin.zero(),
-        left: Margin.zero(),
-        top: Margin.zero(),
-        right: Margin.zero(),
-      ),
-      padding: HtmlPaddings.zero,
-      fontSize: FontSize(
-        Dimens.textSizeSmall,
-      ),
-      color: DarkColors.colorTextBody,
-      lineHeight: const LineHeight(1.5),
-    );
-  }
+  static Style get htmlBodyMedium => Style(
+        margin: Margins(
+          bottom: Margin.zero(),
+          left: Margin.zero(),
+          top: Margin.zero(),
+          right: Margin.zero(),
+        ),
+        padding: HtmlPaddings.zero,
+        fontSize: FontSize(Dimens.textSizeSmall),
+        color: DarkColors.colorTextBody,
+        lineHeight: const LineHeight(_leadingBody),
+      );
 }

@@ -12,7 +12,7 @@ class DashboardGaugeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(
+      margin: const EdgeInsets.only(
         right: Dimens.marginRegular,
       ),
       width: 250,
@@ -23,7 +23,7 @@ class DashboardGaugeCard extends StatelessWidget {
               reportItem.name!,
               style: Theme.of(context).textTheme.titleSmall,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginMedium,
             ),
             GaugeChartWithImages(

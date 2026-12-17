@@ -12,8 +12,9 @@ class BiometricFailurePage extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       backgroundColor: theme.canvasColor,
-      body: Container(
-        margin: EdgeInsets.all(
+      body: SafeArea(
+        child: Container(
+        margin: const EdgeInsets.all(
           Dimens.marginRegular,
         ),
         child: Center(
@@ -27,10 +28,10 @@ class BiometricFailurePage extends StatelessWidget {
                 width: 50,
                 color: theme.colorScheme.colorPrimary,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               Text(
@@ -56,11 +57,12 @@ class BiometricFailurePage extends StatelessWidget {
                   style: theme.textTheme.bodyMedium,
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginExtraLarge,
               ),
             ],
           ),
+        ),
         ),
       ),
     );

@@ -3,12 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
+import 'package:genofax_flutter/utils/error_reporter.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/constants.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/auth/login_page.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 import '../../model/country.dart';
 import '../../theme/dimens.dart';
 import '../../widgets/input_field.dart';
@@ -88,25 +90,26 @@ class _RegistrationPageState extends State<RegistrationPage> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
-        child: Column(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisSize: MainAxisSize.max,
           children: [
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginExtraLarge,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             Container(
-              padding: EdgeInsets.symmetric(
+              padding: const EdgeInsets.symmetric(
                 horizontal: Dimens.marginLarge,
               ),
               child: Column(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   Image.asset(
@@ -114,7 +117,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     width: 250,
                     color: theme.colorScheme.colorTextBody,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   Row(
@@ -126,7 +129,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           textEditingController: _firstNameController,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: Dimens.marginSmall,
                       ),
                       Flexible(
@@ -138,7 +141,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginMedium,
                   ),
                   InputField(
@@ -146,7 +149,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     hint: "Email",
                     textEditingController: _emailController,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginMedium,
                   ),
                   SizedBox(
@@ -156,7 +159,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       style: theme.textTheme.titleSmall,
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                   Row(
@@ -187,7 +190,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: Dimens.marginSmall,
                       ),
                       Expanded(
@@ -199,7 +202,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginMedium,
                   ),
                   InputField(
@@ -209,7 +212,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     textEditingController: _passwordController,
                     onTextChanged: onPasswordChanged,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraSmall,
                   ),
                   PasswordRequirements(
@@ -220,7 +223,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     hasPasswordOneNumber: _hasPasswordOneNumber,
                     hasPasswordOnSpacialChar: _hasPasswordOnSpacialChar,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                   InputField(
@@ -229,14 +232,14 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     isPassword: true,
                     textEditingController: _confirmPasswordController,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                 ],
               ),
             ),
             Container(
-              margin: EdgeInsets.symmetric(
+              margin: const EdgeInsets.symmetric(
                 horizontal: Dimens.marginMedium,
               ),
               child: Column(
@@ -296,11 +299,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 ],
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginMedium,
             ),
             Container(
-              margin: EdgeInsets.symmetric(
+              margin: const EdgeInsets.symmetric(
                 horizontal: Dimens.marginLarge,
               ),
               child: Column(
@@ -333,7 +336,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                             style: theme.textTheme.titleSmall,
                           ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   Row(
@@ -345,13 +348,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         "Already have an account?",
                         style: theme.textTheme.bodyMedium,
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: Dimens.marginExtraSmall,
                       ),
                       GestureDetector(
                         onTap: () {
                           Navigator.pop(context);
-                          Get.to(() => LoginPage());
+                          Get.to(() => const LoginPage());
                         },
                         child: Text(
                           "Log in",
@@ -360,16 +363,17 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginLarge,
                   ),
                 ],
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
           ],
+          ),
         ),
       ),
     );
@@ -391,13 +395,22 @@ class _RegistrationPageState extends State<RegistrationPage> {
       _isLoading = true;
     });
 
-    var response = await AuthRepository().registerUser(
-      name: "$firstname $lastname",
-      email: email,
-      password: password,
-      passwordConfirmation: confirmPassword,
-      phone: "${_selectedCountry.dialCode}$phone",
-    );
+    final http.Response response;
+    try {
+      response = await AuthRepository().registerUser(
+        name: "$firstname $lastname",
+        email: email,
+        password: password,
+        passwordConfirmation: confirmPassword,
+        phone: "${_selectedCountry.dialCode}$phone",
+      );
+    } catch (error) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        context.showError(error);
+      }
+      return;
+    }
 
     setState(() {
       _isLoading = false;
@@ -496,7 +509,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
               content: Container(
                 width: MediaQuery.of(context).size.width * 0.9,
                 height: MediaQuery.of(context).size.height * 0.7,
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: Dimens.marginMedium,
                   vertical: Dimens.marginExtraSmall,
                 ),
@@ -554,7 +567,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                                 ),
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: Dimens.marginExtraSmall,
                         ),
                         MaterialButton(
@@ -596,9 +609,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
           },
         );
       }
-    } catch (e) {
-      // Handle the error (e.g., show an error message)
-      print('Error: $e');
+    } catch (error, stackTrace) {
+      await reportError(error, stackTrace, reason: 'policy dialog');
     }
   }
 
@@ -610,7 +622,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
           contentPadding: EdgeInsets.zero,
           insetPadding: EdgeInsets.zero,
           content: Container(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: Dimens.marginMedium,
               vertical: Dimens.marginMedium,
             ),
@@ -630,7 +642,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     "Select a Country",
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                   ListView(
@@ -644,11 +656,14 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         ),
                         title: Row(
                           children: [
-                            Text(
-                              "${country.name} (${country.countryCode})",
-                              style: Theme.of(context).textTheme.bodyMedium,
+                            Expanded(
+                              child: Text(
+                                "${country.name} (${country.countryCode})",
+                                style: Theme.of(context).textTheme.bodyMedium,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                            const Spacer(),
+                            const SizedBox(width: Dimens.marginExtraSmall),
                             Text(
                               country.dialCode,
                               style: Theme.of(context).textTheme.bodyMedium,
@@ -686,7 +701,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
           ),
           backgroundColor: Theme.of(context).colorScheme.colorBackgroundSuccess,
           child: Padding(
-            padding: EdgeInsets.all(
+            padding: const EdgeInsets.all(
               Dimens.marginRegular,
             ),
             child: Column(
@@ -697,13 +712,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   color: Theme.of(context).colorScheme.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: Dimens.marginRegular),
+                const SizedBox(height: Dimens.marginRegular),
                 Text(
                   'Account registered successfully. An email has been sent to verify your account. Please follow up the email to continue.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                SizedBox(height: Dimens.marginLarge),
+                const SizedBox(height: Dimens.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();

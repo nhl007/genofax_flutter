@@ -98,7 +98,7 @@ class _GradientProgressbarState extends State<GradientProgressbar> with SingleTi
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: theme.colorScheme.colorFocus.withOpacity(0.60),
+              color: theme.colorScheme.colorFocus.withValues(alpha: 0.60),
               shape: BoxShape.circle,
             ),
             child: Center(

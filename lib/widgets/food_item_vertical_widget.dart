@@ -21,10 +21,10 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      margin: EdgeInsets.only(
+      margin: const EdgeInsets.only(
         bottom: Dimens.marginExtraSmall,
       ),
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: Dimens.marginExtraSmall,
         vertical: Dimens.marginSmall,
       ),
@@ -61,7 +61,7 @@ class _FoodItemVerticalWidgetState extends State<FoodItemVerticalWidget> {
                   errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 width: Dimens.marginSmall,
               ),
               Expanded(

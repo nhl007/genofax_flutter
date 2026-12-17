@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:genofax_flutter/theme/dimens.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 
 class ProgressbarWithText extends StatelessWidget {
@@ -24,7 +23,7 @@ class ProgressbarWithText extends StatelessWidget {
                 borderRadius: BorderRadius.circular(30),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withValues(alpha: 0.1),
                     spreadRadius: 3,
                     blurRadius: 30,
                     offset: const Offset(0, 3),

@@ -38,7 +38,7 @@ class _AppearancePageState extends State<AppearancePage> {
         ),
       ),
       body: Container(
-        margin: EdgeInsets.all(
+        margin: const EdgeInsets.all(
           Dimens.marginRegular,
         ),
         child: Column(
@@ -52,7 +52,7 @@ class _AppearancePageState extends State<AppearancePage> {
                       "Theme",
                       style: theme.textTheme.titleMedium,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginMedium,
                     ),
                     Row(
@@ -105,7 +105,7 @@ class _AppearancePageState extends State<AppearancePage> {
         child: Column(
           children: [
             Container(
-              padding: EdgeInsets.all(
+              padding: const EdgeInsets.all(
                 Dimens.marginSmall,
               ),
               decoration: BoxDecoration(
@@ -125,7 +125,7 @@ class _AppearancePageState extends State<AppearancePage> {
                 width: 50,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginMedium,
             ),
             Text(

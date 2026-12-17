@@ -116,7 +116,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       body: SizedBox(
         height: MediaQuery.of(context).size.height,
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
@@ -148,7 +148,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
+                        const SizedBox(
                           height: Dimens.marginRegular,
                         ),
                         CustomCard(
@@ -159,14 +159,14 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 widget.questionModule.name,
                                 style: theme.textTheme.titleMedium,
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: Dimens.marginExtraSmall,
                               ),
                               Text(
                                 widget.questionModule.shortDetails,
                                 style: theme.textTheme.titleSmall,
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: Dimens.marginExtraSmall,
                               ),
                               Text(
@@ -176,17 +176,17 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                             ],
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: Dimens.marginRegular,
                         ),
                         ProgressbarWithText(
                           percentage: (currentQuestionPos / totalQuestions) * 100,
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: Dimens.marginRegular,
                         ),
                         CustomCard(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                             horizontal: Dimens.marginSmall,
                             vertical: Dimens.marginExtraSmall,
                           ),
@@ -199,7 +199,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                             ),
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: Dimens.marginRegular,
                         ),
                         CustomCard(
@@ -227,7 +227,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                               ),
                               Visibility(
                                 visible: questionList[currentQuestionPos].optionalSubtitle != null,
-                                child: SizedBox(
+                                child: const SizedBox(
                                   height: Dimens.marginExtraSmall,
                                 ),
                               ),
@@ -241,7 +241,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                   ),
                                 ),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: Dimens.marginRegular,
                               ),
                               _showOptionsOrInput(
@@ -250,7 +250,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                             ],
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: Dimens.marginRegular,
                         ),
                         Row(
@@ -299,7 +299,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                 ),
                               ),
                             ),
-                            SizedBox(
+                            const SizedBox(
                               width: Dimens.marginSmall,
                             ),
                             Expanded(
@@ -495,7 +495,6 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                                           message: "Please select any of the options from each row.",
                                         );
                                       } else if (currentQuestion?.type == "multiple-line") {
-                                        print("${currentQuestion?.isOptional}, ${currentQuestion?.type}");
                                         if (_isRowTextValueEmpty()) {
                                           context.showSnackBar(
                                             title: "Answer Required",
@@ -605,7 +604,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     ? questionnaireController.questionnaireList[currentQuestionPos].hasCopyright &&
                         questionnaireController.questionnaireList[currentQuestionPos].type == "image"
                     : false,
-                child: SizedBox(
+                child: const SizedBox(
                   height: Dimens.marginRegular,
                 ),
               ),
@@ -615,7 +614,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         questionnaireController.questionnaireList[currentQuestionPos].type == "image"
                     : false,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
+                  padding: const EdgeInsets.symmetric(
                     horizontal: Dimens.marginRegular,
                   ),
                   child: Text(
@@ -631,7 +630,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 visible: questionnaireController.questionnaireList.isNotEmpty
                     ? questionnaireController.questionnaireList[currentQuestionPos].hasCopyright
                     : false,
-                child: SizedBox(
+                child: const SizedBox(
                   height: Dimens.marginSmall,
                 ),
               ),
@@ -640,7 +639,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     ? questionnaireController.questionnaireList[currentQuestionPos].hasCopyright
                     : false,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
+                  padding: const EdgeInsets.symmetric(
                     horizontal: Dimens.marginRegular,
                   ),
                   child: Text(
@@ -652,7 +651,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                   ),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
             ],
@@ -680,7 +679,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       children: [
         Container(
           width: MediaQuery.of(context).size.width,
-          padding: EdgeInsets.all(
+          padding: const EdgeInsets.all(
             Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
@@ -705,11 +704,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginExtraSmall,
         ),
         Container(
-          padding: EdgeInsets.all(
+          padding: const EdgeInsets.all(
             Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
@@ -734,12 +733,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginExtraSmall,
         ),
         Container(
           width: MediaQuery.of(context).size.width,
-          padding: EdgeInsets.all(
+          padding: const EdgeInsets.all(
             Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
@@ -776,7 +775,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: Dimens.marginMedium,
         vertical: Dimens.marginSmall,
       ),
@@ -819,7 +818,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             width: 0.1,
           )),
       child: Padding(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginMedium,
           vertical: Dimens.marginSmall,
         ),
@@ -870,7 +869,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       children: [
         Container(
           width: MediaQuery.of(context).size.width,
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginMedium,
             vertical: Dimens.marginSmall,
           ),
@@ -918,7 +917,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             },
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginSmall,
         ),
         Visibility(
@@ -927,7 +926,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             width: MediaQuery.of(context).size.width,
             decoration: BoxDecoration(
               color: theme.colorScheme.colorTextInverse,
-              borderRadius: BorderRadius.all(
+              borderRadius: const BorderRadius.all(
                 Radius.circular(
                   Dimens.cornerRadiusRegular,
                 ),
@@ -938,7 +937,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsets.all(
+              padding: const EdgeInsets.all(
                 Dimens.marginSmall,
               ),
               child: TextField(
@@ -1001,19 +1000,19 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             errorWidget: (context, url, error) => Image.asset("assets/images/image_placeholder.png"),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginSmall,
         ),
         Text(
           questionItem.document?.note ?? "",
           style: theme.textTheme.bodyMedium,
         ),
-        SizedBox(
+        const SizedBox(
           height: Dimens.marginSmall,
         ),
         Container(
           width: MediaQuery.of(context).size.width,
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginMedium,
             vertical: Dimens.marginSmall,
           ),
@@ -1076,7 +1075,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
 
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: Dimens.marginMedium,
         vertical: Dimens.marginSmall,
       ),
@@ -1149,7 +1148,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ),
           ),
           child: Padding(
-            padding: EdgeInsets.all(
+            padding: const EdgeInsets.all(
               Dimens.marginSmall,
             ),
             child: TextField(
@@ -1169,19 +1168,19 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: Dimens.marginExtraSmall,
         ),
         Text(
           "Feet",
           style: theme.textTheme.bodyMedium,
         ),
-        SizedBox(
+        const SizedBox(
           width: Dimens.marginMedium,
         ),
         Container(
           width: 70,
-          padding: EdgeInsets.all(
+          padding: const EdgeInsets.all(
             Dimens.marginSmall,
           ),
           decoration: BoxDecoration(
@@ -1207,7 +1206,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: Dimens.marginExtraSmall,
         ),
         Text(
@@ -1237,7 +1236,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       children: [
         Expanded(
           child: Container(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: Dimens.marginMedium,
               vertical: Dimens.marginSmall,
             ),
@@ -1262,12 +1261,12 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             ),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: Dimens.marginExtraSmall,
         ),
         Container(
           height: 41,
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginMedium,
             vertical: Dimens.marginSmall,
           ),
@@ -1327,7 +1326,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
         ),
       ),
       child: Padding(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginMedium,
             vertical: Dimens.marginSmall,
           ),
@@ -1585,7 +1584,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             final index = entry.key;
             final controller = entry.value;
             return Padding(
-              padding: EdgeInsets.only(
+              padding: const EdgeInsets.only(
                 bottom: Dimens.marginSmall,
               ),
               child: Row(
@@ -1601,7 +1600,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         ),
                       ),
                       child: Padding(
-                        padding: EdgeInsets.all(
+                        padding: const EdgeInsets.all(
                           Dimens.marginSmall,
                         ),
                         child: TextField(
@@ -1625,7 +1624,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         });
                       },
                       child: Padding(
-                        padding: EdgeInsets.all(
+                        padding: const EdgeInsets.all(
                           Dimens.marginExtraSmall,
                         ),
                         child: Image.asset(
@@ -1646,7 +1645,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                         });
                       },
                       child: Padding(
-                        padding: EdgeInsets.all(
+                        padding: const EdgeInsets.all(
                           Dimens.marginExtraSmall,
                         ),
                         child: Image.asset(
@@ -1740,7 +1739,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
           for (var header in colHeadingList)
             DataColumn(
               label: Container(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: Dimens.marginMedium,
                 ),
                 child: Text(
@@ -1756,7 +1755,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
             cells: [
               DataCell(
                 Container(
-                  padding: EdgeInsets.symmetric(
+                  padding: const EdgeInsets.symmetric(
                     horizontal: Dimens.marginMedium,
                   ),
                   width: double.infinity,

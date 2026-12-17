@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
+import 'package:genofax_flutter/model/product_details_item.dart';
+import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/shop/product_purchase_page.dart';
 import 'package:get/get.dart';
@@ -61,7 +63,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: !_isCarouselInitial
@@ -69,14 +71,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildProductImageCarouselSlider(context),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginLarge,
                   ),
                   Text(
                     _productTitle,
                     style: theme.textTheme.titleMedium,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraSmall,
                   ),
                   Text(
@@ -85,7 +87,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       color: theme.colorScheme.colorSecondary,
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                   Html(
@@ -96,7 +98,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
                     },
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginMedium,
                   ),
                   Row(
@@ -108,7 +110,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           color: theme.colorScheme.colorTextBody,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: Dimens.marginExtraSmall,
                       ),
                       Text(
@@ -124,7 +126,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     "(plus tax, if applicable)",
                     style: theme.textTheme.bodySmall,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraLarge,
                   ),
                   SizedBox(
@@ -164,7 +166,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraLarge,
                   ),
                 ],
@@ -224,7 +226,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     height: MediaQuery.of(context).size.height,
                     width: double.infinity,
                     child: ClipRRect(
-                      borderRadius: BorderRadius.all(
+                      borderRadius: const BorderRadius.all(
                         Radius.circular(
                           Dimens.cornerRadiusRegular,
                         ),
@@ -286,40 +288,66 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     }
   }
 
-  void _fetchProductDetails({required String handle}) async {
-    var productDetailsResponse = await ShopRepository().getProductDetails(
-      handle: handle,
-      locale: Variables.userLocale,
-    );
-    for (var element in productDetailsResponse.product.images.edges) {
-      _carouselImageList.add(element.node.originalSrc);
+  Future<void> _fetchProductDetails({required String handle}) async {
+    try {
+      final ProductDetailsResponse response = await ShopRepository()
+          .getProductDetails(handle: handle, locale: Variables.userLocale);
+      final ProductDetails product = response.product;
+
+      // A product with no purchasable variant cannot drive the checkout flow,
+      // and indexing edges[0] blindly crashed the page.
+      final variantEdges = product.variants.edges;
+      if (variantEdges.isEmpty) {
+        if (mounted) {
+          context.showSnackBar(
+            title: "Unavailable",
+            message: "This product is not available right now.",
+          );
+        }
+        return;
+      }
+
+      for (final element in product.images.edges) {
+        _carouselImageList.add(element.node.originalSrc);
+      }
+      _isCarouselInitial = false;
+      _productTitle = product.title;
+      _productTag = product.tags.isNotEmpty ? product.tags[0] : "";
+      final String symbol =
+          product.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$";
+      _productPrice =
+          "$symbol${product.priceRange.minVariantPrice.amount} ${product.priceRange.minVariantPrice.currencyCode}";
+      _discountedPrice =
+          "$symbol${product.compareAtPriceRange.minVariantPrice.amount}";
+      _productDescription = product.descriptionHtml;
+      _productVariant = variantEdges[0].node.id;
+      if (mounted) setState(() {});
+    } catch (error) {
+      if (mounted) {
+        context.showError(error, title: "Could not load this product");
+      }
     }
-    _isCarouselInitial = false;
-    _productTitle = productDetailsResponse.product.title;
-    _productTag = productDetailsResponse.product.tags.isNotEmpty ? productDetailsResponse.product.tags[0] : "";
-    _productPrice =
-        "${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${productDetailsResponse.product.priceRange.minVariantPrice.amount} ${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode}";
-    _discountedPrice =
-        "${productDetailsResponse.product.priceRange.minVariantPrice.currencyCode == "BDT" ? "৳" : "\$"}${productDetailsResponse.product.compareAtPriceRange.minVariantPrice.amount}";
-    _productDescription = productDetailsResponse.product.descriptionHtml;
-    _productVariant = productDetailsResponse.product.variants.edges[0].node.id;
-    setState(() {});
   }
 
-  void _getProductPurchaseUrl() async {
+  Future<void> _getProductPurchaseUrl() async {
     setState(() {
       _isLoading = true;
     });
 
-    var purchaseInfoResponse = await ShopRepository().getProductPurchaseUrl(
-      variants: _productVariant,
-      locale: Variables.userLocale,
-    );
-    _purchaseUrl = purchaseInfoResponse.checkoutUrl;
-
-    setState(() {
-      _isLoading = false;
-    });
-    Get.to(() => ProductPurchasePage(purchaseUrl: _purchaseUrl));
+    try {
+      final CheckOutInfo response = await ShopRepository()
+          .getProductPurchaseUrl(
+        variants: _productVariant,
+        locale: Variables.userLocale,
+      );
+      _purchaseUrl = response.checkoutUrl;
+      Get.to(() => ProductPurchasePage(purchaseUrl: _purchaseUrl));
+    } catch (error) {
+      if (mounted) {
+        context.showError(error, title: "Could not start checkout");
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
   }
 }

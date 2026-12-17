@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/dimens.dart';
+import 'package:genofax_flutter/model/version_info.dart';
 import 'package:genofax_flutter/repository/others_repository.dart';
 import 'package:genofax_flutter/theme/text_theme.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
@@ -11,8 +12,9 @@ import 'package:genofax_flutter/utils/country_detector.dart';
 import 'package:genofax_flutter/utils/variables.dart';
 import 'package:genofax_flutter/views/intro/onboarding_page.dart';
 import 'package:genofax_flutter/views/main/main_page.dart';
+import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:package_info/package_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -23,27 +25,33 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  PackageInfo _packageInfo = PackageInfo(
-    appName: Constants.APP_NAME,
-    packageName: 'Unknown',
-    version: 'Unknown',
-    buildNumber: 'Unknown',
-  );
+  int? _currentBuildNumber;
 
   @override
   void initState() {
     super.initState();
-    CountryDetector().detectCountry();
-    _initPackageInfo();
-    _checkConnection();
+    _bootstrap();
   }
 
-  void _checkConnection() async {
-    final bool isConnected = await InternetConnectionChecker().hasConnection;
+  /// The build number must be known before the version gate runs, otherwise the
+  /// comparison below has nothing to compare against and the splash never advances.
+  Future<void> _bootstrap() async {
+    await CountryDetector().detectCountry();
+    await _initPackageInfo();
+    await _checkConnection();
+  }
+
+  Future<void> _checkConnection() async {
+    bool isConnected;
+    try {
+      isConnected = await InternetConnectionChecker().hasConnection;
+    } catch (_) {
+      isConnected = false;
+    }
 
     if (isConnected) {
-      _loadVersionInfo();
-    } else if (context.mounted) {
+      await _loadVersionInfo();
+    } else if (mounted) {
       _showNoInternetDialog(context);
     }
   }
@@ -67,14 +75,14 @@ class _SplashScreenState extends State<SplashScreen> {
                   height: 200,
                   width: 200,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 Text(
                   "No Internet Connection",
                   style: theme.textTheme.headlineLarge,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 MaterialButton(
@@ -88,7 +96,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                   height: 45,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(
+                    padding: const EdgeInsets.symmetric(
                       horizontal: Dimens.marginSmall,
                     ),
                     child: Text(
@@ -107,13 +115,25 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
 
-  void _loadVersionInfo() async {
-    var versionInfo = await OthersRepository().getVersionInfo();
+  Future<void> _loadVersionInfo() async {
+    VersionInfoResponse? versionInfo;
+    try {
+      versionInfo = await OthersRepository().getVersionInfo();
+    } catch (error, stackTrace) {
+      debugPrint('Version check failed: $error\n$stackTrace');
+    }
 
-    if (versionInfo.data!.versionCode <= int.parse(_packageInfo.buildNumber)) {
+    final int? latestVersionCode = versionInfo?.data?.versionCode;
+    final int? installedBuild = _currentBuildNumber;
+
+    // Fail open: a failed or unparseable version check must never strand the
+    // user on the splash screen.
+    if (latestVersionCode == null ||
+        installedBuild == null ||
+        latestVersionCode <= installedBuild) {
       _checkAuthAndNext();
     } else {
-      if (versionInfo.data?.isMandatory == true && context.mounted) {
+      if (versionInfo?.data?.isMandatory == true && mounted) {
         showDialog<String>(
           context: context,
           barrierDismissible: false,
@@ -128,7 +148,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ],
           ),
         );
-      } else if (context.mounted) {
+      } else if (mounted) {
         showDialog<String>(
           context: context,
           barrierDismissible: false,
@@ -155,26 +175,24 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _checkAuthAndNext() {
-    var token = Variables.sharedPreferences.getString(Constants.KEY_AUTH_TOKEN);
+    if (!mounted) return;
+    final String? token =
+        Variables.sharedPreferences.getString(Constants.KEY_AUTH_TOKEN);
     if (token == null) {
-      Navigator.pop(context);
-      Navigator.push(context, MaterialPageRoute(builder: (context) {
-        return const OnBoardingPage();
-      }));
+      Get.offAll(() => const OnBoardingPage());
     } else {
       Variables.authToken = token;
-      Navigator.pop(context);
-      Navigator.push(context, MaterialPageRoute(builder: (context) {
-        return const MainPage();
-      }));
+      Get.offAll(() => const MainPage());
     }
   }
 
   Future<void> _initPackageInfo() async {
-    final PackageInfo info = await PackageInfo.fromPlatform();
-    setState(() {
-      _packageInfo = info;
-    });
+    try {
+      final PackageInfo info = await PackageInfo.fromPlatform();
+      _currentBuildNumber = int.tryParse(info.buildNumber);
+    } catch (error, stackTrace) {
+      debugPrint('Failed to read package info: $error\n$stackTrace');
+    }
   }
 
   @override

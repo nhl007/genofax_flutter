@@ -8,6 +8,7 @@ import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
 import '../../controller/auth_controller.dart';
 import '../../theme/dimens.dart';
@@ -59,7 +60,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
         ),
       ),
       body: Container(
-        margin: EdgeInsets.all(
+        margin: const EdgeInsets.all(
           Dimens.marginRegular,
         ),
         child: CustomCard(
@@ -75,14 +76,14 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                   textAlign: TextAlign.start,
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginMedium,
               ),
               Text(
                 "OTP has been sent to your registered mobile number.",
                 style: theme.textTheme.bodyMedium,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginMedium,
               ),
               SizedBox(
@@ -93,24 +94,35 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                   textAlign: TextAlign.center,
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginMedium,
               ),
-              OtpTextField(
+              LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) {
+                  // Each field carries an 8px right margin, including the last.
+                  const int fieldCount = 6;
+                  const double fieldMargin = 8;
+                  final double fieldWidth =
+                      ((constraints.maxWidth / fieldCount) - fieldMargin)
+                          .clamp(32.0, 48.0);
+                  return OtpTextField(
+                fieldWidth: fieldWidth,
                 textStyle: theme.textTheme.titleMedium,
                 enabled: !_isLoading,
-                numberOfFields: 6,
+                numberOfFields: fieldCount,
                 borderWidth: 1,
-                borderColor: theme.colorScheme.colorBackgroundDisabled.withOpacity(.8),
+                borderColor: theme.colorScheme.colorBackgroundDisabled.withValues(alpha: .8),
                 focusedBorderColor: theme.colorScheme.colorHighlight,
                 cursorColor: theme.colorScheme.colorHighlight,
                 showFieldAsBox: true,
                 onSubmit: (String verificationCode) {
                   otp = verificationCode;
                   if (!_isLoading) _verifyOTP();
-                }, // end onSubmit
+                },
+                  );
+                },
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginMedium,
               ),
               MaterialButton(
@@ -145,7 +157,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                         ),
                       ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginMedium,
               ),
               Visibility(
@@ -157,7 +169,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
               ),
               Visibility(
                 visible: !_isResendEnabled,
-                child: SizedBox(
+                child: const SizedBox(
                   height: Dimens.marginMedium,
                 ),
               ),
@@ -165,7 +177,7 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
                 "Didn't receive the OTP?",
                 style: theme.textTheme.bodyMedium,
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginMedium,
               ),
               GestureDetector(
@@ -233,7 +245,16 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
     setState(() {
       _isLoading = true;
     });
-    var response = await AuthRepository().verifyOTP(otp: otp);
+    final http.Response response;
+    try {
+      response = await AuthRepository().verifyOTP(otp: otp);
+    } catch (error) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        context.showError(error);
+      }
+      return;
+    }
     if (response.statusCode == 200) {
       context.showSnackBar(
         title: "Success",
@@ -256,7 +277,16 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
     setState(() {
       _isLoading = true;
     });
-    var response = await AuthRepository().requestOTP();
+    final http.Response response;
+    try {
+      response = await AuthRepository().requestOTP();
+    } catch (error) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        context.showError(error);
+      }
+      return;
+    }
     if (response.statusCode == 200) {
       context.showSnackBar(
         title: "Success",

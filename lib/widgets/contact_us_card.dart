@@ -31,7 +31,7 @@ class ContactUsCard extends StatelessWidget {
               ),
             ),
             Container(
-              padding: EdgeInsets.all(
+              padding: const EdgeInsets.all(
                 Dimens.marginExtraSmall,
               ),
               decoration: BoxDecoration(

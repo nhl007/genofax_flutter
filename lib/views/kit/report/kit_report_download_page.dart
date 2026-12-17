@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/theme/dark_colors.dart';
@@ -45,7 +44,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
       ),
       body: Container(
         height: double.infinity,
-        margin: EdgeInsets.symmetric(
+        margin: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
@@ -53,7 +52,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
           child: Column(
             mainAxisSize: MainAxisSize.max,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               CustomCard(
@@ -64,7 +63,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                       "Send My Reports",
                       style: theme.textTheme.titleMedium,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginMedium,
                     ),
                     InputField(
@@ -73,7 +72,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                       isEnabled: true,
                       textEditingController: _emailInputController,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginMedium,
                     ),
                     SizedBox(
@@ -123,7 +122,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                   ],
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               CustomCard(
@@ -154,7 +153,7 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
           backgroundColor: theme.colorScheme.colorBackgroundSuccess,
           // Use your desired background color
           child: Padding(
-            padding: EdgeInsets.all(
+            padding: const EdgeInsets.all(
               Dimens.marginRegular,
             ),
             child: Column(
@@ -165,13 +164,13 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
                   color: theme.colorScheme.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: Dimens.marginRegular),
+                const SizedBox(height: Dimens.marginRegular),
                 Text(
                   "We are preparing your report. Will send the report to your email soon.",
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium,
                 ),
-                SizedBox(height: Dimens.marginLarge),
+                const SizedBox(height: Dimens.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();
@@ -200,17 +199,21 @@ class _KitReportDownloadPageState extends State<KitReportDownloadPage> {
   }
 
   Future<void> _downloadReport(String email) async {
-    var response = await KitRepository().downloadReport(email: email);
-    if (response.statusCode == 200) {
-      setState(() {
-        _isLoading = false;
-      });
-      showSuccessDialog(context);
-    } else {
-      setState(() {
-        _isLoading = false;
-      });
-      context.showSnackBar(title: "Error", message: response.getErrorMessage());
+    try {
+      final response = await KitRepository().downloadReport(email: email);
+      if (!mounted) return;
+      if (response.statusCode == 200) {
+        showSuccessDialog(context);
+      } else {
+        context.showSnackBar(
+          title: "Error",
+          message: response.getErrorMessage(),
+        );
+      }
+    } catch (error) {
+      if (mounted) context.showError(error);
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 }

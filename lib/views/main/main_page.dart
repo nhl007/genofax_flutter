@@ -1,5 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:genofax_flutter/repository/api_client.dart';
+import 'package:http/http.dart' as http;
 import 'package:genofax_flutter/controller/auth_controller.dart';
 import 'package:genofax_flutter/controller/navigation_controller.dart';
 import 'package:genofax_flutter/theme/dimens.dart';
@@ -13,7 +15,7 @@ import 'package:genofax_flutter/views/main/score_page.dart';
 import 'package:get/get.dart';
 
 import '../../repository/auth_repository.dart';
-import '../../service/NotificationService.dart';
+import '../../service/notification_service.dart';
 import '../../utils/constants.dart';
 import '../intro/onboarding_page.dart';
 import 'menu_page.dart';
@@ -41,24 +43,26 @@ class _MainPageState extends State<MainPage> {
     _loadUserProfile();
     authController.fetchUserProfile();
     navigationController.selectedNavigation.value = 0;
-    notificationServices.requestNotificationPermission();
-    notificationServices.foregroundMessage();
-    notificationServices.firebaseInit(context);
-    notificationServices.setupInteractMessage(context);
-    notificationServices.refreshToken();
+    _initialiseMessaging();
+  }
 
-    notificationServices.getDeviceToken().then((value) {
-      saveFcmToken(value);
-      if (kDebugMode) {
-        print(value);
-      }
-    });
+  Future<void> _initialiseMessaging() async {
+    await notificationServices.requestNotificationPermission();
+    await notificationServices.foregroundMessage();
+    if (!mounted) return;
+    notificationServices.firebaseInit(context);
+    await notificationServices.setupInteractMessage(context);
+    notificationServices.listenForTokenRefresh();
+
+    final String? token = await notificationServices.getDeviceToken();
+    if (token != null) await notificationServices.saveToken(token);
   }
 
   @override
   void dispose() {
-    navigationController.dispose();
-    authController.dispose();
+    // The GetX controllers are shared singletons that other pages still hold a
+    // reference to, so this page must not dispose them.
+    notificationServices.dispose();
     super.dispose();
   }
 
@@ -129,6 +133,15 @@ class _MainPageState extends State<MainPage> {
 
   Widget _buildScaffold(int index) {
     final colorScheme = Theme.of(context).colorScheme;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) =>
+          _handleBack(didPop),
+      child: _buildTabScaffold(index, colorScheme),
+    );
+  }
+
+  Widget _buildTabScaffold(int index, ColorScheme colorScheme) {
     return Scaffold(
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
@@ -160,8 +173,36 @@ class _MainPageState extends State<MainPage> {
     }
   }
 
-  void saveFcmToken(String token) async {
-    await AuthRepository().saveFcmToken(token: token);
+  /// Android's back gesture pops the Navigator, and this page is the only route
+  /// after login, so without this the app exited from any tab.
+  Future<void> _handleBack(bool didPop) async {
+    if (didPop) return;
+    if (navigationController.selectedNavigation.value != 0) {
+      navigationController.selectedNavigation.value = 0;
+      return;
+    }
+    final bool shouldExit = await _confirmExit() ?? false;
+    if (shouldExit) await SystemNavigator.pop();
+  }
+
+  Future<bool?> _confirmExit() {
+    return showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        title: const Text("Close Genofax?"),
+        content: const Text("Do you want to leave the app?"),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text("Stay"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text("Leave"),
+          ),
+        ],
+      ),
+    );
   }
 
   void _buildPages() {
@@ -211,7 +252,7 @@ class _MainPageState extends State<MainPage> {
   }) {
     return BottomNavigationBarItem(
       icon: Padding(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           vertical: Dimens.marginExtraSmall,
         ),
         child: ImageIcon(
@@ -234,17 +275,23 @@ class _MainPageState extends State<MainPage> {
     }
   }
 
-  void _loadUserProfile() async {
-    var response = await AuthRepository().getUserProfile();
-    if (response.statusCode != 200) {
-      _logoutUser();
+  Future<void> _loadUserProfile() async {
+    try {
+      final http.Response response = await AuthRepository().getUserProfile();
+      if (response.statusCode == 401 || response.statusCode == 403) {
+        _logoutUser();
+      }
+    } on ApiException catch (error) {
+      // A transport failure is not an authentication failure; signing the user
+      // out because the network blipped was the previous behaviour.
+      debugPrint('Profile probe failed: $error');
     }
   }
 
   void _logoutUser() async {
     Variables.authToken = "";
     await Variables.sharedPreferences.remove(Constants.KEY_AUTH_TOKEN);
-    if (context.mounted) {
+    if (mounted) {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const OnBoardingPage()),

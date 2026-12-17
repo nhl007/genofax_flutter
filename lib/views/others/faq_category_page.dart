@@ -33,7 +33,7 @@ class FaqCategoryPage extends StatelessWidget {
         height: double.infinity,
         width: double.infinity,
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
@@ -41,7 +41,7 @@ class FaqCategoryPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.max,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               CustomCard(
@@ -52,7 +52,7 @@ class FaqCategoryPage extends StatelessWidget {
                       "Frequently Asked Questions",
                       style: theme.textTheme.titleMedium,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginExtraSmall,
                     ),
                     Text(
@@ -62,7 +62,7 @@ class FaqCategoryPage extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               _faqCardItem(
@@ -78,7 +78,7 @@ class FaqCategoryPage extends StatelessWidget {
                   );
                 },
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               _faqCardItem(
@@ -94,7 +94,7 @@ class FaqCategoryPage extends StatelessWidget {
                   );
                 },
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               _faqCardItem(
@@ -110,7 +110,7 @@ class FaqCategoryPage extends StatelessWidget {
                   );
                 },
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               _faqCardItem(
@@ -149,7 +149,7 @@ class FaqCategoryPage extends StatelessWidget {
             Container(
               height: 30,
               width: 30,
-              padding: EdgeInsets.all(
+              padding: const EdgeInsets.all(
                 Dimens.marginExtraSmall,
               ),
               decoration: BoxDecoration(

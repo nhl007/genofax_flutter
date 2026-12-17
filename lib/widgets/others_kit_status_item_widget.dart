@@ -16,7 +16,7 @@ class OthersKitStatusItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      margin: EdgeInsets.only(
+      margin: const EdgeInsets.only(
         top: Dimens.marginSmall,
       ),
       child: CustomCard(
@@ -43,7 +43,7 @@ class OthersKitStatusItemWidget extends StatelessWidget {
                 )
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginSmall,
             ),
             Row(

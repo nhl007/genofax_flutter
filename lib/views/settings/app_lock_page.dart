@@ -43,12 +43,12 @@ class _AppLockPageState extends State<AppLockPage> {
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginRegular,
           ),
           child: Column(
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               CustomCard(
@@ -105,7 +105,7 @@ class _AppLockPageState extends State<AppLockPage> {
           insetPadding: EdgeInsets.zero,
           content: Container(
             width: MediaQuery.of(context).size.width * 0.9,
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: Dimens.marginMedium,
               vertical: Dimens.marginExtraSmall,
             ),
@@ -119,21 +119,21 @@ class _AppLockPageState extends State<AppLockPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginExtraSmall,
                 ),
                 Text(
                   "Disable Biometric Authentication",
                   style: theme.textTheme.titleMedium,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 Text(
                   "Are you sure you want to disable biometric authentication?",
                   style: theme.textTheme.bodyMedium,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 Row(
@@ -167,7 +167,7 @@ class _AppLockPageState extends State<AppLockPage> {
                         ),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: Dimens.marginExtraSmall,
                     ),
                     MaterialButton(

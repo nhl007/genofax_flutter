@@ -39,7 +39,7 @@ class NutritionReportProgress extends StatelessWidget {
                   )
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginMedium,
               ),
               GradientProgressbar(

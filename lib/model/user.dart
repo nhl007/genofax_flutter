@@ -55,17 +55,20 @@ class AuthResponse {
 
   AuthResponse({required this.user, required this.access_token, required this.success, required this.message});
 
-  factory AuthResponse.fromJson(Map<String, dynamic> json) => AuthResponse(
-        success: json["success"],
-        message: json["message"],
-        access_token: json["access_token"],
-        user: json["data"] == null ? null : User.fromJson(json["data"]),
-      );
+  factory AuthResponse.fromJson(Map<String, dynamic> json) {
+    final dynamic data = json["data"];
+    return AuthResponse(
+      success: json["success"] == true,
+      message: json["message"]?.toString(),
+      access_token: json["access_token"]?.toString(),
+      user: data is Map<String, dynamic> ? User.fromJson(data) : null,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "success": success,
         "message": message,
         "access_token": access_token,
-        "data": user == null ? null : user!.toJson(),
+        "data": user?.toJson(),
       };
 }

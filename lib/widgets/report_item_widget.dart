@@ -22,7 +22,7 @@ class ReportItemWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onClicked,
       child: Padding(
-        padding: EdgeInsets.only(
+        padding: const EdgeInsets.only(
           top: Dimens.marginMedium,
         ),
         child: Column(

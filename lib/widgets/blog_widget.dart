@@ -19,7 +19,7 @@ class BlogWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onClicked,
       child: Container(
-        margin: EdgeInsets.symmetric(
+        margin: const EdgeInsets.symmetric(
           vertical: Dimens.marginSmall,
         ),
         child: CustomCard(
@@ -28,7 +28,7 @@ class BlogWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(
                     Dimens.cornerRadiusRegular,
                   ),
@@ -52,7 +52,7 @@ class BlogWidget extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.all(
+                padding: const EdgeInsets.all(
                   Dimens.marginMedium,
                 ),
                 child: Column(
@@ -62,7 +62,7 @@ class BlogWidget extends StatelessWidget {
                       blog.title!,
                       style: theme.textTheme.titleMedium,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginExtraSmall,
                     ),
                     Html(

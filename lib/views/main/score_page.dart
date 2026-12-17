@@ -37,7 +37,7 @@ class _ScorePageState extends State<ScorePage> {
         ),
       ),
       body: Container(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: CustomScrollView(
@@ -48,27 +48,27 @@ class _ScorePageState extends State<ScorePage> {
             SliverList(
               delegate: SliverChildListDelegate(
                 [
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   _gutStatusScoreCard(),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   _microbiomeFeaturesCard(),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   _functionsOfMicrobiomeCard(),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   _nutritionAndFoodReport(),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   _referenceCard(),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                 ],
@@ -89,7 +89,7 @@ class _ScorePageState extends State<ScorePage> {
             "Your Gut Status™ Scores",
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Text(
@@ -110,7 +110,7 @@ class _ScorePageState extends State<ScorePage> {
             "Microbiome Features",
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Text(
@@ -121,7 +121,7 @@ class _ScorePageState extends State<ScorePage> {
             builder: (controller) {
               if (kitController.healthScores.isEmpty) {
                 return Container(
-                  margin: EdgeInsets.all(
+                  margin: const EdgeInsets.all(
                     Dimens.marginRegular,
                   ),
                   child: Center(
@@ -153,7 +153,7 @@ class _ScorePageState extends State<ScorePage> {
               }
             },
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           _footerTexts(),
@@ -171,7 +171,7 @@ class _ScorePageState extends State<ScorePage> {
             "Functions of microbiome",
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Text(
@@ -182,7 +182,7 @@ class _ScorePageState extends State<ScorePage> {
             builder: (controller) {
               if (kitController.functionalScores.isEmpty) {
                 return Container(
-                  margin: EdgeInsets.all(
+                  margin: const EdgeInsets.all(
                     Dimens.marginRegular,
                   ),
                   child: Center(
@@ -214,7 +214,7 @@ class _ScorePageState extends State<ScorePage> {
               }
             },
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           _footerTexts(),
@@ -249,7 +249,7 @@ class _ScorePageState extends State<ScorePage> {
               );
             },
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           _footerTexts(),

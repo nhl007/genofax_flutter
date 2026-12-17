@@ -7,7 +7,7 @@ class DarkColors {
 
   static Color colorHighlight = const Color(0xFF00DBB8);
   static Color colorHelp = const Color(0xFFF2AA52);
-  static Color colorWarning = const Color(0xFFFF0000);
+  static Color colorWarning = const Color(0xFFF97066);
   static Color colorSuccess = const Color(0xFF47B881);
   static Color colorFocus = const Color(0xFF115D59);
 
@@ -16,7 +16,7 @@ class DarkColors {
   static Color colorTextSubtitle = const Color(0xFF92D2CF);
   static Color colorTextDisabled = const Color(0xFFAAAAAA);
   static Color colorTextHelp = const Color(0xFFF2AA52);
-  static Color colorTextWarning = const Color(0xFFFF0000);
+  static Color colorTextWarning = const Color(0xFFF97066);
   static Color colorTextSuccess = const Color(0xFF47B881);
   static Color colorTextInverse = const Color(0xFF121212);
   static Color colorTextFocus = const Color(0xFF199E83);

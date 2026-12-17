@@ -11,15 +11,16 @@ import 'package:genofax_flutter/views/kit/add_kit/individual_list_page.dart';
 import 'package:genofax_flutter/widgets/contact_us_card.dart';
 import 'package:genofax_flutter/widgets/custom_card.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../widgets/input_field.dart';
 import '../../others/contact_us_page.dart';
 
 class AddKitPage extends StatefulWidget {
-  bool isScanning;
+  final bool isScanning;
 
-  AddKitPage({Key? key, this.isScanning = false}) : super(key: key);
+  const AddKitPage({Key? key, this.isScanning = false}) : super(key: key);
 
   @override
   State<AddKitPage> createState() => _AddKitPageState();
@@ -29,6 +30,7 @@ class _AddKitPageState extends State<AddKitPage> {
   final authController = Get.put(AuthController());
   final kitController = Get.put(KitController());
   bool _isLoading = false;
+  late bool _isScanning = widget.isScanning;
 
   /// Replaces the removed `allowDuplicates: false` option from mobile_scanner 2.x:
   /// onDetect can fire repeatedly before setState rebuilds, so guard re-entry.
@@ -65,7 +67,7 @@ class _AddKitPageState extends State<AddKitPage> {
           ),
         ),
       ),
-      body: widget.isScanning
+      body: _isScanning
           ? MobileScanner(
               onDetect: (BarcodeCapture capture) {
                 if (_scanHandled) return;
@@ -73,7 +75,7 @@ class _AddKitPageState extends State<AddKitPage> {
                 final String? rawValue = capture.barcodes.first.rawValue;
                 _scanHandled = true;
                 setState(() {
-                  widget.isScanning = false;
+                  _isScanning = false;
                 });
                 if (rawValue == null) {
                   context.showSnackBar(title: "Error", message: "Failed to scan Barcode");
@@ -90,33 +92,33 @@ class _AddKitPageState extends State<AddKitPage> {
                 }
               })
           : SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
+              padding: const EdgeInsets.symmetric(
                 horizontal: Dimens.marginRegular,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   Text(
                     "Welcome to Genofax!",
                     style: theme.textTheme.headlineLarge,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginSmall,
                   ),
                   Text(
                     "Let’s get started on your journey to better health. Please add your kit details to unlock the full potential of our services.",
                     style: theme.textTheme.bodyMedium,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   Container(
                     decoration: BoxDecoration(
                       color: theme.colorScheme.colorBackgroundButton,
-                      borderRadius: BorderRadius.all(
+                      borderRadius: const BorderRadius.all(
                         Radius.circular(
                           Dimens.cornerRadiusRegular,
                         ),
@@ -127,7 +129,7 @@ class _AddKitPageState extends State<AddKitPage> {
                       ),
                     ),
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: Dimens.marginMedium,
                       ),
                       child: GetX<KitController>(
@@ -180,7 +182,7 @@ class _AddKitPageState extends State<AddKitPage> {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   CustomCard(
@@ -209,7 +211,7 @@ class _AddKitPageState extends State<AddKitPage> {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   InputField(
@@ -217,13 +219,14 @@ class _AddKitPageState extends State<AddKitPage> {
                     isPassword: false,
                     textEditingController: _kitCodeController,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   MaterialButton(
                     onPressed: () {
                       setState(() {
-                        widget.isScanning = true;
+                        _scanHandled = false;
+                        _isScanning = true;
                       });
                     },
                     color: theme.colorScheme.colorBackgroundTertiary,
@@ -242,7 +245,7 @@ class _AddKitPageState extends State<AddKitPage> {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginRegular,
                   ),
                   SizedBox(
@@ -296,13 +299,13 @@ class _AddKitPageState extends State<AddKitPage> {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraLarge,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraLarge,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraLarge,
                   ),
                   ContactUsCard(
@@ -310,7 +313,7 @@ class _AddKitPageState extends State<AddKitPage> {
                       Get.to(() => const ContactUsPage());
                     },
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: Dimens.marginExtraLarge,
                   ),
                 ],
@@ -320,10 +323,19 @@ class _AddKitPageState extends State<AddKitPage> {
   }
 
   Future<void> _addKit(kitCode) async {
-    var response = await KitRepository().addKit(
-      kitCode: kitCode,
-      individualId: selectedIndividual!.id,
-    );
+    final http.Response response;
+    try {
+      response = await KitRepository().addKit(
+        kitCode: kitCode,
+        individualId: selectedIndividual!.id,
+      );
+    } catch (error) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        context.showError(error);
+      }
+      return;
+    }
     if (response.statusCode == 200) {
       context.showSnackBar(
         title: "Success",

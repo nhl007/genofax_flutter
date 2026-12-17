@@ -30,7 +30,7 @@ class ProductItemWidget extends StatelessWidget {
               product.node.title,
               style: theme.textTheme.titleMedium,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginSmall,
             ),
             CachedNetworkImage(
@@ -49,7 +49,7 @@ class ProductItemWidget extends StatelessWidget {
               errorWidget: (context, url, error) =>
                   Image.asset("assets/images/image_placeholder.png"),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginSmall,
             ),
             Html(
@@ -68,7 +68,7 @@ class ProductItemWidget extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   width: Dimens.marginExtraSmall,
                 ),
                 Text(
@@ -83,7 +83,7 @@ class ProductItemWidget extends StatelessWidget {
               "(plus tax, if applicable)",
               style: theme.textTheme.bodySmall,
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginSmall,
             ),
             SizedBox(

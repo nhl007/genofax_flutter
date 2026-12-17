@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:genofax_flutter/repository/auth_repository.dart';
 import 'package:genofax_flutter/utils/color_extension.dart';
 import 'package:genofax_flutter/utils/extensions.dart';
@@ -41,78 +42,87 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
           ),
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 25,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: Dimens.marginExtraLarge,
-            ),
-            SizedBox(
-              height: Dimens.marginExtraLarge,
-            ),
-            Image.asset(
-              "assets/images/ic_genofax_horizontal.png",
-              width: 250,
-              color: theme.colorScheme.colorTextBody,
-            ),
-            SizedBox(
-              height: Dimens.marginExtraLarge,
-            ),
-            Text(
-              "Forgot Password",
-              style: theme.textTheme.titleMedium,
-            ),
-            SizedBox(
-              height: Dimens.marginExtraLarge,
-            ),
-            Text(
-              "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
-              style: theme.textTheme.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(
-              height: Dimens.marginExtraLarge,
-            ),
-            InputField(
-              title: "Email",
-              hint: "Email",
-              isPassword: false,
-              textEditingController: _emailController,
-            ),
-            SizedBox(
-              height: Dimens.marginExtraLarge,
-            ),
-            MaterialButton(
-              onPressed: () {
-                if (!_isLoading) _sendPasswordResetLink();
-              },
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(5),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 25),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                        const SizedBox(
+                          height: Dimens.marginExtraLarge,
+                        ),
+                        const SizedBox(
+                          height: Dimens.marginExtraLarge,
+                        ),
+                        Image.asset(
+                          "assets/images/ic_genofax_horizontal.png",
+                          width: 250,
+                          color: theme.colorScheme.colorTextBody,
+                        ),
+                        const SizedBox(
+                          height: Dimens.marginExtraLarge,
+                        ),
+                        Text(
+                          "Forgot Password",
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(
+                          height: Dimens.marginExtraLarge,
+                        ),
+                        Text(
+                          "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
+                          style: theme.textTheme.bodyMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(
+                          height: Dimens.marginExtraLarge,
+                        ),
+                        InputField(
+                          title: "Email",
+                          hint: "Email",
+                          isPassword: false,
+                          textEditingController: _emailController,
+                        ),
+                        const SizedBox(
+                          height: Dimens.marginExtraLarge,
+                        ),
+                        MaterialButton(
+                          onPressed: () {
+                            if (!_isLoading) _sendPasswordResetLink();
+                          },
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          color: theme.colorScheme.colorBackgroundButton,
+                          elevation: 1,
+                          minWidth: 150,
+                          height: 50,
+                          child: _isLoading
+                              ? SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 3,
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                )
+                              : Text(
+                                  "Reset Password",
+                                  style: theme.textTheme.bodyMedium,
+                                ),
+                        ),
+                        const Spacer(),
+                    ],
+                  ),
+                ),
               ),
-              color: theme.colorScheme.colorBackgroundButton,
-              elevation: 1,
-              minWidth: 150,
-              height: 50,
-              child: _isLoading
-                  ? SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 3,
-                        color: theme.colorScheme.primary,
-                      ),
-                    )
-                  : Text(
-                      "Reset Password",
-                      style: theme.textTheme.bodyMedium,
-                    ),
-            ),
-            const Spacer(),
-          ],
+            );
+          },
         ),
       ),
     );
@@ -131,7 +141,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
           ),
           backgroundColor: Theme.of(context).colorScheme.colorBackgroundSuccess,
           child: Padding(
-            padding: EdgeInsets.all(
+            padding: const EdgeInsets.all(
               Dimens.marginRegular,
             ),
             child: Column(
@@ -142,7 +152,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                   color: Theme.of(context).colorScheme.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginRegular,
                 ),
                 Text(
@@ -150,7 +160,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                SizedBox(
+                const SizedBox(
                   height: Dimens.marginLarge,
                 ),
                 MaterialButton(
@@ -186,7 +196,16 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
       setState(() {
         _isLoading = true;
       });
-      var response = await AuthRepository().sendPasswordResetEmail(email: email);
+      final http.Response response;
+      try {
+        response = await AuthRepository().sendPasswordResetEmail(email: email);
+      } catch (error) {
+        if (mounted) {
+          setState(() => _isLoading = false);
+          context.showError(error);
+        }
+        return;
+      }
 
       if (response.statusCode == 200) {
         if (context.mounted) {

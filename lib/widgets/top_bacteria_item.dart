@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:genofax_flutter/model/nutrition_page_response.dart';
-import 'package:genofax_flutter/theme/text_theme.dart';
-import 'package:genofax_flutter/utils/color_extension.dart';
 
 import '../theme/dimens.dart';
 
@@ -13,7 +11,7 @@ class TopBacteriaItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(
+      padding: const EdgeInsets.only(
         bottom: Dimens.marginExtraSmall,
       ),
       child: Row(

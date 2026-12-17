@@ -12,7 +12,7 @@ class ReportStatusItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(
+      padding: const EdgeInsets.only(
         bottom: Dimens.marginExtraSmall,
       ),
       child: Row(

@@ -96,7 +96,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
           ],
         ),
       ),
-      SizedBox(
+      const SizedBox(
         height: Dimens.marginSmall,
       ),
       Image.asset(
@@ -116,7 +116,7 @@ class _SegmentedProgressBarLabeledState extends State<SegmentedProgressBarLabele
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: _getColor(Theme.of(context).colorScheme).withOpacity(0.60),
+              color: _getColor(Theme.of(context).colorScheme).withValues(alpha: 0.60),
               shape: BoxShape.circle,
             ),
             child: Center(

@@ -25,7 +25,7 @@ class PasswordRequirements extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     const iconSize = 18.0;
-    final margin = Dimens.marginExtraSmall;
+    const margin = Dimens.marginExtraSmall;
     final requirements = [
       {
         'condition': isPasswordEightCharacters,
@@ -57,7 +57,7 @@ class PasswordRequirements extends StatelessWidget {
           bool condition = req['condition'] as bool;
           String text = req['text'] as String;
           return Padding(
-            padding: EdgeInsets.only(
+            padding: const EdgeInsets.only(
               bottom: margin,
             ),
             child: Row(
@@ -67,7 +67,7 @@ class PasswordRequirements extends StatelessWidget {
                   color: condition ? theme.colorScheme.colorSecondary : theme.colorScheme.colorWarning,
                   size: iconSize,
                 ),
-                SizedBox(width: margin),
+                const SizedBox(width: margin),
                 Text(
                   text,
                   style: theme.textTheme.bodyMedium?.copyWith(

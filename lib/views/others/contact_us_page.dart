@@ -45,7 +45,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
       ),
       body: Container(
         height: double.infinity,
-        margin: EdgeInsets.symmetric(
+        margin: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: SingleChildScrollView(
@@ -53,15 +53,15 @@ class _ContactUsPageState extends State<ContactUsPage> {
           child: Column(
             mainAxisSize: MainAxisSize.max,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               _headerCard(),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               _contactUsForm(),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginExtraLarge,
               ),
             ],
@@ -81,7 +81,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
             "Reach Out to Genofax® Support",
             style: textTheme.titleMedium,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginExtraSmall,
           ),
           Text(
@@ -103,35 +103,35 @@ class _ContactUsPageState extends State<ContactUsPage> {
             "If you got any questions \nPlease do not hesitate to send us a message.",
             style: theme.textTheme.titleSmall,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           InputField(
             hint: "Name",
             textEditingController: _nameController,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           InputField(
             hint: "Your Email",
             textEditingController: _emailController,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           InputField(
             hint: "Subject",
             textEditingController: _subjectController,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           InputField(
             hint: "Message",
             textEditingController: _messageController,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginRegular,
           ),
           SizedBox(
@@ -195,24 +195,26 @@ class _ContactUsPageState extends State<ContactUsPage> {
       setState(() {
         _isLoading = true;
       });
-      var response = await OthersRepository().sendMessage(
-        name: name,
-        email: email,
-        subject: subject,
-        message: message,
-      );
-      if (response.statusCode == 200) {
-        setState(() {
-          _isLoading = false;
-        });
-        if (context.mounted) {
+      try {
+        final response = await OthersRepository().sendMessage(
+          name: name,
+          email: email,
+          subject: subject,
+          message: message,
+        );
+        if (!mounted) return;
+        if (response.statusCode == 200) {
           _showSuccessDialog(context);
+        } else {
+          context.showSnackBar(
+            title: "Error",
+            message: response.getErrorMessage(),
+          );
         }
-      } else {
-        setState(() {
-          _isLoading = false;
-        });
-        context.showSnackBar(title: "Error", message: response.getErrorMessage());
+      } catch (error) {
+        if (mounted) context.showError(error);
+      } finally {
+        if (mounted) setState(() => _isLoading = false);
       }
     }
   }
@@ -230,7 +232,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
           ),
           backgroundColor: Theme.of(context).colorScheme.colorBackgroundSuccess,
           child: Padding(
-            padding: EdgeInsets.all(
+            padding: const EdgeInsets.all(
               Dimens.marginRegular,
             ),
             child: Column(
@@ -241,13 +243,13 @@ class _ContactUsPageState extends State<ContactUsPage> {
                   color: Theme.of(context).colorScheme.colorSuccess,
                   size: 50,
                 ),
-                SizedBox(height: Dimens.marginRegular),
+                const SizedBox(height: Dimens.marginRegular),
                 Text(
                   "Your message has been successfully sent. Please follow up the email to continue.",
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                SizedBox(height: Dimens.marginLarge),
+                const SizedBox(height: Dimens.marginLarge),
                 MaterialButton(
                   onPressed: () {
                     Navigator.of(context).pop();

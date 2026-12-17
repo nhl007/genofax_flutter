@@ -48,7 +48,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginMedium,
               ),
               CachedNetworkImage(
@@ -75,11 +75,11 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                   );
                 },
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               Padding(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: Dimens.marginRegular,
                 ),
                 child: Column(
@@ -89,7 +89,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                       widget.blog.title!,
                       style: theme.textTheme.titleMedium,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginSmall,
                     ),
                     Container(
@@ -97,7 +97,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                       height: 1.5,
                       color: theme.colorScheme.colorTextDisabled,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginSmall,
                     ),
                     Html(
@@ -108,7 +108,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                         ),
                       },
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginRegular,
                     ),
                     SizedBox(
@@ -141,7 +141,7 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
                   ],
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginExtraLarge,
               ),
             ],
@@ -162,6 +162,6 @@ class _BlogDetailsPageState extends State<BlogDetailsPage> {
   }
 
   void _shareBlog({required String blogUrl}) {
-    Share.share(blogUrl);
+    SharePlus.instance.share(ShareParams(uri: Uri.parse(blogUrl)));
   }
 }

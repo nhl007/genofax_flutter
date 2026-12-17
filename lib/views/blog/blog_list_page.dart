@@ -48,13 +48,13 @@ class _BlogListPageState extends State<BlogListPage> {
       body: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: Dimens.marginRegular,
           ),
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
-              SizedBox(
+              const SizedBox(
                 height: Dimens.marginRegular,
               ),
               GetX<OthersController>(
@@ -109,7 +109,7 @@ class _BlogListPageState extends State<BlogListPage> {
             width: 120,
             color: theme.colorScheme.colorTextDisabled,
           ),
-          SizedBox(
+          const SizedBox(
             height: Dimens.marginMedium,
           ),
           Text(

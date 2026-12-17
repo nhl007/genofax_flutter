@@ -36,8 +36,9 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        padding: EdgeInsets.symmetric(
+      body: SafeArea(
+        child: Container(
+        padding: const EdgeInsets.symmetric(
           horizontal: Dimens.marginRegular,
         ),
         child: Column(
@@ -55,7 +56,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 },
                 itemBuilder: (_, i) {
                   return Padding(
-                    padding: EdgeInsets.symmetric(
+                    padding: const EdgeInsets.symmetric(
                       vertical: 40,
                       horizontal: Dimens.marginSmall,
                     ),
@@ -63,7 +64,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
                         children: [
-                          SizedBox(
+                          const SizedBox(
                             height: Dimens.marginRegular,
                           ),
                           Expanded(
@@ -71,7 +72,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                               contents[i].image,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: Dimens.marginRegular,
                           ),
                           Text(
@@ -79,7 +80,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.headlineLarge,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: Dimens.marginSmall,
                           ),
                           Text(
@@ -87,7 +88,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: Dimens.marginRegular,
                           ),
                         ],
@@ -107,7 +108,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             Visibility(
@@ -137,18 +138,18 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
             ),
             Visibility(
               visible: !Variables.isUserFromUSA,
-              child: SizedBox(
+              child: const SizedBox(
                 height: Dimens.marginExtraLarge,
               ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(
+              padding: const EdgeInsets.symmetric(
                 horizontal: Dimens.marginSmall,
                 vertical: Dimens.marginSmall,
               ),
               child: MaterialButton(
                 onPressed: () {
-                  Get.to(() => LoginPage());
+                  Get.to(() => const LoginPage());
                 },
                 elevation: 1,
                 shape: RoundedRectangleBorder(
@@ -163,7 +164,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginLarge,
             ),
             Row(
@@ -188,6 +189,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               height: 60,
             ),
           ],
+        ),
         ),
       ),
     );

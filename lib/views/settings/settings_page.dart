@@ -38,7 +38,7 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       body: Container(
-        margin: EdgeInsets.all(
+        margin: const EdgeInsets.all(
           Dimens.marginRegular,
         ),
         child: Column(
@@ -55,7 +55,7 @@ class SettingsPage extends StatelessWidget {
                 visible: biometricController.isBiometricSupported.value,
                 child: Column(
                   children: [
-                    SizedBox(
+                    const SizedBox(
                       height: Dimens.marginRegular,
                     ),
                     _settingContent(
@@ -69,7 +69,7 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: Dimens.marginRegular,
             ),
             _settingContent(
