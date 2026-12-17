@@ -286,16 +286,28 @@ In total **69 packages** changed version; the complete transitive delta is repro
 | Java / JVM target | 8 | **17** | 17 (hard error below) |
 | `compileSdk` | 34 | **`flutter.compileSdkVersion`** (36) | — |
 | `targetSdk` | 34 | **`flutter.targetSdkVersion`** (36) | Play requires ≥ 35 |
-| `minSdk` | 23 | **23** (deliberately retained) | Flutter default is 24 |
+| `minSdk` | 23 | **24** (forced by dependencies) | Flutter default is 24 |
 | `namespace` | *absent* | **`com.genofax.ios.app`** | required by AGP 8+ |
 | `package=` in manifests | present | **removed** | forbidden by AGP 8+ |
 | `google-services` plugin | `classpath` (legacy) | **`id("com.google.gms.google-services") version "4.6.0"`** | — |
 | `android.enableJetifier` | `true` | **removed** (obsolete) | — |
 | Gradle JVM heap | `-Xmx1536M` | **`-Xmx8G`, metaspace 4G** | — |
 
-`minSdk` was intentionally kept at 23 (Android 6.0) rather than taking Flutter's new default of 24, so
-that the supported-device range is not silently narrowed. This is a product decision the client may
-wish to revisit; raising it to 24 is a one-line change.
+**The effective `minSdk` rose from 23 to 24, and this could not be avoided.** The intent was to keep
+23 so the supported-device range was not silently narrowed, but after the dependency upgrade six
+transitive plugin implementations declare `minSdk 24` — `shared_preferences_android`,
+`path_provider_android`, `local_auth_android`, `url_launcher_android`, `webview_flutter_android` and
+`flutter_plugin_android_lifecycle`. The manifest merger takes the maximum, so the built APK is
+`minSdk 24` whatever the app module declares.
+
+This was caught by inspecting the **built artifact**, not the source: an earlier draft of
+`app/build.gradle.kts` carried a comment claiming 23 was retained while the merged manifest said 24.
+The module now declares 24 so that source and artifact agree.
+
+**Consequence for the client: Android 6.0 (API 23) devices can no longer install the app.** Holding
+23 would mean pinning those six plugins to older major versions, which would forfeit most of the
+security and compatibility gains of this engagement. The recommendation is to accept 24 and check
+the Play Console's device-reach figure before release.
 
 ### 5.2 Manifest changes
 
@@ -319,7 +331,7 @@ wish to revisit; raising it to 24 is a one-line change.
 | `openAppInAppStore` opens `market://details?id=com.genofax.app` while `applicationId` is `com.genofax.ios.app` | High | Which of the two IDs is the live Play Store listing cannot be determined from the repository. **Changing it blindly risks breaking a working update link.** Needs client confirmation |
 | No `res/raw/jetsons_doorbell` for the custom notification sound the code requests | Medium | The asset is not in the repository; Android silently falls back to the default sound |
 | No adaptive launcher icon, no Android 12 `SplashScreen` theme | Medium | Design asset work |
-| No R8/ProGuard configuration for release | Medium | Should be enabled and verified against reflection-using plugins before shipping |
+| R8 is explicitly **disabled** for release | Medium | AGP 9 flips `isMinifyEnabled`/`isShrinkResources` on by default where AGP 7 left them off. R8 then strips Firebase's reflectively-loaded `ComponentRegistrar` classes and Firebase never initialises. Both flags are now set explicitly to `false`; re-enabling R8 needs a validated keep-rule set and a full regression pass — see §15.2 |
 | `MainActivity.kt` lives at `com/genofax/genofax_flutter/` but declares `package com.genofax.ios.app` | Low | Cosmetic directory/package mismatch; compiles correctly |
 
 ---
@@ -799,6 +811,36 @@ phase — marking an already-built ancestor `Obx` dirty. This was **systemic**: 
 fetch from `initState`, and one starts it from `build`. It was fixed centrally rather than at the
 17 call sites (§13.3) and the error is absent from every subsequent run.
 
+### 12.4a Release-build smoke test
+
+Debug builds are not sufficient evidence for a release artifact: release runs AOT-compiled and, on
+AGP 9, with a different set of build-type defaults. Testing the release APK on device found a
+**release-only defect that debug could not have revealed**.
+
+> **AGP 9 enables R8 by default.** The old Groovy build left `minifyEnabled` off; the migrated
+> Kotlin DSL inherited AGP 9's new default of **on**. R8 then stripped Firebase's reflectively
+> loaded `ComponentRegistrar` classes, so `Firebase.initializeApp()` never completed and the first
+> Firebase call threw `[core/no-app] No Firebase App '[DEFAULT]' has been created`. The visible
+> symptom was a **blank screen immediately after login** — in release only.
+
+The warning that gave it away had been present all along and was initially dismissed as benign:
+`ComponentDiscovery: NoSuchMethodException: com.google.firebase.crashlytics.CrashlyticsRegistrar.<init>`.
+The `-ktx` registrar warnings beside it genuinely are benign, which is what made it easy to miss.
+
+`isMinifyEnabled` and `isShrinkResources` are now set to `false` **explicitly**, so the build no
+longer depends on an AGP default that changed underneath it. Re-enabling R8 is tracked in §15.2.
+
+After the fix, on the release APK:
+
+| Scenario | Result |
+|---|---|
+| Fresh install → onboarding | ✅ Pass |
+| Login with the QA account | ✅ Pass — reaches the Progress screen |
+| Firebase initialises | ✅ Pass — no `[core/no-app]`; the `POST_NOTIFICATIONS` prompt appears, which also confirms the manifest permission added in §13.6 |
+| Session restored across relaunch | ✅ Pass |
+| Tab sweep (My Kits, More, Home) | ✅ Pass — process stayed alive, no exceptions |
+| Status-bar contrast, light theme | ✅ Pass |
+
 ### 12.5 Live API verification
 
 Twelve endpoints were exercised against the production backend. All calls were **read-only**; no
@@ -853,7 +895,8 @@ The Android target could not be built at all. `android/settings.gradle` and
 | Plugin versions raised to Flutter 3.50.1's floor | AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20, Java 17 |
 | Declared the AGP `namespace` | `com.genofax.ios.app`; removed the forbidden `package=` from the manifest |
 | Enabled core-library desugaring | `flutter_local_notifications` requires `java.time` below API 26 |
-| Retained `minSdk 23` | Flutter's template default is 24; lowering the floor would have dropped Android 6 users, so the original value was deliberately preserved and commented |
+| Declared `minSdk` honestly as 24 | Six transitive plugins force 24 via the manifest merger, so the previous 23 was unachievable. Caught by inspecting the built artifact, not the source — see §5.1 |
+| Disabled R8 explicitly for release | AGP 9 enabled minification by default, which broke Firebase initialisation in release only (see below) |
 | Removed `android.enableJetifier` | Obsolete; AndroidX-only dependency graph |
 
 **Application ID, bundle identifier, Firebase configuration, API base URLs, deep links and push
@@ -1013,6 +1056,7 @@ layout exception appeared on any screen after the change.
 | 6 | **No `PrivacyInfo.xcprivacy`,** and ad-tracking frameworks are linked without an ATT prompt. | High | Client — App Store review risk |
 | 7 | **Firebase Crashlytics Gradle plugin absent** on Android, so release builds upload no native symbols. | Medium | Client |
 | 8 | Push notification delivery unproven — see §12.6. | Medium | Client — needs a real device |
+| 9 | **`minSdk` rose 23 → 24**, so Android 6.0 devices can no longer install the app. Forced by six transitive plugins; see §5.1. | Medium | Client — confirm device reach in the Play Console before release |
 
 ### 15.2 Engineering backlog (safe to do, out of scope here)
 
@@ -1032,6 +1076,7 @@ layout exception appeared on any screen after the change.
 | 12 | `MainActivity.kt` sits in `com/genofax/genofax_flutter/` while its package is `com.genofax.ios.app` | Low |
 | 13 | `flutter_lints` is pinned at 2.0.3; 6.x would surface more | Low |
 | 14 | `flutter_html` is pinned with `html: 0.15.6`; the package is effectively unmaintained and should be replaced | Medium |
+| 16 | Re-enable R8 for release with a validated keep-rule set, then regression-test every reflection-using plugin (Firebase, `mobile_scanner`, `flutter_local_notifications`). Disabling it costs APK size and start-up optimisation | Medium |
 | 15 | `package:flutter/material.dart` → `package:material_ui/material_ui.dart` (75 advisories) | Informational |
 
 ### 15.3 iOS forward-compatibility warnings surfaced by the build
